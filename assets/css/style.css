@@ -7,7 +7,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap');
 
 :root {
-  --purple: #6B21A8;
+  --purple: #57058b;
   --gold:   #D4A017;
   --red:    #EF4444;
 }
@@ -24,9 +24,9 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   box-shadow: 0 2px 8px rgba(0,0,0,0.35);
 }
 
-.header-inner { height: 80px; }
 
-.header-logo img { height: 62px; width: auto; }
+
+.header-logo img { height: 102px; width: auto; }
 
 .nav-menu { list-style: none; }
 
@@ -90,9 +90,33 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
 .header-social a:hover { background: #9333EA; }
 
 /* Burger */
-.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
-.burger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+.burger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  background: var(--gold);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.header-logo  { grid-column: 1; }
+.header-nav   { grid-column: 2; }
+.header-right { grid-column: 3; }
 
+
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+}
+.footer-links{
+  padding-left: 0px;
+}
 @media (max-width: 900px) {
   .header-nav {
     display: none;
@@ -110,10 +134,14 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   .nav-menu > li > a { height: auto; line-height: 1.4; padding: 0.7rem 1.25rem; width: 100%; }
   .sub-menu { position: static; border-top: none; border-left: 3px solid var(--gold); box-shadow: none; background: rgba(0,0,0,0.15); margin-left: 1rem; }
   .nav-menu > li.open .sub-menu { display: block; }
-}
 
+  /* NEW: hide Facebook icon on mobile */
+  .header-social { display: none; }
+
+  
+}
 /* ── HERO ── */
-.hero { position: relative; min-height: 100vh; overflow: hidden; }
+.hero { position: relative; overflow: hidden; }
 
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 
@@ -147,18 +175,28 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
 }
 
 /* ── PROMO CAROUSEL ── */
-.promo-track { display: flex; gap: 1.5rem; transition: transform 0.4s ease; }
+/* ── PROMO CAROUSEL ── */
+.promo-track {
+  display: flex;
+  gap: 2rem;
+  transition: transform 0.4s ease;
+}
 
 .promo-card {
-  flex: 0 0 calc(33.333% - 1rem);
-  border: 3px solid var(--gold);
-  border-radius: 8px;
+  flex: 0 0 calc(33.333% - 1.34rem);
+  aspect-ratio: 1 / 1;           /* forces a perfect square no matter the source image size */
+  border: 6px solid var(--gold);  /* thicker border like the reference */
+  border-radius: 14px;
   overflow: hidden;
   display: block;
   text-decoration: none;
-  transition: transform 0.2s;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-.promo-card:hover { transform: translateY(-3px); }
+.promo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+}
 .promo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .carousel-dots button {
@@ -169,9 +207,8 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
 }
 .carousel-dots button.active { background: var(--purple); }
 
-@media (max-width: 768px) { .promo-card { flex: 0 0 calc(50% - 0.75rem); } }
+@media (max-width: 768px) { .promo-card { flex: 0 0 calc(50% - 1.5rem); } }
 @media (max-width: 480px) { .promo-card { flex: 0 0 90%; } }
-
 /* ── AFFILIATES LOGO SCROLL ── */
 .logo-track {
   display: flex;
@@ -261,13 +298,31 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
 }
 
 /* ── JOIN SECTION ── */
+/* ── JOIN SECTION ── */
 .join-section {
   position: relative;
   min-height: 340px;
-  background: linear-gradient(135deg, #5A1490 0%, #7B2FBE 50%, #5A1490 100%);
+  background-image: url('/assets/images/chess-chess-piece-farmer-400283.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll; 
   overflow: hidden;
 }
 
+/* the "film" overlay over the photo */
+.join-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(60, 14, 102, 0.78); 
+  z-index: 1;
+}
+
+.join-inner {
+  position: relative;
+  z-index: 2;
+}
 .join-pawn {
   position: absolute; right: 4%; bottom: 0;
   height: 95%; opacity: 0.55; pointer-events: none;
@@ -408,3 +463,85 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
     padding: 2px;
     border-radius: 9px;
 }
+
+
+/* ============================Open Enrollment page============================ */
+
+/* ── PAGE INTRO (inner pages: After School, Camps, etc.) ── */
+.page-banner img {
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+}
+
+.page-title {
+  font-size: 60px;
+  color: var(--purple);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.page-content p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: black;
+  margin-bottom: 1.25rem;
+  max-width: 900px;
+}
+
+
+/* ── ENROLLMENT / REGISTRATION SECTION ── */
+.enroll-title { color: var(--purple); font-size: clamp(32px, 4vw, 46px); }
+
+.enroll-gallery-main img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.enroll-thumb {
+  width: 80px; height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  opacity: 0.7;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.enroll-thumb:hover, .enroll-thumb.active { opacity: 1; border-color: var(--purple); }
+
+.enroll-product-title { font-size: 28px; font-weight: 800; color: #1c1b22; }
+.enroll-price { font-size: 22px; font-weight: 700; color: var(--purple); }
+
+.enroll-deals-link {
+  color: var(--purple);
+  text-transform: uppercase;
+  text-decoration: underline;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.enroll-form .form-label { font-weight: 700; font-size: 14px; color: #333; }
+.enroll-form .form-select, .enroll-form .form-control {
+  border: 1px solid #ddd; border-radius: 4px; padding: 0.6rem 0.85rem;
+}
+.enroll-form .form-select:focus, .enroll-form .form-control:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(87,5,139,0.12);
+}
+
+.enroll-totals {
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 1rem 0;
+  font-size: 15px;
+}
+
+.enroll-qty { border: 1px solid #ddd; border-radius: 4px; overflow: hidden; }
+.enroll-qty .qty-btn { width: 38px; height: 46px; border: none; background: #f5f5f5; font-size: 18px; cursor: pointer; }
+.enroll-qty .qty-input { width: 50px; height: 46px; border: none; text-align: center; font-size: 15px; }
+
+.enroll-categories a { color: var(--purple); text-decoration: none; }
+.enroll-categories a:hover { text-decoration: underline; }
+
+

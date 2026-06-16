@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess NYC Home Team™ | Chess NYC</title>
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom Chess NYC CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════
+       WEB COMPONENTS: Header & Footer
+       ═══════════════════════════════════════ -->
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+
+  <site-header></site-header>
+
+
+  <!-- ═══════════════════════════════════════
+       PAGE TITLE
+       ═══════════════════════════════════════ -->
+  <section class="py-4 text-center">
+    <div class="container px-3">
+      <h1 class="page-title fw-900 mb-1">Chess NYC Home Team™!</h1>
+      <h1 class="page-title fw-900 mb-3" style="font-size: 42px;">The Best Of Play N' Go™!</h1>
+      <h3 class="fw-700" style="color: var(--purple); font-size: 19px;">*By Invitation Only</h3>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PRODUCT SECTION: Gallery + Details
+       ═══════════════════════════════════════ -->
+  <section class="py-4">
+    <div class="container px-3">
+      <div class="row gy-4">
+
+        <!-- Gallery -->
+        <div class="col-lg-6">
+          <div class="enroll-gallery-main mb-3">
+            <img id="mainGalleryImg" src="/assets/images/7685631d-5199-4576-81da-bb78ddb05465.jpg" alt="Chess NYC Home Team">
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <img src="/assets/images/hometeam-1.jpg" class="enroll-thumb active" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.enroll-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');" alt="">
+            <img src="/assets/images/hometeam-2.jpg" class="enroll-thumb" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.enroll-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');" alt="">
+            <img src="/assets/images/hometeam-3.png" class="enroll-thumb" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.enroll-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');" alt="">
+            <img src="/assets/images/hometeam-4.jpg" class="enroll-thumb" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.enroll-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');" alt="">
+            <img src="/assets/images/hometeam-5.jpg" class="enroll-thumb" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.enroll-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');" alt="">
+          </div>
+        </div>
+
+        <!-- Details / Form -->
+        <div class="col-lg-6">
+          <h1 class="enroll-product-title mb-2">Chess NYC Home Team</h1>
+          <p class="enroll-price mb-3">$0.00</p>
+          <hr class="mb-4">
+
+          <div class="page-content mb-4">
+            <p><strong>Taking the game to the next level! Join the Chess NYC home chess team!</strong> <span style="font-size: 13px;"><strong>*Invitation Only</strong></span></p>
+            <p><strong>Some of the most talented chess players are hand-selected by the <em>Chess NYC</em> team.</strong></p>
+            <p><strong>Participants will receive a Magnus Carlsen chess set, a clock, a team hoodie, and a 25% Play N' Go™ discount.</strong></p>
+            <p><strong>Become the ultimate competitor! The program will include game reviews, master-level instruction, and USCF-rated matches every session!</strong></p>
+            <p><strong>Every Tuesday from 4:30 PM to 6:30 PM, starting April 14th and ending June 16th.</strong></p>
+            <p><strong>Limited spots! Village Chess @ SoHo, 108 Wooster Street.</strong></p>
+          </div>
+
+          <form class="enroll-form">
+
+            <div class="mb-3">
+              <label class="form-label" for="homeTeamDate">Select a Date</label>
+              <input type="text" class="form-control" id="homeTeamDate" placeholder="mm/dd/yyyy">
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label" for="homeTeamDuration">Select a Duration <span style="color: var(--red);">*</span></label>
+              <select class="form-select" id="homeTeamDuration" required>
+                <option value="" selected disabled>Select a Duration</option>
+                <option value="72">Single Session (4:30 PM – 6:30 PM) – $72</option>
+                <option value="500">Whole Semester (10 sessions) – $500</option>
+              </select>
+            </div>
+
+            <div class="enroll-totals d-flex justify-content-between mb-4">
+              <span>Options amount</span>
+              <span id="optionsAmount">$0.00</span>
+            </div>
+            <div class="enroll-totals d-flex justify-content-between mb-4 fw-bold">
+              <span>Final total</span>
+              <span id="finalTotal">$0.00</span>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="enroll-qty d-flex">
+                <button type="button" class="qty-btn" onclick="document.getElementById('homeTeamQty').stepDown()">−</button>
+                <input type="number" id="homeTeamQty" class="qty-input" value="1" min="1">
+                <button type="button" class="qty-btn" onclick="document.getElementById('homeTeamQty').stepUp()">+</button>
+              </div>
+              <button type="submit" class="btn-join">Register</button>
+            </div>
+
+          </form>
+
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════ -->
+  <site-footer></site-footer>
+
+  <!-- Bootstrap JS -->
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+
+  <script>
+    const durationSelect = document.getElementById('homeTeamDuration');
+    const optionsAmount = document.getElementById('optionsAmount');
+    const finalTotal = document.getElementById('finalTotal');
+    const qtyInput = document.getElementById('homeTeamQty');
+
+    function updateTotals() {
+      const price = parseFloat(durationSelect.value) || 0;
+      const qty = parseInt(qtyInput.value) || 1;
+      const total = (price * qty).toFixed(2);
+      optionsAmount.textContent = `$${parseFloat(durationSelect.value || 0).toFixed(2)}`;
+      finalTotal.textContent = `$${total}`;
+    }
+
+    durationSelect.addEventListener('change', updateTotals);
+    qtyInput.addEventListener('input', updateTotals);
+  </script>
+
+</body>
+</html>

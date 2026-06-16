@@ -9,7 +9,7 @@ class SiteFooter extends HTMLElement {
             <!-- Col 1: Logo + Tagline + Social -->
             <div class="col-12 col-sm-6 pt-5 col-lg-3 footer-col">
               <div class="footer-logo mb-3">
-                <img src="./assets/images/NewCNYC_LogowTMWhite-01-285x300.png" alt="Chess NYC Logo">
+                <img src="/assets/images/NewCNYC_LogowTMWhite-01-285x300.png" alt="Chess NYC Logo">
               </div>
               <p class="footer-tagline mb-3">
                 Chess NYC has long established itself as the leader in Chess excellence

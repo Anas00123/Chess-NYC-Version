@@ -3,12 +3,12 @@ class SiteHeader extends HTMLElement {
     this.innerHTML = `
       <header id="masthead">
         <div class="header-inner container-fluid px-4 d-grid align-items-center" 
-             style="grid-template-columns: auto 1fr auto; max-width:1200px; margin:0 auto; height:80px; gap:2rem;">
+             style="grid-template-columns: auto 1fr auto; max-width:1200px; margin:0 auto; gap:2rem;">
 
           <!-- Logo -->
           <div class="header-logo">
-            <a href="index.html" class="d-flex align-items-center text-decoration-none">
-              <img src="./assets/images/NewCNYC_LogowTMWhite-01-285x300.png" alt="Chess NYC">
+            <a href="/index.html" class="d-flex align-items-center text-decoration-none">
+              <img src="/assets/images/NewCNYC_LogowTMWhite-01-285x300.png" alt="Chess NYC">
             </a>
           </div>
 
@@ -19,10 +19,10 @@ class SiteHeader extends HTMLElement {
               <li class="menu-item-has-children position-relative">
                 <a href="#">Programs <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
-                  <li><a href="product/asp/">Open Enrollment After School Programs</a></li>
-                  <li><a href="ssasp2/">School Specific After School Programs</a></li>
-                  <li><a href="product/chess-nyc-home-team/">Chess NYC Home Team</a></li>
-                  <li><a href="online/">Online Programs</a></li>
+                  <li><a href="/programs/open-enrollment.html">Open Enrollment After School Programs</a></li>
+                  <li><a href="/programs/school-specific.html">School Specific After School Programs</a></li>
+                  <li><a href="/programs/chess-nyc-home-team.html">Chess NYC Home Team</a></li>
+                  <li><a href="/programs/online-programs.html">Online Programs</a></li>
                 </ul>
               </li>
 
@@ -69,7 +69,7 @@ class SiteHeader extends HTMLElement {
           </nav>
 
           <!-- Right: Facebook + Burger -->
-          <div class="d-flex align-items-center gap-3">
+          <div class="d-flex align-items-center header-right gap-3">
             <div class="header-social">
               <a href="https://www.facebook.com/newyorkcitychess/" target="_blank"
                  aria-label="Facebook"
