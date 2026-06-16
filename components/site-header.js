@@ -61,9 +61,9 @@ class SiteHeader extends HTMLElement {
                 </ul>
               </li>
 
-              <li><a href="contact-us/">Contact Us</a></li>
-              <li><a href="coaches-corner/">Coaches Corner</a></li>
-              <li><a href="my-account/">My Account</a></li>
+              <li><a href="./contact-us.html">Contact Us</a></li>
+              <li><a href="./coaches-corner.html">Coaches Corner</a></li>
+              <li><a href="./my-account.html">My Account</a></li>
 
             </ul>
           </nav>

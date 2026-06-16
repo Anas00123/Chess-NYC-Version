@@ -4,14 +4,14 @@
    Bootstrap handles: spacing, grid, flex,
    display, text, colors, borders, shadows
 ═══════════════════════════════════════ */
-
+ 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap');
-
+ 
 :root {
   --purple:       #57058b;
   --gold:         #D4A017;
   --red:          #EF4444;
-
+ 
   /* Added — used by the About / Special Events / Donate pages.
      Set to a deeper purple and a darker gold so hover states
      read as distinct shades rather than identical colors.
@@ -19,10 +19,10 @@
   --purple-deep:  #3C0E66;
   --gold-dark:    #B8860B;
 }
-
+ 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Montserrat', Arial, sans-serif; }
-
+ 
 /* ── HEADER ── */
 #masthead {
   background: var(--purple);
@@ -31,11 +31,11 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   z-index: 999;
   box-shadow: 0 2px 8px rgba(0,0,0,0.35);
 }
-
+ 
 .header-logo img { height: 102px; width: auto; }
-
+ 
 .nav-menu { list-style: none; }
-
+ 
 .nav-menu > li > a {
   color: #fff;
   font-size: 14px;
@@ -50,10 +50,10 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   gap: 5px;
   transition: background 0.2s;
 }
-
+ 
 .nav-menu > li > a:hover,
 .nav-menu > li:hover > a { background: rgba(255,255,255,0.12); }
-
+ 
 /* Dropdown */
 .sub-menu {
   display: none;
@@ -68,9 +68,9 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   box-shadow: 0 6px 18px rgba(0,0,0,0.3);
   z-index: 1000;
 }
-
+ 
 .nav-menu > li:hover .sub-menu { display: block; }
-
+ 
 .sub-menu li a {
   display: block;
   color: #fff;
@@ -79,9 +79,9 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   text-decoration: none;
   transition: background 0.15s;
 }
-
+ 
 .sub-menu li a:hover { background: rgba(255,255,255,0.14); }
-
+ 
 /* Social circle */
 .header-social a {
   width: 38px; height: 38px;
@@ -92,9 +92,9 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   font-size: 17px;
   transition: background 0.2s;
 }
-
+ 
 .header-social a:hover { background: #9333EA; }
-
+ 
 /* Burger */
 .burger {
   display: none;
@@ -111,7 +111,7 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
 .header-logo  { grid-column: 1; }
 .header-nav   { grid-column: 2; }
 .header-right { grid-column: 3; }
-
+ 
 .burger span {
   display: block;
   width: 22px;
@@ -139,26 +139,26 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   .nav-menu > li > a { height: auto; line-height: 1.4; padding: 0.7rem 1.25rem; width: 100%; }
   .sub-menu { position: static; border-top: none; border-left: 3px solid var(--gold); box-shadow: none; background: rgba(0,0,0,0.15); margin-left: 1rem; }
   .nav-menu > li.open .sub-menu { display: block; }
-
+ 
   /* hide Facebook icon on mobile */
   .header-social { display: none; }
 }
-
+ 
 /* ── HERO ── */
 .hero { position: relative; overflow: hidden; }
-
+ 
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-
+ 
 .hero-overlay { position: absolute; inset: 0; background: rgba(90,20,150,0.72); z-index: 1; }
-
+ 
 .hero-inner { position: relative; z-index: 2; }
-
+ 
 .welcome-tag { font-size: 17px; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; text-transform: uppercase; }
-
+ 
 .hero-text h1 { font-size: clamp(36px, 5vw, 58px); font-weight: 900; line-height: 1.08; }
-
+ 
 .hero-text h1 .brand { color: var(--gold); }
-
+ 
 .btn-hero {
   display: inline-block;
   padding: 0.85rem 1.6rem;
@@ -171,20 +171,20 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   transition: opacity 0.2s, transform 0.15s;
 }
 .btn-hero:hover { opacity: 0.88; transform: translateY(-1px); color: #fff; }
-
+ 
 .hero-image img { max-width: 480px; filter: drop-shadow(0 8px 40px rgba(0,0,0,0.5)); }
-
+ 
 @media (max-width: 768px) {
   .hero-image { display: none; }
 }
-
+ 
 /* ── PROMO CAROUSEL ── */
 .promo-track {
   display: flex;
   gap: 2rem;
   transition: transform 0.4s ease;
 }
-
+ 
 .promo-card {
   flex: 0 0 calc(33.333% - 1.34rem);
   aspect-ratio: 1 / 1;            /* forces a perfect square no matter the source image size */
@@ -201,7 +201,7 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   box-shadow: 0 10px 24px rgba(0,0,0,0.25);
 }
 .promo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
+ 
 .carousel-dots button {
   width: 10px; height: 10px;
   border-radius: 50%; border: none;
@@ -209,10 +209,10 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   transition: background 0.2s;
 }
 .carousel-dots button.active { background: var(--purple); }
-
+ 
 @media (max-width: 768px) { .promo-card { flex: 0 0 calc(50% - 1.5rem); } }
 @media (max-width: 480px) { .promo-card { flex: 0 0 90%; } }
-
+ 
 /* ── AFFILIATES LOGO SCROLL ── */
 .logo-track {
   display: flex;
@@ -222,12 +222,12 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   width: max-content;
 }
 .logo-track:hover { animation-play-state: paused; }
-
+ 
 @keyframes scrollLogos {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
-
+ 
 .logo-track img {
   width: 150px; height: 150px;
   object-fit: contain;
@@ -235,7 +235,7 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   border-radius: 6px;
   flex-shrink: 0;
 }
-
+ 
 .arr {
   position: absolute; top: 50%; transform: translateY(-50%);
   background: rgba(107,33,168,0.12); border: none;
@@ -245,11 +245,11 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
 .arr:hover { background: rgba(107,33,168,0.25); }
 .arr-prev { left: 0; }
 .arr-next { right: 0; }
-
+ 
 /* ── SERVICE ROWS ── */
 .service-img-wrap { position: relative; }
 .service-img-wrap img { position: relative; z-index: 1; border-radius: 4px; }
-
+ 
 .service-img-wrap::before {
   content: '';
   position: absolute;
@@ -259,14 +259,14 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   border-radius: 4px;
   z-index: 0;
 }
-
+ 
 @media (max-width: 768px) {
   .service-img-wrap::before { display: none; }
 }
-
+ 
 .service-list { list-style: none; }
 .service-list li i { color: var(--purple); }
-
+ 
 .btn-learn {
   display: inline-block;
   padding: 0.75rem 1.8rem;
@@ -276,14 +276,14 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   transition: opacity 0.2s;
 }
 .btn-learn:hover { opacity: 0.85; color: #fff; }
-
+ 
 /* ── ADVANTAGES ── */
 #sect1 { background: var(--purple); }
-
+ 
 .adv-header .label { color: var(--gold); letter-spacing: 0.12em; }
 .adv-header h2 { font-size: clamp(40px,5vw,58px); color: var(--gold); }
 .adv-header p { color: #fff; }
-
+ 
 .adv-card {
   border-top: 1px solid rgba(255,255,255,0.15);
   display: flex; gap: 1.25rem; align-items: flex-start;
@@ -292,11 +292,11 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
 .adv-icon { width: 70px; height: 70px; object-fit: contain; flex-shrink: 0; }
 .adv-text h4 { font-size: 22px; font-weight: 800; color: #fff; }
 .adv-text p { font-size: 14px; color: rgba(255,255,255,0.82); }
-
+ 
 @media (max-width: 768px) {
   .adv-card { border-left: none !important; }
 }
-
+ 
 /* ── JOIN SECTION ── */
 .join-section {
   position: relative;
@@ -308,7 +308,7 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   background-attachment: scroll;
   overflow: hidden;
 }
-
+ 
 /* the "film" overlay over the photo */
 .join-section::before {
   content: '';
@@ -317,7 +317,7 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   background: rgba(60, 14, 102, 0.78);
   z-index: 1;
 }
-
+ 
 .join-inner {
   position: relative;
   z-index: 2;
@@ -326,10 +326,10 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   position: absolute; right: 4%; bottom: 0;
   height: 95%; opacity: 0.55; pointer-events: none;
 }
-
+ 
 .join-inner h2 { font-size: clamp(32px,4.5vw,52px); font-weight: 900; color: #fff; text-transform: uppercase; }
 .join-inner h2.free { color: var(--gold); }
-
+ 
 .btn-join {
   display: inline-block;
   padding: 0.85rem 3rem;
@@ -339,21 +339,21 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   transition: opacity 0.2s, transform 0.15s;
 }
 .btn-join:hover { opacity: 0.88; transform: translateY(-2px); color: #fff; }
-
+ 
 @media (max-width: 600px) { .join-pawn { display: none; } }
-
+ 
 /* ── TESTIMONIALS ── */
 .testi-header .label { color: var(--gold); letter-spacing: 0.12em; }
-
+ 
 .testi-carousel { overflow: hidden; } /* clips only the track, not the prev/next buttons */
-
+ 
 .testi-track {
   display: flex;
   width: 100%;            /* must fill the clipping parent */
   transition: transform 0.5s ease;
   will-change: transform;
 }
-
+ 
 .testi-card {
   flex: 0 0 100%;          /* each card = exactly 1 slide width */
   min-width: 0;            /* prevents flex blowout */
@@ -361,22 +361,22 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   border: 1px solid #e8e8e8;
   border-radius: 8px;
 }
-
+ 
 .testi-stars { color: var(--gold); font-size: 18px; letter-spacing: 2px; }
-
+ 
 .testi-google {
   width: 36px; height: 36px;
   border-radius: 50%; background: #DD4B39;
   color: #fff; font-size: 16px; flex-shrink: 0;
 }
-
+ 
 .testi-wrapper {
   position: relative;           /* positioning parent for buttons */
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 56px;              /* space so buttons don't overlap cards */
 }
-
+ 
 .testi-btn {
   position: absolute;
   top: 50%; transform: translateY(-50%);
@@ -390,28 +390,28 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
 .testi-btn:hover { background: rgba(0,0,0,0.18); }
 .testi-btn-prev { left: 8px; }
 .testi-btn-next { right: 8px; }
-
+ 
 @media (max-width: 600px) { .testi-btn { display: none; } }
-
+ 
 /* ── FOOTER ── */
 #colophon { background: var(--purple); color: #fff; }
-
+ 
 .footer-logo img { width: 55%; }
-
+ 
 .footer-tagline {
   color: var(--red);
   font-weight: 700;
   font-size: 13.5px;
   text-transform: capitalize;
 }
-
+ 
 .footer-newsletter p {
   color: var(--red);
   font-weight: 700;
   font-size: 13px;
   text-transform: capitalize;
 }
-
+ 
 #ftr-btm p, #ftr-btm a {
   font-size: 14px;
   color: #1C1B22;
@@ -426,12 +426,12 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   transition: opacity 0.2s;
 }
 .footer-social a:hover { opacity: 0.82; }
-
+ 
 .footer-links { list-style: none; }
 .footer-links li i { color: var(--gold); }
 .footer-links a { color: #fff; text-decoration: none; font-size: 14px; transition: opacity 0.2s; }
 .footer-links a:hover { opacity: 0.72; }
-
+ 
 .footer-newsletter input[type="email"] {
   width: 100%; padding: 0.6rem 0.85rem;
   border: 1px solid rgba(255,255,255,0.35);
@@ -440,7 +440,7 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   color: #333; font-size: 14px; outline: none;
 }
 .footer-newsletter input::placeholder { color: #999; }
-
+ 
 .footer-newsletter button {
   width: 100%; padding: 0.65rem 1rem;
   background: var(--gold); color: #fff;
@@ -450,7 +450,7 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   transition: opacity 0.2s;
 }
 .footer-newsletter button:hover { opacity: 0.88; }
-
+ 
 #ftr-btm { background: var(--gold); }
 .footer-badge img {
   border: 0;
@@ -458,23 +458,23 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   padding: 2px;
   border-radius: 9px;
 }
-
-
+ 
+ 
 /* ════════════════ Open Enrollment page ════════════════ */
-
+ 
 /* ── PAGE INTRO (inner pages: After School, Camps, etc.) ── */
 .page-banner img {
   border-radius: 8px;
   box-shadow: 0 8px 28px rgba(0,0,0,0.18);
 }
-
+ 
 .page-title {
   font-size: 60px;
   color: var(--purple);
   line-height: 1;
   text-transform: uppercase;
 }
-
+ 
 .page-content p {
   font-size: 18px;
   line-height: 1.7;
@@ -482,17 +482,17 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   margin-bottom: 1.25rem;
   max-width: 900px;
 }
-
+ 
 /* ── ENROLLMENT / REGISTRATION SECTION ── */
 .enroll-title { color: var(--purple); font-size: clamp(32px, 4vw, 46px); }
-
+ 
 .enroll-gallery-main img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 8px;
 }
-
+ 
 .enroll-thumb {
   width: 80px; height: 80px;
   object-fit: cover;
@@ -503,10 +503,10 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   transition: opacity 0.2s, border-color 0.2s;
 }
 .enroll-thumb:hover, .enroll-thumb.active { opacity: 1; border-color: var(--purple); }
-
+ 
 .enroll-product-title { font-size: 28px; font-weight: 800; color: #1c1b22; }
 .enroll-price { font-size: 22px; font-weight: 700; color: var(--purple); }
-
+ 
 .enroll-deals-link {
   color: var(--purple);
   text-transform: uppercase;
@@ -514,7 +514,7 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   font-weight: 700;
   font-size: 14px;
 }
-
+ 
 .enroll-form .form-label { font-weight: 700; font-size: 14px; color: #333; }
 .enroll-form .form-select, .enroll-form .form-control {
   border: 1px solid #ddd; border-radius: 4px; padding: 0.6rem 0.85rem;
@@ -523,21 +523,21 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   border-color: var(--purple);
   box-shadow: 0 0 0 3px rgba(87,5,139,0.12);
 }
-
+ 
 .enroll-totals {
   border-top: 1px solid #e5e5e5;
   border-bottom: 1px solid #e5e5e5;
   padding: 1rem 0;
   font-size: 15px;
 }
-
+ 
 .enroll-qty { border: 1px solid #ddd; border-radius: 4px; overflow: hidden; }
 .enroll-qty .qty-btn { width: 38px; height: 46px; border: none; background: #f5f5f5; font-size: 18px; cursor: pointer; }
 .enroll-qty .qty-input { width: 50px; height: 46px; border: none; text-align: center; font-size: 15px; }
-
+ 
 .enroll-categories a { color: var(--purple); text-decoration: none; }
 .enroll-categories a:hover { text-decoration: underline; }
-
+ 
 /* Register button used on the Home Team registration section */
 .btn-register {
   display: inline-block;
@@ -553,10 +553,10 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
 }
 .btn-register:hover { opacity: 0.88; transform: translateY(-1px); }
 .btn-register:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-
+ 
+ 
 /* ════════════════ About page ════════════════ */
-
+ 
 /* Hero banner */
 .about-hero {
   background-image:
@@ -566,19 +566,19 @@ body { font-family: 'Montserrat', Arial, sans-serif; }
   background-position: center;
   min-height: 320px;
 }
-
+ 
 .about-hero h1 {
   font-weight: 800;
   letter-spacing: 1px;
 }
-
+ 
 h2.section-title {
   color: black;
   font-weight: 800;
   font-size: 40px;
   letter-spacing: .5px;
 }
-
+ 
 /* Checklist bullets reuse Bootstrap list-unstyled, just style the icon circle */
 .check-circle {
   width: 20px;
@@ -588,7 +588,7 @@ h2.section-title {
   font-size: 11px;
   flex-shrink: 0;
 }
-
+ 
 /* Trophy column stretches to match the height of the text column
    (from the "About The Program" heading down to the section's bottom
    edge), and the image fills that full height. */
@@ -599,28 +599,28 @@ h2.section-title {
   object-fit: contain;
   object-position: top center;
 }
-
+ 
 /* About The Program section: no bottom padding so the trophy's bottom
    edge lands right at the boundary with the grey director section */
 .program-section {
   padding-top: 4.5rem;
   padding-bottom: 0;
 }
-
+ 
 /* Director / video section */
 .director-section {
   background: #EDEDED;
 }
-
+ 
 .video-wrap {
   max-width: 740px;
 }
-
+ 
 /* 16:9 responsive video frame using Bootstrap ratio utility, no plugin needed */
 .video-wrap iframe {
   border: 0;
 }
-
+ 
 /* The button wraps the thumbnail image; make it the positioning context
    and center its content (the play circle) with flexbox so the icon
    is always dead-center regardless of image size or aspect ratio. */
@@ -635,12 +635,12 @@ h2.section-title {
   justify-content: center;
   line-height: 0;
 }
-
+ 
 .video-thumb-btn img {
   width: 100%;
   display: block;
 }
-
+ 
 .play-btn {
   position: absolute;
   top: 50%;
@@ -656,12 +656,12 @@ h2.section-title {
   z-index: 2;
   transition: background-color .2s ease, transform .2s ease;
 }
-
+ 
 .video-thumb-btn:hover .play-btn {
   background-color: rgba(0, 0, 0, 0.35);
   transform: translate(-50%, -50%) scale(1.08);
 }
-
+ 
 /* Triangle drawn with a pseudo-element, centered inside the circle via
    the parent's flex centering — no manual margin offset needed */
 .play-btn::after {
@@ -673,17 +673,17 @@ h2.section-title {
   border-color: transparent transparent transparent #fff;
   margin-left: 4px;   /* optical centering for the triangle shape */
 }
-
+ 
 .director-section h3 {
   color: var(--purple-deep);
   font-weight: 800;
   font-size: 40px;
   letter-spacing: 1px;
 }
-
-
+ 
+ 
 /* ════════════════ Special Events page ════════════════ */
-
+ 
 .events-title {
   color: var(--purple-deep);
   font-size: 4rem;
@@ -700,22 +700,22 @@ h2.section-title {
   font-size: 0.92rem;
   line-height: 1.75;
 }
-
+ 
 .events-divider {
   border-color: #ccc;
   opacity: 1;
 }
-
+ 
 .form-title {
   color: var(--purple-deep);
   font-size: 1.45rem;
   font-weight: 700;
 }
-
+ 
 .required-mark {
   color: #dc3545;
 }
-
+ 
 /* NOTE: unscoped — applies to every Bootstrap .form-control on the site,
    not just the Special Events quote form. Narrow the selector (e.g.
    .events-form .form-control:focus) if that's not what you want. */
@@ -723,7 +723,7 @@ h2.section-title {
   border-color: var(--purple-deep);
   box-shadow: 0 0 0 0.2rem rgba(91, 45, 142, .2);
 }
-
+ 
 .btn-quote {
   background-color: var(--purple-deep);
   color: #fff;
@@ -731,12 +731,12 @@ h2.section-title {
   font-weight: 600;
   padding: .75rem;
 }
-
+ 
 .btn-quote:hover {
   background-color: var(--gold-dark);
   color: #fff;
 }
-
+ 
 /* Photos: fixed width so they don't stretch full column */
 .event-photo {
   width: 258px;
@@ -744,15 +744,15 @@ h2.section-title {
   height: 299px;
   object-fit: fill;
 }
-
+ 
 @media (max-width: 768px) {
   .events-title { font-size: 1.7rem; }
   .form-title { font-size: 1.2rem; }
 }
-
-
+ 
+ 
 /* ════════════════ Donate page ════════════════ */
-
+ 
 /* ── Hero ── */
 .donate-hero {
   background-image:
@@ -762,7 +762,7 @@ h2.section-title {
   background-position: center top;
   min-height: 240px;
 }
-
+ 
 /* ── "Donate Now" inline button ── */
 .donate-btn {
   display: inline-block;
@@ -774,7 +774,7 @@ h2.section-title {
   transition: background-color .2s;
 }
 .donate-btn:hover { background-color: var(--gold-dark); color: #fff; }
-
+ 
 /* ── Donation amount image tiles ── */
 .donate-amount-img {
   flex: 1 1 16.666%;   /* 6 equal columns */
@@ -789,7 +789,7 @@ h2.section-title {
   display: block;
 }
 .donate-amount-img:hover { opacity: .85; }
-
+ 
 /* ── Big CTA button ── */
 .donate-cta-btn {
   display: inline-block;
@@ -800,8 +800,9 @@ h2.section-title {
   transition: background-color .2s;
 }
 .donate-cta-btn:hover { background-color: var(--purple-deep); color: #fff; }
-
+ 
 /* ── Responsive: stack images 2-per-row on mobile ── */
 @media (max-width: 576px) {
   .donate-amount-img { flex: 1 1 50%; }
 }
+ 

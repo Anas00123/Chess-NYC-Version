@@ -1,0 +1,251 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  font-family: "Montserrat", sans-serif !important;
+}
+
+/* ── HERO ── */
+.contact-header {
+  background-image: url("../images/contact-us/contact-hero.png");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.contact-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  padding-top: 12rem;
+  padding-bottom: 6rem;
+  font-weight: 700;
+}
+
+/* ── GET IN TOUCH SECTION ── */
+.get-in-touch {
+  background: #fff;
+}
+
+/* Left column */
+.git-label {
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.git-heading {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.git-desc {
+  font-size: 14.5px;
+  color: #555;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.git-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.git-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.git-info-item:hover {
+  background: #f9f5ff;
+}
+
+.git-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: background 0.25s, transform 0.2s;
+}
+.git-info-item:hover .git-icon {
+  background: #5a1890;
+  transform: scale(1.07);
+}
+
+.git-info-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1a1a1a;
+  margin-bottom: 3px;
+}
+
+.git-info-text {
+  font-size: 13.5px;
+  color: #666;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.git-link {
+  text-decoration: none;
+  color: #666;
+  transition: color 0.2s;
+}
+.git-link:hover {
+  color: var(--purple);
+}
+
+/* ── Form Card ── */
+.git-card {
+  background: #fff;
+  box-shadow: 0 8px 40px rgba(107, 33, 168, 0.1);
+  border-radius: 12px;
+  border-top: 4px solid var(--purple);
+  padding: 2.5rem 2.75rem;
+  transition: box-shadow 0.3s;
+}
+.git-card:hover {
+  box-shadow: 0 12px 50px rgba(107, 33, 168, 0.15);
+}
+
+@media (max-width: 576px) {
+  .git-card {
+    padding: 1.5rem 1.25rem;
+    border-radius: 8px;
+  }
+}
+
+.git-card-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+.git-card-subtitle {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 24px;
+}
+
+.git-form-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #444;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.git-input-wrap {
+  position: relative;
+}
+.git-input-wrap .git-input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #bbb;
+  font-size: 13px;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+.git-input-wrap.textarea-wrap .git-input-icon {
+  top: 14px;
+  transform: none;
+}
+
+.git-input {
+  width: 100%;
+  background: #f8f8f8;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 6px;
+  padding: 0.7rem 0.85rem 0.7rem 2.2rem;
+  font-size: 13.5px;
+  font-family: "Montserrat", Arial, sans-serif;
+  color: #333;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+.git-input:focus {
+  border-color: var(--purple);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.1);
+}
+.git-input:focus + .git-input-icon,
+.git-input-wrap:focus-within .git-input-icon {
+  color: var(--purple);
+}
+
+/* Valid / invalid feedback colours */
+.git-input:not(:placeholder-shown):valid {
+  border-color: #22c55e;
+}
+.git-input:not(:placeholder-shown):invalid {
+  border-color: #ef4444;
+}
+
+.git-textarea {
+  resize: vertical;
+  min-height: 120px;
+  padding-top: 0.7rem;
+}
+
+.git-btn {
+  width: 100%;
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.9rem;
+  font-size: 14px;
+  font-weight: 800;
+  font-family: "Montserrat", Arial, sans-serif;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.25s, transform 0.15s, box-shadow 0.2s;
+}
+.git-btn:hover {
+  background: #5a1890;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(107, 33, 168, 0.3);
+}
+.git-btn:active {
+  transform: translateY(0);
+}
+
+/* Divider between sections */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e0d0f5, transparent);
+  margin: 0 auto;
+  max-width: 80%;
+}

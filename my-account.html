@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – Chess NYC</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/my-account.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <site-header></site-header>
+
+    <main class="login-page d-flex align-items-center py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+            <!-- Flip Wrapper -->
+            <div class="flip-wrapper">
+              <div class="flip-inner" id="flipInner">
+                <!-- FRONT: Login -->
+                <div class="card login-card border rounded-3 flip-front">
+                  <div class="card-body p-4">
+                    <div class="text-center mb-3">
+                      <div class="login-logo mx-auto mb-3">
+                        <i class="fa-solid fa-chess-king"></i>
+                      </div>
+                      <h1
+                        class="fw-800 mb-1"
+                        style="
+                          font-size: clamp(1.5rem, 4vw, 2rem);
+                          color: var(--purple);
+                        "
+                      >
+                        Login
+                      </h1>
+                      <p class="text-muted small mb-0">
+                        Welcome back! Sign in to your account.
+                      </p>
+                    </div>
+                    <div class="card-divider my-3"></div>
+                    <form novalidate id="loginForm" action="">
+                      <div class="mb-3">
+                        <label
+                          for="loginEmail"
+                          class="form-label fw-semibold small text-uppercase"
+                          style="letter-spacing: 0.04em"
+                        >
+                          Username Or Email Address
+                          <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-icon-wrap">
+                          <i class="fa-solid fa-user field-icon"></i>
+                          <input
+                            type="text"
+                            id="loginEmail"
+                            class="form-control"
+                            placeholder="Enter username or email"
+                            autocomplete="username"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="mb-3">
+                        <label
+                          for="loginPassword"
+                          class="form-label fw-semibold small text-uppercase"
+                          style="letter-spacing: 0.04em"
+                        >
+                          Password <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-icon-wrap">
+                          <i class="fa-solid fa-lock field-icon"></i>
+                          <input
+                            type="password"
+                            id="loginPassword"
+                            class="form-control has-eye"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                          />
+                          <button
+                            type="button"
+                            class="eye-btn"
+                            id="togglePwd"
+                            aria-label="Toggle password"
+                          >
+                            <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div
+                        class="d-flex align-items-center gap-3 mb-3 flex-wrap"
+                      >
+                        <button
+                          type="submit"
+                          class="btn btn-login px-4 py-2 rounded-2 d-inline-flex align-items-center gap-2"
+                        >
+                          Log In
+                          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        </button>
+                        <div class="form-check mb-0">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="rememberMe"
+                            style="cursor: pointer"
+                          />
+                          <label
+                            class="form-check-label small"
+                            for="rememberMe"
+                            style="cursor: pointer"
+                            >Remember Me</label
+                          >
+                        </div>
+                      </div>
+                      <a
+                        href="#"
+                        class="link-purple text-decoration-none small"
+                        id="forgotLink"
+                        >Lost Your Password?</a
+                      >
+                    </form>
+                  </div>
+                </div>
+
+                <!-- BACK: Reset Password -->
+                <div
+                  class="card login-card border rounded-3 shadow-sm flip-back"
+                >
+                  <div class="card-body p-4">
+                    <div class="text-center mb-3">
+                      <div
+                        class="login-logo mx-auto mb-3"
+                        style="
+                          background: linear-gradient(
+                            135deg,
+                            var(--purple),
+                            #c026d3
+                          );
+                        "
+                      >
+                        <i class="fa-solid fa-key"></i>
+                      </div>
+                      <h1
+                        class="fw-800 mb-1"
+                        style="
+                          font-size: clamp(1.5rem, 4vw, 2rem);
+                          color: var(--purple);
+                        "
+                      >
+                        Reset Password
+                      </h1>
+                      <p class="text-muted small mb-0">
+                        We'll send a reset link to your email.
+                      </p>
+                    </div>
+                    <div class="card-divider my-3"></div>
+                    <form novalidate id="resetForm">
+                      <p class="small text-dark mb-3" style="line-height: 1.75">
+                        Lost Your Password? Please Enter Your Username Or Email
+                        Address. You Will Receive A Link To Create A New
+                        Password Via Email.
+                      </p>
+                      <div class="mb-3">
+                        <label
+                          for="resetEmail"
+                          class="form-label fw-semibold small text-uppercase"
+                          style="letter-spacing: 0.04em"
+                        >
+                          Username Or Email
+                        </label>
+                        <div class="input-icon-wrap">
+                          <i class="fa-solid fa-envelope field-icon"></i>
+                          <input
+                            type="text"
+                            id="resetEmail"
+                            class="form-control"
+                            placeholder="Enter username or email"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div
+                        class="d-flex align-items-center gap-3 flex-wrap mb-3"
+                      >
+                        <button
+                          type="submit"
+                          class="btn btn-login px-4 py-2 rounded-2 d-inline-flex align-items-center gap-2"
+                        >
+                          Reset Password <i class="fa-solid fa-key"></i>
+                        </button>
+                      </div>
+                      <a
+                        href="#"
+                        class="link-purple text-decoration-none small d-inline-flex align-items-center gap-2"
+                        id="backToLogin"
+                      >
+                        <i class="fa-solid fa-arrow-left"></i> Back To Login
+                      </a>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <!-- /flip-inner -->
+            </div>
+            <!-- /flip-wrapper -->
+
+            <!-- Signup CTA -->
+            <p class="text-center mt-3 small text-muted">
+              Don't Have Account?
+              <a href="#" class="link-purple fw-bold text-decoration-underline"
+                >Signup Here For Free Membership</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <site-footer></site-footer>
+    <script src="/components/site-header.js"></script>
+    <script src="/components/site-footer.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="assets/js/my-account.js"></script>
+  </body>
+</html>
