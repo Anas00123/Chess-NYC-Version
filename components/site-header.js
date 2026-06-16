@@ -53,11 +53,11 @@ class SiteHeader extends HTMLElement {
               </li>
 
               <li class="menu-item-has-children position-relative">
-                <a href="about-us/">About Us <i class="fas fa-caret-down"></i></a>
+                <a href="/about/about-us.html">About Us <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
-                  <li><a href="chess-nyc-special-events/">Special Events</a></li>
-                  <li><a href="donate-now/">Donate Now</a></li>
-                  <li><a href="privacy-safety/">Privacy &amp; Safety</a></li>
+                  <li><a href="/about/special-event.html">Special Events</a></li>
+                  <li><a href="/about/donate.html">Donate Now</a></li>
+                  
                 </ul>
               </li>
 
