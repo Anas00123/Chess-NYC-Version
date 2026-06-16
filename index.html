@@ -1,341 +1,499 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Everything Chess in New York City - ChessNYC</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="./assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess NYC Hero Section</title>
+<link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
 
-<!-- ═══════════════════ HEADER ═══════════════════ -->
-<header class="site-header" id="top">
-  <div class="header-inner">
-    <a class="brand" href="#top" aria-label="Chess NYC home">
-      <img src="./assets/images/home/NewCNYC_LogowTMWhite-01-285x300 (1).png" alt="ChessNYC Logo" height="46">
-    </a>
 
-    <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
 
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#">Programs <span class="caret"></span></a>
-      <a href="#">Lessons <span class="caret"></span></a>
-      <a href="#">Meets <span class="caret"></span></a>
-      <a href="#">Camps <span class="caret"></span></a>
-      <a href="#">About Us <span class="caret"></span></a>
-      <a href="#">Contact Us</a>
-      <a href="#">Coaches Corner</a>
-      <a href="#">My Account</a>
-      <a href="#" class="nav-fb" aria-label="Facebook">f</a>
-    </nav>
+    <script src="/components/site-header.js" defer></script>
+<script src="/components/site-footer.js" defer></script>
+
+<site-header></site-header>
+<section class="hero">
+
+  <!-- Background video -->
+
+  <img src="./assets/images/IMG_0586.jpg" class="hero-video" alt="">
+
+  <!-- Purple overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- Content -->
+  <div class="hero-inner">
+
+    <!-- Left: Text + Buttons -->
+    <div class="hero-text">
+      <span class="welcome-tag">Welcome to ChessNYC™</span>
+
+      <h1>
+        Discover Why,
+        <span class="brand">ChessNYC™</span>
+        Is The Standard For "Everything Chess In NYC!"
+      </h1>
+
+      <p>
+        ChessNYC™ identifies and provides opportunities to coaches and chess leaders who possess
+        skill sets that, along with significant chess talent, include strong communication skills,
+        character, a sense of humor, and a special social acumen that helps create an energetic,
+        enthusiastic, mainstream, sporting, and fun approach to beginners and advanced players alike.
+        Ages 4 to 104!
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn-hero" href="product/chess-nyc-one-time-personal-evaluation/">
+          Book Your One-Time Free Evaluation!
+        </a>
+        <a class="btn-hero" href="product/discount-deals-vouchers-for-all-programs/">
+          Get Season Deals Here!
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Golden King image -->
+    <div class="hero-image">
+      <img
+        src="./assets/images/—Pngtree—3d-render-of-golden-king_13343989-1024x1024.png"
+        alt="Golden Chess King">
+    </div>
+
   </div>
-</header>
+</section>
 
-<!-- ═══════════════════ HERO ═══════════════════ -->
-<main>
-  <section class="hero">
-    <div class="hero-overlay"></div>
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">WELCOME TO ChessNYC™</p>
-        <h1>Discover Why, <span>ChessNYC™</span> Is The Standard For "Everything Chess In NYC!"</h1>
-        <p class="hero-text">ChessNYC™ Identifies And Provides Opportunities To Coaches And Chess Leaders Who Possess Skill Sets That, Along With Significant Chess Talent, Include Strong Communication Skills, Character, A Sense Of Humor, And A Special Social Acumen That Helps Create An Energetic, Enthusiastic, Mainstream, Sporting, And Fun Approach To Beginners And Advanced Players Alike. Ages 4 To 104!</p>
-        <div class="hero-actions">
-          <a class="btn btn-yellow" href="#">Book Your One-Time Free Evaluation!</a>
-          <a class="btn btn-yellow" href="#">Get Season Deals Here!</a>
-        </div>
-      </div>
-      <img class="hero-piece" src="./assets/images/home/gold-king.png" alt="Gold chess king piece">
+
+
+<!-- ══════════════════════════════
+     1. PROMO IMAGE CAROUSEL
+════════════════════════════════ -->
+<section class="promo-carousel-section">
+  <div class="promo-track-wrapper">
+    <div class="promo-track" id="promoTrack">
+      <a class="promo-card" href="product/asp/">
+        <img src="./assets/images/2025_CoolClub_Sq-300x300.png" alt="NYC's Coolest Chess Club">
+      </a>
+      <a class="promo-card" href="https://www.chessnycplayngo.org/events">
+        <img src="./assets/images/2025_png_sq.png" alt="Play N Go">
+      </a>
+      <a class="promo-card" href="in-person-lesson/">
+        <img src="./assets/images/2025_Private_1_LessonsSq-300x300.png" alt="Private Lessons">
+      </a>
+      <a class="promo-card" href="product/fun-training-camps-5/">
+        <img src="./assets/images/2026_Juneteeth-300x300.png" alt="Juneteenth Camp">
+      </a>
     </div>
-  </section>
+  </div>
+  <div class="carousel-dots" id="promoDots">
+    <button class="active"></button>
+    <button></button>
+    <button></button>
+    <button></button>
+  </div>
+</section>
 
-  <!-- ═══════════════════ PROMOS ═══════════════════ -->
-  <section class="promos">
-    <div class="wrap">
-      <div class="promo-grid">
-        <img src="./assets/images/home/promo-juneteenth.png" alt="Holiday camp promotion">
-        <img src="./assets/images/home/promo-coolclub.png" alt="NYC coolest chess club">
-        <img src="./assets/images/home/promo-playngo.png" alt="Play N Go promotion">
-      </div>
+<!-- ══════════════════════════════
+     2. DEEP THOUGHTS BANNER
+════════════════════════════════ -->
+<div class="deep-thoughts-banner">
+  <img src="./assets/images/DeepThoughts_Home-1024x320.png" alt="Deep Thoughts - Meanwhile at Chess NYC">
+</div>
 
-      <!-- Deep-thoughts / Meanwhile at Chess NYC banner -->
-      <div class="meanwhile-banner">
-        <img src="./assets/images/home/deep-thoughts.png" alt="Meanwhile at Chess NYC – Coach Michael thought bubble">
-      </div>
+<!-- ══════════════════════════════
+     3. AFFILIATES + LOGO CAROUSEL
+════════════════════════════════ -->
+<section class="affiliates-section">
+  <h2>Our Affiliates And Partner Schools</h2>
+  <div class="logo-carousel-wrapper">
+    <button class="arr arr-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+    <div class="logo-track" id="logoTrack">
+      <!-- original set -->
+      <img src="./assets/images/1-320x202.png" alt="Partner 1">
+      <img src="./assets/images/4-320x202.png" alt="Partner 4">
+      <img src="./assets/images/2-320x202.png" alt="Partner 2">
+      <img src="./assets/images/shortcastle100x100.png" alt="Short Castle">
+      <img src="./assets/images/Chesslang100x100.png" alt="Chesslang">
+      <img src="./assets/images/Store150x150.jpg" alt="Store">
+      <img src="./assets/images/Spur150x150.jpg" alt="Spur">
+      <img src="./assets/images/PS132150x150.jpg" alt="PS132">
+      <img src="./assets/images/PS182150x150.jpg" alt="PS182">
+      <img src="./assets/images/KEW150x150.jpg" alt="KEW">
+      <img src="./assets/images/IS392150x150.jpg" alt="IS392">
+      <img src="./assets/images/PS153150x150.jpg" alt="PS153">
+      <img src="./assets/images/PS110150x150.jpg" alt="PS110">
+      <img src="./assets/images/PS42150x150.jpg" alt="PS42">
+      <img src="./assets/images/EastNY150x150.jpg" alt="EastNY">
+      <img src="./assets/images/CSS150x150.jpg" alt="CSS">
+      <img src="./assets/images/CPCS150x150.jpg" alt="CPCS">
+      <img src="./assets/images/PS107150x150.jpg" alt="PS107">
+      <!-- duplicate set for seamless loop -->
+      <img src="./assets/images/1-320x202.png" alt="Partner 1">
+      <img src="./assets/images/4-320x202.png" alt="Partner 4">
+      <img src="./assets/images/2-320x202.png" alt="Partner 2">
+      <img src="./assets/images/shortcastle100x100.png" alt="Short Castle">
+      <img src="./assets/images/Chesslang100x100.png" alt="Chesslang">
+      <img src="./assets/images/Store150x150.jpg" alt="Store">
+      <img src="./assets/images/Spur150x150.jpg" alt="Spur">
+      <img src="./assets/images/PS132150x150.jpg" alt="PS132">
+      <img src="./assets/images/PS182150x150.jpg" alt="PS182">
+      <img src="./assets/images/KEW150x150.jpg" alt="KEW">
+      <img src="./assets/images/IS392150x150.jpg" alt="IS392">
+      <img src="./assets/images/PS153150x150.jpg" alt="PS153">
+      <img src="./assets/images/PS110150x150.jpg" alt="PS110">
+      <img src="./assets/images/PS42150x150.jpg" alt="PS42">
+      <img src="./assets/images/EastNY150x150.jpg" alt="EastNY">
+      <img src="./assets/images/CSS150x150.jpg" alt="CSS">
+      <img src="./assets/images/CPCS150x150.jpg" alt="CPCS">
+      <img src="./assets/images/PS107150x150.jpg" alt="PS107">
     </div>
-  </section>
+    <button class="arr arr-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+  </div>
+</section>
 
-  <!-- ═══════════════════ PARTNERS (static row, matches image) ═══════════════════ -->
-  <section class="partners-section">
-    <div class="wrap">
-      <h2 class="partners-title">Our Affiliates And Partner Schools</h2>
-      <div class="partners-row">
-        <img src="./assets/images/home/PS107150x150.jpg" alt="PS 107">
-        <img src="./assets/images/home/USChess.png" alt="US Chess">
-        <img src="./assets/images/home/NYCPublicSchools.png" alt="NYC Public Schools">
-        <img src="./assets/images/home/PlayNGo.png" alt="Play N Go">
-      </div>
+<!-- ══════════════════════════════
+     4. SERVICE FEATURE ROWS
+════════════════════════════════ -->
+<section class="services-section">
+
+  <!-- After School Programs -->
+  <div class="service-row">
+    <div class="service-img-wrap">
+      <img src="./assets/images/AFS_500.png" alt="After School Programs">
     </div>
-  </section>
-
-  <!-- ═══════════════════ PROGRAMS ═══════════════════ -->
-  <section class="programs">
-    <div class="wrap programs-wrap">
-
-      <article class="program-card">
-        <img src="./assets/images/home/after-school.png" alt="After school chess class">
-        <div class="program-content">
-          <h3>After School Programs</h3>
-          <ul>
-            <li>Open enrollment in uptown and downtown</li>
-            <li>For students of all skill levels, beginner to master</li>
-            <li>Ages 4-18, divided by skill level and age groups</li>
-            <li>Join our growing community today!</li>
-          </ul>
-          <a class="btn btn-purple" href="#">Learn More</a>
-        </div>
-      </article>
-
-      <article class="program-card">
-        <img src="./assets/images/home/fun-camps.png" alt="Chess camp students">
-        <div class="program-content">
-          <h3>Fun And Training Camps™</h3>
-          <ul>
-            <li>Lessons, activities, and chess play threaded through the full camp day!</li>
-            <li>Locations uptown and downtown!</li>
-            <li>Early dropoff and late pickup for busy families!</li>
-            <li>Not just indoors. Park play every day there is good weather!</li>
-          </ul>
-          <a class="btn btn-purple" href="#">Learn More</a>
-        </div>
-      </article>
-
-      <article class="program-card">
-        <img src="./assets/images/home/playngo-select.png" alt="Play N Go chess tables">
-        <div class="program-content">
-          <h3>Play N' Go™ Select</h3>
-          <ul>
-            <li>NYC's #1 venue for perfectly paired progressive chess play!</li>
-            <li>Hundreds of matches every weekend, 3 rounds and 25 D5 USCF-rated play!</li>
-            <li>Matches with cash prizes!</li>
-            <li>Steady advancement, from beginner to master!</li>
-          </ul>
-          <a class="btn btn-purple" href="#">Learn More</a>
-        </div>
-      </article>
-
-      <article class="program-card">
-        <img src="./assets/images/home/playngo-online.png" alt="Students at computers">
-        <div class="program-content">
-          <h3>Play N' Go™ Online</h3>
-          <ul>
-            <li>Play N' Go™ Select goes worldwide!</li>
-            <li>Online chess tournaments and play from anywhere on Earth!</li>
-            <li>Use introductory, Staunton, or custom piece sets!</li>
-            <li>Our fair play enforcement tools ensure an equal playing field!</li>
-          </ul>
-          <a class="btn btn-purple" href="#">Learn More</a>
-        </div>
-      </article>
-
-      <article class="program-card">
-        <img src="./assets/images/home/online-teachers.png" alt="Online chess teachers">
-        <div class="program-content">
-          <h3>Online Chess Teachers</h3>
-          <ul>
-            <li>New York style chess instruction worldwide!</li>
-            <li>Learn the game of kings and queens with an expert instructor from home!</li>
-            <li>Personalized curriculums guarantee advancement!</li>
-            <li>Learn from the best! Put your skills to the test!</li>
-          </ul>
-          <a class="btn btn-purple" href="#">Learn More</a>
-        </div>
-      </article>
-
-      <article class="program-card">
-        <img src="./assets/images/home/private-lessons.png" alt="Private chess lesson">
-        <div class="program-content">
-          <h3>Private Lessons</h3>
-          <ul>
-            <li>One-hour sessions with one of our expert instructors!</li>
-            <li>Perfectly matched instructors for your level!</li>
-            <li>Small group? Try our chess buddy deals.</li>
-            <li>In-club, at-home citywide, or online too!</li>
-          </ul>
-          <a class="btn btn-purple" href="#">Learn More</a>
-        </div>
-      </article>
-
-      <article class="program-card">
-        <img src="./assets/images/home/online-programs.png" alt="Online chess program">
-        <div class="program-content">
-          <h3>Online Programs</h3>
-          <ul>
-            <li>Chess NYC style programs anywhere in the world!</li>
-            <li>Online afterschool programs</li>
-            <li>Looking for online tournaments and lessons? Scroll up for Play N' Go™ Online and Online Chess Teachers</li>
-          </ul>
-          <a class="btn btn-purple" href="#">Learn More</a>
-        </div>
-      </article>
-
+    <div class="service-text">
+      <h3>After School Programs</h3>
+      <ul class="service-list">
+        <li><i class="fas fa-check-circle"></i> Open Enrollment in Uptown and Downtown!</li>
+        <li><i class="fas fa-check-circle"></i> For Students of All Skill Levels, Beginner to Master!</li>
+        <li><i class="fas fa-check-circle"></i> Ages 4-18, Divided By Skill Level and Age Group</li>
+        <li><i class="fas fa-check-circle"></i> Join Our Growing Community Today!</li>
+      </ul>
+      <a class="btn-learn" href="product/asp/">Learn More</a>
     </div>
-  </section>
+  </div>
 
-  <!-- ═══════════════════ ADVANTAGES ═══════════════════ -->
-  <section class="advantages">
-    <div class="wrap">
-      <p class="section-kicker">ADVANTAGES</p>
+  <!-- Fun and Training Camps -->
+  <div class="service-row">
+    <div class="service-img-wrap">
+      <img src="./assets/images/unnamed.png" alt="Fun and Training Camps">
+    </div>
+    <div class="service-text">
+      <h3>Fun and Training Camps™</h3>
+      <ul class="service-list">
+        <li><i class="fas fa-check-circle"></i> Lessons, Activities, and Chess Play Threaded Through the Full Camp Day!</li>
+        <li><i class="fas fa-check-circle"></i> Locations Uptown and Downtown!</li>
+        <li><i class="fas fa-check-circle"></i> Early Dropoff and Late Pickup for Busy Families!</li>
+        <li><i class="fas fa-check-circle"></i> Not Just Indoors, Park Play Every Day There's Good Weather!</li>
+      </ul>
+      <a class="btn-learn" href="product/fun-training-camps-5/">Learn More</a>
+    </div>
+  </div>
+
+  <!-- Play N Go Select -->
+  <div class="service-row">
+    <div class="service-img-wrap">
+      <img src="./assets/images/7685631d-5199-4576-81da-bb78ddb05465-600x592.jpg" alt="Play N Go Select">
+    </div>
+    <div class="service-text">
+      <h3>Play N' Go™ Select</h3>
+      <ul class="service-list">
+        <li><i class="fas fa-check-circle"></i> NYC's #1 Venue For Perfectly Paired Progressive Chess Play!</li>
+        <li><i class="fas fa-check-circle"></i> Hundreds of Matches Every Weekend, 3 Rounds G 25 D/5</li>
+        <li><i class="fas fa-check-circle"></i> USCF- Uniquely Triple Rated Matches…With Cash Prizes!</li>
+        <li><i class="fas fa-check-circle"></i> Steady Advancement, From Beginner to Master!</li>
+      </ul>
+      <a class="btn-learn" href="https://www.chessnycplayngo.org/">Learn More</a>
+    </div>
+  </div>
+
+  <!-- Play N Go Online -->
+  <div class="service-row">
+    <div class="service-img-wrap">
+      <img src="./assets/images/OnlineChess_500.png" alt="Play N Go Online">
+    </div>
+    <div class="service-text">
+      <h3>Play N' Go™ Online</h3>
+      <ul class="service-list">
+        <li><i class="fas fa-check-circle"></i> Play N' Go™ Select Goes Worldwide!</li>
+        <li><i class="fas fa-check-circle"></i> Online Chess Tournaments and Play from Anywhere on Earth! (The Moon, coming soon lol)</li>
+        <li><i class="fas fa-check-circle"></i> Use Introductory, Staunton, or Custom Piece Sets!</li>
+        <li><i class="fas fa-check-circle"></i> Our Fair Play Enforcement Tools Ensure an Equal Playing Field For All Competitors!</li>
+      </ul>
+      <a class="btn-learn" href="https://www.chessnycplayngo.online/">Learn More</a>
+    </div>
+  </div>
+
+  <!-- Online Chess Teachers -->
+  <div class="service-row">
+    <div class="service-img-wrap">
+      <img src="./assets/images/OnlineChess_Apple-01-600x570.png" alt="Online Chess Teachers">
+    </div>
+    <div class="service-text">
+      <h3>Online Chess Teachers</h3>
+      <ul class="service-list">
+        <li><i class="fas fa-check-circle"></i> New York Style Chess Instruction Worldwide!</li>
+        <li><i class="fas fa-check-circle"></i> Learn the Game of Kings (and Queens, Manhattan, the Bronx, etc) With an Expert Instructor From the Comfort of Your Home!</li>
+        <li><i class="fas fa-check-circle"></i> Personalized Curriculums Guarantee Advancement!</li>
+        <li><i class="fas fa-check-circle"></i> Learn from the Best! Put Your Skills to the Test!</li>
+      </ul>
+      <a class="btn-learn" href="https://www.onlinechessteachers.com/">Learn More</a>
+    </div>
+  </div>
+
+  <!-- Private Lessons -->
+  <div class="service-row">
+    <div class="service-img-wrap">
+      <img src="./assets/images/WhatsApp-Image_500.png" alt="Private Lessons">
+    </div>
+    <div class="service-text">
+      <h3>Private Lessons</h3>
+      <ul class="service-list">
+        <li><i class="fas fa-check-circle"></i> One-Hour Sessions With One of Our Expert Instructors!</li>
+        <li><i class="fas fa-check-circle"></i> Perfectly Matched Instructors For Your Level!</li>
+        <li><i class="fas fa-check-circle"></i> Small Group? Try Our Chess Buddy Deals For Small Group Lessons For a Great Value!</li>
+        <li><i class="fas fa-check-circle"></i> In-Club, At-Home Citywide, or Online Too!</li>
+      </ul>
+      <a class="btn-learn" href="in-person-lesson/">Learn More</a>
+    </div>
+  </div>
+
+  <!-- Online Programs -->
+  <div class="service-row">
+    <div class="service-img-wrap">
+      <img src="./assets/images/OCT_500.png" alt="Online Programs">
+    </div>
+    <div class="service-text">
+      <h3>Online Programs</h3>
+      <ul class="service-list">
+        <li><i class="fas fa-check-circle"></i> Chess NYC Style Programs Anywhere in the World!</li>
+        <li><i class="fas fa-check-circle"></i> Online Afterschool Programs</li>
+        <li><i class="fas fa-check-circle"></i> Looking for Online Tournaments and Lessons? Scroll up and Look Under Play N' Go™ Online and Online Chess Teachers</li>
+      </ul>
+      <a class="btn-learn" href="product/directors-choice-lessons/">Learn More</a>
+    </div>
+  </div>
+
+</section>
+
+
+<section id="sect1">
+  <div class="advantages-inner">
+
+    <!-- Header -->
+    <div class="adv-header">
+      <span class="label">Advantages</span>
       <h2>Why ChessNYC™?</h2>
-      <p class="section-copy">At ChessNYC™, we're passionate about delivering a unique, fun, and educational experience. From expert coaching to exciting tournaments, discover the reasons families trust us to inspire their young chess enthusiasts.</p>
-      <div class="advantage-grid">
-        <div class="advantage-item">
-          <img src="./assets/images/home/adv-1.png" alt="">
-          <div><h3>Personalized Coaching</h3><p>Get tailored lessons from experienced instructors</p></div>
-        </div>
-        <div class="advantage-item">
-          <img src="./assets/images/home/adv-2.png" alt="">
-          <div><h3>Group Strategy Sessions</h3><p>Collaborate with peers to solve puzzles and discuss tactics.</p></div>
-        </div>
-        <div class="advantage-item">
-          <img src="./assets/images/home/adv-3.png" alt="">
-          <div><h3>Creative Chess Workshops</h3><p>Participate in engaging activities that enhance chess skills.</p></div>
-        </div>
-        <div class="advantage-item">
-          <img src="./assets/images/home/adv-4.png" alt="">
-          <div><h3>Interactive Game Play</h3><p>Practice different strategies in a fun group setting</p></div>
-        </div>
-        <div class="advantage-item">
-          <img src="./assets/images/home/adv-5.png" alt="">
-          <div><h3>Live Match Analysis</h3><p>Get real-time feedback and insights from coaches</p></div>
-        </div>
-        <div class="advantage-item">
-          <img src="./assets/images/home/adv-6.png" alt="">
-          <div><h3>Chess History And Stories</h3><p>Learn about the history and legends of chess</p></div>
+      <p>At ChessNYC™, we're passionate about delivering a unique, fun, and educational experience. From expert coaching to exciting tournaments, discover the reasons families trust us to inspire their young chess enthusiasts.</p>
+    </div>
+
+    <!-- Row 1 -->
+    <div class="adv-grid">
+      <div class="adv-card">
+        <img class="adv-icon" src="./assets/images/1.png" alt="Personalized Coaching icon">
+        <div class="adv-text">
+          <h4>Personalized Coaching</h4>
+          <p>Get tailored lessons from experienced instructors</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ═══════════════════ JOIN ═══════════════════ -->
-  <section class="join">
-    <div class="wrap">
-      <h2>JOIN CHESS NYC™ TODAY<br><span>IT'S FREE!!!</span></h2>
-      <p>Become a member today to enjoy annual savings of $1,080 and gain free entries. Your membership includes a $36 value online lesson and placement evaluation. Sign up now for exclusive member benefits, future members-only deals, and a Lifetime Membership offer.</p>
-      <a class="btn btn-yellow" href="#">Join Now</a>
-    </div>
-  </section>
-
-  <!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
-  <section class="testimonials">
-    <div class="wrap">
-      <p class="section-kicker">TESTIMONIALS</p>
-      <h2>Hear From Our<br>Community</h2>
-      <p class="testimonial-intro">Discover why campers and parents love the Chess NYC experience! From skill-building to unforgettable memories, read firsthand stories that highlight what makes our camps so special.</p>
-      <article class="review">
-        <div class="review-head">
-          <strong>Hadi A</strong>
-          <span class="stars">★★★★★</span>
-          <div class="g-dot">g</div>
+      <div class="adv-card">
+        <img class="adv-icon" src="./assets/images/2.png" alt="Group Strategy icon">
+        <div class="adv-text">
+          <h4>Group Strategy Sessions</h4>
+          <p>Collaborate with peers to solve puzzles and discuss tactics.</p>
         </div>
-        <p>I recently enrolled my child in a NYC chess summer camp, and it has been an outstanding experience from start to finish. The instructors are incredibly knowledgeable and have a natural talent for teaching kids. They are creative, engaging, and patient, making complex concepts easy to grasp. My child not only learned the rules of chess but also developed critical thinking and problem-solving skills. The camp is well structured, with a perfect balance between instruction and playtime.</p>
-      </article>
-    </div>
-  </section>
-</main>
-
-<!-- ═══════════════════ FOOTER ═══════════════════ -->
-<footer class="site-footer">
-  <div class="wrap footer-top">
-
-    <!-- Brand column -->
-    <div class="footer-brand">
-      <div class="foot-logo">
-        <img src="./assets/images/home/NewCNYC_LogowTMWhite-01-285x300 (1).png" alt="ChessNYC">
       </div>
-      <p>Chess NYC Has Long Established Itself As The Leader In Chess Excellence And Education. The Chess NYC Philosophy Is To Emphasize The Sport And Fun Of Chess.</p>
-      <div class="footer-socials">
-        <a href="#" aria-label="Facebook">f</a>
-        <a href="#" aria-label="YouTube">▶</a>
-        <a href="#" aria-label="Instagram">◯</a>
-      </div>
-    </div>
 
-    <!-- Company column -->
-    <div class="footer-col">
-      <h3>Company</h3>
-      <a href="#"><span class="chk"></span> About</a>
-      <a href="#"><span class="chk"></span> Privacy Policy</a>
-      <a href="#"><span class="chk"></span> Videos</a>
-      <a href="#"><span class="chk"></span> Donate Now</a>
-    </div>
-
-    <!-- Support column -->
-    <div class="footer-col">
-      <h3>Support</h3>
-      <a href="#"><span class="chk"></span> Contact Us</a>
-      <a href="#"><span class="chk"></span> Coaches Corner</a>
-      <a href="#"><span class="chk"></span> Season Deals</a>
-      <a href="#"><span class="chk"></span> One-Time Free Evaluation</a>
-      <div class="bbb-badge">
-        <div class="bbb-left">
-          <div class="bbb-dollar">$</div>
-          <div class="bbb-label">BBB</div>
-        </div>
-        <div class="bbb-right">
-          <span class="accredited">ACCREDITED BUSINESS</span>
-          <span class="rating">BBB Rating: A+</span>
-          <span class="asof">As of 6/14/2026</span>
+      <div class="adv-card">
+        <img class="adv-icon" src="./assets/images/3.png" alt="Creative Workshops icon">
+        <div class="adv-text">
+          <h4>Creative Chess Workshops</h4>
+          <p>Participate in engaging activities that enhance chess skills and foster creativity</p>
         </div>
       </div>
     </div>
 
-    <!-- Newsletter column -->
-    <div class="footer-newsletter">
-      <h3>Newsletter</h3>
-      <p>Sign Up For Our Newsletter To Get Updates On Chess Events, Fun &amp; Training Camps, After School Programs, And More.</p>
-      <div class="newsletter-form">
-        <input type="email" placeholder="Email" aria-label="Email address">
-        <button type="button">SIGN UP</button>
+    <!-- Row 2 -->
+    <div class="adv-grid row2">
+      <div class="adv-card">
+        <img class="adv-icon" src="./assets/images/4.png" alt="Interactive Gameplay icon">
+        <div class="adv-text">
+          <h4>Interactive Game Play</h4>
+          <p>Practice different strategies in a fun group setting</p>
+        </div>
+      </div>
+
+      <div class="adv-card">
+        <img class="adv-icon" src="./assets/images/6.png" alt="Live Match Analysis icon">
+        <div class="adv-text">
+          <h4>Live Match Analysis</h4>
+          <p>Get real-time feedback and insights from coaches</p>
+        </div>
+      </div>
+
+      <div class="adv-card">
+        <img class="adv-icon" src="./assets/images/5.png" alt="Chess History icon">
+        <div class="adv-text">
+          <h4>Chess History and Stories</h4>
+          <p>Learn about the history and legends of chess</p>
+        </div>
       </div>
     </div>
 
   </div>
+</section>
 
-  <!-- Copyright bar -->
-  <div class="footer-bottom">
-    <p>Copyright &copy; 2026 New York City Chess Inc. | Powered By Chess NYC.</p>
+
+<section class="join-section">
+
+  <!-- Decorative pawn (you can swap this src with your actual pawn image) -->
+  <img
+    class="join-pawn"
+    src="./assets/images/chess-pawn.png"
+    alt="">
+
+  <div class="join-inner">
+    <h2>Join Chess NYC™ Today</h2>
+    <h2 class="free">It's Free!!!</h2>
+    <p>
+      Become a member today to enjoy annual savings of $1,080 and gain free entries.
+      Your membership includes a $36 value online lesson and placement evaluation.
+      Sign up now for exclusive member benefits, future members-only deals, and a
+      Lifetime Membership offer.
+    </p>
+    <a class="btn-join" href="membership-signup/">Join Now</a>
   </div>
-</footer>
 
-<!-- Back to top -->
-<button class="back-to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌃</button>
+</section>
 
+
+
+<section class="testimonials-section">
+
+  <!-- Header -->
+  <div class="testi-header">
+    <span class="label">Testimonials</span>
+    <h2>Hear From Our Community</h2>
+    <p>Discover why campers and parents love the Chess NYC experience! From skill-building to unforgettable memories, read firsthand stories that highlight what makes our camps so special.</p>
+  </div>
+
+  <!-- Carousel -->
+  <div class="testi-carousel">
+    <button class="testi-btn testi-btn-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+
+    <div class="testi-track" id="testiTrack">
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="testi-meta">
+            <span class="testi-name">Nizan G.P</span>
+            <span class="testi-stars">★★★★★</span>
+          </div>
+          <div class="testi-google"><i class="fab fa-google-plus-g"></i></div>
+        </div>
+        <p class="testi-text">This chess camp is an absolute gem! My kids absolutely adore it and can't wait to go back on the next holiday or day off from school. The perfect mix of chess instruction and outdoor fun keeps them engaged and excited from start to finish. They not only sharpen their chess skills with fantastic lessons but also enjoy plenty of playtime on the playground, sports like soccer, basketball, and Gaga, and indulge in pizza and ice cream for lunch—what more could a kid ask for? The coaches are incredible, creating a fun, welcoming environment that makes it hard for my kids to leave at the end of the day. Highly recommend for any child who loves chess and fun!</p>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="testi-meta">
+            <span class="testi-name">Hadi A</span>
+            <span class="testi-stars">★★★★★</span>
+          </div>
+          <div class="testi-google"><i class="fab fa-google-plus-g"></i></div>
+        </div>
+        <p class="testi-text">I recently enrolled my child in a NYC chess summer camp, and it has been an outstanding experience from start to finish. The instructors are incredibly knowledgeable and have a natural talent for teaching kids. They use creative methods to explain strategies, making complex concepts easy to grasp. My child not only learned the rules of chess but also developed critical thinking and problem-solving skills. The class is well-structured, with a perfect balance between instruction and playtime. I highly recommend this chess camp to any parent looking to give their child a strong foundation in chess while developing essential life skills.</p>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="testi-meta">
+            <span class="testi-name">Josh F</span>
+            <span class="testi-stars">★★★★★</span>
+          </div>
+          <div class="testi-google"><i class="fab fa-google-plus-g"></i></div>
+        </div>
+        <p class="testi-text">Our 10 yr old loves the camp. Every day she tells us some new opening, strategy or other learning at chess. Friendly staff, pleasant kids, and conveniently located at our local school.</p>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="testi-meta">
+            <span class="testi-name">Nancy S</span>
+            <span class="testi-stars">★★★★★</span>
+          </div>
+          <div class="testi-google"><i class="fab fa-google-plus-g"></i></div>
+        </div>
+        <p class="testi-text">Our 4 year old joined ChessNYC for a week of summer camp and had never played chess, but within minutes of arrival on day 1 he was sitting with other kids and a coach learning and having a blast! The team does a great job adapting to different ages and skill sets, and mixes in fun games and outdoor play between chess sessions. Coach Alan really helped make my son comfortable so thank you! Definitely recommend for parents wanting a fun way to keep their kids busy and learning!</p>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="testi-meta">
+            <span class="testi-name">Tal S</span>
+            <span class="testi-stars">★★★★★</span>
+            <span class="testi-role">Local Guide</span>
+          </div>
+          <div class="testi-google"><i class="fab fa-google-plus-g"></i></div>
+        </div>
+        <p class="testi-text">Highly recommended. The kids love going there and are learning to play chess. What's special is that they also have other activities that keep them physically active.</p>
+      </div>
+
+    </div>
+
+    <button class="testi-btn testi-btn-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+</section>
+
+<site-footer></site-footer>
 <script>
-  /* ── Sticky header ── */
-  const header = document.querySelector(".site-header");
-  const toggle = document.querySelector(".menu-toggle");
-  const nav    = document.querySelector(".main-nav");
+  // ── Promo Carousel ──
+  const track = document.getElementById('promoTrack');
+  const dots = document.querySelectorAll('#promoDots button');
+  let current = 0;
+  const total = dots.length;
 
-  window.addEventListener("scroll", () => {
-    header.style.boxShadow = window.scrollY > 20
-      ? "0 4px 18px rgba(40,0,64,.24)" : "none";
-  }, { passive: true });
+  function goTo(i) {
+    current = i;
+    const cardW = track.children[0].offsetWidth + 24;
+    track.style.transform = `translateX(-${i * cardW}px)`;
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+  }
 
-  /* ── Mobile nav ── */
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(open));
+  dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+
+  setInterval(() => goTo((current + 1) % total), 3000);
+
+  // ── Logo track pause on arrow click ──
+  document.querySelector('.arr-prev').addEventListener('click', () => {
+    const t = document.getElementById('logoTrack');
+    t.style.animationPlayState = 'running';
   });
-  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-  }));
+  document.querySelector('.arr-next').addEventListener('click', () => {
+    const t = document.getElementById('logoTrack');
+    t.style.animationPlayState = 'running';
+  });
+
+
+    const track1 = document.getElementById('testiTrack');
+  const cards = track1.querySelectorAll('.testi-card');
+  const total2 = cards.length;
+  let cur = 0;
+
+  function goTo(i) {
+    cur = (i + total2) % total2;
+    track1.style.transform = `translateX(-${cur * 100}%)`;
+  }
+
+  document.querySelector('.testi-btn-prev').addEventListener('click', () => goTo(cur - 1));
+  document.querySelector('.testi-btn-next').addEventListener('click', () => goTo(cur + 1));
+
+  // Auto-advance every 5s
+  setInterval(() => goTo(cur + 1), 5000);
 </script>
+
 </body>
 </html>
