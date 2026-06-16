@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chess NYC Special Events</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./assets/css/style.css">
+<link rel="stylesheet" href="./assets/css/about-us.css">
+</head>
+<body>
+
+<script src="/components/site-header.js" defer></script>
+<script src="/components/site-footer.js" defer></script>
+
+<site-header></site-header>
+
+<!-- ===================== PAGE TITLE ===================== -->
+<section class="container text-center pt-5 pb-4">
+  <h1 class="events-title">Chess NYC Special Events!</h1>
+</section>
+
+<!-- ===================== EVENT PHOTOS ===================== -->
+<!-- FIX: d-flex justify-content-center gap-4 centers both photos together -->
+<section class="container pb-4">
+  <div class="d-flex justify-content-center flex-wrap event-photos">
+    <img src="assets/images/about-img/chess event-1.jpg"
+         alt="Chess NYC special event with instructor and guests"
+         class=" event-photo">
+    <img src="assets/images/about-img/chess event-2.jpg"
+         alt="Chess NYC special event group playing chess"
+         class=" event-photo">
+  </div>
+</section>
+
+<!-- ===================== INTRO COPY ===================== -->
+<section class="container pb-4 ">
+  <div class="row justify-content-center ">
+    <div class="col-12 col-lg-10 intro-text">
+      <p class="events-copy text-center fw-bold">
+        At Chess NYC, We Specialize In Creating Memorable, Interactive Experiences Through Chess. Our
+        Boutique Event Packages Are Designed For Groups Of All Shapes And Sizes, From Corporate
+        Gatherings To Children's Birthday Parties And Everything In Between!
+      </p>
+      <p class="events-copy text-center fw-bold">
+        Our Experienced Instructors And Event Hosts Bring Energy, Expertise, And A Love For The Game
+        To Every Event. Guests Can Enjoy Guided Play, Mini-Lessons, Casual Matches, Rated Games, And
+        Fun Chess Challenges That Engage Beginners And Experienced Players Alike. Chess Is The
+        Perfect Activity To Spark Friendly Competition, Encourage Strategic Thinking, And Bring People
+        Together In A Unique Way!
+      </p>
+      <p class="events-copy text-center fw-bold">
+        Events Can Be Hosted At Your Location Or At Our Beautiful Chess Club In The Heart Of SoHo,
+        Where Our Space Offers An Inviting, Inspiring Atmosphere For Guests To Relax, Learn, And Enjoy
+        The Timeless Game Of Kings And Queens!
+      </p>
+      <p class="events-copy text-center fw-bold">
+        Whether You're Organizing A Small Private Celebration Or A Larger Group Event, Our Team Will
+        Work With You To Customize The Experience To Match Your Goals, Group Size, And Schedule.
+      </p>
+      <p class="events-copy text-center fw-bold mb-5">
+        Fill Out Our Form Below And Receive A Personalized Quote!
+      </p>
+      <hr class="events-divider">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUOTE FORM ===================== -->
+<section class="container pb-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10 text-black fs-5 fw-medium">
+      <h2 class="form-title mb-4">Chess NYC Special Events</h2>
+
+      <form id="specialEventsForm" novalidate>
+        <div class="mb-4">
+          <label for="fullName" class="form-label">Full Name <span class="required-mark">*</span></label>
+          <input type="text" class="form-control" id="fullName" placeholder="Example: John Doe" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="form-label">Email (Required) <span class="required-mark">*</span></label>
+          <input type="email" class="form-control" id="email" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="phone" class="form-label">Phone Number <span class="required-mark">*</span></label>
+          <input type="tel" class="form-control" id="phone" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="participants" class="form-label">Number Of Participants At Your Event <span class="required-mark">*</span></label>
+          <input type="number" class="form-control" id="participants" min="1" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="eventDate" class="form-label">Prospective Event Date(S) <span class="required-mark">*</span></label>
+          <input type="text" class="form-control" id="eventDate" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="location" class="form-label">Location <span class="required-mark">*</span></label>
+          <input type="text" class="form-control" id="location" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="notes" class="form-label">Notes</label>
+          <textarea class="form-control" id="notes" rows="3" maxlength="2000"></textarea>
+          <div class="form-text">Limit 2000 Characters</div>
+        </div>
+        <button type="submit" class="btn btn-quote w-100">Get a Quote</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<site-footer></site-footer>
+
+</body>
+</html>
