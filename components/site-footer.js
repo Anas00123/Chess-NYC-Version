@@ -2,10 +2,10 @@ class SiteFooter extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <footer id="colophon">
-
+ 
         <div class="footer-top container-fluid px-0">
           <div class="row g-4 mx-auto pb-5 px-4" style="max-width:1200px">
-
+ 
             <!-- Col 1: Logo + Tagline + Social -->
             <div class="col-12 col-sm-6 pt-5 col-lg-3 footer-col">
               <div class="footer-logo mb-3">
@@ -30,7 +30,7 @@ class SiteFooter extends HTMLElement {
                 </a>
               </div>
             </div>
-
+ 
             <!-- Col 2: Company -->
             <div class="col-12  pt-5 col-sm-6 col-lg-3 footer-col">
               <h3 class="text-white fw-bold mb-3">Company</h3>
@@ -41,7 +41,7 @@ class SiteFooter extends HTMLElement {
                 <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="donate-now/">Donate Now</a></li>
               </ul>
             </div>
-
+ 
             <!-- Col 3: Support -->
            <!-- Col 3: Support -->
 <div class="col-12 col-sm-6  pt-5 col-lg-3 footer-col">
@@ -56,7 +56,7 @@ class SiteFooter extends HTMLElement {
     <img src="https://seal-newyork.bbb.org/seals/blue-seal-200-42-bbb-167935.png" alt="Trust badge">
   </div>
 </div>
-
+ 
             <!-- Col 4: Newsletter -->
             <div class="col-12 col-sm-6  pt-5 col-lg-3 footer-col footer-newsletter">
               <h3 class="text-white fw-bold mb-3">Newsletter</h3>
@@ -67,10 +67,10 @@ class SiteFooter extends HTMLElement {
               <input type="email" placeholder="Email" class="mb-2">
               <button type="submit">SIGN UP</button>
             </div>
-
+ 
           </div>
         </div>
-
+ 
         <!-- Bottom bar -->
         <div id="ftr-btm" class="text-center py-3 px-3">
           <p class="mb-0">
@@ -79,10 +79,11 @@ class SiteFooter extends HTMLElement {
             </a>
           </p>
         </div>
-
+ 
       </footer>
     `;
   }
 }
-
+ 
 customElements.define('site-footer', SiteFooter);
+ 

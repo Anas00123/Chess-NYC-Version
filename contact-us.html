@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <!-- Custom (only what Bootstrap can't do) -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/contact-us.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <site-header></site-header>
+
+    <header class="contact-header">
+      <div class="container d-flex flex-column align-items-center text-center">
+        <h1 class="hero-content">Contact</h1>
+      </div>
+    </header>
+
+    <section class="get-in-touch py-5">
+      <div class="container py-lg-4">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <!-- LEFT -->
+          <div class="col-12 col-lg-5">
+            <p class="git-label">GET IN TOUCH</p>
+            <h2 class="git-heading">Get In Touch</h2>
+            <p class="git-desc">
+              Chess NYC has been there to support families by providing a
+              variety of Chess opportunities through our unique online platform.
+            </p>
+
+            <div class="git-info-list">
+              <div class="git-info-item">
+                <div class="git-icon">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <p class="git-info-title">Head Office</p>
+                  <p class="git-info-text">
+                    Village Chess @ SoHo 108 Wooster Street #C2<br />New York,
+                    NY 10012
+                  </p>
+                </div>
+              </div>
+              <div class="git-info-item">
+                <div class="git-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <p class="git-info-title">Email Us</p>
+                  <a
+                    href="mailto:info@chessnyc.com"
+                    class="git-info-text git-link"
+                    >info@chessnyc.com</a
+                  >
+                </div>
+              </div>
+              <div class="git-info-item">
+                <div class="git-icon"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <p class="git-info-title">Let's Talk</p>
+                  <a href="tel:+12124758130" class="git-info-text git-link"
+                    >+1(212) 475-8130</a
+                  >
+                </div>
+              </div>
+              <div class="git-info-item">
+                <div class="git-icon">
+                  <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <div>
+                  <p class="git-info-title">Mailing Address</p>
+                  <p class="git-info-text">
+                    Chess NYC 99 Wall Street Suite 363<br />New York, New York,
+                    10005
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div class="col-12 col-lg-7">
+            <div class="git-card">
+              <h3 class="git-card-title">Send Us a Message</h3>
+              <p class="git-card-subtitle">
+                We'll get back to you within 24 hours.
+              </p>
+
+              <form action="" method="post" novalidate>
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6">
+                    <label class="git-form-label"
+                      >Name <span class="text-danger">*</span></label
+                    >
+                    <div class="git-input-wrap">
+                      <input
+                        type="text"
+                        class="git-input"
+                        placeholder="Your full name"
+                        required
+                      />
+                      <i class="fa-solid fa-user git-input-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-sm-6">
+                    <label class="git-form-label"
+                      >Email <span class="text-danger">*</span></label
+                    >
+                    <div class="git-input-wrap">
+                      <input
+                        type="email"
+                        class="git-input"
+                        placeholder="your@email.com"
+                        required
+                      />
+                      <i class="fa-solid fa-envelope git-input-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="git-form-label"
+                      >Subject <span class="text-danger">*</span></label
+                    >
+                    <div class="git-input-wrap">
+                      <input
+                        type="text"
+                        class="git-input"
+                        placeholder="How can we help?"
+                        required
+                      />
+                      <i class="fa-solid fa-tag git-input-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="git-form-label">Message</label>
+                    <div class="git-input-wrap textarea-wrap">
+                      <textarea
+                        class="git-input git-textarea"
+                        placeholder="Write your message here..."
+                        required
+                      ></textarea>
+                      <i class="fa-solid fa-message git-input-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="col-12 mt-1">
+                    <button type="submit" class="git-btn">
+                      <i class="fa-solid fa-paper-plane"></i> SEND MESSAGE
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <site-footer></site-footer>
+    <script src="/components/site-header.js"></script>
+    <script src="/components/site-footer.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

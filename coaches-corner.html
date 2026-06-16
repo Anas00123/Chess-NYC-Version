@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <!-- Custom (only what Bootstrap can't do) -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/coaches.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <site-header></site-header>
+
+    <section class="coaches-corner">
+      <div class="container">
+        <h2 class="cc-heading purple">Coaches Corner</h2>
+        <p class="cc-desc">
+          Coaches,<br />
+          To Register Multiple Students In Play N Go, Please Enter The Date Of
+          Play, Your Players' Names, And USCF IDs Below.<br />
+          We'll Get You Registered And Provide An Invoice Shortly.
+        </p>
+
+        <!-- Coach Info Row -->
+        <div class="row g-3 mt-3">
+          <div class="col-12 col-md-4">
+            <label class="cc-label"
+              >Coach Name <span class="cc-required">(Required)</span></label
+            >
+            <div class="cc-input-wrap">
+              <i class="fa-solid fa-user cc-input-icon"></i>
+              <input type="text" class="cc-input" placeholder="Full name" />
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="cc-label"
+              >Coach's Email ID
+              <span class="cc-required">(Required)</span></label
+            >
+            <div class="cc-input-wrap">
+              <i class="fa-solid fa-envelope cc-input-icon"></i>
+              <input
+                type="email"
+                class="cc-input"
+                placeholder="email@example.com"
+              />
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="cc-label"
+              >Coach's Phone No.
+              <span class="cc-required">(Required)</span></label
+            >
+            <div class="cc-input-wrap">
+              <i class="fa-solid fa-phone cc-input-icon"></i>
+              <input
+                type="tel"
+                class="cc-input"
+                placeholder="+1 (000) 000-0000"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="cc-divider"></div>
+
+        <!-- Students Info -->
+        <div class="mt-2">
+          <div class="cc-students-header">
+            <p class="cc-students-label">
+              Students' Information
+              <span class="cc-student-count" id="student-count">1</span>
+            </p>
+            <button type="button" class="cc-add-btn" id="add-student-btn">
+              <i class="fa-solid fa-circle-plus"></i> Add Student
+            </button>
+          </div>
+
+          <div id="students-list"></div>
+        </div>
+
+        <!-- Submit -->
+        <div class="mt-4">
+          <button type="button" class="cc-submit-btn">
+            <i class="fa-solid fa-paper-plane"></i> Submit
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <site-footer></site-footer>
+    <script src="/components/site-header.js"></script>
+    <script src="/components/site-footer.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="assets/js/coaches-corner.js"></script>
+  </body>
+</html>
