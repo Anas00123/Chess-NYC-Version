@@ -18,28 +18,28 @@
         <label>Student Name</label>
         <div class="cc-input-wrap">
           <i class="fa-solid fa-user-graduate cc-input-icon"></i>
-          <input type="text" class="cc-input" placeholder="Full name" />
+          <input type="text" class="cc-input" placeholder="Full name" required/>
         </div>
       </div>
       <div>
         <label>Student USCF ID</label>
         <div class="cc-input-wrap">
           <i class="fa-solid fa-id-card cc-input-icon"></i>
-          <input type="text" class="cc-input" placeholder="USCF ID" />
+          <input type="text" class="cc-input" placeholder="USCF ID" required/>
         </div>
       </div>
       <div>
         <label>Student's School Name</label>
         <div class="cc-input-wrap">
           <i class="fa-solid fa-school cc-input-icon"></i>
-          <input type="text" class="cc-input" placeholder="School name" />
+          <input type="text" class="cc-input" placeholder="School name" required/>
         </div>
       </div>
       <div>
         <label>Date Of Play</label>
         <div class="cc-input-wrap">
           <i class="fa-solid fa-calendar cc-input-icon"></i>
-          <input type="date" class="cc-input" />
+          <input type="date" class="cc-input" required/>
         </div>
       </div>
       <div class="sr-remove-wrap">

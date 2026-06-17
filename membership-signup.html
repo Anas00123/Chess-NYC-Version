@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login – Chess NYC</title>
 
+    <!-- Custom (only what Bootstrap can't do) -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/signup.css" />
     <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
     <!-- Font Awesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-    <!-- Custom (only what Bootstrap can't do) -->
-    <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/signup.css" />
   </head>
   <body>
     <site-header></site-header>
@@ -25,12 +25,14 @@
           <div class="membership-header">
             <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
               <h2 class="mb-0">Free Membership Signup</h2>
-              <span class="gold-tag"> Free </span>
+              <span class="gold-tag">Free</span>
             </div>
+
             <p class="mb-4">
               Become a member today and save
               <strong>$1,080 each year</strong> and free entries.
             </p>
+
             <ul class="perks-list mb-0">
               <li>$36 value – online lesson – placement evaluation</li>
               <li>Sign up for exclusive Membership</li>
@@ -38,62 +40,85 @@
               <li>Lifetime Membership</li>
             </ul>
           </div>
+
           <!-- Body -->
           <div class="membership-body">
-            <!-- Account -->
-            <div class="section-label">Account Info</div>
-            <div class="row g-3 mb-4">
-              <div class="col-md-6">
-                <label class="field-label">
-                  Email Address <span class="req">*</span>
-                </label>
-                <div class="input-icon-wrap">
-                  <i class="field-icon fa-regular fa-envelope"></i>
-                  <input
-                    type="email"
-                    class="form-control"
-                    placeholder="you@example.com"
-                    required
-                  />
+            <form action="" method="post">
+              <!-- Account Info -->
+              <div class="section-label">Account Info</div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="field-label">
+                    Email Address <span class="req">*</span>
+                  </label>
+
+                  <div class="input-icon-wrap">
+                    <i class="field-icon fa-regular fa-envelope"></i>
+
+                    <input
+                      type="email"
+                      class="form-control"
+                      name="email"
+                      placeholder="you@example.com"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="field-label">
+                    Password <span class="req">*</span>
+                  </label>
+
+                  <div class="input-icon-wrap">
+                    <i class="field-icon fa-solid fa-lock"></i>
+
+                    <input
+                      type="password"
+                      class="form-control has-eye"
+                      id="pw"
+                      name="password"
+                      placeholder="Create a password"
+                      required
+                    />
+
+                    <button
+                      class="eye-btn"
+                      type="button"
+                      aria-label="Toggle password visibility"
+                      onclick="togglePassword()"
+                    >
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
                 </div>
               </div>
-              <div class="col-md-6">
-                <label class="field-label">
-                  Password <span class="req">*</span>
-                </label>
-                <div class="input-icon-wrap">
-                  <i class="field-icon fa-solid fa-lock"></i>
-                  <input
-                    type="password"
-                    class="form-control has-eye"
-                    id="pw"
-                    placeholder="Create a password"
-                    required
-                  />
-                  <button
-                    class="eye-btn"
-                    type="button"
-                    aria-label="Toggle password visibility"
-                    onclick="togglePassword()"
-                  >
-                    <i class="fa-regular fa-eye"></i>
-                  </button>
-                </div>
+
+              <div class="section-divider my-4"></div>
+
+              <!-- Student Info -->
+              <div class="section-label">Student Info</div>
+
+              <div id="students-container">
+                <!-- Dynamic student fields will be inserted here -->
               </div>
-            </div>
-            <div class="section-divider my-4"></div>
-            <!-- Students -->
-            <div class="section-label">Student Info</div>
-            <div id="students-container"></div>
-            <button class="cc-add-btn" type="button" onclick="addStudent()">
-              <i class="fa-solid fa-plus"></i> Add Another Student
-            </button>
-            <div class="section-divider my-4"></div>
-            <div class="text-center pt-2">
-              <button class="cc-submit-btn px-5" type="submit">
-                <i class="fa-solid fa-user-check me-2"></i> Register
+
+              <button class="cc-add-btn" type="button" onclick="addStudent()">
+                <i class="fa-solid fa-plus"></i>
+                Add Another Student
               </button>
-            </div>
+
+              <div class="section-divider my-4"></div>
+
+              <!-- Submit -->
+              <div class="text-center pt-2">
+                <button class="btn-register px-5" type="submit">
+                  <i class="fa-solid fa-user-check me-2"></i>
+                  Register
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
