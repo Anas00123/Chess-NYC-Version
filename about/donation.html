@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donation To Chess NYC™</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/donation.css">
+</head>
+<body>
+
+<script src="/components/site-header.js" defer></script>
+<script src="/components/site-footer.js" defer></script>
+
+<site-header></site-header>
+
+<!-- ===================== DONATION PRODUCT ===================== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5 ">
+
+      <!-- Gallery -->
+      <div class="col-12 col-lg-6 py-5">
+        <div class="donation-gallery">
+          <img id="donationMainImg"
+               src="/assets/images/about-img/banner-4-scaled-1.jpg"
+               alt="Child putting a coin into a donation box"
+               class="donation-main-img">
+        </div>
+        <div class="donation-thumbs d-flex mt-3">
+          <button type="button" class="donation-thumb active" data-img="/assets/images/about-img/banner-4-scaled-1.jpg">
+            <img src="/assets/images/about-img/banner-4-scaled-1.jpg" alt="Donation box thumbnail">
+          </button>
+          <button type="button" class="donation-thumb" data-img="/assets/images/about-img/donation-children-group.jpg">
+            <img src="/assets/images/about-img/donation-children-group.jpg" alt="Students in classroom thumbnail">
+          </button>
+        </div>
+      </div>
+
+      <!-- Details -->
+      <div class="col-12 col-lg-6">
+        <h1 class="donation-title">Donation To Chess NYC&trade;</h1>
+        <hr class="donation-divider">
+
+        <p class="donation-subtext">Choose An Option Below To <br>Donate A Custom Amount.</p>
+
+        <div class="row align-items-center g-3 mt-2">
+          <div class="col-auto">
+            <label for="donationAmount" class="donation-label mb-0">Donation Amount</label>
+          </div>
+          <div class="col-auto">
+            <select id="donationAmount" class="form-select donation-select">
+              <option selected>Choose an option</option>
+              <option value="10">$10</option>
+              <option value="25">$25</option>
+              <option value="50">$50</option>
+              <option value="100">$100</option>
+              <option value="custom">Custom Amount</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3 mt-4">
+          <div class="qty-stepper d-flex align-items-center">
+            <button type="button" class="qty-btn" id="qtyDecrease" aria-label="Decrease quantity">-</button>
+            <input type="text" class="qty-input" id="qtyInput" value="1" aria-label="Quantity">
+            <button type="button" class="qty-btn" id="qtyIncrease" aria-label="Increase quantity">+</button>
+          </div>
+          <a href="/my-account.html" class="btn-register">Register</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<site-footer></site-footer>
+
+<script src="/assets/bootstrap/bootstrap.js"></script>
+<script src="/assets/js/donation.js"></script>
+</body>
+</html>
