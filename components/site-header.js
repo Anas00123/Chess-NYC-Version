@@ -29,8 +29,8 @@ class SiteHeader extends HTMLElement {
               <li class="menu-item-has-children position-relative">
                 <a href="#">Lessons <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
-                  <li><a href="in-person-lesson/">In-Person Lessons</a></li>
-                  <li><a href="product/directors-choice-lessons/">Online Lessons</a></li>
+                  <li><a href="/lessons/in-person-lesson.html">In-Person Lessons</a></li>
+                  <li><a href="/lessons/online-lesson.html">Online Lessons</a></li>
                 </ul>
               </li>
 
