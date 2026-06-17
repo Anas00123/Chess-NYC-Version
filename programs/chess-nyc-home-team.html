@@ -4,86 +4,111 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chess NYC Home Team™ | Chess NYC</title>
-
-  <!-- Bootstrap 5 -->
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
-
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <!-- Custom Chess NYC CSS -->
   <link rel="stylesheet" href="/assets/css/style.css">
-
+  <style>
+    /* ── Register button (move into style.css when convenient) ── */
+    .btn-register {
+      display: inline-block;
+      padding: 0.75rem 2.2rem;
+      background: var(--purple);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-register:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-register:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  </style>
 </head>
-
 <body>
-
-  <!-- ═══════════════════════════════════════
-       WEB COMPONENTS: Header & Footer
-       ═══════════════════════════════════════ -->
   <script src="/components/site-header.js" defer></script>
-  <script src="/components/site-footer.js" defer></script>
-
   <site-header></site-header>
+  <!-- ══════ PAGE CONTENT ══════ -->
+  <main class="py-5">
+    <div class="container">
+      <!-- Title block -->
+      <div class="text-center mb-4">
+        <h1 class="page-title">Chess NYC Home Team™!</h1>
+        <h1 class="page-title">The Best of Play N' Go™!</h1>
+        <h3 class="mt-2" style="font-size: 19px; font-weight: 400; font-style: italic; color: #333;">
+          *By Invitation Only
+        </h3>
+      </div>
+      <!-- Photo -->
+      <div class="text-center">
+        <img
+          src="/assets/images/7685631d-5199-4576-81da-bb78ddb05465-600x592.jpg"
+          alt="Play N' Go Chess Event"
+          class="img-fluid"
+          style="max-width: 600px; width: 100%;"
+        >
+      </div>
+      <!-- Divider -->
+      <hr class="my-5">
+      <!-- Info section -->
+      <div class="text-center" style="max-width: 700px; margin: 0 auto;">
+        <p class="mb-1"><strong>Taking The Game To The Next Level!<br>Join The Chess NYC Home Chess Team!</strong></p>
+        <p class="mb-3" style="font-size: 12px;"><strong>*Invitation Only</strong></p>
+        <p class="mb-3">
+          <strong>Some Of The Most Talented Chess Players Are Hand-Selected By The <em>Chess NYC</em> Team.<br>
+          Participants Will Receive A Magnus Carlsen Chess Set, A Clock, A Team Hoodie, And 25% Play N' Go™ Discount.</strong>
+        </p>
+        <p class="mb-3">
+          <strong>Become The Ultimate Competitor! The Program Will Include Game Reviews, Master-Level Instruction, And USCF-Rated Matches Every Session!</strong>
+        </p>
+        <p class="mb-3">
+          <strong>Every Tuesday From 4:30 PM To 6:30 PM, Starting April 14th And Ending June 16th.</strong>
+        </p>
+        <p class="mb-0">
+          <strong>Limited Spots! Village Chess @ SoHo 108 Wooster Street.</strong>
+        </p>
+      </div>
+      <!-- Divider -->
+      <hr class="my-5">
 
-
-  <!-- ═══════════════════════════════════════
-       PAGE TITLE
-       ═══════════════════════════════════════ -->
-  <section class="py-4 text-center">
-    <div class="container px-3">
-      <h1 class="page-title fw-900 mb-1">Chess NYC Home Team™!</h1>
-      <h1 class="page-title fw-900 mb-3" style="font-size: 42px;">The Best Of Play N' Go™!</h1>
-      <h3 class="fw-700" style="color: var(--purple); font-size: 19px;">*By Invitation Only</h3>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════
-       PRODUCT SECTION: Gallery + Details
-       ═══════════════════════════════════════ -->
-  <section class="py-4">
-    <div class="container px-3">
-      <div class="row gy-4">
-
+      <!-- ══════ REGISTRATION SECTION ══════ -->
+      <div class="row gy-4 align-items-start">
         <!-- Gallery -->
         <div class="col-lg-6">
-          <div class="enroll-gallery-main mb-3">
-            <img id="mainGalleryImg" src="/assets/images/7685631d-5199-4576-81da-bb78ddb05465.jpg" alt="Chess NYC Home Team">
-          </div>
+          <img
+            id="enrollMainImg"
+            src="/assets/images/unnamed-1-700x933.jpg"
+            alt="Chess NYC Home Team session"
+            class="enroll-gallery-main img-fluid mb-3"
+          >
           <div class="d-flex gap-2 flex-wrap">
-            <img src="/assets/images/hometeam-1.jpg" class="enroll-thumb active" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.enroll-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');" alt="">
-            <img src="/assets/images/hometeam-2.jpg" class="enroll-thumb" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.enroll-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');" alt="">
-            <img src="/assets/images/hometeam-3.png" class="enroll-thumb" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.enroll-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');" alt="">
-            <img src="/assets/images/hometeam-4.jpg" class="enroll-thumb" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.enroll-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');" alt="">
-            <img src="/assets/images/hometeam-5.jpg" class="enroll-thumb" onclick="document.getElementById('mainGalleryImg').src=this.src; document.querySelectorAll('.enroll-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');" alt="">
+            <img src="/assets/images/unnamed-1-700x933.jpg"
+                 data-full="/assets/images/unnamed-1-700x933.jpg"
+                 class="enroll-thumb active" alt="Home Team thumbnail 1">
+            <img src="/assets/images/unnamed-700x933.jpg"
+                 data-full="/assets/images/unnamed-700x933.jpg"
+                 class="enroll-thumb" alt="Home Team thumbnail 2">
+            <img src="/assets/images/unnamed-1.png"
+                 data-full="/assets/images/unnamed-1.png"
+                 class="enroll-thumb" alt="Home Team thumbnail 3">
+            <img src="/assets/images/unnamed-258x300.png"
+                 data-full="/assets/images/unnamed-258x300.png"
+                 class="enroll-thumb" alt="Home Team thumbnail 4">
+            <img src="/assets/images/7685631d-5199-4576-81da-bb78ddb05465-700x691.jpg"
+                 data-full="/assets/images/7685631d-5199-4576-81da-bb78ddb05465-700x691.jpg"
+                 class="enroll-thumb" alt="Play N' Go event photo">
           </div>
         </div>
 
-        <!-- Details / Form -->
+        <!-- Registration form -->
         <div class="col-lg-6">
-          <h1 class="enroll-product-title mb-2">Chess NYC Home Team</h1>
-          <p class="enroll-price mb-3">$0.00</p>
-          <hr class="mb-4">
+          <h2 class="enroll-product-title mb-2">Chess NYC Home Team</h2>
+          <p class="enroll-price mb-4">$0.00</p>
 
-          <div class="page-content mb-4">
-            <p><strong>Taking the game to the next level! Join the Chess NYC home chess team!</strong> <span style="font-size: 13px;"><strong>*Invitation Only</strong></span></p>
-            <p><strong>Some of the most talented chess players are hand-selected by the <em>Chess NYC</em> team.</strong></p>
-            <p><strong>Participants will receive a Magnus Carlsen chess set, a clock, a team hoodie, and a 25% Play N' Go™ discount.</strong></p>
-            <p><strong>Become the ultimate competitor! The program will include game reviews, master-level instruction, and USCF-rated matches every session!</strong></p>
-            <p><strong>Every Tuesday from 4:30 PM to 6:30 PM, starting April 14th and ending June 16th.</strong></p>
-            <p><strong>Limited spots! Village Chess @ SoHo, 108 Wooster Street.</strong></p>
-          </div>
-
-          <form class="enroll-form">
-
-            <div class="mb-3">
-              <label class="form-label" for="homeTeamDate">Select a Date</label>
-              <input type="text" class="form-control" id="homeTeamDate" placeholder="mm/dd/yyyy">
-            </div>
-
+          <form class="enroll-form" id="registerForm">
             <div class="mb-4">
-              <label class="form-label" for="homeTeamDuration">Select a Duration <span style="color: var(--red);">*</span></label>
-              <select class="form-select" id="homeTeamDuration" required>
+              <label for="durationSelect" class="form-label">*Select A Duration</label>
+              <select id="durationSelect" class="form-select" required>
                 <option value="" selected disabled>Select a Duration</option>
                 <option value="72">Single Session (4:30 PM – 6:30 PM) – $72</option>
                 <option value="500">Whole Semester (10 sessions) – $500</option>
@@ -91,59 +116,85 @@
             </div>
 
             <div class="enroll-totals d-flex justify-content-between mb-4">
-              <span>Options amount</span>
-              <span id="optionsAmount">$0.00</span>
-            </div>
-            <div class="enroll-totals d-flex justify-content-between mb-4 fw-bold">
-              <span>Final total</span>
-              <span id="finalTotal">$0.00</span>
-            </div>
-
-            <div class="d-flex align-items-center gap-3 mb-4">
-              <div class="enroll-qty d-flex">
-                <button type="button" class="qty-btn" onclick="document.getElementById('homeTeamQty').stepDown()">−</button>
-                <input type="number" id="homeTeamQty" class="qty-input" value="1" min="1">
-                <button type="button" class="qty-btn" onclick="document.getElementById('homeTeamQty').stepUp()">+</button>
+              <div>
+                <div class="mb-2">Options Amount</div>
+                <div>Final Total</div>
               </div>
-              <button type="submit" class="btn-join">Register</button>
+              <div class="text-end">
+                <div class="mb-2" id="optionsAmount">$0.00</div>
+                <div class="enroll-price" id="finalTotal" style="font-size: 18px;">$0.00</div>
+              </div>
             </div>
 
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+              <div class="enroll-qty d-flex">
+                <button type="button" class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                <input type="number" class="qty-input" id="qtyInput" value="1" min="1" aria-label="Quantity">
+                <button type="button" class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="submit" class="btn-register">Register</button>
+            </div>
           </form>
 
-          
         </div>
       </div>
+
+      <!-- Divider -->
+      <hr class="mt-5">
     </div>
-  </section>
-
-
-  
-
-  <!-- ═══════════════════════════════════════
-       FOOTER
-       ═══════════════════════════════════════ -->
+  </main>
+  <script src="/components/site-footer.js" defer></script>
   <site-footer></site-footer>
-
-  <!-- Bootstrap JS -->
   <script src="/assets/bootstrap/bootstrap.js"></script>
 
   <script>
-    const durationSelect = document.getElementById('homeTeamDuration');
-    const optionsAmount = document.getElementById('optionsAmount');
-    const finalTotal = document.getElementById('finalTotal');
-    const qtyInput = document.getElementById('homeTeamQty');
+    document.addEventListener('DOMContentLoaded', function () {
+      // ── Gallery thumbnail swap ──
+      var mainImg = document.getElementById('enrollMainImg');
+      document.querySelectorAll('.enroll-thumb').forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          mainImg.src = thumb.dataset.full;
+          document.querySelectorAll('.enroll-thumb').forEach(function (t) {
+            t.classList.remove('active');
+          });
+          thumb.classList.add('active');
+        });
+      });
 
-    function updateTotals() {
-      const price = parseFloat(durationSelect.value) || 0;
-      const qty = parseInt(qtyInput.value) || 1;
-      const total = (price * qty).toFixed(2);
-      optionsAmount.textContent = `$${parseFloat(durationSelect.value || 0).toFixed(2)}`;
-      finalTotal.textContent = `$${total}`;
-    }
+      // ── Quantity stepper ──
+      var qtyInput = document.getElementById('qtyInput');
+      document.getElementById('qtyMinus').addEventListener('click', function () {
+        qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+        updateTotals();
+      });
+      document.getElementById('qtyPlus').addEventListener('click', function () {
+        qtyInput.value = (parseInt(qtyInput.value, 10) || 1) + 1;
+        updateTotals();
+      });
+      qtyInput.addEventListener('change', updateTotals);
 
-    durationSelect.addEventListener('change', updateTotals);
-    qtyInput.addEventListener('input', updateTotals);
+      // ── Duration → live totals ──
+      var durationSelect = document.getElementById('durationSelect');
+      durationSelect.addEventListener('change', updateTotals);
+
+      function updateTotals() {
+        var price = parseFloat(durationSelect.value) || 0;
+        var qty = parseInt(qtyInput.value, 10) || 1;
+        var total = (price * qty).toFixed(2);
+        document.getElementById('optionsAmount').textContent = '$' + total;
+        document.getElementById('finalTotal').textContent = '$' + total;
+      }
+
+      // ── Register submit (placeholder — wire to your form handler) ──
+      document.getElementById('registerForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!durationSelect.value) {
+          durationSelect.focus();
+          return;
+        }
+        alert('Registration received! We will reach out to confirm your spot.');
+      });
+    });
   </script>
-
 </body>
 </html>

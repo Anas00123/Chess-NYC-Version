@@ -35,10 +35,10 @@ class SiteFooter extends HTMLElement {
             <div class="col-12  pt-5 col-sm-6 col-lg-3 footer-col">
               <h3 class="text-white fw-bold mb-3">Company</h3>
               <ul class="footer-links d-flex flex-column gap-2">
-                <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="about-us/">About</a></li>
+                <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="/about/about-us.html">About</a></li>
                 <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="privacy-safety-2/">Privacy Policy</a></li>
                 <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="videos/">Videos</a></li>
-                <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="donate-now/">Donate Now</a></li>
+                <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="/about/donate.html">Donate Now</a></li>
               </ul>
             </div>
  

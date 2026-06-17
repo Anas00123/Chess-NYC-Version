@@ -14,7 +14,7 @@ class SiteHeader extends HTMLElement {
 
           <!-- Nav -->
           <nav class="header-nav" id="headerNav">
-            <ul class="nav-menu d-flex align-items-center list-unstyled mb-0">
+            <ul class="nav-menu d-flex  list-unstyled mb-0">
 
               <li class="menu-item-has-children position-relative">
                 <a href="#">Programs <i class="fas fa-caret-down"></i></a>
@@ -57,18 +57,17 @@ class SiteHeader extends HTMLElement {
                 <ul class="sub-menu">
                   <li><a href="/about/special-event.html">Special Events</a></li>
                   <li><a href="/about/donate.html">Donate Now</a></li>
-                  
                 </ul>
               </li>
 
-              <li><a href="./contact-us.html">Contact Us</a></li>
-              <li><a href="./coaches-corner.html">Coaches Corner</a></li>
-              <li><a href="./my-account.html">My Account</a></li>
+              <li><a href="/contact-us.html">Contact Us</a></li>
+              <li><a href="/coaches-corner.html">Coaches Corner</a></li>
+              <li><a href="/my-account.html">My Account</a></li>
 
             </ul>
           </nav>
 
-          <!-- Right: Facebook + Burger -->
+          <!-- Social + Burger (now a true sibling of nav, lives in grid column 3) -->
           <div class="d-flex align-items-center header-right gap-3">
             <div class="header-social">
               <a href="https://www.facebook.com/newyorkcitychess/" target="_blank"
@@ -77,22 +76,47 @@ class SiteHeader extends HTMLElement {
                 <i class="fab fa-facebook-f"></i>
               </a>
             </div>
-            <div class="burger" id="headerBurger" aria-label="Toggle menu" role="button">
+            <div class="burger" id="headerBurger" aria-label="Toggle menu" role="button" tabindex="0">
               <span></span><span></span><span></span>
             </div>
           </div>
 
         </div>
+
+        <!-- Backdrop shown behind the mobile sidebar -->
+        <div class="nav-overlay" id="navOverlay"></div>
       </header>
     `;
 
-    // ── Burger toggle — runs AFTER innerHTML is set ──
-    const burger = this.querySelector('#headerBurger');
-    const nav    = this.querySelector('#headerNav');
+    const burger  = this.querySelector('#headerBurger');
+    const nav     = this.querySelector('#headerNav');
+    const overlay = this.querySelector('#navOverlay');
 
+    const openNav = () => {
+      nav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.classList.add('nav-open-lock');
+    };
+
+    const closeNav = () => {
+      nav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.classList.remove('nav-open-lock');
+    };
+
+    // ── Burger toggle ──
     burger.addEventListener('click', () => {
-      nav.classList.toggle('open');
+      nav.classList.contains('open') ? closeNav() : openNav();
     });
+    burger.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        nav.classList.contains('open') ? closeNav() : openNav();
+      }
+    });
+
+    // ── Tap the backdrop to close ──
+    overlay.addEventListener('click', closeNav);
 
     // ── Mobile: tap parent link to toggle submenu ──
     this.querySelectorAll('.menu-item-has-children > a').forEach(link => {
@@ -107,7 +131,7 @@ class SiteHeader extends HTMLElement {
     // ── Close nav when clicking outside ──
     document.addEventListener('click', e => {
       if (!this.contains(e.target)) {
-        nav.classList.remove('open');
+        closeNav();
       }
     });
   }
