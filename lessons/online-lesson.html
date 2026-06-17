@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess-Nyc | Online Lesson | Chess NYC</title>
+
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <!-- Custom (only what Bootstrap can't do) -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+  <body>
+  
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+
+    <site-header></site-header>
+
+    <header class="contact-header header-transparent">
+      <div class="container d-flex flex-column align-items-center text-center">
+        <h1 class="hero-content">Online Lessons</h1>
+      </div>
+    </header>
+
+
+    <!-- ── Online Lessons Product ── -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- Left: product image -->
+        <div class="col-lg-5">
+          <img src="/assets/images/young-kid-playing-chess-scaled.jpg"
+               alt="Young student playing chess online on a laptop"
+               class="img-fluid rounded w-100"
+               loading="lazy">
+        </div>
+
+        <!-- Right: title, copy, evaluation CTA, form -->
+        <div class="col-lg-7">
+
+          <h2 class="fw-bold mb-3" style="font-size: clamp(22px, 3vw, 28px); color: var(--purple); line-height: 1.4;">
+            Chess is one of those unique games that doesn&rsquo;t lose a beat in online instruction, and some would say, even play!
+          </h2>
+
+          <p class="mb-4" style="font-size: 15px; line-height: 1.75; color: #333;">
+            A personal evaluation will ensure the best approach for a particular student, so that we can provide private online chess coaching and lessons tailored to the student&rsquo;s needs! Chess NYC enjoys 60+ specially prepared Coaches from all walks of NYC life. Matching up students is a technique that, over 17 years, we have, pretty much, perfected. Please tell us a bit about the student and we will &ldquo;literally&rdquo; guarantee an effective pairing of Coach to Student.
+          </p>
+
+          <a href="https://chessnyc.com/product/chess-nyc-one-time-personal-evaluation/"
+             class="btn-donate-register d-inline-block mb-4">
+            One-Time Online Personal Evaluation For Placement &ndash; $36.00
+          </a>
+
+          <div class="mb-5">
+            <a href="/assets/images/PriceList_Online-1.pdf"
+               target="_blank" rel="noopener"
+               class="btn-register d-inline-flex align-items-center gap-2">
+              Online Lessons Guide <i class="fas fa-download"></i>
+            </a>
+          </div>
+
+          <!-- Registration form -->
+          <form class="online-lesson-form">
+
+            <div class="row g-3 mb-3">
+              <div class="col-12">
+                <label class="form-label fw-bold">
+                  Lesson Type <span class="text-danger">*</span>
+                </label>
+                <select class="form-select" required>
+                  <option value="">Choose An Option</option>
+                  <option>Director&rsquo;s Choice Private Lesson Single &ndash; $72.54</option>
+                  <option>Director&rsquo;s Choice Private Lesson 5 Pack &ndash; $300.18</option>
+                  <option>Director&rsquo;s Choice Private Lesson 10 Pack &ndash; $540.36</option>
+                  <option>Chess Buddy Single &ndash; $118.72</option>
+                  <option>Chess Buddy 5 Pack &ndash; $540.90</option>
+                  <option>Chess Buddy 10 Pack &ndash; $990.18</option>
+                  <option>Grandmaster Lessons &ndash; $108.36</option>
+                  <option>Grandmaster Lessons 5 Pack &ndash; $540.54</option>
+                  <option>Grandmaster Lessons 10 Pack &ndash; $810.72</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold">Time</label>
+                <select class="form-select">
+                  <option value="">Choose An Option</option>
+                  <option>(Peak) 2:00PM &ndash; 6:00PM</option>
+                  <option>(Off Peak) 7:00AM &ndash; 1:45PM</option>
+                  <option>(Off Peak) Sat &amp; Sunday 6:00PM &ndash; 10:00PM</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold">
+                  Select Dates <span class="text-danger">*</span>
+                </label>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <input type="text" class="form-control" placeholder="dd/mm/yyyy" style="max-width: 220px;" required>
+                  <span class="fw-bold" style="color: var(--purple);">$0.00</span>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold">Coach Referral</label>
+                <select class="form-select">
+                  <option value="">Select a Coach</option>
+                  <option>Alan P</option><option>Christian R</option><option>Daniel D</option>
+                  <option>Gabe G</option><option>Gene P</option><option>Grant O</option>
+                  <option>Jack B</option><option>Jahmar O</option><option>Jeff W</option>
+                  <option>Joseph V</option><option>Kartik M</option><option>Lisa C</option>
+                  <option>Maalik S</option><option>Oona G</option><option>Rebecca T</option>
+                  <option>Ronald Y</option><option>Vishal C</option><option>Yunus A</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="enroll-totals mb-4">
+              <div class="d-flex justify-content-between mb-2">
+                <span>Options amount</span>
+                <span class="fw-bold">$0.00</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="fw-bold">Final total</span>
+                <span class="fw-bold" style="color: var(--purple);">$0.00</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-register">Register</button>
+          </form>
+
+     
+          
+        </div>
+      </div>
+
+      <!-- Additional Information -->
+      <div class="mt-5 pt-4 border-top">
+        <h3 class="fw-bold mb-4" style="color: var(--purple); font-size: 20px;">
+          Additional Information
+        </h3>
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <tbody>
+              <tr>
+                <th class="fw-bold" style="width: 180px; color: #1a1a1a;">Lesson Type</th>
+                <td style="color: #444;">
+                  (Private Lesson) Director&rsquo;s Choice 5-Pack, (Private Lesson) Director&rsquo;s Choice 10-Pack, (Private Lesson) Director&rsquo;s Choice Single, Chess Buddy Single, Chess Buddy 5-Pack, Chess Buddy 10-Pack, Grandmaster Lessons, Grandmaster Lessons 5-Pack, Grandmaster Lesson 10-Pack
+                </td>
+              </tr>
+              <tr>
+                <th class="fw-bold" style="color: #1a1a1a;">Time</th>
+                <td style="color: #444;">
+                  2:00PM &ndash; 6:00PM (Peak), 7AM &ndash; 1:45PM (Off Peak), 6PM &ndash; 10PM Sat &amp; Sun (Off Peak)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+<site-footer></site-footer>
+
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+
+  
+</body>
+</html>
