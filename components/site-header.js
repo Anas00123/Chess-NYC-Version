@@ -14,7 +14,7 @@ class SiteHeader extends HTMLElement {
 
           <!-- Nav -->
           <nav class="header-nav" id="headerNav">
-            <ul class="nav-menu d-flex  list-unstyled mb-0">
+            <ul class="nav-menu d-flex justify-content-center  list-unstyled mb-0">
 
               <li class="menu-item-has-children position-relative">
                 <a href="#">Programs <i class="fas fa-caret-down"></i></a>
@@ -22,7 +22,7 @@ class SiteHeader extends HTMLElement {
                   <li><a href="/programs/open-enrollment.html">Open Enrollment After School Programs</a></li>
                   <li><a href="/programs/school-specific.html">School Specific After School Programs</a></li>
                   <li><a href="/programs/chess-nyc-home-team.html">Chess NYC Home Team</a></li>
-                  <li><a href="/programs/online-programs.html">Online Programs</a></li>
+                  <li><a href="/programs/online-program.html">Online Programs</a></li>
                 </ul>
               </li>
 
@@ -134,7 +134,40 @@ class SiteHeader extends HTMLElement {
         closeNav();
       }
     });
+    // ── Transparent Header on Hero / Purple After Scroll ──
+const masthead = this.querySelector('#masthead');
+
+const updateHeader = () => {
+const hero = document.querySelector('.header-transparent');
+  // If page doesn't have a hero section
+if (!hero) {
+  masthead.classList.remove('hero-mode');
+  masthead.classList.add('scrolled');
+
+  document.body.classList.add('has-fixed-header');
+  return;
+}
+else{
+  document.body.classList.remove('has-fixed-header');
+}
+  const heroHeight = hero.offsetHeight;
+
+  if (window.scrollY < heroHeight - 120) {
+    masthead.classList.add('hero-mode');
+    masthead.classList.remove('scrolled');
+  } else {
+    masthead.classList.remove('hero-mode');
+    masthead.classList.add('scrolled');
   }
+};
+
+window.addEventListener('scroll', updateHeader);
+window.addEventListener('resize', updateHeader);
+
+// Run on page load
+setTimeout(updateHeader, 100);
+  }
+  
 }
 
 customElements.define('site-header', SiteHeader);
