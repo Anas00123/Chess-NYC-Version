@@ -57,6 +57,7 @@ class SiteHeader extends HTMLElement {
                 <ul class="sub-menu">
                   <li><a href="/about/special-event.html">Special Events</a></li>
                   <li><a href="/about/donate.html">Donate Now</a></li>
+                  <li><a href="/about/videos.html">Video's</a></li>
                 </ul>
               </li>
 
