@@ -1,0 +1,372 @@
+/* ═══════════════════════════════════════
+   Chess NYC — Signup Page Styles
+   Relies on Bootstrap for grid, spacing,
+   flex, display, and color utilities.
+   Only page-specific overrides live here.
+═══════════════════════════════════════ */
+
+/* ── PAGE BACKGROUND ── */
+.membership-section {
+  background: #f5f3fb;
+}
+
+.membership-inner {
+  max-width: 860px;
+}
+
+/* ── CARD SHELL ── */
+.purple-card {
+  background: #fff;
+  border-radius: 14px;
+  border-top: 4px solid var(--purple);
+  box-shadow: 0 8px 40px rgba(107, 33, 168, 0.12);
+  overflow: hidden;
+}
+
+/* ── HEADER BAND ── */
+.membership-header {
+  background: var(--purple);
+  color: #fff;
+  padding: 2rem 2.5rem 2.25rem;
+}
+
+.membership-header h2 {
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.membership-header p {
+  font-size: 14px;
+  opacity: 0.88;
+  max-width: 560px;
+}
+
+/* Gold "Free" badge */
+.gold-tag {
+  background: var(--gold);
+  color: #fff;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+  align-self: center;
+}
+
+/* Perks checklist */
+.perks-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.perks-list li {
+  font-size: 13px;
+  opacity: 0.9;
+  padding-left: 1.35rem;
+  position: relative;
+}
+
+.perks-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ── BODY PANEL ── */
+.membership-body {
+  padding: 2rem 2.5rem 2.5rem;
+}
+
+@media (max-width: 576px) {
+  .membership-header {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+  .membership-body {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+}
+
+/* ── SECTION LABEL (reused from style.css pattern) ── */
+.section-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--purple);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(87, 5, 139, 0.2), transparent);
+}
+
+/* ── HORIZONTAL RULE ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(87, 5, 139, 0.18),
+    transparent
+  );
+  border: none;
+}
+
+/* ── FIELD LABELS ── */
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.field-label .req {
+  color: #ef4444;
+  font-style: normal;
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+/* ── INPUT WRAPPER WITH ICON ── */
+.input-icon-wrap {
+  position: relative;
+}
+
+.input-icon-wrap .field-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #bbb;
+  font-size: 13px;
+  pointer-events: none;
+  transition: color 0.2s;
+  z-index: 1;
+}
+
+.input-icon-wrap:focus-within .field-icon {
+  color: var(--purple);
+}
+
+/* Password eye toggle */
+.input-icon-wrap .eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #bbb;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  transition: color 0.2s;
+  z-index: 1;
+}
+
+.input-icon-wrap .eye-btn:hover {
+  color: var(--purple);
+}
+
+/* Bootstrap's .form-control gets icon padding via these helpers */
+.input-icon-wrap .form-control {
+  padding-left: 2.15rem;
+}
+
+.input-icon-wrap .form-control.has-eye {
+  padding-right: 2.5rem;
+}
+
+/* ── FORM CONTROL OVERRIDES ── */
+.membership-body .form-control,
+.membership-body .form-select {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 13.5px;
+  background: #fafafa;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  color: #333;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.membership-body .form-control:focus,
+.membership-body .form-select:focus {
+  border-color: var(--purple);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.1);
+  outline: none;
+}
+
+/* ── STUDENT BLOCK ── */
+.student-block {
+  background: #faf8ff;
+  border: 1.5px solid #ede8f8;
+  border-radius: 10px;
+  padding: 1.25rem 1.25rem 1rem;
+  margin-bottom: 12px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.student-block:hover {
+  border-color: #c4a8e8;
+  box-shadow: 0 2px 10px rgba(107, 33, 168, 0.07);
+}
+
+/* Student header row */
+.student-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.student-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--purple);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-num {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Remove (trash) button */
+.sr-remove {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  background: #fff;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 6px;
+  color: #bbb;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+  flex-shrink: 0;
+}
+
+.sr-remove:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: #fff5f5;
+}
+
+/* ── ADD STUDENT BUTTON ── */
+.cc-add-btn {
+  background: none;
+  border: 1.5px dashed var(--purple);
+  border-radius: 6px;
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: "Montserrat", Arial, sans-serif;
+  cursor: pointer;
+  padding: 0.5rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.cc-add-btn:hover {
+  background: var(--purple);
+  color: #fff;
+}
+
+/* ── REGISTER BUTTON ── */
+.btn-register {
+  background: linear-gradient(to right, var(--purple), #c026d3);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.85rem 2.8rem;
+  transition:
+    opacity 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+
+.btn-register:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(107, 33, 168, 0.3);
+  color: #fff;
+}
+
+.btn-register:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .btn-register {
+    width: 100%;
+    justify-content: center;
+    padding: 0.85rem 1rem;
+  }
+}
+
+/* ── EMPTY STATE (shown before first student is added) ── */
+.cc-empty-state {
+  text-align: center;
+  padding: 1.25rem;
+  border: 1.5px dashed #d0bfee;
+  border-radius: 8px;
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
