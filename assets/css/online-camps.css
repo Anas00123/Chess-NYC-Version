@@ -1,0 +1,96 @@
+/* ════════ Worldwide Online Camps — minimal custom CSS ════════
+   Bootstrap utilities handle layout/spacing/typography.
+   Only what Bootstrap genuinely cannot do is here.
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Hero ── */
+.oc-hero {
+    min-height: 450px;
+    background: url('/assets/images/camps-img/online-camps-hero.jpg') center/cover no-repeat;
+    position: relative;
+}
+
+.oc-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .58);
+    z-index: 0;
+}
+
+/* ── Style-card images ── */
+.oc-card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* ── Side images (World Class Training + Register) ── */
+.oc-side-img {
+    max-height: 460px;
+    object-fit: cover;
+}
+
+/* ── Accordion ── */
+.oc-accordion .accordion-item {
+    border: 2px solid var(--purple);
+    border-radius: 0.45rem;
+}
+
+.oc-accordion .accordion-button {
+    background: var(--purple);
+    color: #fff;
+    font-weight: 700;
+    font-size: .97rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    box-shadow: none;
+}
+
+.oc-accordion .accordion-button::after {
+    display: none;
+}
+
+.oc-accordion .accordion-button .fa-caret-down {
+    transition: transform .2s;
+}
+
+.oc-accordion .accordion-button:not(.collapsed) .fa-caret-down {
+    transform: rotate(-180deg);
+}
+
+.oc-accordion .accordion-button.collapsed {
+    background: var(--purple);
+}
+
+.oc-accordion .accordion-button:focus {
+    box-shadow: none;
+}
+
+.oc-accordion .accordion-body {
+    background: #fff;
+    font-size: .92rem;
+    color: #333;
+    line-height: 1.75;
+    border-top: 1px solid #e0d0f5;
+}
+
+/* ── QTY stepper (shared pattern from fun-training-camps) ── */
+.fntc-main-stepper {
+    width: auto;
+}
+
+.fntc-main-stepper .btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    font-size: 1.1rem;
+}
+
+.fntc-main-stepper .fntc-qty-decrease {
+    border-radius: 50px 0 0 50px !important;
+}
+
+.fntc-main-stepper .fntc-qty-increase {
+    border-radius: 0 50px 50px 0 !important;
+}

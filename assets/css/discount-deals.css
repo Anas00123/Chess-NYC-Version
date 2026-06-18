@@ -1,0 +1,234 @@
+/* ══════════════════════════════════════
+   discount-deals.css
+══════════════════════════════════════ */
+
+/* ── Image ── */
+.dd-img-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(75, 0, 130, .15);
+}
+.dd-product-img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+.dd-img-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--purple-deep);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  padding: .35rem .85rem;
+  border-radius: 20px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+/* ── Panel Header ── */
+.dd-eyebrow {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--purple-mid, #5b2d8e);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+.dd-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--purple-deep);
+  line-height: 1.25;
+}
+
+/* ── Divider ── */
+.dd-divider {
+  border-color: #e0e0e0;
+  opacity: 1;
+}
+
+/* ── Bonus Note ── */
+.dd-bonus-note {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  background: #f5f0ff;
+  border-left: 4px solid var(--purple-deep);
+  border-radius: 0 8px 8px 0;
+  padding: .9rem 1.1rem;
+  font-size: .9rem;
+  color: #333;
+  font-weight: 500;
+}
+.dd-bonus-icon {
+  color: var(--purple-deep);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  margin-top: .1rem;
+}
+
+/* ── Form Card ── */
+.dd-form-card {
+  background: #fff;
+  border: 1px solid #e8e0f5;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(75, 0, 130, .06);
+}
+.dd-field-group {
+  margin-bottom: 1.25rem;
+}
+.dd-label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: .4rem;
+  letter-spacing: .2px;
+}
+.dd-field-icon {
+  color: var(--purple-mid, #5b2d8e);
+  width: 16px;
+  margin-right: .35rem;
+}
+.dd-select {
+  border-color: #d0c4e8;
+  font-size: .88rem;
+  color: #444;
+  border-radius: 8px;
+  padding: .55rem .85rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.dd-select:focus {
+  border-color: var(--purple-deep);
+  box-shadow: 0 0 0 .2rem rgba(75, 0, 130, .15);
+}
+
+/* ── Totals ── */
+.dd-totals {
+  background: #faf8ff;
+  border: 1px solid #e8e0f5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.dd-totals-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .75rem 1.1rem;
+  border-bottom: 1px solid #ede8f8;
+  font-size: .9rem;
+}
+.dd-totals-row:last-child { border-bottom: none; }
+.dd-totals-final {
+  background: #f0e8ff;
+  font-weight: 700;
+  font-size: .95rem;
+}
+.dd-totals-label { color: #444; }
+.dd-totals-val { font-weight: 600; color: #222; }
+.dd-final-price {
+  color: var(--purple-deep);
+  font-size: 1.15rem;
+}
+
+/* ── Actions ── */
+.dd-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.dd-qty-wrap {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.dd-qty-label {
+  font-size: .8rem;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.dd-qty-stepper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #d0c4e8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.dd-qty-btn {
+  width: 38px;
+  height: 40px;
+  border: none;
+  background: #f5f0ff;
+  color: var(--purple-deep);
+  font-size: .85rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+.dd-qty-btn:hover { background: #e8dcf8; }
+.dd-qty-input {
+  width: 46px;
+  height: 40px;
+  border: none;
+  border-left: 1.5px solid #d0c4e8;
+  border-right: 1.5px solid #d0c4e8;
+  text-align: center;
+  font-size: .95rem;
+  font-weight: 700;
+  color: #222;
+  background: #fff;
+}
+.dd-register-btn {
+  flex: 1;
+  min-width: 160px;
+  height: 44px;
+  background: var(--purple-deep);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: .3px;
+  transition: background .2s, transform .15s;
+}
+.dd-register-btn:hover {
+  background: var(--gold-dark, #b8860b);
+  transform: translateY(-1px);
+}
+.dd-register-btn:active { transform: translateY(0); }
+
+/* ── Security note ── */
+.dd-note {
+  font-size: .78rem;
+  color: #888;
+  margin-bottom: 0;
+}
+
+/* ══ RESPONSIVE ══════════════════════ */
+@media (max-width: 767px) {
+  .dd-product-img { height: 260px; }
+  .dd-title { font-size: 1.5rem; }
+  .dd-form-card { padding: 1.1rem; }
+  .dd-register-btn { width: 100%; flex: unset; }
+  .dd-actions { flex-direction: column; align-items: stretch; }
+  .dd-qty-wrap { justify-content: center; }
+}
+@media (max-width: 400px) {
+  .dd-title { font-size: 1.3rem; }
+  .dd-form-card { padding: .85rem; }
+}
+
+/* Chosen state for selects */
+.dd-select--chosen {
+  border-color: var(--purple-deep);
+  background-color: #faf8ff;
+  color: #1a1a1a;
+  font-weight: 500;
+}

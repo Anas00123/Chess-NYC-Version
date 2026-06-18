@@ -1,0 +1,59 @@
+/* ════════════════ Fun & Training Camps™ ════════════════
+   Only styles Bootstrap utilities cannot handle.
+   Everything else is done with BS5 classes in the markup.
+   ════════════════════════════════════════════════════════ */
+
+/* ── Hero ── */
+.fntc-hero {
+  background-image: url('/assets/images/camps-img/fun-training-hero.jpg');
+  padding-top: 15rem;
+}
+.fntc-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 0;
+  pointer-events: none;
+}
+.training-hero-title {
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(34px, 5vw, 52px);
+  text-align: center;
+}
+
+/* ── Accordion ── */
+.fntc-accordion .accordion-item  { border: none; border-radius: 0; margin-bottom: 2px; }
+.fntc-accordion .accordion-button { background: var(--purple); color: #fff; font-weight: 700; font-size: 1.05rem; padding: 1rem 1.5rem; box-shadow: none; }
+.fntc-accordion .accordion-button::after { display: none; }
+.fntc-accordion .accordion-button .fa-caret-down { margin-right: .75rem; transition: transform .2s; }
+.fntc-accordion .accordion-button:not(.collapsed) .fa-caret-down { transform: rotate(-180deg); }
+.fntc-accordion .accordion-button:focus { box-shadow: none; }
+.fntc-accordion .accordion-body { background: #faf8ff; font-size: .92rem; color: #333; line-height: 1.75; }
+
+.fntc-list { list-style: none; padding-left: 0; margin-bottom: 0; }
+.fntc-list li { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .5rem; font-size: large; }
+.fntc-list i { color: var(--purple); margin-top: .45rem; flex-shrink: 0; font-size: .75rem; }
+
+/* ── Section title ── */
+.fntc-section-title { color: var(--purple); font-weight: 800; font-size: 2.5rem; }
+
+/* ── Gallery ── */
+.fntc-main-img { height: 420px; object-fit: cover; border-radius: 4px; }
+.fntc-thumb { width: 90px; height: 90px; padding: 0; border: 2px solid transparent; background: none; overflow: hidden; cursor: pointer; border-radius: 4px; transition: border-color .2s; }
+.fntc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fntc-thumb.active, .fntc-thumb:hover { border-color: var(--gold-dark); }
+
+/* ── Mini stepper (Pizza / Ice-cream inline) ── */
+.fntc-mini-stepper { width: auto; flex-shrink: 0; }
+.fntc-mini-stepper .btn { padding: 0 .55rem; font-size: 1rem; }
+
+/* ── Main QTY stepper pill shape ── */
+.fntc-main-stepper { width: auto; }
+.fntc-main-stepper .btn { width: 38px; height: 38px; padding: 0; font-size: 1.1rem; }
+/* Force pill on left/right ends despite input-group context */
+.fntc-main-stepper .fntc-qty-decrease { border-radius: 50px 0 0 50px !important; }
+.fntc-main-stepper .fntc-qty-increase { border-radius: 0 50px 50px 0 !important; }
+
+@media (max-width: 991px) { .fntc-main-img { height: 320px; } }

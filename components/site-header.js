@@ -37,14 +37,7 @@ class SiteHeader extends HTMLElement {
               <li class="menu-item-has-children position-relative">
                 <a href="#">Meets <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
-                  <li class="menu-item-has-children position-relative">
-                    <a href="https://www.chessnycplayngo.org/">Play N' Go Select – Scholastic <i class="fas fa-caret-down"></i></a>
-                    <ul class="sub-menu">
-                      <li><a href="/events">Events</a></li>
-                      <li><a href="/events">Memberships</a></li>
-                      <li><a href="/events">Exclusive Deals</a></li>
-                    </ul>
-                  </li>
+                  <li><a href="https://www.chessnycplayngo.org/">Play N' Go Select – Scholastic</a></li>
                   <li><a href="product/uscf-membership/">USCF Access</a></li>
                   <li><a href="https://www.chessnycplayngo.online/">Play N' Go Online Chess</a></li>
                 </ul>
@@ -54,8 +47,8 @@ class SiteHeader extends HTMLElement {
                 <a href="#">Camps <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
                   <li><a href="/camps/about-camps.html">About Camps</a></li>
-                  <li><a href="product/fun-training-camps-5/">Fun &amp; Training Camps</a></li>
-                  <li><a href="product/online-camps-3/">Online Camps</a></li>
+                  <li><a href="/camps/fun-training-camps.html">Fun &amp; Training Camps</a></li>
+                  <li><a href="/camps/online-camps.html">Online Camps</a></li>
                 </ul>
               </li>
 
@@ -68,19 +61,8 @@ class SiteHeader extends HTMLElement {
                 </ul>
               </li>
 
-              <li><a href="/coaches-corner.html">Coaches Corner</a></li>
-                      <li class="menu-item-has-children position-relative">
-                <a href="/product/products.html">Products <i class="fas fa-caret-down"></i></a>
-                <ul class="sub-menu">
-                  <li><a href="/product/one-time-personal-evaluation.html">one-time-personal-evaluation</a></li>
-                  <li><a href="/product/.html">School Specific After School Programs</a></li>
-                  <li><a href="/programs/chess-nyc-home-team.html">Chess NYC Home Team</a></li>
-                  <li><a href="/programs/online-program.html">Online Programs</a></li>
-                </ul>
-              </li>
-              </li>
               <li><a href="/contact-us.html">Contact Us</a></li>
-
+              <li><a href="/coaches-corner.html">Coaches Corner</a></li>
               <li><a href="/my-account.html">My Account</a></li>
 
             </ul>
@@ -92,7 +74,8 @@ class SiteHeader extends HTMLElement {
               <a href="https://www.facebook.com/newyorkcitychess/" target="_blank"
                  aria-label="Facebook"
                  class="d-flex align-items-center justify-content-center">
-<i class="fa-brands fa-facebook"></i>              </a>
+                <i class="fab fa-facebook-f"></i>
+              </a>
             </div>
             <div class="burger" id="headerBurger" aria-label="Toggle menu" role="button" tabindex="0">
               <span></span><span></span><span></span>
