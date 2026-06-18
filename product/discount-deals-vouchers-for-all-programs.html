@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount Deals Vouchers For All Programs | Chess NYC</title>
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+ 
+ 
+</head>
+
+<body class="has-fixed-header">
+  <script src="/components/site-header.js" defer></script>
+  <site-header></site-header>
+
+  <main id="main">
+    <div class="container py-5">
+
+
+        
+      <!-- ══════════════ PRODUCT LAYOUT ══════════════ -->
+      <div class="row g-5">
+
+        <!-- LEFT — image (matches enroll-gallery-main pattern) -->
+        <div class="col-lg-6">
+          <div class="pdp-img-box">
+            <img
+              src="/assets/images/pexels-photo-8466163-700x467.jpg"
+              alt="Chess Classes for Kids"
+              id="pdpMainImg"
+            >
+          </div>
+        </div>
+
+        <!-- RIGHT — summary -->
+        <div class="col-lg-6">
+
+          <!-- Title  data-fontsize="42" from Elementor -->
+          <h1 class="enroll-product-title mb-2"
+              style="font-size:clamp(28px,4vw,42px); color:var(--purple); font-weight:600; line-height:1.05;">
+            Discount Deals Vouchers For All Programs
+          </h1>
+
+
+          
+          <div class="hr-double"></div>
+
+          <!-- Notice (mirrors enroll-page notice style) -->
+          <p class="text-center px-3 py-2 mb-3 rounded"
+             style="font-size:14px; color:#555; background:#faf8ff; border:1px solid #e8e8e8;">
+            The bonus voucher will be sent after the transactions are complete.
+          </p>
+
+          <div class="hr-double"></div>
+
+          <!-- ── Pack selects — reuse .enroll-form selects ── -->
+          <div class="enroll-form d-flex flex-column gap-3 mb-4">
+
+            <div>
+              <label class="form-label" for="sel-playNgo">Play N' Go™ Select Packs</label>
+              <select id="sel-playNgo" class="form-select">
+                <option value="">Select an Option</option>
+                <option value="450">Get 10 Day Deal — $450</option>
+                <option value="690">Get Season Deal — $690</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label" for="sel-camps">Camps Packs</label>
+              <select id="sel-camps" class="form-select">
+                <option value="">Select an Option</option>
+                <option value="490">Half-Day Camps 5 Pack — $490</option>
+                <option value="980">Half-Day Camps 10 Pack — $980</option>
+                <option value="1380">Full-Day Camps 10 Pack — $1,380</option>
+                <option value="2990.90">Unlimited Summer Pass — $2,990.90</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label" for="sel-lessons">Lessons Packs</label>
+              <select id="sel-lessons" class="form-select">
+                <option value="">Select an Option</option>
+                <option value="990">In-Home Peak Lessons 10 Pack — $990</option>
+                <option value="900">In-Home Off Peak Lessons 10 Pack — $900</option>
+                <option value="817.54">In Club Peak Lessons 10 Pack — $817.54</option>
+                <option value="720">In Club Off Peak Lessons 10 Pack — $720</option>
+                <option value="1200">Chess Buddy Home Lessons Peak 10 Pack — $1,200</option>
+                <option value="990">Chess Buddy Home Lessons Off Peak 10 Pack — $990</option>
+                <option value="990.90">Chess Buddy Club Lessons Peak 10 Pack — $990.90</option>
+                <option value="920">Chess Buddy Club Lessons Off Peak 10 Pack — $920</option>
+                <option value="540.36">Online Lessons 10 Pack — $540.36</option>
+                <option value="990.18">Online Lessons Chess Buddy 10 Pack — $990.18</option>
+                <option value="810.72">Online GM Lessons 10 Pack — $810.72</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label" for="sel-lifetime">Lifetime Membership — Never Pay Again</label>
+              <select id="sel-lifetime" class="form-select">
+                <option value="">Select an Option</option>
+                <option value="7200">Lifetime Membership — $7,200.00</option>
+              </select>
+            </div>
+
+          </div><!-- /enroll-form -->
+
+          <!-- ── Totals — reuse .enroll-totals ── -->
+          <div class="enroll-totals mb-4">
+            <div class="d-flex justify-content-between align-items-center py-1" style="font-size:14.5px; color:#333;">
+              <span>Options amount</span>
+              <span id="optionsAmt">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-1" style="font-size:14.5px; color:#333;">
+              <span>Final total</span>
+              <span id="finalAmt" class="enroll-price mb-0" style="font-size:18px;">$0.00</span>
+            </div>
+          </div>
+
+          <!-- ── Qty + Student row ── -->
+          <div class="d-flex flex-wrap align-items-end gap-3 mb-4">
+
+            <!-- Qty stepper — .qty-stepper / .qty-btn / .qty-input from style.css -->
+            <div>
+              <label class="form-label" style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;">
+                Quantity
+              </label>
+              <div class="qty-stepper">
+                <button class="qty-btn" id="qtyMinus" type="button" aria-label="Decrease quantity">−</button>
+                <input  class="qty-input" type="number" id="qtyInput" value="1" min="1" aria-label="Quantity">
+                <button class="qty-btn" id="qtyPlus"  type="button" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <!-- Student select -->
+            <div class="enroll-form flex-grow-1" style="min-width:160px;">
+              <label class="form-label" for="student_name"
+                     style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;">
+                Select Student
+              </label>
+              <select id="student_name" class="form-select">
+                <option selected>-----Select student-----</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- Register — .btn-register from style.css (purple solid) -->
+          <button class="btn-register w-100 py-3" id="registerBtn" type="button"
+                  style="font-size:15px; letter-spacing:.05em;">
+            Register
+          </button>
+
+          <div class="hr-double mt-4"></div>
+
+      
+          
+        </div><!-- /col-right -->
+      </div><!-- /row -->
+
+      
+    </div><!-- /container -->
+  </main>
+
+  <site-footer></site-footer>
+  <script src="/components/site-footer.js" defer></script>
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script>
+    /* ── Live price + qty calculator ─────────────────────────── */
+    const SEL_IDS    = ['sel-playNgo','sel-camps','sel-lessons','sel-lifetime'];
+    const optionsEl  = document.getElementById('optionsAmt');
+    const finalEl    = document.getElementById('finalAmt');
+    const qtyEl      = document.getElementById('qtyInput');
+
+    const fmt = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+    function recalc() {
+      const opts = SEL_IDS.reduce((s, id) => {
+        const v = parseFloat(document.getElementById(id).value);
+        return s + (isNaN(v) ? 0 : v);
+      }, 0);
+      const qty = Math.max(1, parseInt(qtyEl.value) || 1);
+      optionsEl.textContent = fmt(opts);
+      finalEl.textContent   = fmt(opts * qty);
+    }
+
+    SEL_IDS.forEach(id => document.getElementById(id).addEventListener('change', recalc));
+    qtyEl.addEventListener('input', recalc);
+
+    document.getElementById('qtyMinus').addEventListener('click', () => {
+      const v = parseInt(qtyEl.value) || 1;
+      if (v > 1) { qtyEl.value = v - 1; recalc(); }
+    });
+    document.getElementById('qtyPlus').addEventListener('click', () => {
+      qtyEl.value = (parseInt(qtyEl.value) || 1) + 1; recalc();
+    });
+
+    
+  </script>
+</body>
+</html>
