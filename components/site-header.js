@@ -46,7 +46,7 @@ class SiteHeader extends HTMLElement {
               <li class="menu-item-has-children position-relative">
                 <a href="#">Camps <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
-                  <li><a href="our-fnt-camps/">About Camps</a></li>
+                  <li><a href="/camps/about-camps.html">About Camps</a></li>
                   <li><a href="product/fun-training-camps-5/">Fun &amp; Training Camps</a></li>
                   <li><a href="product/online-camps-3/">Online Camps</a></li>
                 </ul>
