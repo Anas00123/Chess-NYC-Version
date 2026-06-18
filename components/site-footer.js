@@ -47,10 +47,10 @@ class SiteFooter extends HTMLElement {
 <div class="col-12 col-sm-6  pt-5 col-lg-3 footer-col">
   <h3 class="text-white fw-bold mb-3">Support</h3>
   <ul class="footer-links d-flex flex-column gap-2">
-    <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="contact-us/">Contact Us</a></li>
-    <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="coaches-corner/">Coaches Corner</a></li>
-    <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="product/discount-deals-vouchers-for-all-programs/">Season Deals</a></li>
-    <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="product/chess-nyc-one-time-personal-evaluation/">One-time Free Evaluation</a></li>
+    <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="/contact-us.html">Contact Us</a></li>
+    <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="/coaches-corner.html">Coaches Corner</a></li>
+    <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="/product/discount-deals-vouchers-for-all-programs.html">Season Deals</a></li>
+    <li class="d-flex align-items-center gap-2"><i class="far fa-check-square"></i><a href="/product/one-time-personal-evaluation.html">One-time Free Evaluation</a></li>
   </ul>
   <div class="footer-badge mt-4">
     <img src="https://seal-newyork.bbb.org/seals/blue-seal-200-42-bbb-167935.png" alt="Trust badge">
