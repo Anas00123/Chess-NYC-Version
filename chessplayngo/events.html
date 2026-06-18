@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events – Chess NYC Play N' Go™</title>
+
+    <!-- Bootstrap 5 CDN (standalone preview) -->
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/events.css" />
+  </head>
+  <body>
+    <!-- Header Section -->
+    <site-header></site-header>
+
+    <!-- ══════════════════════════════════════
+       SECTION 1 · HERO
+  ══════════════════════════════════════ -->
+    <section class="events-hero d-flex align-items-stretch">
+      <!-- Left: photo -->
+      <img
+        src="/assets/images/events/eventsImg.png"
+        alt="Chess NYC tournament"
+        class="hero-img"
+      />
+      <div class="hero-img-fade"></div>
+
+      <!-- Right: purple info card -->
+      <div class="hero-card">
+        <div class="hero-eyebrow">
+          <i class="fa-solid fa-chess-knight"></i> NYC's #1 scholastic chess
+          venue
+        </div>
+        <h1 class="hero-title">Play N' Go™ <em>Select</em> Chess Events</h1>
+        <div class="hero-hashtag">#WeAreCNYC</div>
+
+        <div class="feature-pills">
+          <span class="feature-pill"
+            ><i class="fa-solid fa-chess-board"></i> 3 Rounds of Play</span
+          >
+          <span class="feature-pill"
+            ><i class="fa-solid fa-star"></i> USCF Dual-Rated</span
+          >
+          <span class="feature-pill"
+            ><i class="fa-solid fa-trophy"></i> Cash Prizes</span
+          >
+          <span class="feature-pill"
+            ><i class="fa-solid fa-users"></i> All Skill Levels</span
+          >
+        </div>
+
+        <p class="hero-desc">
+          NYC's #1 Scholastic Venue for Progressive Play, from Absolute
+          Beginners to Masters. USCF Uniquely Double-Rated Meets. Guaranteed
+          Cash Prizes For All Sections!
+        </p>
+        <p class="hero-tagline">"In by 11 am, home by 2 pm"</p>
+        <div class="hero-quote">"Chess is life" — Bobby Fischer</div>
+      </div>
+    </section>
+
+    <hr class="gold-rule" />
+
+    <!-- ══════════════════════════════════════
+       SECTION 2 · EVENT LIST
+  ══════════════════════════════════════ -->
+    <section class="py-0 bg-white">
+      <div class="sec-header reveal">
+        <h2>Save Your Seat For $45 or Less</h2>
+      </div>
+
+      <div class="container-lg pb-4">
+        <div class="events-list-wrap reveal">
+          <!-- Event macro: each .event-item has trigger + panel -->
+
+          <div class="event-item">
+            <button class="event-trigger" onclick="toggleEvent(this)">
+              <div class="event-date-badge">
+                <div class="month">Jun</div>
+                <div class="day">20</div>
+                <div class="dow">Sat</div>
+              </div>
+              <div class="event-trigger-info">
+                <div class="event-dow-date">Sat, Jun 20</div>
+                <div class="event-name">
+                  Play N' Go™ Select Chess Meets @ PS 267 11:00 AM
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down event-chevron"></i>
+              <a href="#" class="btn-ticket" onclick="event.stopPropagation()"
+                ><i class="fa-solid fa-ticket"></i> Tickets</a
+              >
+            </button>
+            <div class="event-panel">
+              <div class="ep-datetime">
+                <i
+                  class="fa-solid fa-clock me-1"
+                  style="color: var(--purple); font-size: 0.7rem"
+                ></i>
+                Jun 20, 2026, 11:00 AM – 2:00 PM
+              </div>
+              <div class="ep-address">
+                <i class="fa-solid fa-location-dot"></i> New York, 213 E 63rd
+                St, New York, NY 10065, USA
+              </div>
+              <ul class="ep-features">
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> In by 11, Home by 2!
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> Absolute Beginners to
+                  Masters.
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> 3 Rounds of Play,
+                  USCF Uniquely Double-Rated Meets.
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> Guaranteed Cash
+                  Prizes for All Sections!
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="event-item">
+            <button class="event-trigger" onclick="toggleEvent(this)">
+              <div class="event-date-badge">
+                <div class="month">Jun</div>
+                <div class="day">21</div>
+                <div class="dow">Sun</div>
+              </div>
+              <div class="event-trigger-info">
+                <div class="event-dow-date">Sun, Jun 21</div>
+                <div class="event-name">
+                  Play N' Go™ Select Chess Meets @ PS 183 11:00 AM
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down event-chevron"></i>
+              <a href="#" class="btn-ticket" onclick="event.stopPropagation()"
+                ><i class="fa-solid fa-ticket"></i> Tickets</a
+              >
+            </button>
+            <div class="event-panel">
+              <div class="ep-datetime">
+                <i
+                  class="fa-solid fa-clock me-1"
+                  style="color: var(--purple); font-size: 0.7rem"
+                ></i>
+                Jun 21, 2026, 11:00 AM – 2:00 PM
+              </div>
+              <div class="ep-address">
+                <i class="fa-solid fa-location-dot"></i> New York, 419 E 66th
+                St, New York, NY 10065, USA
+              </div>
+              <ul class="ep-features">
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> In by 11, Home by 2!
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> Absolute Beginners to
+                  Masters.
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> 3 Rounds of Play,
+                  USCF Uniquely Double-Rated Meets.
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-check"></i> Guaranteed Cash
+                  Prizes for All Sections!
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- /events-list-wrap -->
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+       SECTION 3 · DEALS PROMO STRIP
+  ══════════════════════════════════════ -->
+    <section class="deals-strip reveal">
+      <div class="container-lg">
+        <div class="row align-items-center g-3">
+          <div class="col-12 col-md-7">
+            <div class="deals-strip-label">
+              <i class="fa-solid fa-bolt fa-xs"></i> Members Pricing
+            </div>
+            <h3>Save More — Play More</h3>
+            <p>
+              Bundle your events with a 10-Pack Voucher or Season Pass and save
+              up to $190 vs. single-event pricing.
+            </p>
+            <a href="exclusivedeals.html" class="btn-deals">
+              <i class="fa-solid fa-tag"></i> View Exclusive Deals
+            </a>
+          </div>
+          <div class="col-12 col-md-5">
+            <div class="d-flex gap-3 justify-content-md-end">
+              <div class="deal-pill">
+                <div class="dp-price">$450</div>
+                <div class="dp-label">10-Pack Voucher</div>
+                <div class="dp-save">Save $90</div>
+              </div>
+              <div class="deal-pill">
+                <div class="dp-price">$690</div>
+                <div class="dp-label">Season Pass</div>
+                <div class="dp-save">Save $190</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="gold-rule" />
+
+    <!-- ══════════════════════════════════════
+       SECTION 4 · LOCATIONS
+  ══════════════════════════════════════ -->
+    <section class="locations-section">
+    <div class="container-lg">
+      <div class="sec-header reveal">
+        <h2>Current Locations & Online Play</h2>
+      </div>
+
+      <div class="row g-4 justify-content-center reveal">
+
+        <!-- PS 267 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="https://www.google.com/search?q=ps267+east+63&rlz=1CACCCC_enUS882&oq=ps267+east+63&aqs=chrome..69i57j33i10i160l5.6672j0j7&sourceid=chrome&ie=UTF-8"
+             target="_blank" rel="noopener noreferrer" class="loc-card-link">
+            <div class="loc-card">
+              <div class="">
+                <img src="/assets/images/events/playngo.png" class="rounded-5 loc-logo-img" alt="Play N Go logo" />
+              </div>
+              <div class="loc-name">PS 267</div>
+              <div class="loc-school">Eastside Elementary</div>
+              <div class="loc-city">Manhattan</div>
+              <div class="loc-badge"><i class="fa-solid fa-users fa-xs"></i> Weekly · In Person</div>
+              <div class="loc-day">Saturdays</div>
+              <div class="loc-address">
+                <i class="fa-solid fa-location-dot fa-xs"></i>
+                <span>213 E 63rd St,<br>New York, NY 10065</span>
+              </div>
+              <div class="loc-directions-hint">
+                <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get Directions
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- PS 183 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="https://www.google.com/search?q=ps+183+robert+l+stevenson&sca_esv=564199467&rlz=1CACCCC_enUS882&sxsrf=AB5stBhuPf-yo3thD93EekggYMzBZMVoyw%3A1694379280759&ei=EC3-ZMvrLYOYptQP87qeoA0"
+             target="_blank" rel="noopener noreferrer" class="loc-card-link">
+            <div class="loc-card">
+              <div class="">
+                <img src="/assets/images/events/playngo.png" class="rounded-5 loc-logo-img" alt="Play N Go logo" />
+              </div>
+              <div class="loc-name">PS 183</div>
+              <div class="loc-school">Robert L. Stevenson School</div>
+              <div class="loc-city">Manhattan</div>
+              <div class="loc-badge"><i class="fa-solid fa-users fa-xs"></i> Weekly · In Person</div>
+              <div class="loc-day">Sundays</div>
+              <div class="loc-address">
+                <i class="fa-solid fa-location-dot fa-xs"></i>
+                <span>419 E 66th St,<br>New York, NY 10065</span>
+              </div>
+              <div class="loc-directions-hint">
+                <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get Directions
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Online -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="loc-card-link">
+            <div class="loc-card coming-soon">
+              <div class="">
+                <img src="/assets/images/events/CNYC-LOGO-blue.png" class="" alt="Chess NYC logo" />
+              </div>
+              <div class="loc-name">Online Play</div>
+              <div class="loc-school">Chess NYC Digital</div>
+              <div class="loc-city">Anywhere</div>
+              <div class="loc-badge" style="background:rgba(87,5,139,.08);color:var(--purple);">
+                <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming Soon
+              </div>
+              <div class="loc-day">#WeAreNewYorkCityChess</div>
+              <div class="loc-address" style="justify-content:center;color:#bbb;">
+                <i class="fa-solid fa-globe fa-xs" style="color:#bbb;"></i>
+                <span>Virtual · All Devices</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- New Locations -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="loc-card-link">
+            <div class="loc-card coming-soon">
+              <div class="">
+                <img src="/assets/images/events/Black_question_mark.png" class="" alt="New location TBA" />
+              </div>
+              <div class="loc-name">New Locations</div>
+              <div class="loc-school">TBA</div>
+              <div class="loc-city">New York City</div>
+              <div class="loc-badge" style="background:rgba(87,5,139,.08);color:var(--purple);">
+                <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming Soon
+              </div>
+              <div class="loc-day">#WeAreCNYC</div>
+              <div class="loc-address" style="justify-content:center;color:#bbb;">
+                <i class="fa-solid fa-map-pin fa-xs" style="color:#bbb;"></i>
+                <span>Announcements TBA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div>
+  </section>
+
+    <!-- CONTACT BAR -->
+    <div class="contact-bar">
+      <a href="/contact-us.html" class="btn-contact-bar">
+        <span><img src="/assets/images/events/white-logo.png" class="avatar" alt=""></i></span>
+        Contact Us
+      </a>
+    </div>
+
+    <!-- Footer Section -->
+    <site-footer></site-footer>
+    <script src="/components/site-header.js"></script>
+    <script src="/components/site-footer.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+      /* ── Accordion toggle ── */
+      function toggleEvent(triggerBtn) {
+        const item = triggerBtn.closest(".event-item");
+        const isOpen = item.classList.contains("open");
+        // close all others
+        document
+          .querySelectorAll(".event-item.open")
+          .forEach((el) => el.classList.remove("open"));
+        // toggle clicked
+        if (!isOpen) item.classList.add("open");
+      }
+
+      /* ── Show more / less (August) ── */
+      const showMoreBtn = document.getElementById("showMoreBtn");
+      const augHeader = document.getElementById("aug-header");
+      let expanded = false;
+
+      showMoreBtn.addEventListener("click", () => {
+        expanded = !expanded;
+        document.querySelectorAll(".event-item.hidden").forEach((r) => {
+          r.style.display = expanded ? "" : "none";
+        });
+        if (augHeader) augHeader.style.display = expanded ? "" : "none";
+        showMoreBtn.innerHTML = expanded
+          ? '<i class="fa-solid fa-chevron-up me-1"></i> Show Less'
+          : '<i class="fa-solid fa-chevron-down me-1"></i> Show August Events (5 more)';
+      });
+
+      /* ── Scroll reveal ── */
+      const obs = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    </script>
+  </body>
+</html>

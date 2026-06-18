@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exclusive Deals – Chess NYC Play N' Go™</title>
+
+    <!-- Bootstrap 5 CDN (standalone preview) -->
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/exclusivedeals.css" />
+  </head>
+  <body>
+
+    <!-- Header Start -->
+    <site-header></site-header>
+    <!-- ══════════════════════════════════════
+       HERO BANNER
+  ══════════════════════════════════════ -->
+    <section class="deals-hero">
+      <div class="container-xl position-relative">
+        <div class="text-center mb-4">
+          <div class="deals-hero-eyebrow">
+            <i class="fa-solid fa-chess-king"></i>
+            Play N' Go™ Select Chess Meets
+          </div>
+          <h1 class="deals-hero-title">
+            <span class="dash">— </span>Exclusive Deals<span class="dash">
+              —</span
+            >
+          </h1>
+          <p class="deals-hero-sub">
+            Members-only pricing. Save more, play more.
+          </p>
+        </div>
+
+        <div class="row g-3 justify-content-center">
+          <!-- 10-Pack -->
+          <div
+            class="col-12 col-sm-6 col-lg-5 d-flex justify-content-center reveal"
+          >
+            <div class="deal-card-hero w-100">
+              <span class="deal-save-badge"
+                ><i class="fa-solid fa-bolt me-1"></i>Save $90</span
+              >
+              <span class="deal-card-icon">♟</span>
+              <div class="deal-label">10-Pack Voucher</div>
+              <div class="deal-price">$450</div>
+              <div class="deal-original">Regular $540</div>
+              <a href="#ten-pack" class="btn-pay mx-auto">
+                <i class="fa-solid fa-arrow-right"></i> Pay Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Season Pass -->
+          <div
+            class="col-12 col-sm-6 col-lg-5 d-flex justify-content-center reveal"
+            style="transition-delay: 0.1s"
+          >
+            <div class="deal-card-hero w-100">
+              <span class="deal-save-badge"
+                ><i class="fa-solid fa-crown me-1"></i>Save $190</span
+              >
+              <span class="deal-card-icon">♛</span>
+              <div class="deal-label">Season Pass</div>
+              <div class="deal-price">$690</div>
+              <div class="deal-original">Regular $880</div>
+              <a href="#season-pass" class="btn-pay mx-auto">
+                <i class="fa-solid fa-arrow-right"></i> Pay Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════════════════════
+       VALUE STRIP
+  ══════════════════════════════════════ -->
+    <section class="value-strip reveal">
+      <div class="container-xl">
+        <div class="row g-2 g-md-3">
+          <div class="col-12 col-md-4">
+            <div class="value-item">
+              <div class="value-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="value-text">
+                <h5>Any Location</h5>
+                <p>
+                  Use your pass at every Play N' Go™ chess meet venue across
+                  NYC.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="value-item">
+              <div class="value-icon"><i class="fa-solid fa-tag"></i></div>
+              <div class="value-text">
+                <h5>Instant Coupon Code</h5>
+                <p>
+                  Receive a code after purchase — apply at checkout to zero out
+                  event fees.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="value-item">
+              <div class="value-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+              <div class="value-text">
+                <h5>Flexible Scheduling</h5>
+                <p>
+                  Register for any upcoming event; no commitment, no deadlines.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+       MAIN CONTENT — LEFT + RIGHT PANELS
+  ══════════════════════════════════════ -->
+    <div class="container-xl px-0 pb-5">
+      <div class="row g-0">
+        <!-- ── LEFT PANEL ── -->
+        <div class="col-12 col-lg-4 left-panel">
+          <!-- Photo -->
+          <div class="chess-photo-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=800&q=80"
+              alt="Chess NYC tournament in action"
+              class="chess-photo"
+              loading="lazy"
+            />
+            <div class="chess-photo-caption">
+              <i class="fa-solid fa-chess me-1"></i> Live Tournament Action
+            </div>
+          </div>
+
+          <!-- Email Subscribe -->
+          <div class="email-subscribe reveal">
+            <div class="email-subscribe-title">
+              <i class="fa-solid fa-envelope fa-xs"></i> Stay Updated
+            </div>
+            <p>
+              Not ready to register yet? Drop your email and we'll remind you
+              when new events open.
+            </p>
+
+            <div class="subscribe-input-wrap mb-2">
+              <i class="fa-regular fa-envelope"></i>
+              <input
+                type="email"
+                class="subscribe-input"
+                id="subscribeEmail"
+                placeholder="name@example.com"
+                aria-label="Email address"
+              />
+            </div>
+            <button class="btn-subscribe" id="subscribeBtn">
+              <i class="fa-solid fa-paper-plane"></i> Subscribe
+            </button>
+          </div>
+        </div>
+        <!-- /left-panel -->
+
+        <!-- ── RIGHT PANEL ── -->
+        <div class="col-12 col-lg-8 right-panel">
+          <div class="panel-eyebrow">
+            <i class="fa-solid fa-chess-knight"></i> Members Pricing
+          </div>
+          <h2 class="panel-title">Play N' Go™ Select Chess Meet Deals</h2>
+          <p class="panel-intro">
+            Welcome to the ultimate chess experience! Consistent, measured play
+            is how we help elevate your game with our exclusive deal options.
+            Before purchasing a deal below, make sure you have selected the
+            "Memberships" link and completed the
+            <a href="#">USCF registration.</a>
+          </p>
+
+          <!-- ── DEAL 1: 10-Pack ── -->
+          <div class="deal-block reveal" id="ten-pack">
+            <div class="deal-block-header">
+              <div class="deal-block-num">1</div>
+              <div>
+                <div class="deal-block-title">
+                  Save $90 — Unlock 10 Days of Chess Action
+                </div>
+                <div class="deal-block-subtitle">
+                  10-Pack Voucher · Any Location
+                </div>
+              </div>
+            </div>
+
+            <div class="deal-block-body">
+              <p>
+                For just <strong style="color: #fff">$450</strong>, you get
+                access to <strong style="color: #fff">10 events</strong> at any
+                location — a saving of $90 off regular pricing.
+              </p>
+              <ul class="deal-steps">
+                <li>
+                  <span class="step-dot">1</span> Purchase the 10-pack below.
+                </li>
+                <li>
+                  <span class="step-dot">2</span> Receive your unique coupon
+                  code via email.
+                </li>
+                <li>
+                  <span class="step-dot">3</span> Go to Events, pick a date
+                  &amp; location.
+                </li>
+                <li>
+                  <span class="step-dot">4</span> Apply the code at checkout —
+                  seat reserved, fee zeroed out.
+                </li>
+              </ul>
+            </div>
+
+            <div class="deal-block-footer">
+              <div class="deal-price-tag">
+                $450
+                <span>10 events · save $90</span>
+              </div>
+              <button class="btn-pay-gold">
+                <i class="fa-solid fa-credit-card"></i> Pay Now
+              </button>
+            </div>
+          </div>
+
+          <!-- ── DEAL 2: Season Pass ── -->
+          <div
+            class="deal-block reveal"
+            id="season-pass"
+            style="transition-delay: 0.1s"
+          >
+            <div class="deal-block-header">
+              <div class="deal-block-num">2</div>
+              <div>
+                <div class="deal-block-title">
+                  Save $190 — Unlimited Season Access
+                </div>
+                <div class="deal-block-subtitle">
+                  Season Pass · Sep–Jan & Feb–Jun
+                </div>
+              </div>
+            </div>
+
+            <div class="deal-block-body">
+              <p>
+                For the committed chess aficionado, the
+                <strong style="color: #fff">$690 Season Pass</strong> is your
+                gateway to unlimited Play N' Go™ Select Chess Meets — saving
+                $190 off regular pricing.
+              </p>
+              <ul class="deal-steps">
+                <li>
+                  <span class="step-dot">1</span> Purchase the Season Pass
+                  below.
+                </li>
+                <li>
+                  <span class="step-dot">2</span> Receive your unique coupon
+                  code via email.
+                </li>
+                <li>
+                  <span class="step-dot">3</span> Browse Events — attend
+                  <strong style="color: #fff">any day, any location</strong>
+                  through the last day of the season.
+                </li>
+                <li>
+                  <span class="step-dot">4</span> Apply the code at checkout;
+                  register for as many events as you like —
+                  <strong style="color: #fff">there's no limit!</strong>
+                </li>
+              </ul>
+              <p
+                style="
+                  color: rgba(255, 255, 255, 0.7);
+                  font-size: 0.78rem;
+                  margin-top: 0.5rem;
+                "
+              >
+                <i
+                  class="fa-solid fa-circle-info me-1"
+                  style="color: var(--gold)"
+                ></i>
+                Two seasons:
+                <strong style="color: #fff">September → January</strong> &amp;
+                <strong style="color: #fff">February → June</strong>
+              </p>
+            </div>
+
+            <div class="deal-block-footer">
+              <div class="deal-price-tag">
+                $690
+                <span>Unlimited play · save $190</span>
+              </div>
+              <button class="btn-pay-gold">
+                <i class="fa-solid fa-credit-card"></i> Pay Now
+              </button>
+            </div>
+          </div>
+
+          <!-- DISCLAIMER -->
+          <div class="disclaimer reveal">
+            <strong
+              ><i class="fa-solid fa-circle-exclamation me-1"></i>Note:</strong
+            >
+            You will still need to register for the specific dates you intend to
+            play. The pass entitles you to enter, but does not commit you to do
+            so.
+          </div>
+
+          <!-- HASHTAG + RETURN -->
+          <div class="hashtag-section reveal">
+            <div class="hashtag">#WeAreCNYC</div>
+            <div class="hashtag-sub">
+              Join the movement · Chess NYC Play N' Go™
+            </div>
+          </div>
+
+          <div class="return-section reveal">
+            <a href="/chessplayngo/events.html" class="btn-return">
+              <i class="fa-solid fa-arrow-left"></i> Return to Events
+            </a>
+          </div>
+        </div>
+        <!-- /right-panel -->
+      </div>
+    </div>
+
+    <!-- footer start -->
+     <site-footer></site-footer>
+
+    <script src="/components/site-header.js"></script>
+    <script src="/components/site-footer.js"></script>
+
+    <!-- ── Bootstrap JS ── -->
+    <script src="/assets/bootstrap/bootstrap.js"></script>
+
+    <script>
+      /* ── Smooth scroll ── */
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const t = document.querySelector(a.getAttribute("href"));
+          if (t) {
+            e.preventDefault();
+            t.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      /* ── Subscribe ── */
+      const subBtn = document.getElementById("subscribeBtn");
+      const subInput = document.getElementById("subscribeEmail");
+      subBtn.addEventListener("click", () => {
+        const v = subInput.value.trim();
+        if (v && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+          subBtn.innerHTML = '<i class="fa-solid fa-check"></i> Subscribed!';
+          subBtn.classList.add("success");
+          subInput.value = "";
+          setTimeout(() => {
+            subBtn.innerHTML =
+              '<i class="fa-solid fa-paper-plane"></i> Subscribe';
+            subBtn.classList.remove("success");
+          }, 3000);
+        } else {
+          subInput.style.borderColor = "#ef4444";
+          subInput.focus();
+          setTimeout(() => (subInput.style.borderColor = ""), 1800);
+        }
+      });
+
+      /* ── Scroll reveal ── */
+      const obs = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    </script>
+  </body>
+</html>
