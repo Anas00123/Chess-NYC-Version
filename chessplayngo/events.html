@@ -358,22 +358,23 @@
         if (!isOpen) item.classList.add("open");
       }
 
-      /* ── Show more / less (August) ── */
-      const showMoreBtn = document.getElementById("showMoreBtn");
-      const augHeader = document.getElementById("aug-header");
-      let expanded = false;
+     /* ── Show more / less (August) ── */
+const showMoreBtn = document.getElementById("showMoreBtn");
+const augHeader = document.getElementById("aug-header");
+let expanded = false;
 
-      showMoreBtn.addEventListener("click", () => {
-        expanded = !expanded;
-        document.querySelectorAll(".event-item.hidden").forEach((r) => {
-          r.style.display = expanded ? "" : "none";
-        });
-        if (augHeader) augHeader.style.display = expanded ? "" : "none";
-        showMoreBtn.innerHTML = expanded
-          ? '<i class="fa-solid fa-chevron-up me-1"></i> Show Less'
-          : '<i class="fa-solid fa-chevron-down me-1"></i> Show August Events (5 more)';
-      });
-
+if (showMoreBtn) {
+  showMoreBtn.addEventListener("click", () => {
+    expanded = !expanded;
+    document.querySelectorAll(".event-item.hidden").forEach((r) => {
+      r.style.display = expanded ? "" : "none";
+    });
+    if (augHeader) augHeader.style.display = expanded ? "" : "none";
+    showMoreBtn.innerHTML = expanded
+      ? '<i class="fa-solid fa-chevron-up me-1"></i> Show Less'
+      : '<i class="fa-solid fa-chevron-down me-1"></i> Show August Events (5 more)';
+  });
+}
       /* ── Scroll reveal ── */
       const obs = new IntersectionObserver(
         (entries) =>
