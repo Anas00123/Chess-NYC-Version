@@ -37,7 +37,18 @@ class SiteHeader extends HTMLElement {
               <li class="menu-item-has-children position-relative">
                 <a href="#">Meets <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
+<<<<<<< HEAD
                   <li><a href="https://www.chessnycplayngo.org/">Play N' Go Select – Scholastic</a></li>
+=======
+                  <li class="menu-item-has-children position-relative">
+                    <a href="https://www.chessnycplayngo.org/">Play N' Go Select – Scholastic <i class="fas fa-caret-down"></i></a>
+                    <ul class="sub-menu">
+                      <li><a href="/chessplayngo/events.html">Events</a></li>
+                      <li><a href="/events">Memberships</a></li>
+                      <li><a href="/chessplayngo/exclusivedeals.html">Exclusive Deals</a></li>
+                    </ul>
+                  </li>
+>>>>>>> 173390bc1f55329169b61355383587edc994ff6b
                   <li><a href="product/uscf-membership/">USCF Access</a></li>
                   <li><a href="https://www.chessnycplayngo.online/">Play N' Go Online Chess</a></li>
                 </ul>
@@ -64,7 +75,6 @@ class SiteHeader extends HTMLElement {
               <li><a href="/contact-us.html">Contact Us</a></li>
               <li><a href="/coaches-corner.html">Coaches Corner</a></li>
               <li><a href="/my-account.html">My Account</a></li>
-
             </ul>
           </nav>
 

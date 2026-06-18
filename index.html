@@ -4,19 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chess NYC</title>
-  <!-- Bootstrap 5 -->
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <!-- Custom (only what Bootstrap can't do) -->
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
 
-  <!-- Web Components -->
   <script src="/components/site-header.js" defer></script>
   <script src="/components/site-footer.js" defer></script>
-
   <site-header></site-header>
 
   <!-- ══ HERO ══ -->
@@ -64,7 +59,6 @@
       <div class="carousel-dots d-flex justify-content-center gap-2 mt-3" id="promoDots">
         <button class="active"></button>
         <button></button>
-
       </div>
     </div>
   </section>
@@ -75,9 +69,10 @@
   </div>
 
   <!-- ══ AFFILIATES ══ -->
+  <!-- data-fontsize="50" from Elementor -->
   <section class="affiliates-section py-5 bg-white text-center">
     <div class="container">
-      <h2 class="fw-black mb-4">Our Affiliates And Partner Schools</h2>
+      <h2 class="fw-black mb-4" style="font-size: clamp(32px, 4vw, 50px);">Our Affiliates And Partner Schools</h2>
     </div>
     <div class="logo-carousel-wrapper position-relative overflow-hidden" style="max-width:1200px; margin:0 auto;">
       <button class="arr arr-prev d-flex align-items-center justify-content-center"><i class="fas fa-chevron-left"></i></button>
@@ -88,25 +83,41 @@
         <img src="/assets/images/shortcastle100x100.png" alt="Short Castle">
         <img src="/assets/images/Chesslang100x100.png" alt="Chesslang">
         <img src="/assets/images/Store150x150.jpg" alt="Store">
+        <img src="/assets/images/Spur150x150.jpg" alt="Spur">
         <img src="/assets/images/PS132150x150.jpg" alt="PS132">
+        <img src="/assets/images/PS182150x150.jpg" alt="PS182">
+        <img src="/assets/images/KEW150x150.jpg" alt="KEW">
+        <img src="/assets/images/IS392150x150.jpg" alt="IS392">
+        <img src="/assets/images/NYDOC150x150.jpg" alt="NYDOC">
+        <img src="/assets/images/PS196150x150.jpg" alt="PS196">
+        <img src="/assets/images/PS174150x150.jpg" alt="PS174">
+        <img src="/assets/images/PS156150x150.jpg" alt="PS156">
         <img src="/assets/images/PS153150x150.jpg" alt="PS153">
         <img src="/assets/images/PS110150x150.jpg" alt="PS110">
         <img src="/assets/images/PS42150x150.jpg" alt="PS42">
+        <img src="/assets/images/YCS150x150.jpg" alt="YCS">
+        <img src="/assets/images/Wagner150x150.jpg" alt="Wagner">
+        <img src="/assets/images/PS267150x150.jpg" alt="PS267">
+        <img src="/assets/images/PS183150x150.jpg" alt="PS183">
+        <img src="/assets/images/PS8150x150.jpg" alt="PS8">
+        <img src="/assets/images/NEST150x150.jpg" alt="NEST">
+        <img src="/assets/images/MHS150x150.jpg" alt="MHS">
+        <img src="/assets/images/HVA150x150.jpg" alt="HVA">
         <img src="/assets/images/EastNY150x150.jpg" alt="EastNY">
         <img src="/assets/images/CSS150x150.jpg" alt="CSS">
         <img src="/assets/images/CPCS150x150.jpg" alt="CPCS">
         <img src="/assets/images/PS107150x150.jpg" alt="PS107">
-        <!-- duplicated for loop -->
+        <!-- duplicate set for infinite scroll -->
         <img src="/assets/images/1-320x202.png" alt="Partner 1">
         <img src="/assets/images/4-320x202.png" alt="Partner 4">
         <img src="/assets/images/2-320x202.png" alt="Partner 2">
         <img src="/assets/images/shortcastle100x100.png" alt="Short Castle">
         <img src="/assets/images/Chesslang100x100.png" alt="Chesslang">
         <img src="/assets/images/Store150x150.jpg" alt="Store">
+        <img src="/assets/images/Spur150x150.jpg" alt="Spur">
         <img src="/assets/images/PS132150x150.jpg" alt="PS132">
-        <img src="/assets/images/PS153150x150.jpg" alt="PS153">
-        <img src="/assets/images/PS110150x150.jpg" alt="PS110">
-        <img src="/assets/images/PS42150x150.jpg" alt="PS42">
+        <img src="/assets/images/PS182150x150.jpg" alt="PS182">
+        <img src="/assets/images/KEW150x150.jpg" alt="KEW">
         <img src="/assets/images/EastNY150x150.jpg" alt="EastNY">
         <img src="/assets/images/CSS150x150.jpg" alt="CSS">
         <img src="/assets/images/CPCS150x150.jpg" alt="CPCS">
@@ -116,85 +127,249 @@
     </div>
   </section>
 
-  <!-- ══ SERVICE ROWS ══ -->
+  <!-- ══════════════════════════════════════════════
+       SERVICE ROWS  (6 sections from Elementor doc)
+       All use:  .service-img-wrap  .service-list  .btn-learn
+       from style.css + Bootstrap grid/spacing only.
+       Alternating image sides: odd = img-left, even = img-right
+  ═══════════════════════════════════════════════ -->
   <section class="services-section bg-light py-4">
 
-    <!-- After School -->
-    <div class="service-row container bg-white p-5 mb-1">
+    <!-- ── 1. After School Programs — img LEFT, text RIGHT ── -->
+    <!-- data-fontsize="34" from Elementor -->
+    <div class="service-row container bg-white rounded p-5 mb-4">
       <div class="row align-items-center g-5">
         <div class="col-12 col-md-6">
-          <div class="service-img-wrap"><img src="/assets/images/AFS_500.png" alt="After School" class="img-fluid"></div>
+          <div class="service-img-wrap">
+            <img src="/assets/images/AFS_500.png" alt="After School Programs" class="img-fluid">
+          </div>
         </div>
-        <div class="col-12 col-md-6 service-text">
-          <h3 class="fw-black mb-3">After School Programs</h3>
+        <div class="col-12 col-md-6">
+          <h3 class="fw-black mb-3" style="font-size: 34px; line-height: 1;">After School Programs</h3>
           <ul class="service-list d-flex flex-column gap-2 mb-4">
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Open Enrollment in Uptown and Downtown!</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> For Students of All Skill Levels, Beginner to Master!</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Ages 4-18, Divided By Skill Level and Age Group</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Join Our Growing Community Today!</li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Open Enrollment in Uptown and Downtown!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              For Students of All Skill Levels, Beginner to Master!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Ages 4-18, Divided By Skill Level and Age Group
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Join Our Growing Community Today!
+            </li>
           </ul>
           <a class="btn-learn" href="/programs/open-enrollment.html">Learn More</a>
         </div>
       </div>
     </div>
 
-    <!-- Fun Camps -->
-    <div class="service-row container bg-white p-5 mb-1">
+    <!-- ── 2. Fun and Training Camps™ — img LEFT, text RIGHT ── -->
+    <div class="service-row container bg-white rounded p-5 mb-4">
       <div class="row align-items-center g-5">
         <div class="col-12 col-md-6">
-          <div class="service-img-wrap"><img src="/assets/images/unnamed.png" alt="Fun Camps" class="img-fluid"></div>
+          <div class="service-img-wrap">
+            <img src="/assets/images/unnamed.png" alt="Fun and Training Camps" class="img-fluid">
+          </div>
         </div>
-        <div class="col-12 col-md-6 service-text">
-          <h3 class="fw-black mb-3">Fun and Training Camps™</h3>
+        <div class="col-12 col-md-6">
+          <h3 class="fw-black mb-3" style="font-size: 34px; line-height: 1;">Fun and Training Camps™</h3>
           <ul class="service-list d-flex flex-column gap-2 mb-4">
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Lessons, Activities, and Chess Play Through the Full Camp Day!</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Locations Uptown and Downtown!</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Early Dropoff and Late Pickup for Busy Families!</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Park Play Every Day There's Good Weather!</li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Lessons, Activities, and Chess Play Threaded Through the Full Camp Day!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Locations Uptown and Downtown!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Early Dropoff and Late Pickup for Busy Families!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Not Just Indoors, Park Play Every Day There's Good Weather!
+            </li>
           </ul>
           <a class="btn-learn" href="/camps/fun-training-camps.html">Learn More</a>
         </div>
       </div>
     </div>
 
-    <!-- Play N Go Select -->
-    <div class="service-row container bg-white p-5 mb-1">
+    <!-- ── 3. Play N' Go™ Select — img LEFT, text RIGHT ── -->
+    <div class="service-row container bg-white rounded p-5 mb-4">
       <div class="row align-items-center g-5">
         <div class="col-12 col-md-6">
-          <div class="service-img-wrap"><img src="/assets/images/7685631d-5199-4576-81da-bb78ddb05465-600x592.jpg" alt="Play N Go" class="img-fluid"></div>
+          <div class="service-img-wrap">
+            <img src="/assets/images/7685631d-5199-4576-81da-bb78ddb05465-600x592.jpg"
+                 alt="Play N Go Select" class="img-fluid">
+          </div>
         </div>
-        <div class="col-12 col-md-6 service-text">
-          <h3 class="fw-black mb-3">Play N' Go™ Select</h3>
+        <div class="col-12 col-md-6">
+          <h3 class="fw-black mb-3" style="font-size: 34px; line-height: 1;">Play N' Go™ Select</h3>
           <ul class="service-list d-flex flex-column gap-2 mb-4">
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> NYC's #1 Venue For Perfectly Paired Progressive Chess Play!</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Hundreds of Matches Every Weekend, 3 Rounds G 25 D/5</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> USCF Triple Rated Matches…With Cash Prizes!</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Steady Advancement, From Beginner to Master!</li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              NYC's #1 Venue For Perfectly Paired Progressive Chess Play!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Hundreds of Matches Every Weekend, 3 Rounds G 25 D/5
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              USCF- Uniquely Triple Rated Matches…With Cash Prizes!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Steady Advancement, From Beginner to Master!
+            </li>
           </ul>
-          <a class="btn-learn" href="#">Learn More</a>
+          <a class="btn-learn" href="https://www.chessnycplayngo.org/">Learn More</a>
         </div>
       </div>
     </div>
 
-    <!-- Online Programs -->
-    <div class="service-row container bg-white p-5 mb-1">
+    <!-- ── 4. Play N' Go™ Online — img LEFT, text RIGHT ── -->
+    <div class="service-row container bg-white rounded p-5 mb-4">
       <div class="row align-items-center g-5">
         <div class="col-12 col-md-6">
-          <div class="service-img-wrap"><img src="/assets/images/OCT_500.png" alt="Online Programs" class="img-fluid"></div>
+          <div class="service-img-wrap">
+            <img src="/assets/images/OnlineChess_500.png" alt="Play N Go Online" class="img-fluid">
+          </div>
         </div>
-        <div class="col-12 col-md-6 service-text">
-          <h3 class="fw-black mb-3">Online Programs</h3>
+        <div class="col-12 col-md-6">
+          <h3 class="fw-black mb-3" style="font-size: 34px; line-height: 1;">Play N' Go™ Online</h3>
           <ul class="service-list d-flex flex-column gap-2 mb-4">
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Chess NYC Style Programs Anywhere in the World!</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Online Afterschool Programs</li>
-            <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1"></i> Online Tournaments and Lessons via Play N' Go™ Online</li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Play N' Go™ Select Goes Worldwide!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Online Chess Tournaments and Play from Anywhere on Earth! (The Moon, coming soon lol)
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Use Introductory, Staunton, or Custom Piece Sets!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Our Fair Play Enforcement Tools Ensure an Equal Playing Field For All Competitors!
+            </li>
+          </ul>
+          <a class="btn-learn" href="https://www.chessnycplayngo.online/">Learn More</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 5. Online Chess Teachers — img LEFT, text RIGHT ── -->
+    <!-- NEW — was in Elementor doc but missing from index.html -->
+    <!-- data-fontsize="34" from Elementor heading widget -->
+    <div class="service-row container bg-white rounded p-5 mb-4">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-md-6">
+          <div class="service-img-wrap">
+            <img src="/assets/images/OnlineChess_Apple-01-600x570.png"
+                 alt="Online Chess Teachers" class="img-fluid">
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3 class="fw-black mb-3" style="font-size: 34px; line-height: 1;">Online Chess Teachers</h3>
+          <ul class="service-list d-flex flex-column gap-2 mb-4">
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              New York Style Chess Instruction Worldwide!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Learn the Game of Kings (and Queens, Manhattan, the Bronx, etc) With an Expert Instructor From the Comfort of Your Home!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Personalized Curriculums Guarantee Advancement!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Learn from the Best! Put Your Skills to the Test!
+            </li>
+          </ul>
+          <a class="btn-learn" href="https://www.onlinechessteachers.com/">Learn More</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 6. Private Lessons — img LEFT, text RIGHT ── -->
+    <!-- NEW — was in Elementor doc but missing from index.html -->
+    <!-- data-fontsize="34" from Elementor heading widget -->
+    <div class="service-row container bg-white rounded p-5 mb-4">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-md-6">
+          <div class="service-img-wrap">
+            <img src="/assets/images/WhatsApp-Image_500.png" alt="Private Lessons" class="img-fluid">
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3 class="fw-black mb-3" style="font-size: 34px; line-height: 1;">Private Lessons</h3>
+          <ul class="service-list d-flex flex-column gap-2 mb-4">
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              One-Hour Sessions With One of Our Expert Instructors!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Perfectly Matched Instructors For Your Level!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Small Group? Try Our Chess Buddy Deals For Small Group Lessons For a Great Value!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              In-Club, At-Home Citywide, or Online Too!
+            </li>
+          </ul>
+          <a class="btn-learn" href="/lessons/in-person-lesson.html">Learn More</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 7. Online Programs — img LEFT, text RIGHT ── -->
+    <div class="service-row container bg-white rounded p-5 mb-4">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-md-6">
+          <div class="service-img-wrap">
+            <img src="/assets/images/OCT_500.png" alt="Online Programs" class="img-fluid">
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3 class="fw-black mb-3" style="font-size: 34px; line-height: 1;">Online Programs</h3>
+          <ul class="service-list d-flex flex-column gap-2 mb-4">
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Chess NYC Style Programs Anywhere in the World!
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Online Afterschool Programs
+            </li>
+            <li class="d-flex gap-2 align-items-start">
+              <i class="fas fa-check-circle mt-1" style="color:var(--purple); flex-shrink:0;"></i>
+              Looking for Online Tournaments and Lessons? Scroll up and Look Under Play N' Go™ Online and Online Chess Teachers
+            </li>
           </ul>
           <a class="btn-learn" href="/programs/online-program.html">Learn More</a>
         </div>
       </div>
     </div>
 
-  </section>
+  </section><!-- /services-section -->
 
   <!-- ══ ADVANTAGES ══ -->
   <section id="sect1" class="py-5">
@@ -202,93 +377,144 @@
       <div class="adv-header text-center mb-5">
         <span class="label d-block text-uppercase fw-bold mb-2 small">Advantages</span>
         <h2 class="fw-black">Why ChessNYC™?</h2>
-        <p class="mx-auto mt-3" style="max-width:680px">
+        <p class="mx-auto mt-3" style="max-width:680px;">
           At ChessNYC™, we're passionate about delivering a unique, fun, and educational experience.
           From expert coaching to exciting tournaments, discover the reasons families trust us.
         </p>
       </div>
       <div class="row g-0 adv-grid">
-        <div class="col-12 col-md-4 adv-card p-4"><img class="adv-icon me-3" src="/assets/images/1.png" alt=""><div class="adv-text"><h4>Personalized Coaching</h4><p>Get tailored lessons from experienced instructors</p></div></div>
-        <div class="col-12 col-md-4 adv-card p-4"><img class="adv-icon me-3" src="/assets/images/2.png" alt=""><div class="adv-text"><h4>Group Strategy Sessions</h4><p>Collaborate with peers to solve puzzles and discuss tactics.</p></div></div>
-        <div class="col-12 col-md-4 adv-card p-4"><img class="adv-icon me-3" src="/assets/images/3.png" alt=""><div class="adv-text"><h4>Creative Chess Workshops</h4><p>Participate in engaging activities that enhance chess skills.</p></div></div>
-        <div class="col-12 col-md-4 adv-card p-4"><img class="adv-icon me-3" src="/assets/images/4.png" alt=""><div class="adv-text"><h4>Interactive Game Play</h4><p>Practice different strategies in a fun group setting.</p></div></div>
-        <div class="col-12 col-md-4 adv-card p-4"><img class="adv-icon me-3" src="/assets/images/6.png" alt=""><div class="adv-text"><h4>Live Match Analysis</h4><p>Get real-time feedback and insights from coaches.</p></div></div>
-        <div class="col-12 col-md-4 adv-card p-4"><img class="adv-icon me-3" src="/assets/images/5.png" alt=""><div class="adv-text"><h4>Chess History and Stories</h4><p>Learn about the history and legends of chess.</p></div></div>
+        <div class="col-12 col-md-4 adv-card p-4">
+          <img class="adv-icon me-3" src="/assets/images/1.png" alt="">
+          <div class="adv-text"><h4>Personalized Coaching</h4><p>Get tailored lessons from experienced instructors.</p></div>
+        </div>
+        <div class="col-12 col-md-4 adv-card p-4">
+          <img class="adv-icon me-3" src="/assets/images/2.png" alt="">
+          <div class="adv-text"><h4>Group Strategy Sessions</h4><p>Collaborate with peers to solve puzzles and discuss tactics.</p></div>
+        </div>
+        <div class="col-12 col-md-4 adv-card p-4">
+          <img class="adv-icon me-3" src="/assets/images/3.png" alt="">
+          <div class="adv-text"><h4>Creative Chess Workshops</h4><p>Participate in engaging activities that enhance chess skills.</p></div>
+        </div>
+        <div class="col-12 col-md-4 adv-card p-4">
+          <img class="adv-icon me-3" src="/assets/images/4.png" alt="">
+          <div class="adv-text"><h4>Interactive Game Play</h4><p>Practice different strategies in a fun group setting.</p></div>
+        </div>
+        <div class="col-12 col-md-4 adv-card p-4">
+          <img class="adv-icon me-3" src="/assets/images/6.png" alt="">
+          <div class="adv-text"><h4>Live Match Analysis</h4><p>Get real-time feedback and insights from coaches.</p></div>
+        </div>
+        <div class="col-12 col-md-4 adv-card p-4">
+          <img class="adv-icon me-3" src="/assets/images/5.png" alt="">
+          <div class="adv-text"><h4>Chess History and Stories</h4><p>Learn about the history and legends of chess.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="py-5"></section>
-  
   <!-- ══ JOIN ══ -->
-<section class="join-section d-flex align-items-center">
-  <div class="join-inner text-center mx-auto px-3 py-5 w-100">
-    <h2>Join Chess NYC™ Today</h2>
-    <h2 class="free mb-4">It's Free!!!</h2>
-    <p class="text-white-50 mx-auto mb-4" style="max-width:720px">
-      Become a member today to enjoy annual savings of $1,080 and gain free entries.
-      Your membership includes a $36 value online lesson and placement evaluation.
-      Sign up now for exclusive member benefits and a Lifetime Membership offer.
-    </p>
-    <a class="btn-join" href="#">Join Now</a>
-  </div>
-</section>
+  <section class="join-section d-flex align-items-center">
+    <div class="join-inner text-center mx-auto px-3 py-5 w-100">
+      <h2>Join Chess NYC™ Today</h2>
+      <h2 class="free mb-4">It's Free!!!</h2>
+      <p class="text-white-50 mx-auto mb-4" style="max-width:720px;">
+        Become a member today to enjoy annual savings of $1,080 and gain free entries.
+        Your membership includes a $36 value online lesson and placement evaluation.
+        Sign up now for exclusive member benefits and a Lifetime Membership offer.
+      </p>
+      <a class="btn-join" href="#">Join Now</a>
+    </div>
+  </section>
 
   <!-- ══ TESTIMONIALS ══ -->
   <section class="testimonials-section bg-light py-5">
-    <div class="testi-header text-center mx-auto px-3 mb-5" style="max-width:800px">
+    <div class="testi-header text-center mx-auto px-3 mb-5" style="max-width:800px;">
       <span class="label d-block text-uppercase fw-bold small mb-2">Testimonials</span>
       <h2 class="fw-black">Hear From Our Community</h2>
       <p class="text-muted mt-3">Discover why campers and parents love the Chess NYC experience!</p>
     </div>
     <div class="testi-wrapper">
-      <button class="testi-btn testi-btn-prev d-flex align-items-center justify-content-center"><i class="fas fa-chevron-left"></i></button>
+      <button class="testi-btn testi-btn-prev d-flex align-items-center justify-content-center">
+        <i class="fas fa-chevron-left"></i>
+      </button>
       <div class="testi-carousel">
-      <div class="testi-track" id="testiTrack">
-        <div class="testi-card p-4 p-md-5">
-          <div class="testi-top d-flex justify-content-between align-items-start mb-3">
-            <div class="testi-meta d-flex flex-column gap-1"><span class="testi-name fw-bold">Nizan G.P</span><span class="testi-stars">★★★★★</span></div>
-            <div class="testi-google d-flex align-items-center justify-content-center"><i class="fab fa-google-plus-g"></i></div>
+        <div class="testi-track" id="testiTrack">
+
+          <div class="testi-card p-4 p-md-5">
+            <div class="testi-top d-flex justify-content-between align-items-start mb-3">
+              <div class="d-flex flex-column gap-1">
+                <span class="fw-bold">Nizan G.P</span>
+                <span class="testi-stars">★★★★★</span>
+              </div>
+              <div class="testi-google d-flex align-items-center justify-content-center">
+                <i class="fab fa-google-plus-g"></i>
+              </div>
+            </div>
+            <p>This chess camp is an absolute gem! My kids absolutely adore it and can't wait to go back. The perfect mix of chess instruction and outdoor fun keeps them engaged from start to finish. The coaches are incredible, creating a fun, welcoming environment. Highly recommend!</p>
           </div>
-          <p class="testi-text">This chess camp is an absolute gem! My kids absolutely adore it and can't wait to go back. The perfect mix of chess instruction and outdoor fun keeps them engaged from start to finish. The coaches are incredible, creating a fun, welcoming environment. Highly recommend!</p>
-        </div>
-        <div class="testi-card p-4 p-md-5">
-          <div class="testi-top d-flex justify-content-between align-items-start mb-3">
-            <div class="testi-meta d-flex flex-column gap-1"><span class="testi-name fw-bold">Hadi A</span><span class="testi-stars">★★★★★</span></div>
-            <div class="testi-google d-flex align-items-center justify-content-center"><i class="fab fa-google-plus-g"></i></div>
+
+          <div class="testi-card p-4 p-md-5">
+            <div class="testi-top d-flex justify-content-between align-items-start mb-3">
+              <div class="d-flex flex-column gap-1">
+                <span class="fw-bold">Hadi A</span>
+                <span class="testi-stars">★★★★★</span>
+              </div>
+              <div class="testi-google d-flex align-items-center justify-content-center">
+                <i class="fab fa-google-plus-g"></i>
+              </div>
+            </div>
+            <p>Outstanding experience from start to finish. The instructors are incredibly knowledgeable with a natural talent for teaching kids. My child not only learned chess rules but also developed critical thinking and problem-solving skills. Highly recommend!</p>
           </div>
-          <p class="testi-text">Outstanding experience from start to finish. The instructors are incredibly knowledgeable with a natural talent for teaching kids. My child not only learned chess rules but also developed critical thinking and problem-solving skills. Highly recommend!</p>
-        </div>
-        <div class="testi-card p-4 p-md-5">
-          <div class="testi-top d-flex justify-content-between align-items-start mb-3">
-            <div class="testi-meta d-flex flex-column gap-1"><span class="testi-name fw-bold">Josh F</span><span class="testi-stars">★★★★★</span></div>
-            <div class="testi-google d-flex align-items-center justify-content-center"><i class="fab fa-google-plus-g"></i></div>
+
+          <div class="testi-card p-4 p-md-5">
+            <div class="testi-top d-flex justify-content-between align-items-start mb-3">
+              <div class="d-flex flex-column gap-1">
+                <span class="fw-bold">Josh F</span>
+                <span class="testi-stars">★★★★★</span>
+              </div>
+              <div class="testi-google d-flex align-items-center justify-content-center">
+                <i class="fab fa-google-plus-g"></i>
+              </div>
+            </div>
+            <p>Our 10 yr old loves the camp. Every day she tells us some new opening, strategy or other learning at chess. Friendly staff, pleasant kids, and conveniently located at our local school.</p>
           </div>
-          <p class="testi-text">Our 10 yr old loves the camp. Every day she tells us some new opening, strategy or other learning at chess. Friendly staff, pleasant kids, and conveniently located at our local school.</p>
-        </div>
-        <div class="testi-card p-4 p-md-5">
-          <div class="testi-top d-flex justify-content-between align-items-start mb-3">
-            <div class="testi-meta d-flex flex-column gap-1"><span class="testi-name fw-bold">Nancy S</span><span class="testi-stars">★★★★★</span></div>
-            <div class="testi-google d-flex align-items-center justify-content-center"><i class="fab fa-google-plus-g"></i></div>
+
+          <div class="testi-card p-4 p-md-5">
+            <div class="testi-top d-flex justify-content-between align-items-start mb-3">
+              <div class="d-flex flex-column gap-1">
+                <span class="fw-bold">Nancy S</span>
+                <span class="testi-stars">★★★★★</span>
+              </div>
+              <div class="testi-google d-flex align-items-center justify-content-center">
+                <i class="fab fa-google-plus-g"></i>
+              </div>
+            </div>
+            <p>Our 4 year old joined ChessNYC for summer camp and within minutes of arrival was sitting with other kids and a coach learning and having a blast! Coach Alan really helped make my son comfortable. Definitely recommend!</p>
           </div>
-          <p class="testi-text">Our 4 year old joined ChessNYC for summer camp and within minutes of arrival was sitting with other kids and a coach learning and having a blast! Coach Alan really helped make my son comfortable. Definitely recommend!</p>
-        </div>
-        <div class="testi-card p-4 p-md-5">
-          <div class="testi-top d-flex justify-content-between align-items-start mb-3">
-            <div class="testi-meta d-flex flex-column gap-1"><span class="testi-name fw-bold">Tal S</span><span class="testi-stars">★★★★★</span><span class="testi-role text-muted small">Local Guide</span></div>
-            <div class="testi-google d-flex align-items-center justify-content-center"><i class="fab fa-google-plus-g"></i></div>
+
+          <div class="testi-card p-4 p-md-5">
+            <div class="testi-top d-flex justify-content-between align-items-start mb-3">
+              <div class="d-flex flex-column gap-1">
+                <span class="fw-bold">Tal S</span>
+                <span class="testi-stars">★★★★★</span>
+                <span class="text-muted small">Local Guide</span>
+              </div>
+              <div class="testi-google d-flex align-items-center justify-content-center">
+                <i class="fab fa-google-plus-g"></i>
+              </div>
+            </div>
+            <p>Highly recommended. The kids love going there and are learning to play chess. What's special is that they also have other activities that keep them physically active.</p>
           </div>
-          <p class="testi-text">Highly recommended. The kids love going there and are learning to play chess. What's special is that they also have other activities that keep them physically active.</p>
+
         </div>
-      </div>
-      </div><!-- end .testi-carousel -->
-      <button class="testi-btn testi-btn-next d-flex align-items-center justify-content-center"><i class="fas fa-chevron-right"></i></button>
-    </div><!-- end .testi-wrapper -->
+      </div><!-- /testi-carousel -->
+      <button class="testi-btn testi-btn-next d-flex align-items-center justify-content-center">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div><!-- /testi-wrapper -->
   </section>
 
   <site-footer></site-footer>
   <script src="/assets/js/script.js"></script>
-  <!-- Bootstrap JS -->
   <script src="/assets/bootstrap/bootstrap.js"></script>
 </body>
 </html>
