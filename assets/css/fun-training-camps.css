@@ -1,164 +1,332 @@
-/* ════════════════ Fun & Training Camps™ ════════════════
-   Only styles Bootstrap utilities cannot handle.
-   Everything else is done with BS5 classes in the markup.
-   ════════════════════════════════════════════════════════ */
+/* ================================================
+   Fun & Training Camps(TM) -- Enhanced UI
+   Mirrors the online-camps page visual system.
+   Prefix: fntc- (no collisions with style.css)
+   Bootstrap handles spacing/grid/flex/display.
+   ================================================ */
 
-/* ── Hero ── */
-.fntc-hero {
-    background-image: url('/assets/images/camps-img/fun-training-hero.jpg');
-    padding-top: 15rem;
+/* -- Scroll-reveal base -- */
+.fntc-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.fntc-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fntc-reveal { opacity: 1; transform: none; transition: none; }
 }
 
-.fntc-hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, .4);
-    z-index: 0;
-    pointer-events: none;
+/* -- Hero -- */
+.fntc-hero {
+  background-image: url('/assets/images/camps-img/fun-training-hero.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+}
+
+.fntc-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(60, 14, 102, .88) 0%,
+    rgba(10, 5, 20, .70) 60%,
+    rgba(0, 0, 0, .55) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.fntc-hero > .container,
+.fntc-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.fntc-hero-eyebrow {
+  display: inline-block;
+  background: var(--gold);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: .3rem .9rem;
+  border-radius: 50px;
+  margin-bottom: 1.25rem;
 }
 
 .training-hero-title {
-    color: #fff;
-    font-weight: 800;
-    font-size: clamp(34px, 5vw, 52px);
-    text-align: center;
+  color: #fff;
+  font-weight: 900;
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  letter-spacing: -.01em;
+  line-height: 1.1;
 }
 
-/* ── Accordion ── */
+.training-hero-title .fntc-gold {
+  color: var(--gold);
+}
+
+.fntc-hero-sub {
+  font-size: .95rem;
+  color: rgba(255,255,255,.82);
+  line-height: 1.7;
+  max-width: 580px;
+  border-left: 3px solid var(--gold);
+  padding-left: 1rem;
+}
+
+.fntc-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--gold);
+  color: #fff;
+  font-weight: 800;
+  font-size: .95rem;
+  padding: .85rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease, background .2s;
+  box-shadow: 0 6px 22px rgba(212,160,23,.35);
+}
+.fntc-hero-cta:hover {
+  background: #c89010;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(212,160,23,.45);
+  color: #fff;
+}
+.fntc-hero-cta i {
+  transition: transform .2s;
+}
+.fntc-hero-cta:hover i {
+  transform: translateX(4px);
+}
+
+/* -- Stats bar -- */
+.fntc-stats {
+  background: var(--purple);
+}
+.fntc-stat-number {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.fntc-stat-label {
+  font-size: .8rem;
+  color: rgba(255,255,255,.78);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-top: .25rem;
+}
+
+/* -- Section heading -- */
+.fntc-section-title {
+  color: var(--purple);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  letter-spacing: -.01em;
+}
+.fntc-section-title .fntc-line {
+  display: inline-block;
+  width: 52px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 2px;
+  vertical-align: middle;
+  margin-left: .75rem;
+}
+
+/* -- Accordion -- */
 .fntc-accordion .accordion-item {
-    border: none;
-    border-radius: 0;
-    margin-bottom: 2px;
+  border: none;
+  border-radius: 10px !important;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 12px rgba(60,14,102,.08);
 }
 
 .fntc-accordion .accordion-button {
-    background: var(--purple);
-    color: #fff;
-    font-weight: 700;
-    font-size: 1.05rem;
-    padding: 1rem 1.5rem;
-    box-shadow: none;
+  background: var(--purple);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 10px !important;
+  box-shadow: none;
+  gap: .6rem;
 }
 
 .fntc-accordion .accordion-button::after {
-    display: none;
+  display: none;
 }
 
 .fntc-accordion .accordion-button .fa-caret-down {
-    margin-right: .75rem;
-    transition: transform .2s;
+  transition: transform .25s ease;
 }
 
 .fntc-accordion .accordion-button:not(.collapsed) .fa-caret-down {
-    transform: rotate(-180deg);
+  transform: rotate(-180deg);
+}
+
+.fntc-accordion .accordion-button:not(.collapsed) {
+  border-radius: 10px 10px 0 0 !important;
 }
 
 .fntc-accordion .accordion-button:focus {
-    box-shadow: none;
+  box-shadow: none;
 }
 
 .fntc-accordion .accordion-body {
-    background: #faf8ff;
-    font-size: .92rem;
-    color: #333;
-    line-height: 1.75;
+  background: #faf8ff;
+  font-size: .92rem;
+  color: #333;
+  line-height: 1.8;
+  border-top: 2px solid var(--gold);
+  padding: 1.5rem 1.75rem;
 }
 
 .fntc-list {
-    list-style: none;
-    padding-left: 0;
-    margin-bottom: 0;
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
 }
-
 .fntc-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: .5rem;
-    margin-bottom: .5rem;
-    font-size: large;
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  margin-bottom: .55rem;
+  font-size: .95rem;
 }
-
 .fntc-list i {
-    color: var(--purple);
-    margin-top: .45rem;
-    flex-shrink: 0;
-    font-size: .75rem;
+  color: var(--purple);
+  margin-top: .3rem;
+  flex-shrink: 0;
+  font-size: .75rem;
 }
 
-/* ── Section title ── */
-.fntc-section-title {
-    color: var(--purple);
-    font-weight: 800;
-    font-size: 2.5rem;
-}
-
-/* ── Gallery ── */
+/* -- Gallery -- */
 .fntc-main-img {
-    height: 420px;
-    object-fit: cover;
-    border-radius: 4px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .fntc-thumb {
-    width: 90px;
-    height: 90px;
-    padding: 0;
-    border: 2px solid transparent;
-    background: none;
-    overflow: hidden;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: border-color .2s;
+  width: 90px;
+  height: 90px;
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: border-color .2s, transform .2s;
 }
-
 .fntc-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-
 .fntc-thumb.active,
 .fntc-thumb:hover {
-    border-color: var(--gold-dark);
+  border-color: var(--gold);
+  transform: translateY(-2px);
 }
 
-/* ── Mini stepper (Pizza / Ice-cream inline) ── */
+/* -- Register form card -- */
+.fntc-form-card {
+  background: #fff;
+  border-radius: 16px;
+  border-top: 4px solid var(--purple);
+  box-shadow: 0 8px 40px rgba(60,14,102,.12);
+  padding: 2rem 2.25rem 2.5rem;
+}
+
+.fntc-totals-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fntc-totals-options {
+  background: #f5f3fb;
+  padding: .7rem 1rem;
+  font-size: .88rem;
+  color: #555;
+}
+
+.fntc-totals-final {
+  background: #ede8fa;
+  padding: .7rem 1rem;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+/* -- Mini stepper (Pizza / Ice-cream inline) -- */
 .fntc-mini-stepper {
-    width: auto;
-    flex-shrink: 0;
+  width: auto;
+  flex-shrink: 0;
 }
-
 .fntc-mini-stepper .btn {
-    padding: 0 .55rem;
-    font-size: 1rem;
+  padding: 0 .55rem;
+  font-size: 1rem;
 }
 
-/* ── Main QTY stepper pill shape ── */
+/* -- Main QTY stepper pill -- */
 .fntc-main-stepper {
-    width: auto;
+  width: auto;
 }
-
 .fntc-main-stepper .btn {
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    font-size: 1.1rem;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 1.1rem;
 }
-
-
-/* Force pill on left/right ends despite input-group context */
 .fntc-main-stepper .fntc-qty-decrease {
-    border-radius: 50px 0 0 50px !important;
+  border-radius: 50px 0 0 50px !important;
+}
+.fntc-main-stepper .fntc-qty-increase {
+  border-radius: 0 50px 50px 0 !important;
 }
 
-.fntc-main-stepper .fntc-qty-increase {
-    border-radius: 0 50px 50px 0 !important;
+/* -- Register button -- */
+.fntc-register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  background: linear-gradient(90deg, var(--purple) 0%, #9b2fbd 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: .95rem;
+  padding: .9rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: transform .25s ease, box-shadow .25s ease, opacity .2s;
+  box-shadow: 0 6px 22px rgba(60,14,102,.3);
+}
+.fntc-register-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(60,14,102,.4);
+  opacity: .93;
+  color: #fff;
 }
 
 @media (max-width: 991px) {
-    .fntc-main-img {
-        height: 320px;
-    }
+  .fntc-main-img { height: 320px; }
+  .fntc-form-card { padding: 1.5rem 1.25rem 2rem; }
 }
