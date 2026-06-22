@@ -59,6 +59,10 @@ class SiteHeader extends HTMLElement {
                 </ul>
               </li>
 
+
+              <li><a href="/product/shop.html">Products</a></li>
+              <li><a href="/coaches-corner.html">Coaches Corner</a></li>
+              
               <li class="menu-item-has-children position-relative">
                 <a href="/about/about-us.html">About Us <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
@@ -69,9 +73,9 @@ class SiteHeader extends HTMLElement {
               </li>
 
               <li><a href="/contact-us.html">Contact Us</a></li>
-              <li><a href="/coaches-corner.html">Coaches Corner</a></li>
-              <li><a href="/my-account.html">My Account</a></li>
-            </ul>
+           <li><a href="/my-account.html">My Account</a></li>
+              
+              </ul>
           </nav>
 
           <!-- Social + Burger (now a true sibling of nav, lives in grid column 3) -->
