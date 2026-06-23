@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Chess NYC</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+</head>
+<body>
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+  <site-header></site-header>
+
+  <!-- ═══════════════════════ PROMO STRIP ═══════════════════════ -->
+  <div class="promo-strip">
+    <i class="fa-solid fa-bolt me-1"></i>
+    Summer 2026 camps are open! &nbsp;·&nbsp;
+    <a href="/product/discount-deals-vouchers-for-all-programs.html">View Discount Deals &rarr;</a>
+  </div>
+
+  <!-- ═══════════════════════ SHOP HERO ═══════════════════════ -->
+  <section class="shop-hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="shop-hero-eyebrow">
+            <i class="fa-solid fa-chess-king fa-xs"></i>
+            Chess NYC Programs & Enrollment
+          </div>
+          <h1>Every move starts<br><span>with the right program.</span></h1>
+          <p class="mt-3">From beginner after-school classes to GM-level camps and private lessons — find your perfect fit and enroll in seconds.</p>
+          <div class="shop-hero-stats">
+            <div class="shop-stat">
+              <div class="shop-stat-num">12+</div>
+              <div class="shop-stat-label">Programs</div>
+            </div>
+            <div class="shop-stat">
+              <div class="shop-stat-num">26</div>
+              <div class="shop-stat-label">Coaches</div>
+            </div>
+            <div class="shop-stat">
+              <div class="shop-stat-num">5</div>
+              <div class="shop-stat-label">Locations</div>
+            </div>
+            <div class="shop-stat">
+              <div class="shop-stat-num">3K+</div>
+              <div class="shop-stat-label">Students</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex justify-content-end align-items-center">
+          <div style="font-size:9rem;opacity:0.25;color:#fff;user-select:none;letter-spacing:.1em;">♜♞♝♛♚</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ TOOLBAR ═══════════════════════ -->
+  <div class="shop-toolbar">
+    <div class="container">
+      <div class="shop-toolbar-inner">
+        <!-- Filter tabs -->
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All Programs</button>
+          <button class="filter-tab" data-filter="after-school">After School</button>
+          <button class="filter-tab" data-filter="camps">Camps</button>
+          <button class="filter-tab" data-filter="online">Online</button>
+          <button class="filter-tab" data-filter="private">Private Lessons</button>
+          <button class="filter-tab" data-filter="deals">Deals</button>
+        </div>
+        <!-- Sort + count -->
+        <div class="d-flex align-items-center gap-3">
+          <span class="results-count d-none d-sm-block"><span id="resultCount">12</span> products</span>
+          <select class="sort-select" aria-label="Sort by">
+            <option>Default Order</option>
+            <option>Name A–Z</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ SHOP GRID ═══════════════════════ -->
+  <section class="shop-section">
+    <div class="container">
+
+      <!-- ── FEATURED: Discount Deals ── -->
+      <div class="featured-card mb-5 reveal" data-cat="deals">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <div class="featured-card-eyebrow">
+              <i class="fa-solid fa-tag fa-xs"></i>
+              Best Value — Limited Time
+            </div>
+            <h3>Discount Deals &amp; Vouchers<br><span>For All Programs</span></h3>
+            <p>Buy in bulk and save big. Pack deals on Play N' Go™, camps, private lessons, and our legendary Lifetime Membership. Vouchers never expire.</p>
+            <div class="featured-prices">
+              <div class="feat-price-pill">
+                <div class="fpp-amount">$450</div>
+                <div class="fpp-label">10-Day Pack</div>
+              </div>
+              <div class="feat-price-pill">
+                <div class="fpp-amount">$690</div>
+                <div class="fpp-label">Season Deal</div>
+              </div>
+              <div class="feat-price-pill">
+                <div class="fpp-amount">$2,991</div>
+                <div class="fpp-label">Unlimited Summer</div>
+              </div>
+              <div class="feat-price-pill">
+                <div class="fpp-amount">$7,200</div>
+                <div class="fpp-label">Lifetime</div>
+              </div>
+            </div>
+            <a href="/product/discount-deals-vouchers-for-all-programs.html" class="btn-enroll-gold">
+              <i class="fa-solid fa-bolt fa-xs"></i>
+              View All Deals
+            </a>
+          </div>
+          <div class="col-lg-5 featured-img-col">
+            <img src="https://chessnyc.com/wp-content/uploads/2021/11/pexels-photo-8466163-500x334.jpeg" alt="Chess Deals" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── AFTER SCHOOL PROGRAMS ── -->
+      <div class="cat-label reveal">
+        <span class="cat-label-badge"><i class="fa-solid fa-school me-1"></i>After School</span>
+        <div class="cat-label-line"></div>
+        <span class="cat-label-count">2 programs</span>
+      </div>
+
+      <div class="row g-4 mb-2">
+
+        <!-- Card: Advancing in Chess -->
+        <div class="col-sm-6 col-lg-3 d-flex reveal" data-cat="after-school">
+          <div class="prod-card w-100">
+            <div class="prod-img-wrap">
+              <span class="prod-badge prod-badge-hot">Popular</span>
+              <img class="prod-img" src="https://chessnyc.com/wp-content/uploads/2020/10/advancing-in-chess-product-500x500.png" alt="Advancing in Chess" />
+              <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-category">After School · 3:00–5:00 PM</div>
+              <div class="prod-title">Advancing in Chess™</div>
+              <div class="prod-description">Structured curriculum for intermediate players. Covers tactics, openings, and endgame fundamentals.</div>
+
+              <div class="prod-field-label">Choose a Duration <span style="color:var(--red)">*</span></div>
+              <select class="prod-select">
+                <option>Choose A Duration</option>
+                <option>Full Semester — $596.18</option>
+                <option>Single Day — $90</option>
+                <option>2-Hour Camp Session — $99</option>
+              </select>
+
+              <div class="prod-field-label">Select a Coach</div>
+              <select class="prod-select">
+                <option>Select a Coach</option>
+                <option>Alan P</option><option>Christian R</option><option>Daniel D</option>
+                <option>Gabe G</option><option>Gene P</option><option>Grant O</option>
+              </select>
+
+              <div class="prod-totals">
+                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
+                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
+              </div>
+              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Enroll Now</button>
+              <a href="/product/advancing-in-chess.html" class="btn-details">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: GM Inspired TAG Training -->
+        <div class="col-sm-6 col-lg-3 d-flex reveal" data-cat="after-school">
+          <div class="prod-card w-100">
+            <div class="prod-img-wrap">
+              <span class="prod-badge prod-badge-sale">Advanced</span>
+              <img class="prod-img" src="https://chessnyc.com/wp-content/uploads/2020/10/gm-inspired-training-product.png" alt="GM Inspired TAG Training" />
+              <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-category">After School · 3:00–5:00 PM</div>
+              <div class="prod-title">GM Inspired TAG Training™</div>
+              <div class="prod-description">Elite-level tactics and attack training modeled after Grandmaster strategies. For competitive players.</div>
+
+              <div class="prod-field-label">Duration <span style="color:var(--red)">*</span></div>
+              <select class="prod-select">
+                <option>Choose A Duration</option>
+                <option>Full Semester — $596.18</option>
+                <option>Single Day — $90</option>
+                <option>2-Hour Camp Session — $99</option>
+              </select>
+
+              <div class="prod-field-label">Select a Date</div>
+              <input type="text" class="prod-select" placeholder="MM/DD/YYYY" />
+
+              <div class="prod-field-label">Select a Coach</div>
+              <select class="prod-select">
+                <option>Select a Coach</option>
+                <option>Alan P</option><option>Gabe G</option><option>Gene P</option>
+              </select>
+
+              <div class="prod-totals">
+                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
+                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
+              </div>
+              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Enroll Now</button>
+              <a href="gm-tag-training.html" class="btn-details">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Chess NYC Home Team -->
+        <div class="col-sm-6 col-lg-3 d-flex reveal" data-cat="after-school">
+          <div class="prod-card w-100">
+            <div class="prod-img-wrap">
+              <span class="prod-badge prod-badge-new">New</span>
+              <img class="prod-img" src="https://chessnyc.com/wp-content/uploads/2026/03/unnamed-1-500x667.jpg" alt="Chess NYC Home Team" />
+              <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-category">After School · Wed 4:30–6:30 PM</div>
+              <div class="prod-title">Chess NYC Home Team</div>
+              <div class="prod-description">Wednesday evening club for dedicated students. Build rating, compete, and train with teammates.</div>
+
+              <div class="prod-field-label">Select a Duration <span style="color:var(--red)">*</span></div>
+              <select class="prod-select">
+                <option>Select a Duration</option>
+                <option>Single Session (4:30–6:30 PM) — $72</option>
+                <option>Whole Semester (10 sessions) — $500</option>
+              </select>
+
+              <div class="prod-totals">
+                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
+                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
+              </div>
+              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Enroll Now</button>
+              <a href="/programs/chess-nyc-home-team.html" class="btn-details">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Online Camps -->
+        <div class="col-sm-6 col-lg-3 d-flex reveal" data-cat="online camps">
+          <div class="prod-card w-100">
+            <div class="prod-img-wrap">
+              <span class="prod-badge prod-badge-new">Online</span>
+              <img class="prod-img" src="https://chessnyc.com/wp-content/uploads/2020/11/directors-choice-product.png" alt="Online Camps" />
+              <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-category">Online · Worldwide</div>
+              <div class="prod-title">Online Camps</div>
+              <div class="prod-description">Join live online sessions from anywhere. Head Start, Advancing, GM TAG I &amp; II — pick your level.</div>
+
+              <div class="prod-field-label">Online Camp</div>
+              <select class="prod-select">
+                <option>Head Start Chess</option>
+                <option>Advancing In Chess</option>
+                <option>GM Inspired TAG I</option>
+                <option>GM Inspired TAG II — Diabolical Chess</option>
+              </select>
+
+              <div class="prod-field-label">Duration <span style="color:var(--red)">*</span></div>
+              <select class="prod-select">
+                <option>2-Hour Camp Session — $54</option>
+                <option>Unlimited Day + 5:15 Rated Play — $90</option>
+                <option>Unlimited Full Semester + Rated Play — $596.18</option>
+              </select>
+
+              <div class="prod-totals">
+                <div class="total-line"><span>Options amount</span><span>$54.00</span></div>
+                <div class="total-line final-total"><span>Final total</span><span>$54.00</span></div>
+              </div>
+              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Enroll Now</button>
+              <a href="/camps/online-camps.html" class="btn-details">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+
+
+      <!-- ── IN-PERSON CAMPS ── -->
+      <div class="cat-label reveal" style="margin-top:3rem">
+        <span class="cat-label-badge"><i class="fa-solid fa-sun me-1"></i>In-Person Camps</span>
+        <div class="cat-label-line"></div>
+        <span class="cat-label-count">2 programs</span>
+      </div>
+
+      <div class="row g-4 mb-2">
+
+        <!-- FUN & TRAINING CAMPS -->
+        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="camps">
+          <div class="prod-card w-100">
+            <div class="prod-img-wrap">
+              <span class="prod-badge prod-badge-hot">Summer 2026</span>
+              <img class="prod-img" src="https://chessnyc.com/wp-content/uploads/2021/05/Untitled-design-1.png" alt="Fun & Training Camps" />
+              <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-category">Camps · In-Person · Summer</div>
+              <div class="prod-title">FUN &amp; TRAINING CAMPS™</div>
+              <div class="prod-description">Full-day and half-day chess camp experiences with pizza, ice cream, and rated play. PS 183 &amp; Village Chess @SoHo.</div>
+
+              <div class="prod-field-label">Location <span style="color:var(--red)">*</span></div>
+              <select class="prod-select">
+                <option>Select a location</option>
+                <option>PS 183 — E. 67th Street</option>
+                <option>Village Chess @SoHo</option>
+              </select>
+
+              <div class="prod-field-label">Choose Regular Camps <span style="color:var(--red)">*</span></div>
+              <select class="prod-select">
+                <option>Single Day — $154</option>
+                <option>Full Week — $690</option>
+                <option>Full Week Half Days AM — $490</option>
+                <option>Full Week Half Days PM — $490</option>
+                <option>Half Day AM — $118</option>
+                <option>Half Day PM — $118</option>
+                <option>Unlimited Summer Pass — $2,990.90</option>
+              </select>
+
+              <div class="prod-totals">
+                <div class="total-line"><span>Options amount</span><span>$154.00</span></div>
+                <div class="total-line final-total"><span>Final total</span><span>$154.00</span></div>
+              </div>
+              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Register</button>
+              <a href="/camps/fun-training-camps.html" class="btn-details">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chess NYC One-Time Evaluation -->
+        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="camps private">
+          <div class="prod-card w-100">
+            <div class="prod-img-wrap">
+              <span class="prod-badge prod-badge-free">Free Online</span>
+              <img class="prod-img" src="https://chessnyc.com/wp-content/uploads/2020/11/IMG_44231-500x667.jpg" alt="Personal Evaluation" />
+              <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-category">Evaluation · One-Time</div>
+              <div class="prod-title">Chess NYC One-Time Personal Evaluation</div>
+              <div class="prod-description">Get a personalized assessment from a Chess NYC coach. Free online or in-person at Village Chess @SoHo.</div>
+
+              <div class="prod-field-label">Please Choose</div>
+              <select class="prod-select">
+                <option>Select an Option</option>
+                <option>In-Person Evaluation — $36</option>
+                <option>Online — Free $0</option>
+              </select>
+
+              <div class="prod-totals">
+                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
+                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
+              </div>
+              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Book Evaluation</button>
+              <a href="evaluation.html" class="btn-details">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donation -->
+        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="donation">
+          <div class="prod-card w-100">
+            <div class="prod-img-wrap">
+              <img class="prod-img" src="https://chessnyc.com/wp-content/uploads/2020/06/banner-4-scaled-1-500x250.jpg" alt="Donate" />
+              <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-category">Community · Give Back</div>
+              <div class="prod-title">Donation to Chess NYC™</div>
+              <div class="prod-description">Support free and subsidized chess education in NYC schools and community centers. Every dollar matters.</div>
+              <div class="prod-price-range">$50 – $1,000</div>
+              <button class="btn-enroll" style="background:linear-gradient(90deg,#e91e8c,#6b2d8e)">
+                <i class="fa-solid fa-heart fa-xs"></i> Donate Now
+              </button>
+              <a href="/about/donate.html" class="btn-details">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ── PRIVATE LESSONS ── -->
+      <div class="cat-label reveal" style="margin-top:3rem">
+        <span class="cat-label-badge"><i class="fa-solid fa-user-tie me-1"></i>Private Lessons</span>
+        <div class="cat-label-line"></div>
+        <span class="cat-label-count">3 programs</span>
+      </div>
+
+      <div class="row g-4 mb-2">
+
+        <!-- Face-to-Face Club -->
+        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="private">
+          <div class="prod-card w-100">
+            <div class="prod-img-wrap">
+              <img class="prod-img" src="https://chessnyc.com/wp-content/uploads/2020/11/620x420-mac-lesson-2-500x339.jpg" alt="Face-to-Face Club" />
+              <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-category">Private · Club Location</div>
+              <div class="prod-title">Face-to-Face Lessons (Club Location)</div>
+              <div class="prod-description">Private lessons at PS 183, PS 267, or Village Chess @SoHo with peak &amp; off-peak pricing options.</div>
+
+              <div class="prod-field-label">Location</div>
+              <select class="prod-select">
+                <option>Please Choose An Option</option>
+                <option>PS 183 Sunday Only</option>
+                <option>PS 267 Saturday Only</option>
+                <option>Village Chess @SoHo</option>
+              </select>
+
+              <div class="prod-field-label">Time</div>
+              <select class="prod-select">
+                <option>Please Choose An Option</option>
+                <option>(OFF PEAK) M-F 7AM–1:45, 6–10PM &amp; Weekends</option>
+                <option>(PEAK) 2:00–6:00 PM M–F</option>
+              </select>
+
+              <div class="prod-totals">
+                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
+                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
+              </div>
+              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Book Lesson</button>
+              <a href="face-to-face-club.html" class="btn-details">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Face-to-Face In-Home -->
+        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="private">
+          <div class="prod-card w-100">
+            <div class="prod-img-wrap">
+              <span class="prod-badge prod-badge-sale">In-Home</span>
+              <img class="prod-img" src="https://chessnyc.com/wp-content/uploads/2020/11/IMG_44231-500x667.jpg" alt="In-Home Lessons" />
+              <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-category">Private · In-Home</div>
+              <div class="prod-title">Face-to-Face Lessons (Private In-Home)</div>
+              <div class="prod-description">A Chess NYC coach comes to you. On-peak and off-peak rates for Director's Choice or Chess Buddy sessions.</div>
+
+              <div class="prod-field-label">Time (In-Home)</div>
+              <select class="prod-select">
+                <option>Please Choose An Option</option>
+                <option>On Peak: Mon–Fri 2PM–6PM</option>
+                <option>Off Peak: Mon–Fri 7AM–1PM</option>
+                <option>Off Peak: Everyday 6PM–10PM</option>
+                <option>Off Peak: Weekends All Day</option>
+              </select>
+
+              <div class="prod-field-label">Coach Referral</div>
+              <select class="prod-select">
+                <option>Select a Coach</option>
+                <option>Alan P</option><option>Christian R</option><option>Gabe G</option>
+                <option>Lisa C</option><option>Shabazz R</option>
+              </select>
+
+              <div class="prod-totals">
+                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
+                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
+              </div>
+              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Book Lesson</button>
+              <a href="/lessons/in-person-lesson.html" class="btn-details">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chess Buddy Club -->
+        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="private">
+          <div class="prod-card w-100">
+            <div class="prod-img-wrap">
+              <img class="prod-img" src="https://chessnyc.com/wp-content/uploads/2021/11/pexels-photo-8466163-500x334.jpeg" alt="Chess Buddy" style="object-position:center top" />
+              <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-category">Private · Club or In-Home</div>
+              <div class="prod-title">Chess Buddy Lessons (Club Location)</div>
+              <div class="prod-description">Shared private-lesson format — you and a buddy split cost with a dedicated coach. Best value for regular sessions.</div>
+
+              <div class="prod-field-label">Location</div>
+              <select class="prod-select">
+                <option>Chess NYC Location (Club)</option>
+                <option>In-Home</option>
+              </select>
+
+              <div class="prod-field-label">Preferred First Date <span style="color:var(--red)">*</span></div>
+              <input type="text" class="prod-select" placeholder="MM/DD/YYYY" />
+
+              <div class="prod-totals">
+                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
+                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
+              </div>
+              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Book Now</button>
+              <a href="chess-buddy-club.html" class="btn-details">View Details →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── PAGINATION ── -->
+      <div class="shop-pagination reveal">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn"><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ DEALS CTA ═══════════════════════ -->
+  <section class="deals-cta">
+    <div class="container" style="position:relative;z-index:1">
+      <h2>Save More with Bulk Deals</h2>
+      <p>Pack deals on camps, lessons, and Play N' Go™ — including a one-time Lifetime Membership that pays for itself in one semester.</p>
+      <a href="/product/discount-deals-vouchers-for-all-programs.html" class="btn-deals-cta">
+        <i class="fa-solid fa-bolt fa-xs"></i>
+        Explore Discount Deals
+      </a>
+    </div>
+  </section>
+
+
+  <site-footer></site-footer>
+
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script>
+    /* ── Scroll reveal ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+          observer.unobserve(el.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ── Filter tabs ── */
+    const tabs = document.querySelectorAll('.filter-tab');
+    const cards = document.querySelectorAll('[data-cat]');
+    const countEl = document.getElementById('resultCount');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        let visible = 0;
+        cards.forEach(card => {
+          const col = card.closest('[class*="col-"]') || card;
+          const cats = card.dataset.cat || '';
+          if (filter === 'all' || cats.includes(filter)) {
+            col.style.display = '';
+            visible++;
+          } else {
+            col.style.display = 'none';
+          }
+        });
+        if (countEl) countEl.textContent = visible;
+      });
+    });
+
+    /* ── Live totals update ── */
+    document.querySelectorAll('.prod-select').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const card = sel.closest('.prod-card');
+        if (!card) return;
+        const totalFinal = card.querySelector('.final-total span:last-child');
+        const totalOpts = card.querySelector('.total-line:first-child span:last-child');
+        const match = sel.value.match(/\$(\d[\d,.]*)/);
+        const amount = match ? match[1] : '0.00';
+        if (totalFinal) totalFinal.textContent = '$' + (parseFloat(amount.replace(',','')) || 0).toFixed(2);
+        if (totalOpts)  totalOpts.textContent  = '$' + (parseFloat(amount.replace(',','')) || 0).toFixed(2);
+      });
+    });
+  </script>
+</body>
+</html>

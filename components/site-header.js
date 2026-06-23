@@ -2,8 +2,7 @@ class SiteHeader extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <header id="masthead">
-        <div class="header-inner container-fluid px-4 d-grid align-items-center" 
-             style="grid-template-columns: auto 1fr auto; max-width:1200px; margin:0 auto; gap:2rem;">
+        <div class="header-inner container-fluid px-4">
 
           <!-- Logo -->
           <div class="header-logo">
@@ -14,7 +13,14 @@ class SiteHeader extends HTMLElement {
 
           <!-- Nav -->
           <nav class="header-nav" id="headerNav">
-            <ul class="nav-menu d-flex justify-content-center  list-unstyled mb-0">
+
+            <div class="header-nav-logo">
+              <a href="/index.html">
+                <img src="/assets/images/NewCNYC_LogowTMWhite-01-285x300.png" alt="Chess NYC">
+              </a>
+            </div>
+
+            <ul class="nav-menu list-unstyled mb-0">
 
               <li class="menu-item-has-children position-relative">
                 <a href="#">Programs <i class="fas fa-caret-down"></i></a>
@@ -38,14 +44,14 @@ class SiteHeader extends HTMLElement {
                 <a href="#">Meets <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
                   <li class="menu-item-has-children position-relative">
-                    <a href="https://www.chessnycplayngo.org/">Play N' Go Select – Scholastic <i class="fas fa-caret-down"></i></a>
+                    <a href="https://www.chessnycplayngo.org/">Play N' Go Select &ndash; Scholastic <i class="fas fa-caret-down"></i></a>
                     <ul class="sub-menu">
                       <li><a href="/chessplayngo/events.html">Events</a></li>
                       <li><a href="/events">Memberships</a></li>
                       <li><a href="/chessplayngo/exclusivedeals.html">Exclusive Deals</a></li>
                     </ul>
                   </li>
-                  <li><a href="product/uscf-membership/">USCF Access</a></li>
+                  <li><a href="/product/uscf-membership.html">USCF Access</a></li>
                   <li><a href="https://www.chessnycplayngo.online/">Play N' Go Online Chess</a></li>
                 </ul>
               </li>
@@ -59,35 +65,27 @@ class SiteHeader extends HTMLElement {
                 </ul>
               </li>
 
-
               <li><a href="/product/shop.html">Products</a></li>
               <li><a href="/coaches-corner.html">Coaches Corner</a></li>
-              
+
               <li class="menu-item-has-children position-relative">
                 <a href="/about/about-us.html">About Us <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
                   <li><a href="/about/special-event.html">Special Events</a></li>
                   <li><a href="/about/donate.html">Donate Now</a></li>
-                  <li><a href="/about/videos.html">Video's</a></li>
+                  <li><a href="/about/videos.html">Videos</a></li>
                 </ul>
               </li>
 
               <li><a href="/contact-us.html">Contact Us</a></li>
-           <li><a href="/my-account.html">My Account</a></li>
-              
-              </ul>
+              <li><a href="/my-account.html">My Account</a></li>
+
+            </ul>
           </nav>
 
-          <!-- Social + Burger (now a true sibling of nav, lives in grid column 3) -->
-          <div class="d-flex align-items-center header-right gap-3">
-            <div class="header-social">
-              <a href="https://www.facebook.com/newyorkcitychess/" target="_blank"
-                 aria-label="Facebook"
-                 class="d-flex align-items-center justify-content-center">
-                <i class="fab fa-facebook-f"></i>
-              </a>
-            </div>
-            <div class="burger" id="headerBurger" aria-label="Toggle menu" role="button" tabindex="0">
+          <!-- Burger -->
+          <div class="header-right">
+            <div class="burger" id="headerBurger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
               <span></span><span></span><span></span>
             </div>
           </div>
@@ -107,12 +105,15 @@ class SiteHeader extends HTMLElement {
       nav.classList.add('open');
       overlay.classList.add('open');
       document.body.classList.add('nav-open-lock');
+      burger.setAttribute('aria-expanded', 'true');
     };
 
     const closeNav = () => {
       nav.classList.remove('open');
       overlay.classList.remove('open');
       document.body.classList.remove('nav-open-lock');
+      burger.setAttribute('aria-expanded', 'false');
+      this.querySelectorAll('.menu-item-has-children.open').forEach(li => li.classList.remove('open'));
     };
 
     // ── Burger toggle ──
@@ -125,6 +126,9 @@ class SiteHeader extends HTMLElement {
         nav.classList.contains('open') ? closeNav() : openNav();
       }
     });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) closeNav();
+    });
 
     // ── Tap the backdrop to close ──
     overlay.addEventListener('click', closeNav);
@@ -134,7 +138,13 @@ class SiteHeader extends HTMLElement {
       link.addEventListener('click', e => {
         if (window.innerWidth <= 900) {
           e.preventDefault();
-          link.parentElement.classList.toggle('open');
+          const parentLi = link.parentElement;
+          const isOpen = parentLi.classList.contains('open');
+          // close sibling submenus at the same level for a cleaner accordion feel
+          const siblings = Array.from(parentLi.parentElement.children)
+            .filter(el => el !== parentLi && el.classList.contains('menu-item-has-children'));
+          siblings.forEach(el => el.classList.remove('open'));
+          parentLi.classList.toggle('open', !isOpen);
         }
       });
     });
@@ -145,40 +155,58 @@ class SiteHeader extends HTMLElement {
         closeNav();
       }
     });
+
+    // ── Close mobile nav automatically if resized back to desktop ──
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && nav.classList.contains('open')) {
+        closeNav();
+      }
+    });
+
+    // ── Active link highlighting ──
+    const currentPath = window.location.pathname.replace(/\/index\.html$/, '/') || '/';
+    this.querySelectorAll('.nav-menu a[href]').forEach(link => {
+      let linkPath;
+      try {
+        linkPath = new URL(link.getAttribute('href'), window.location.origin).pathname.replace(/\/index\.html$/, '/');
+      } catch {
+        return;
+      }
+      if (linkPath === currentPath) {
+        link.classList.add('current');
+        const topLi = link.closest('.nav-menu > li');
+        if (topLi) topLi.classList.add('current-ancestor');
+      }
+    });
+
     // ── Transparent Header on Hero / Purple After Scroll ──
-const masthead = this.querySelector('#masthead');
+    const masthead = this.querySelector('#masthead');
 
-const updateHeader = () => {
-const hero = document.querySelector('.header-transparent');
-  // If page doesn't have a hero section
-if (!hero) {
-  masthead.classList.remove('hero-mode');
-  masthead.classList.add('scrolled');
+    const updateHeader = () => {
+      const hero = document.querySelector('.header-transparent');
+      if (!hero) {
+        masthead.classList.remove('hero-mode');
+        masthead.classList.add('scrolled');
+        document.body.classList.add('has-fixed-header');
+        return;
+      } else {
+        document.body.classList.remove('has-fixed-header');
+      }
+      const heroHeight = hero.offsetHeight;
 
-  document.body.classList.add('has-fixed-header');
-  return;
-}
-else{
-  document.body.classList.remove('has-fixed-header');
-}
-  const heroHeight = hero.offsetHeight;
+      if (window.scrollY < heroHeight - 120) {
+        masthead.classList.add('hero-mode');
+        masthead.classList.remove('scrolled');
+      } else {
+        masthead.classList.remove('hero-mode');
+        masthead.classList.add('scrolled');
+      }
+    };
 
-  if (window.scrollY < heroHeight - 120) {
-    masthead.classList.add('hero-mode');
-    masthead.classList.remove('scrolled');
-  } else {
-    masthead.classList.remove('hero-mode');
-    masthead.classList.add('scrolled');
+    window.addEventListener('scroll', updateHeader);
+    window.addEventListener('resize', updateHeader);
+    setTimeout(updateHeader, 100);
   }
-};
-
-window.addEventListener('scroll', updateHeader);
-window.addEventListener('resize', updateHeader);
-
-// Run on page load
-setTimeout(updateHeader, 100);
-  }
-  
 }
 
 customElements.define('site-header', SiteHeader);

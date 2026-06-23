@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USCF Membership and Renewals — Chess NYC</title>
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="has-fixed-header">
+
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+  <site-header></site-header>
+
+  
+  <!-- ══ PRODUCT ══ -->
+  <section class="uscf-product-section">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-start">
+
+        <!-- Image -->
+        <div class="col-12 col-md-5 col-lg-4">
+          <div class="uscf-img-wrap">
+            <img src="https://chessnyc.com/wp-content/uploads/2020/06/USCF-Membership-product.png"
+                 alt="USCF Membership">
+          </div>
+
+          <!-- Trust badges -->
+          <div class="d-flex align-items-center gap-2 mt-3 flex-wrap">
+            <span class="d-inline-flex align-items-center gap-1 px-3 py-1 rounded-pill"
+                  style="background:#f3ecff;font-size:.7rem;font-weight:700;color:var(--purple);">
+              <i class="fa-solid fa-shield-halved fa-xs"></i> Secure Registration
+            </span>
+            <span class="d-inline-flex align-items-center gap-1 px-3 py-1 rounded-pill"
+                  style="background:#f3ecff;font-size:.7rem;font-weight:700;color:var(--purple);">
+              <i class="fa-solid fa-chess-knight fa-xs"></i> USCF Official
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel -->
+        <div class="col-12 col-md-7 col-lg-8">
+          <div class="uscf-panel">
+
+            <p class="uscf-eyebrow"><i class="fa-solid fa-star fa-xs me-1"></i> Chess NYC Facilitates</p>
+            <h1 class="uscf-title">USCF Membership<br>and Renewals</h1>
+            <p class="uscf-price-range">$24.00 – $54.00</p>
+
+            <hr class="uscf-divider">
+
+            <p class="uscf-desc">
+              Chess NYC can facilitate your USCF membership. Select your membership
+              type and whether this is a new registration or renewal below.
+            </p>
+
+            <!-- Variations -->
+            <div class="uscf-variations">
+              <div class="mb-3">
+                <label class="uscf-field-label" for="pa_membership_type">
+                  Membership Type <span style="color:var(--red)">*</span>
+                </label>
+                <select class="uscf-select" id="pa_membership_type" name="attribute_pa_membership-type">
+                  <option value="">Choose an option</option>
+                  <option value="adult">Adult — any person not qualifying for or choosing one of the below</option>
+                  <option value="senior">Senior — age 65 and over</option>
+                  <option value="young-adult">Young Adult — under 24 at expiration</option>
+                  <option value="youth">Youth — under 19 at expiration</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="uscf-field-label" for="pa_new_or_renewal">
+                  New or Renewal <span style="color:var(--red)">*</span>
+                </label>
+                <select class="uscf-select" id="pa_new_or_renewal" name="attribute_pa_new-or-renewal">
+                  <option value="">Choose an option</option>
+                  <option value="new">New USCF Membership</option>
+                  <option value="renewal">Renewal USCF Membership</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Variation description -->
+            <div class="uscf-variation-desc" id="variationDesc">
+              <i class="fa-solid fa-circle-info fa-xs me-1"></i>
+              <span id="variationDescText">One Year</span>
+            </div>
+
+            <!-- Student select -->
+            <div class="uscf-student-block">
+              <p class="uscf-student-label mb-2">
+                <i class="fa-solid fa-user-graduate fa-xs"></i> Select Student
+              </p>
+              <select class="uscf-select" id="student_name" name="student_name">
+                <option selected> -------Select Student name-------</option>
+              </select>
+            </div>
+
+            <!-- Price totals -->
+            <div class="uscf-totals" id="uscfTotals">
+              <div class="uscf-totals-row">
+                <span>Membership price</span>
+                <span id="membershipPrice">—</span>
+              </div>
+              <div class="uscf-totals-row">
+                <span>Final total</span>
+                <span id="finalTotal">—</span>
+              </div>
+            </div>
+
+            <!-- Qty + Register -->
+            <div class="uscf-action-row">
+              <div class="uscf-qty">
+                <button type="button" class="uscf-qty-btn" id="qtyMinus">−</button>
+                <input type="number" class="uscf-qty-input" id="qtyInput" value="1" min="1" max="99">
+                <button type="button" class="uscf-qty-btn" id="qtyPlus">+</button>
+              </div>
+              <button type="button" class="uscf-register-btn" id="registerBtn" disabled>
+                <i class="fa-solid fa-lock fa-xs"></i>
+                <span>Register</span>
+              </button>
+            </div>
+
+            
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ADDITIONAL INFO TAB ══ -->
+  <section class="uscf-tabs-section">
+    <div class="container">
+      <div class="uscf-tab-nav">
+        <button class="uscf-tab-btn active" type="button">Additional Information</button>
+      </div>
+
+      <table class="uscf-attr-table">
+        <tbody>
+          <tr>
+            <th>Membership Type</th>
+            <td>Adult (any person not qualifying for or choosing one of the below),
+                Senior (age 65 and over), Young Adult (under 24 at expiration),
+                Youth (under 19 at expiration)</td>
+          </tr>
+          <tr>
+            <th>New or Renewal</th>
+            <td>New USCF Membership, Renewal USCF Membership</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <site-footer></site-footer>
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+
+  <script>
+    // ── Pricing map ──
+    const prices = {
+      'adult-new':        54,
+      'adult-renewal':    54,
+      'senior-new':       48,
+      'senior-renewal':   48,
+      'young-adult-new':  33,
+      'young-adult-renewal': 33,
+      'youth-new':        24,
+      'youth-renewal':    24,
+    };
+
+    const typeEl    = document.getElementById('pa_membership_type');
+    const renewEl   = document.getElementById('pa_new_or_renewal');
+    const priceEl   = document.getElementById('membershipPrice');
+    const totalEl   = document.getElementById('finalTotal');
+    const descEl    = document.getElementById('variationDesc');
+    const descText  = document.getElementById('variationDescText');
+    const registerBtn = document.getElementById('registerBtn');
+    const qtyInput  = document.getElementById('qtyInput');
+    const qtyMinus  = document.getElementById('qtyMinus');
+    const qtyPlus   = document.getElementById('qtyPlus');
+
+    function updatePrice() {
+      const type  = typeEl.value;
+      const renew = renewEl.value;
+
+      if (!type || !renew) {
+        priceEl.textContent = '—';
+        totalEl.textContent = '—';
+        descEl.classList.remove('visible');
+        registerBtn.disabled = true;
+        registerBtn.innerHTML = '<i class="fa-solid fa-lock fa-xs"></i><span>Register</span>';
+        return;
+      }
+
+      const key   = type + '-' + renew;
+      const price = prices[key] ?? 0;
+      const qty   = parseInt(qtyInput.value) || 1;
+      const total = price * qty;
+
+      priceEl.textContent = '$' + price.toFixed(2);
+      totalEl.textContent = '$' + total.toFixed(2);
+
+      descText.textContent = 'One Year';
+      descEl.classList.add('visible');
+
+      registerBtn.disabled = false;
+      registerBtn.innerHTML = '<i class="fa-solid fa-cart-shopping fa-xs"></i><span>Register — $' + total.toFixed(2) + '</span>';
+    }
+
+    typeEl.addEventListener('change', updatePrice);
+    renewEl.addEventListener('change', updatePrice);
+    qtyInput.addEventListener('input', updatePrice);
+
+    qtyMinus.addEventListener('click', () => {
+      const v = parseInt(qtyInput.value) || 1;
+      if (v > 1) { qtyInput.value = v - 1; updatePrice(); }
+    });
+
+    qtyPlus.addEventListener('click', () => {
+      const v = parseInt(qtyInput.value) || 1;
+      qtyInput.value = v + 1;
+      updatePrice();
+    });
+  </script>
+</body>
+</html>
