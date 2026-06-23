@@ -3,28 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chess-Nyc | In Person Lesson | Chess NYC</title>
+  <title>In-Person Lessons | Chess NYC</title>
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/lessons-upgrade.css">
 </head>
 <body>
   <script src="/components/site-header.js" defer></script>
   <script src="/components/site-footer.js" defer></script>
   <site-header></site-header>
 
-  <!-- ── Online Programs hero / intro ── -->
-  <section class="programs-hero d-flex align-items-center text-center header-transparent"
+  <!-- ── Hero ── -->
+  <section class="il-hero text-center header-transparent"
            data-hero
            style="background-image:url('/assets/images/chess-board-game-e1698215305281.jpg');">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-9">
+
+          <nav class="il-breadcrumb" aria-label="Breadcrumb">
+            <a href="/index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="/lessons/in-person-lesson.html">Lessons</a>
+            <i class="fas fa-chevron-right"></i>
+            <span class="current">In-Person Lessons</span>
+          </nav>
+
+          <span class="il-hero-eyebrow"><i class="fas fa-chess-knight"></i> Face-to-Face Coaching</span>
+
           <h1 class="programs-hero-title">IN-PERSON LESSONS</h1>
-          <p class="programs-hero-text text-white ">
-            We'll train and play Chess and a whole bunch of other fun stuff too. Veteran's Day, Election Day, Winter Break, Summer Break. All of em…and all Summer long too!<br>
-            <span class="programs-hero-cta">Let&rsquo;s Play!</span>
+          <p class="programs-hero-text text-white">
+            We&rsquo;ll train and play chess and a whole bunch of other fun stuff too &mdash; Veteran&rsquo;s Day, Election Day, Winter Break, Summer Break, all of em&hellip;and all summer long too!
           </p>
+
+          <div class="il-hero-cta-group">
+            <a href="#lesson-options" class="il-btn-hero-primary">
+              <i class="fas fa-chess-board"></i> Let&rsquo;s Play
+            </a>
+            <a href="/contact-us.html" class="il-btn-hero-secondary">
+              <i class="fas fa-comment-dots"></i> Ask a Question
+            </a>
+          </div>
+
         </div>
       </div>
     </div>
@@ -34,11 +55,12 @@
   <!-- ── Private Lessons ── -->
   <section class="py-5 py-lg-5">
     <div class="container py-4">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-3 g-lg-5">
 
         <!-- Left: heading + copy -->
         <div class="col-lg-6">
-          <h2 class="fw-bolder text-uppercase mb-4" style="font-size: clamp(28px, 4vw, 40px); letter-spacing: .5px;">
+          <span class="il-section-eyebrow"><i class="fas fa-chess-king"></i> One-on-One Coaching</span>
+          <h2 class="il-section-title fw-bolder text-uppercase" style="font-size: clamp(28px, 4vw, 40px); letter-spacing: .5px;">
             Private Lessons
           </h2>
 
@@ -52,17 +74,20 @@
             Chess NYC students range in ages from 4 up to 104 and their Chess needs range accordingly. Chess NYC boasts students from those first being introduced to the game, as well as Experts and Masters looking to gain an edge in tournament competition&hellip;and everything else in between! At Chess NYC the emphasis is on sport, fun and growth.
           </p>
 
-          <p class="mb-0" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
-            All level Coaches available for all levels of play&hellip;Even Grandmasters
+          <p class="mb-0 fw-bold" style="font-size: 16px; line-height: 1.8; color: var(--purple);">
+            <i class="fas fa-check-circle me-2"></i>All level Coaches available for all levels of play&hellip;Even Grandmasters
           </p>
         </div>
 
         <!-- Right: photo -->
         <div class="col-lg-6">
-          <img src="/assets/images/IMG_2475-scaled-1-1536x2048.jpg"
-               alt="Coach instructing students during a private chess lesson"
-               class="img-fluid rounded-2 shadow-sm w-100"
-               loading="lazy">
+          <div class="il-img-wrap">
+            <img src="/assets/images/IMG_2475-scaled-1-1536x2048.jpg"
+                 alt="Coach instructing students during a private chess lesson"
+                 class="img-fluid shadow-sm w-100"
+                 loading="lazy">
+            <span class="il-img-badge"><i class="fas fa-star"></i> Top-Rated Coaches</span>
+          </div>
         </div>
 
       </div>
@@ -72,19 +97,23 @@
   <!-- ── Chess Buddy Tutoring ── -->
   <section class="py-5 py-lg-5">
     <div class="container py-4">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-3 g-lg-5">
 
         <!-- Left: photo -->
-        <div class="col-lg-6">
-          <img src="/assets/images/georgicahamptons-1.jpg"
-               alt="Students gathered around chess boards for a group lesson"
-               class="img-fluid rounded-2 shadow-sm w-100"
-               loading="lazy">
+        <div class="col-lg-6 order-lg-1 order-2">
+          <div class="il-img-wrap il-img-wrap--left">
+            <img src="/assets/images/georgicahamptons-1.jpg"
+                 alt="Students gathered around chess boards for a group lesson"
+                 class="img-fluid shadow-sm w-100"
+                 loading="lazy">
+            <span class="il-img-badge"><i class="fas fa-users"></i> Groups of 3&ndash;4</span>
+          </div>
         </div>
 
         <!-- Right: heading + copy + buttons -->
-        <div class="col-lg-6">
-          <h2 class="fw-bolder text-uppercase mb-4" style="font-size: clamp(28px, 4vw, 40px); letter-spacing: .5px;">
+        <div class="col-lg-6 order-lg-2 order-1">
+          <span class="il-section-eyebrow"><i class="fas fa-people-group"></i> Social &amp; Affordable</span>
+          <h2 class="il-section-title fw-bolder text-uppercase" style="font-size: clamp(28px, 4vw, 40px); letter-spacing: .5px;">
             Chess Buddy Tutoring
           </h2>
 
@@ -93,16 +122,20 @@
           </p>
 
           <div class="d-flex flex-wrap gap-3">
-            <a href="/assets/images/PriceList_FacetoFace-1.pdf"
-               class="btn-learn d-inline-flex align-items-center gap-2"
-               download>
-              Face-to-Face Lessons Guide <i class="fas fa-download"></i>
+            <a href="/assets/images/PriceList_FacetoFace-1.pdf" class="il-guide-link" download>
+              <span class="il-guide-icon"><i class="fas fa-file-pdf"></i></span>
+              <span class="il-guide-text">
+                <span class="il-guide-label">Download Guide</span>
+                <span class="il-guide-title">Face-to-Face Lessons</span>
+              </span>
             </a>
 
-            <a href="/assets/images/PriceList_Online-1.pdf"
-               class="btn-learn d-inline-flex align-items-center gap-2"
-               download>
-              Online Lessons Guide <i class="fas fa-download"></i>
+            <a href="/assets/images/PriceList_Online-1.pdf" class="il-guide-link" download>
+              <span class="il-guide-icon"><i class="fas fa-file-pdf"></i></span>
+              <span class="il-guide-text">
+                <span class="il-guide-label">Download Guide</span>
+                <span class="il-guide-title">Online Lessons</span>
+              </span>
             </a>
           </div>
         </div>
@@ -113,28 +146,45 @@
 
 
   <!-- ── Lesson Location Options ── -->
-  <section class="lesson-options-section py-5 py-lg-5">
+  <section class="lesson-options-section py-5 py-lg-5" id="lesson-options">
     <div class="container py-4">
-      <div class="row g-4">
+
+      <div class="il-options-header">
+        <span class="il-section-eyebrow"><i class="fas fa-map-pin"></i> Choose Your Setting</span>
+        <h2 class="fw-bolder text-uppercase" style="font-size: clamp(26px, 3.5vw, 36px); color: #1a1a1a;">
+          Where Would You Like to Play?
+        </h2>
+        <p>Every lesson is matched to the student&rsquo;s level &mdash; pick the location that works best for your schedule.</p>
+      </div>
+
+      <div class="row g-4 pt-4">
 
         <!-- In-Home Lessons -->
         <div class="col-md-6">
           <div class="lesson-option-card h-100">
-            <img src="/assets/images/620x420-mac-lesson-2-460x295-1.jpg"
-                 alt="Coach giving an in-home chess lesson to a student"
-                 class="img-fluid w-100 mb-4 rounded-2"
-                 loading="lazy">
+            <div class="il-card-icon"><i class="fas fa-house-chimney"></i></div>
+            <div class="il-card-img-wrap">
+              <img src="/assets/images/620x420-mac-lesson-2-460x295-1.jpg"
+                   alt="Coach giving an in-home chess lesson to a student"
+                   class="img-fluid w-100"
+                   loading="lazy">
+            </div>
 
             <h3 class="fw-bold mb-3" style="font-size: 18px; letter-spacing: .3px;">
               In-Home Lessons<br>(Your Place)
             </h3>
 
+            <div class="il-card-meta">
+              <span><i class="fas fa-clock"></i> ~1 hour</span>
+              <span><i class="fas fa-calendar"></i> Weekly or per session</span>
+            </div>
+
             <p class="mb-4" style="font-size: 15px; line-height: 1.75; color: #333;">
-              Instruction in the comfort of the student&rsquo;s home, or convenience of the office, sessions run approximately 1 hour and can be scheduled weekly, bi weekly, or on a &ldquo;per session&rdquo; basis. Curriculum is according to the student&rsquo;s appropriate level and additional &ldquo;home&rdquo; work is assigned to reinforce and extend the lesson.
+              Instruction in the comfort of the student&rsquo;s home, or convenience of the office. Curriculum is according to the student&rsquo;s appropriate level and additional &ldquo;home&rdquo; work is assigned to reinforce and extend the lesson.
             </p>
 
             <a href="https://chessnyc.com/product/face-to-face-lessons-private-lessons-in-home/" class="btn-register text-decoration-none">
-              Book Now
+              Book Now <i class="fas fa-arrow-right"></i>
             </a>
           </div>
         </div>
@@ -142,53 +192,59 @@
         <!-- In-Club Location -->
         <div class="col-md-6">
           <div class="lesson-option-card h-100">
-            <img src="/assets/images/IMG_3459-460x295-1.jpg"
-                 alt="Coach and students playing chess at an in-club lesson"
-                 class="img-fluid w-100 mb-4 rounded-2"
-                 loading="lazy">
+            <div class="il-card-icon"><i class="fas fa-chess-rook"></i></div>
+            <div class="il-card-img-wrap">
+              <img src="/assets/images/IMG_3459-460x295-1.jpg"
+                   alt="Coach and students playing chess at an in-club lesson"
+                   class="img-fluid w-100"
+                   loading="lazy">
+            </div>
 
             <h3 class="fw-bold mb-3" style="font-size: 18px; letter-spacing: .3px;">
               In-Club Location<br>(Our Place)
             </h3>
 
+            <div class="il-card-meta">
+              <span><i class="fas fa-clock"></i> ~1 hour</span>
+              <span><i class="fas fa-calendar"></i> Weekly or per session</span>
+            </div>
+
             <p class="mb-4" style="font-size: 15px; line-height: 1.75; color: #333;">
-              Lessons are scheduled with all level instructors in a private area of the Chess Club. Sessions run approximately 1 hour and can be scheduled weekly, bi weekly, or on a &ldquo;per session&rdquo; basis. Curriculum is according to the student&rsquo;s appropriate level and additional &ldquo;home&rdquo; work is assigned to reinforce and extend the lesson.
+              Lessons are scheduled with all level instructors in a private area of the Chess Club. Curriculum is according to the student&rsquo;s appropriate level and additional &ldquo;home&rdquo; work is assigned to reinforce and extend the lesson.
             </p>
 
             <a href="https://chessnyc.com/product/face-to-face-lessons-club-location/" class="btn-register text-decoration-none">
-              Book Now
+              Book Now <i class="fas fa-arrow-right"></i>
             </a>
           </div>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ── Adult & Chess Buddy Lesson Options ── -->
-  <section class="lesson-options-section py-0 py-lg-5 pb-5">
-    <div class="container py-4">
-      <div class="row g-4">
-
         <!-- Adult Lessons -->
         <div class="col-md-6">
           <div class="lesson-option-card h-100">
-            <img src="/assets/images/gm_carlsen_1.jpg"
-                 alt="Adult students taking a chess lesson at the club"
-                 class="img-fluid w-100 mb-4 rounded-2"
-                 loading="lazy">
+            <div class="il-card-icon"><i class="fas fa-user-tie"></i></div>
+            <div class="il-card-img-wrap">
+              <img src="/assets/images/gm_carlsen_1.jpg"
+                   alt="Adult students taking a chess lesson at the club"
+                   class="img-fluid w-100"
+                   loading="lazy">
+            </div>
 
             <h3 class="fw-bold mb-3" style="font-size: 18px; letter-spacing: .3px;">
               Adult Lessons (Your Choice)
             </h3>
 
+            <div class="il-card-meta">
+              <span><i class="fas fa-clock"></i> ~1 hour</span>
+              <span><i class="fas fa-calendar"></i> Weekly or per session</span>
+            </div>
+
             <p class="mb-4" style="font-size: 15px; line-height: 1.75; color: #333;">
-              Adult lessons and Coaching, too, are scheduled with all level instructors in a private area of the Chess Club. Sessions run approximately 1 hour and can be scheduled weekly, bi weekly, or on a &ldquo;per session&rdquo; basis. Training is according to the student&rsquo;s appropriate level and goals.
+              Adult lessons and Coaching, too, are scheduled with all level instructors in a private area of the Chess Club. Training is according to the student&rsquo;s appropriate level and goals.
             </p>
 
             <a href="https://chessnyc.com/product/in-person-adult/" class="btn-register text-decoration-none">
-              Book Now
+              Book Now <i class="fas fa-arrow-right"></i>
             </a>
           </div>
         </div>
@@ -196,21 +252,29 @@
         <!-- Chess Buddy -->
         <div class="col-md-6">
           <div class="lesson-option-card h-100">
-            <img src="/assets/images/pexels-photo-8466163-460x295-1.jpg"
-                 alt="Children playing chess together in a group lesson"
-                 class="img-fluid w-100 mb-4 rounded-2"
-                 loading="lazy">
+            <div class="il-card-icon"><i class="fas fa-people-group"></i></div>
+            <div class="il-card-img-wrap">
+              <img src="/assets/images/pexels-photo-8466163-460x295-1.jpg"
+                   alt="Children playing chess together in a group lesson"
+                   class="img-fluid w-100"
+                   loading="lazy">
+            </div>
 
             <h3 class="fw-bold mb-3" style="font-size: 18px; letter-spacing: .3px;">
               Chess Buddy (Your Choice)
             </h3>
 
+            <div class="il-card-meta">
+              <span><i class="fas fa-clock"></i> ~1 hour</span>
+              <span><i class="fas fa-calendar"></i> Groups of 3&ndash;4</span>
+            </div>
+
             <p class="mb-4" style="font-size: 15px; line-height: 1.75; color: #333;">
-              Chess Buddy Tutoring creates affordability for ALL ages and levels of chess instruction. Originally designed for groups of 3/4 friends and competitive Teams who wish to learn and progress together, Chess Buddies has evolved into one of our most effective, social chess learning tools. Curriculum is developed for the appropriate level of the group. Group play and competition, further allows the group to grasp learned concepts together.
+              Affordable group instruction for friends and teams who wish to learn and progress together. Group play and competition allows the group to grasp learned concepts together.
             </p>
 
             <a href="https://chessnyc.com/product/chess-buddy-club/" class="btn-register text-decoration-none">
-              Book Now
+              Book Now <i class="fas fa-arrow-right"></i>
             </a>
           </div>
         </div>
@@ -222,9 +286,5 @@
 
   <script src="/assets/bootstrap/bootstrap.js"></script>
 
-<script>
- 
- 
-</script>
 </body>
 </html>

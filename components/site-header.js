@@ -44,7 +44,7 @@ class SiteHeader extends HTMLElement {
                 <a href="#">Meets <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
                   <li class="menu-item-has-children position-relative">
-                    <a href="chessplayngo.html">Play N' Go Select – Scholastic <i class="fas fa-caret-down"></i></a>
+                    <a href="/chessplayngo/chessplayngo.html">Play N' Go Select – Scholastic <i class="fas fa-caret-down"></i></a>
                     <ul class="sub-menu">
                       <li><a href="/chessplayngo/events.html">Events</a></li>
                       <li><a href="/events">Memberships</a></li>
@@ -52,7 +52,7 @@ class SiteHeader extends HTMLElement {
                     </ul>
                   </li>
                   <li><a href="/product/uscf-membership.html">USCF Access</a></li>
-                  <li><a href="https://www.chessnycplayngo.online/">Play N' Go Online Chess</a></li>
+                  <li><a href="/chessplayngo/chessplayngo.html">Play N' Go Online Chess</a></li>
                 </ul>
               </li>
 
@@ -163,21 +163,36 @@ class SiteHeader extends HTMLElement {
       }
     });
 
-    // ── Active link highlighting ──
-    const currentPath = window.location.pathname.replace(/\/index\.html$/, '/') || '/';
-    this.querySelectorAll('.nav-menu a[href]').forEach(link => {
-      let linkPath;
-      try {
-        linkPath = new URL(link.getAttribute('href'), window.location.origin).pathname.replace(/\/index\.html$/, '/');
-      } catch {
-        return;
+ // ── Active link highlighting ──
+   const currentPath = window.location.pathname.replace(/\/index\.html$/, '/');
+
+this.querySelectorAll('.nav-menu a[href]').forEach(link => {
+  const href = link.getAttribute('href');
+
+  if (!href || href === '#' || href.startsWith('http')) return;
+
+  const linkPath = new URL(href, location.origin)
+    .pathname
+    .replace(/\/index\.html$/, '/');
+
+  if (linkPath === currentPath) {
+    // Active page
+    link.classList.add('current');
+
+    // Highlight parent dropdown(s)
+    let parent = link.parentElement;
+
+    while (parent) {
+      if (parent.classList?.contains('menu-item-has-children')) {
+        const parentLink = parent.querySelector(':scope > a');
+        if (parentLink) {
+          parentLink.classList.add('current-ancestor');
+        }
       }
-      if (linkPath === currentPath) {
-        link.classList.add('current');
-        const topLi = link.closest('.nav-menu > li');
-        if (topLi) topLi.classList.add('current-ancestor');
-      }
-    });
+      parent = parent.parentElement.closest('li');
+    }
+  }
+});
 
     // ── Transparent Header on Hero / Purple After Scroll ──
     const masthead = this.querySelector('#masthead');
