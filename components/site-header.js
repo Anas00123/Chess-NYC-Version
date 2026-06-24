@@ -44,7 +44,7 @@ class SiteHeader extends HTMLElement {
                 <a href="#">Meets <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
                   <li class="menu-item-has-children position-relative">
-                    <a href="/chessplayngo/chessplayngo.html">Play N' Go Select – Scholastic <i class="fas fa-caret-down"></i></a>
+                    <a href="#">Play N' Go Select – Scholastic <i class="fas fa-caret-down"></i></a>
                     <ul class="sub-menu">
                       <li><a href="/chessplayngo/events.html">Events</a></li>
                       <li><a href="/chessplayngo/exclusivedeals.html">Exclusive Deals</a></li>
@@ -70,6 +70,7 @@ class SiteHeader extends HTMLElement {
               <li class="menu-item-has-children position-relative">
                 <a href="/about/about-us.html">About Us <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
+                  <li><a href="/about/about-us.html">About Us</a></li>
                   <li><a href="/about/special-event.html">Special Events</a></li>
                   <li><a href="/about/donate.html">Donate Now</a></li>
                   <li><a href="/about/videos.html">Videos</a></li>

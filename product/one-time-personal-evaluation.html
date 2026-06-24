@@ -13,14 +13,26 @@
   <script src="/components/site-footer.js" defer></script>
   <site-header></site-header>
 
+  <!-- ══ MINI HERO / BREADCRUMB ══ -->
+  <section class="pe-hero">
+    <div class="container">
+      <div class="pe-hero-eyebrow"><i class="fa-solid fa-chess-knight"></i> Free Coach Matching</div>
+      <h1 class="pe-hero-title">Find Your Perfect Coach Match</h1>
+      <p class="pe-hero-sub">13 years, 60+ coaches, one goal: pairing every student with the coach who fits them best.</p>
+    </div>
+  </section>
+
   <!-- ══ PERSONAL EVALUATION PRODUCT ══ -->
   <section class="eval-section py-5">
     <div class="container">
-      <div class="row g-3 justify-content-center">
+      <div class="row g-4 justify-content-center">
 
         <!-- Gallery -->
         <div class="col-12 col-lg-5">
-          <img id="evalMainImg" src="/assets/images/IMG_44231.jpg" alt="Kids playing chess" class="donation-main-img portrait mb-3">
+          <div class="pe-img-wrap">
+            <img id="evalMainImg" src="/assets/images/IMG_44231.jpg" alt="Kids playing chess" class="donation-main-img portrait mb-3">
+            <span class="pe-img-badge"><i class="fa-solid fa-circle-check"></i> Free Online Option</span>
+          </div>
           <div class="donation-thumbs d-flex">
             <button type="button" class="donation-thumb active" data-full="/assets/images/IMG_44231.jpg">
               <img src="/assets/images/IMG_44231-100x100.jpg" alt="">
@@ -32,44 +44,71 @@
               <img src="/assets/images/zinc2-Copy-2-Copy-100x100.jpg" alt="">
             </button>
           </div>
+
+          <!-- Trust strip -->
+          <div class="pe-trust-strip">
+            <div class="pe-trust-item">
+              <span class="pe-trust-num">60+</span>
+              <span class="pe-trust-label">Coaches</span>
+            </div>
+            <div class="pe-trust-item">
+              <span class="pe-trust-num">13</span>
+              <span class="pe-trust-label">Years</span>
+            </div>
+            <div class="pe-trust-item">
+              <span class="pe-trust-num">1:1</span>
+              <span class="pe-trust-label">Matching</span>
+            </div>
+          </div>
         </div>
 
         <!-- Content -->
         <div class="col-12 col-lg-6">
-          <h1 class="donation-title text-center mb-3">Chess NYC One-Time Personal Evaluation</h1>
-          <hr class="donation-divider">
+          <div class="pe-panel">
+            <span class="pe-eyebrow"><i class="fa-solid fa-puzzle-piece"></i> Step 1 of Coach Matching</span>
+            <h2 class="donation-title mb-3">One-Time Personal Evaluation</h2>
+            <hr class="donation-divider">
 
-          <p class="eval-copy">A personal evaluation will ensure the best approach for a particular student, so that we can provide private online chess coaching and lessons tailored to the student's needs! Chess NYC enjoys 60+ specially prepared coaches from all walks of NYC life. Matching up students is a technique that, over 13 years, we have, pretty much, perfected. Please tell us a bit about the student and we will "literally" guarantee an effective pairing of coach to student.</p>
+            <p class="eval-copy">A personal evaluation will ensure the best approach for a particular student, so that we can provide private online chess coaching and lessons tailored to the student's needs! Chess NYC enjoys 60+ specially prepared coaches from all walks of NYC life. Matching up students is a technique that, over 13 years, we have, pretty much, perfected. Please tell us a bit about the student and we will "literally" guarantee an effective pairing of coach to student.</p>
 
-          <p class="donation-subtext fw-bold mb-4">*Choose between online or in-person evaluation.</p>
+            <p class="donation-subtext fw-bold mb-4">*Choose between online or in-person evaluation.</p>
 
-          <div class="mb-4">
-            <label class="donation-label mb-2">Please Choose</label>
-            <select class="form-select donation-select">
-              <option selected>Select an Option</option>
-              <option value="36">In-Person One-Time Personal Evaluation $36</option>
-              <option value="0">Online-Free One-Time Personal Evaluation $0</option>
-            </select>
-          </div>
-
-          <div class="eval-totals mb-4">
-            <div class="d-flex justify-content-between">
-              <span>Options Amount</span>
-              <span>$0.00</span>
+            <div class="mb-4">
+              <label class="donation-label mb-2">Please Choose</label>
+              <div class="pe-select-wrap">
+                <i class="fa-solid fa-chess-board pe-select-icon"></i>
+                <select class="form-select donation-select" id="evalOptionSelect">
+                  <option value="" data-price="0" selected>Select an Option</option>
+                  <option value="in-person" data-price="36">In-Person One-Time Personal Evaluation — $36</option>
+                  <option value="online" data-price="0">Online-Free One-Time Personal Evaluation — $0</option>
+                </select>
+              </div>
+              <p class="pe-option-note" id="evalOptionNote">Your selection determines the format of your evaluation session.</p>
             </div>
-            <div class="d-flex justify-content-between">
-              <span>Final Total</span>
-              <span class="eval-final-price">$0.00</span>
-            </div>
-          </div>
 
-          <div class="d-flex align-items-center gap-3">
-            <div class="qty-stepper d-flex align-items-center">
-              <button type="button" class="qty-btn">-</button>
-              <input type="number" class="qty-input" value="1" min="1">
-              <button type="button" class="qty-btn">+</button>
+            <div class="eval-totals mb-4">
+              <div class="d-flex justify-content-between">
+                <span>Options Amount</span>
+                <span id="evalOptionsAmt">$0.00</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span>Final Total</span>
+                <span class="eval-final-price" id="evalFinalPrice">$0.00</span>
+              </div>
             </div>
-            <a href="#" class="btn-donate-register flex-grow-1 text-center">Register</a>
+
+            <div class="d-flex align-items-center gap-3">
+              <div class="qty-stepper d-flex align-items-center">
+                <button type="button" class="qty-btn" aria-label="Decrease quantity">-</button>
+                <input type="number" class="qty-input" value="1" min="1">
+                <button type="button" class="qty-btn" aria-label="Increase quantity">+</button>
+              </div>
+              <a href="#" class="btn-register text-decoration-none text-center">
+                Register <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <p class="pe-secure-note"><i class="fa-solid fa-lock"></i> Secure checkout · No commitment required</p>
           </div>
         </div>
 
@@ -92,16 +131,42 @@
     });
 
     // Quantity stepper
-    document.querySelectorAll('.qty-stepper').forEach(group => {
-      const input = group.querySelector('.qty-input');
-      group.querySelectorAll('.qty-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          let val = parseInt(input.value) || 1;
-          val = btn.textContent === '+' ? val + 1 : Math.max(1, val - 1);
-          input.value = val;
-        });
+    const qtyInput = document.querySelector('.qty-input');
+    document.querySelectorAll('.qty-stepper .qty-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value) || 1;
+        val = btn.textContent === '+' ? val + 1 : Math.max(1, val - 1);
+        qtyInput.value = val;
+        updateTotals();
       });
     });
+
+    // Live pricing + option note
+    const select = document.getElementById('evalOptionSelect');
+    const optionsAmt = document.getElementById('evalOptionsAmt');
+    const finalPrice = document.getElementById('evalFinalPrice');
+    const optionNote = document.getElementById('evalOptionNote');
+
+    function updateTotals() {
+      const selected = select.options[select.selectedIndex];
+      const price = parseFloat(selected.dataset.price || 0);
+      const qty = parseInt(qtyInput.value) || 1;
+      const total = price * qty;
+
+      optionsAmt.textContent = `$${total.toFixed(2)}`;
+      finalPrice.textContent = `$${total.toFixed(2)}`;
+
+      if (selected.value === 'in-person') {
+        optionNote.textContent = 'A coach will meet the student in person at one of our NYC locations.';
+      } else if (selected.value === 'online') {
+        optionNote.textContent = 'A coach will meet the student in a live online video session — completely free.';
+      } else {
+        optionNote.textContent = 'Your selection determines the format of your evaluation session.';
+      }
+    }
+
+    select.addEventListener('change', updateTotals);
+    qtyInput.addEventListener('input', updateTotals);
   </script>
 </body>
 </html>

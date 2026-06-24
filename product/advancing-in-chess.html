@@ -1,125 +1,207 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chess-Nyc | advancing-in-chess | Chess NYC</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advancing In Chess&trade; &ndash; Chess NYC</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/after-school-line.css">
 </head>
-<body class="has-fixed-header">
+<body>
+
   <script src="/components/site-header.js" defer></script>
   <script src="/components/site-footer.js" defer></script>
   <site-header></site-header>
 
-  <main>
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-3 align-items-start">
+  <!-- ── HERO BANNER ── -->
+  <!-- <section class="aso-hero programs-hero header-transparent" style="background-image:url('/assets/images/online-programs/advancing-hero.jpg');">
+    <div class="container position-relative z-1 text-center py-5">
+      <p class="aso-hero-eyebrow">After School Online Programs</p>
+      <h1 class="aso-hero-title">Advancing In Chess&trade;</h1>
+    </div>
+  </section> -->
 
-          <!-- Product image -->
-          <div class="col-lg-6">
-            <div class="page-banner">
-              <img src="https://chessnyc.com/wp-content/uploads/2020/10/advancing-in-chess-product.png"
-                   alt="Advancing In Chess"
-                   class="img-fluid w-100">
+  <!-- ── MAIN PRODUCT SECTION ── -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-3 align-items-start">
+
+        <!-- LEFT: Product Image -->
+        <div class="col-12 col-lg-6">
+          <div class="aso-img-wrap">
+            <img src="/assets/images/camps-img/advancing-in-chess-product.png"
+                 alt="Advancing In Chess" class="aso-product-img img-fluid w-100">
+            <span class="aso-img-badge">
+              <i class="fa-solid fa-wifi me-1"></i>Online Enrollment
+            </span>
+          </div>
+
+          <!-- Feature pills under image -->
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <span class="aso-feature-pill"><i class="fa-solid fa-shield-halved"></i> Safe &amp; Secure</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-users"></i> Interactive</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-certificate"></i> Certified Coaches</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-star"></i> Fun &amp; Effective</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Product Info + Form -->
+        <div class="col-12 col-lg-6">
+
+          <!-- Title block -->
+          <div class="aso-title-block mb-3">
+            <h1 class="aso-product-title">Advancing In Chess&trade;</h1>
+            <p class="aso-enrollment-badge">
+              <i class="fa-solid fa-graduation-cap me-1"></i>After School Online Enrollment
+            </p>
+          </div>
+
+          <!-- Description -->
+          <div class="aso-desc mb-4">
+            <p>Our Very Own Version Of Instruction Videos Will Get The Fun Started. Board Orientation And Piece Movement Are Emphasized Here. Students Will Play Several Variations Of "Sub-Games" Of Chess: Pawn Football, Pawns Chase The Queen And More! Once Completed,
+                 Participants Will Be Promoted Into A Same Time Session Of <a href="advancing-in-chess.html" class="aso-inline-link">Advancing In Chess</a>.</p>
+            <p>THESE PROGRAMS ARE GREAT! THEY HAVE EXCEEDED ANY EXPECTATION WE MAY HAD! SOCIAL, PERSONAL, EFFECTIVE, FUN, SAFE, SECURE, AND 100% INTERACTIVE! WHO KNEW? WE WILL NEVER DISCONTINUE THEM.</p>
+          </div>
+
+          <!-- Time badge -->
+          <div class="aso-time-badge mb-4">
+            <i class="fa-solid fa-clock me-2"></i>Time: 3:00 &ndash; 5:00PM ONLY
+          </div>
+
+          <!-- ── FORM CARD ── -->
+          <div class="aso-form-card">
+
+            <!-- Duration -->
+            <div class="aso-field-group">
+              <label class="aso-field-label" for="aicDuration">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <span>*Duration</span>
+                <span class="aso-required-badge">Required</span>
+              </label>
+              <select id="aicDuration" class="form-select aso-select" required>
+                <option value="" disabled selected>Choose A Duration</option>
+                <option value="54">2 Hour Session &ndash; $54</option>
+                <option value="89">3 Hour Session &ndash; $89</option>
+                <option value="120">Full Day &ndash; $120</option>
+              </select>
+              <p class="aso-inline-price mb-0 mt-2" id="aicInlinePrice" style="display:none;"></p>
+              <div class="invalid-feedback">Please choose a duration.</div>
+            </div>
+
+            <!-- Date -->
+            <div class="aso-field-group">
+              <label class="aso-field-label" for="aicDate">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>*Select A Date</span>
+                <span class="aso-required-badge">Required</span>
+              </label>
+              <input type="date" id="aicDate" class="form-control aso-select" required>
+              <div class="invalid-feedback">Please select a date.</div>
+            </div>
+
+            <!-- Coach -->
+            <div class="aso-field-group mb-0">
+              <label class="aso-field-label" for="aicCoach">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Select A Coach</span>
+              </label>
+              <select id="aicCoach" class="form-select aso-select">
+                <option value="" selected>Select a Coach</option>
+                <option>Coach Daniel</option>
+                <option>Coach Maria</option>
+                <option>Coach James</option>
+              </select>
+            </div>
+
+          </div><!-- /aso-form-card -->
+
+          <!-- Totals -->
+          <div class="aso-totals mt-4">
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+              <span class="text-secondary small">
+                <i class="fa-regular fa-rectangle-list me-1" style="color:var(--purple);"></i>Options Amount
+              </span>
+              <span class="text-secondary small" id="aicOptionsAmt">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-2">
+              <span class="fw-bold small">
+                <i class="fa-solid fa-circle-check me-1 text-success"></i>Final Total
+              </span>
+              <span class="fw-bold small" id="aicFinalTotalLabel">$0.00</span>
             </div>
           </div>
 
-          <!-- Product details -->
-          <div class="col-lg-6">
-            <h1 class="enroll-product-title mb-3">Advancing in Chess&trade;</h1>
+          <!-- Big price -->
+          <p class="aso-big-price mt-1 mb-4" id="aicBigPrice">$0.00</p>
 
-            <h3 class="fw-bold mb-3" style="color: var(--red);">AFTER SCHOOL ONLINE ENROLLMENT</h3>
-
-            <div class="page-content">
-              <p>
-                Our very own version of instruction videos will get the fun started.
-                Board orientation and piece movement are emphasized here. Students will
-                play several variations of &ldquo;sub-games&rdquo; of Chess: Pawn Football,
-                Pawns Chase the Queen and more! Once completed, Participants will be
-                promoted into a same time session of
-                <a href="/product/advancing-in-chess/" class="enroll-deals-link">Advancing In Chess</a>.
-              </p>
-              <p>
-                These programs are great! They have exceeded any expectation we may have had!
-                Social, personal, effective, fun, safe, secure, and 100% interactive! Who knew?
-                We will never discontinue them.
-              </p>
+          <!-- QTY + Register -->
+          <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+            <!-- Qty stepper — matches the site's existing style -->
+            <div class="aso-qty-stepper d-flex align-items-center">
+              <button type="button" class="aso-qty-btn aso-qty-decrease" data-target="aicQty">−</button>
+              <input type="text" class="aso-qty-input" id="aicQty" value="1" readonly>
+              <button type="button" class="aso-qty-btn aso-qty-increase" data-target="aicQty">+</button>
             </div>
-
-            <p class="fw-bold mb-4" style="color: var(--red);">Time: 3:00 - 5:00PM ONLY</p>
-
-            <form class="enroll-form">
-              <div class="row mb-3 align-items-center">
-                <label class="col-auto form-label mb-0" for="duration">*Choose A Duration</label>
-                <div class="col-auto">
-                  <select class="form-select" id="duration" required style="min-width: 220px;">
-                    <option value="" selected>Choose A Duration</option>
-                    <option value="full-semester">Full Semester</option>
-                    <option value="single-day">Single Day</option>
-                    <option value="camp-99">2 Hour Camp Session $99 Experience</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="mb-2">
-                <label class="form-label d-block" for="coach">Select a Coach</label>
-                <select class="form-select" id="coach" style="min-width: 220px;">
-                  <option value="" selected>Select a Coach</option>
-                  <option value="alan-p">Alan P</option>
-                  <option value="christian-r">Christian R</option>
-                  <option value="daniel-d">Daniel D</option>
-                  <option value="gabe-g">Gabe G</option>
-                  <option value="gene-p">Gene P</option>
-                  <option value="grant-o">Grant O</option>
-                  <option value="jack-b">Jack B</option>
-                  <option value="jahmar-o">Jahmar O</option>
-                  <option value="jeff-w">Jeff W</option>
-                  <option value="joseph-v">Joseph V</option>
-                  <option value="kartik-m">Kartik M</option>
-                  <option value="lisa-c">Lisa C</option>
-                  <option value="maalik-s">Maalik S</option>
-                  <option value="oona-g">Oona G</option>
-                  <option value="rebecca-t">Rebecca T</option>
-                  <option value="ronald-y">Ronald Y</option>
-                  <option value="vishal-c">Vishal C</option>
-                  <option value="yunus-a">Yunus A</option>
-                  <option value="charles-h">Charles H</option>
-                  <option value="inessa-r">Inessa R</option>
-                  <option value="lev-s">Lev S</option>
-                  <option value="michael-p">Michael P</option>
-                  <option value="michael-v">Michael V</option>
-                  <option value="shabazz-r">Shabazz R</option>
-                  <option value="vaibhav-t">Vaibhav T</option>
-                </select>
-              </div>
-
-              <div class="mb-4 mt-3">
-                <p class="mb-1">Options Amount</p>
-                <p class="mb-2">Final Total</p>
-                <p class="enroll-price mb-0">$0.00</p>
-              </div>
-
-              <div class="d-flex align-items-center gap-3">
-                <div class="enroll-qty d-flex">
-                  <button type="button" class="qty-btn" aria-label="Decrease quantity">-</button>
-                  <input type="number" class="qty-input" value="1" min="1" aria-label="Quantity">
-                  <button type="button" class="qty-btn" aria-label="Increase quantity">+</button>
-                </div>
-                <button type="submit" class="btn-register">Register</button>
-              </div>
-            </form>
+            <button type="button" id="aicSubmitBtn" class="btn aso-register-btn flex-grow-1">
+              <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>Register
+            </button>
           </div>
 
+          <!-- Secure note -->
+          <p class="text-muted small d-flex align-items-center gap-1 mb-0">
+            <i class="fa-solid fa-lock"></i> Secure checkout. Confirmation delivered by email after payment.
+          </p>
+
+        </div><!-- /right col -->
+      </div><!-- /row -->
+    </div>
+  </section>
+
+  <!-- ── WHY THIS PROGRAM ── -->
+  <!-- <section class="py-5" style="background:#f9f7fd;">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="aso-section-eyebrow"><i class="fa-solid fa-chess-pawn me-1"></i>Program Highlights</p>
+        <h2 class="fw-black" style="color:var(--purple); font-size:clamp(1.5rem,3.5vw,2.2rem);">Why Advancing In Chess&trade;?</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="aso-why-card text-center p-4 h-100">
+            <div class="aso-why-icon mx-auto mb-3"><i class="fa-solid fa-brain"></i></div>
+            <h5 class="fw-bold mb-2" style="font-size:.95rem;">Tactical Thinking</h5>
+            <p class="text-secondary small mb-0">Learn opening principles, board control, attack and defense strategies.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="aso-why-card text-center p-4 h-100">
+            <div class="aso-why-icon mx-auto mb-3"><i class="fa-solid fa-trophy"></i></div>
+            <h5 class="fw-bold mb-2" style="font-size:.95rem;">USCF Competition</h5>
+            <p class="text-secondary small mb-0">Get them competing in USCF Online Matches with expert guidance.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="aso-why-card text-center p-4 h-100">
+            <div class="aso-why-icon mx-auto mb-3"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h5 class="fw-bold mb-2" style="font-size:.95rem;">Expert Coaching</h5>
+            <p class="text-secondary small mb-0">Interactive coaching sessions with Chess NYC's Championship Staff.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="aso-why-card text-center p-4 h-100">
+            <div class="aso-why-icon mx-auto mb-3"><i class="fa-solid fa-calendar-check"></i></div>
+            <h5 class="fw-bold mb-2" style="font-size:.95rem;">Flexible Schedule</h5>
+            <p class="text-secondary small mb-0">Days and times are flexible — join for a day or the whole week!</p>
+          </div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section> -->
 
   <site-footer></site-footer>
 
   <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script src="/assets/js/after-school-line.js" defer></script>
 </body>
 </html>

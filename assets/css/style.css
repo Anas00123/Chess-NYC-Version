@@ -3399,6 +3399,239 @@ h2.section-title {
 
 /* ════════════════ Personal Evaluation product page ════════════════ */
 
+/* ════════════════ Personal Evaluation page — UI upgrade ════════════════
+   Prefix: pe- (Personal Evaluation) to avoid collisions with style.css.
+   Mirrors the il-/ol- pattern: breadcrumb hero, eyebrow + gold badge,
+   purple/gold tokens. Reuses .eval-copy/.donation-* from existing CSS.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Mini hero ── */
+.pe-hero {
+  position: relative;
+  background: linear-gradient(135deg,
+      var(--purple-deep) 0%,
+      var(--purple) 100%);
+  padding: 2.5rem 1rem 3rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.pe-hero::before {
+  content: "♟";
+  position: absolute;
+  right: -1rem;
+  bottom: -2rem;
+  font-size: 10rem;
+  color: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.pe-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1.1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.pe-breadcrumb a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.pe-breadcrumb a:hover,
+.pe-breadcrumb a:focus-visible {
+  color: var(--gold);
+}
+
+.pe-breadcrumb i {
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.pe-breadcrumb .current {
+  color: var(--gold);
+}
+
+.pe-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(212, 160, 23, 0.16);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-radius: 50px;
+  padding: 4px 14px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.pe-hero-title {
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(28px, 4.5vw, 42px);
+  margin-bottom: 0.6rem;
+  position: relative;
+  z-index: 1;
+}
+
+.pe-hero-sub {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.92rem;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 576px) {
+  .pe-hero {
+    padding: 2rem 1rem 2.25rem;
+  }
+}
+
+/* ── Gallery image badge ── */
+.pe-img-wrap {
+  position: relative;
+}
+
+.pe-img-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
+  background: rgba(60, 14, 102, 0.9);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pe-img-badge i {
+  color: var(--gold);
+  font-size: 0.68rem;
+}
+
+/* ── Trust strip beneath gallery ── */
+.pe-trust-strip {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #ece4f7;
+}
+
+.pe-trust-item {
+  flex: 1;
+  text-align: center;
+}
+
+.pe-trust-num {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--purple);
+  line-height: 1;
+}
+
+.pe-trust-label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 3px;
+}
+
+/* ── Content panel wrapper ── */
+.pe-panel {
+  background: #fff;
+  border-radius: 14px;
+  border-top: 4px solid var(--purple);
+  box-shadow: 0 8px 36px rgba(87, 5, 139, 0.1);
+  padding: 2rem 2.25rem 2.25rem;
+}
+
+@media (max-width: 576px) {
+  .pe-panel {
+    padding: 1.5rem 1.25rem 1.75rem;
+    border-radius: 10px;
+  }
+}
+
+.pe-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 0.75rem;
+}
+
+/* ── Select with icon (matches ol-select-wrap pattern) ── */
+.pe-select-wrap {
+  position: relative;
+}
+
+.pe-select-wrap .pe-select-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--purple);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.pe-select-wrap select {
+  padding-left: 2.4rem !important;
+}
+
+.pe-option-note {
+  font-size: 0.78rem;
+  color: #888;
+  font-style: italic;
+  margin: 0.5rem 0 0;
+}
+
+/* ── Secure checkout micro-note ── */
+.pe-secure-note {
+  font-size: 0.74rem;
+  color: #999;
+  margin: 1rem 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pe-secure-note i {
+  color: var(--gold-dark);
+}
+
 /* Portrait variant of the existing donation gallery image */
 .donation-main-img.portrait {
   height: auto;
@@ -6407,6 +6640,357 @@ a.loc-card-link:hover .loc-directions-hint {
    discount-deals.css
 ══════════════════════════════════════ */
 
+/* ════════════════════════════════════════════════════════════════
+   After School Online Enrollment Pages
+   — advancing-in-chess.html / gm-inspired-tag-training.html
+   Prefix: aso-  (no collision with style.css)
+   Bootstrap 5 utilities cover all layout/spacing/grid/flex.
+   Only what BS genuinely cannot express lives here.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── Hero ── */
+.aso-hero {
+  min-height: 340px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Fallback gradient when image is missing */
+.aso-hero:not([style*="url"]) {
+  background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple) 100%);
+}
+
+.aso-hero-eyebrow {
+  display: inline-block;
+  background: var(--gold);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  padding: .3rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+}
+
+.aso-hero-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-shadow: 0 2px 14px rgba(0,0,0,.4);
+}
+
+/* ── Product image ── */
+.aso-img-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 36px rgba(60,14,102,.16);
+}
+
+.aso-product-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 3;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.aso-img-wrap:hover .aso-product-img {
+  transform: scale(1.03);
+}
+
+.aso-img-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--purple-deep);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: .35rem .9rem;
+  border-radius: 50px;
+  z-index: 2;
+}
+
+/* ── Feature pills under image ── */
+.aso-feature-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: #f3ecff;
+  color: var(--purple);
+  font-size: .74rem;
+  font-weight: 700;
+  padding: .3rem .8rem;
+  border-radius: 50px;
+  border: 1px solid #ddd3f5;
+}
+
+.aso-feature-pill i {
+  font-size: .7rem;
+}
+
+/* ── Title block ── */
+.aso-product-title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 900;
+  color: var(--purple-deep);
+  line-height: 1.15;
+  margin-bottom: .4rem;
+}
+
+.aso-enrollment-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .82rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 0;
+}
+
+/* ── Description text ── */
+.aso-desc p {
+  font-size: .9rem;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: .85rem;
+}
+
+.aso-desc p:last-child { margin-bottom: 0; }
+
+.aso-inline-link {
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.aso-inline-link:hover { color: var(--gold-dark); }
+
+/* ── Time badge ── */
+.aso-time-badge {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(90deg, var(--purple-deep), var(--purple));
+  color: var(--gold);
+  font-size: .88rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  padding: .55rem 1.25rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 16px rgba(60,14,102,.22);
+}
+
+/* ── Form card ── */
+.aso-form-card {
+  background: #fff;
+  border: 1px solid #e8e0f5;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 16px rgba(60,14,102,.07);
+}
+
+/* Field group */
+.aso-field-group { margin-bottom: 1.15rem; }
+.aso-field-group:last-child { margin-bottom: 0; }
+
+/* Label */
+.aso-field-label {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .8rem;
+  font-weight: 700;
+  color: #2d2d2d;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: .45rem;
+  flex-wrap: wrap;
+}
+
+.aso-field-label i {
+  color: var(--purple);
+  font-size: .82rem;
+  width: 15px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Required badge */
+.aso-required-badge {
+  margin-left: auto;
+  font-size: .65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #fff;
+  background: var(--purple);
+  padding: .12rem .5rem;
+  border-radius: 50px;
+  line-height: 1.6;
+}
+
+/* Select / date input */
+.aso-select {
+  border: 1.5px solid #d8d0ec;
+  border-radius: 8px;
+  font-size: .9rem;
+  color: #333;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.aso-select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(87,5,139,.12);
+  outline: none;
+}
+
+.aso-select.is-invalid { border-color: #dc3545; }
+.aso-select.is-valid   { border-color: #198754; }
+
+/* Inline price under duration */
+.aso-inline-price {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+}
+
+/* ── Totals ── */
+.aso-totals {
+  border-top: 1px solid #e8e0f5;
+  border-bottom: 1px solid #e8e0f5;
+}
+
+/* ── Big price ── */
+.aso-big-price {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--purple);
+  line-height: 1;
+}
+
+/* ── QTY stepper ── */
+.aso-qty-stepper {
+  border: 1.5px solid #d0c8e8;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.aso-qty-btn {
+  width: 38px;
+  height: 40px;
+  border: none;
+  background: #f5f0ff;
+  color: var(--purple-deep);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.aso-qty-btn:hover { background: #e8dcf8; }
+
+.aso-qty-input {
+  width: 46px;
+  height: 40px;
+  border: none;
+  border-left: 1.5px solid #d0c8e8;
+  border-right: 1.5px solid #d0c8e8;
+  text-align: center;
+  font-size: .95rem;
+  font-weight: 700;
+  color: #222;
+  background: #fff;
+  pointer-events: none;
+}
+
+/* ── Register button ── */
+.aso-register-btn {
+  height: 44px;
+  background: var(--purple);
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  border-radius: 8px;
+  border: none;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.aso-register-btn:hover {
+  background: var(--purple-deep);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(60,14,102,.3);
+}
+
+.aso-register-btn:active { transform: translateY(0); }
+
+/* ── Section eyebrow ── */
+.aso-section-eyebrow {
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--gold-dark);
+  margin-bottom: .5rem;
+}
+
+/* ── Why-card highlights section ── */
+.aso-why-card {
+  background: #fff;
+  border: 1px solid #e8e0f5;
+  border-radius: 12px;
+  box-shadow: 0 2px 14px rgba(60,14,102,.06);
+  transition: transform .22s, box-shadow .22s;
+}
+
+.aso-why-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(60,14,102,.13);
+}
+
+.aso-why-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 14px rgba(87,5,139,.28);
+  transition: transform .2s;
+}
+
+.aso-why-card:hover .aso-why-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+  .aso-product-img { aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 575px) {
+  .aso-form-card { padding: 1.1rem; }
+  .aso-register-btn { width: 100%; }
+  .aso-qty-stepper { align-self: flex-start; }
+}
 /* ── Image ── */
 .dd-img-wrap {
   position: relative;
@@ -8479,6 +9063,321 @@ a.loc-card-link:hover .loc-directions-hint {
    Fixes for viewports ≤ 576px / ≤ 400px
    ════════════════════════════════════════ */
 
+   
+/* ── Intro eyebrow ── */
+.oe-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(212, 160, 23, 0.12);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-radius: 50px;
+  padding: 5px 16px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+/* ── Program tier quick-glance row ── */
+.oe-tier-row {
+  margin-top: 2.5rem;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.oe-tier-card {
+  background: #fff;
+  border: 1.5px solid #ede8f8;
+  border-radius: 12px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  height: 100%;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.oe-tier-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(87, 5, 139, 0.1);
+  border-color: #d8c8ee;
+}
+
+.oe-tier-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 0.85rem;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.oe-tier-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--purple);
+  margin-bottom: 0.3rem;
+}
+
+.oe-tier-desc {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+/* ── Gallery image badge (matches dv-/pe-img-badge) ── */
+.oe-img-wrap {
+  position: relative;
+}
+
+.oe-img-badge {
+  position: absolute;
+  bottom: 26px;
+  left: 14px;
+  z-index: 2;
+  background: rgba(60, 14, 102, 0.9);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oe-img-badge i {
+  color: var(--gold);
+  font-size: 0.68rem;
+}
+
+/* ── Location chips beneath gallery ── */
+.oe-location-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.oe-location-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--purple-light);
+  color: var(--purple);
+  border-radius: 50px;
+  padding: 5px 13px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.oe-location-chip i {
+  color: var(--purple);
+  font-size: 0.68rem;
+}
+
+/* ── Semester schedule card ── */
+.oe-schedule-card {
+  background: #fff;
+  border: 1.5px solid #ede8f8;
+  border-radius: 10px;
+  padding: 0.4rem 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.oe-schedule-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #f0eaf8;
+  font-size: 0.85rem;
+}
+
+.oe-schedule-row:last-child {
+  border-bottom: none;
+}
+
+.oe-schedule-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.oe-schedule-label i {
+  color: var(--gold-dark);
+  width: 16px;
+  text-align: center;
+}
+
+.oe-schedule-dates {
+  color: #666;
+  font-weight: 600;
+}
+
+/* ── Form panel wrapper ── */
+.oe-panel {
+  background: #fff;
+  border-radius: 14px;
+  border-top: 4px solid var(--purple);
+  box-shadow: 0 8px 36px rgba(87, 5, 139, 0.1);
+  padding: 2rem 2.25rem 2.25rem;
+}
+
+@media (max-width: 576px) {
+  .oe-panel {
+    padding: 1.5rem 1.25rem 1.75rem;
+    border-radius: 10px;
+  }
+}
+
+.oe-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 0.85rem;
+}
+
+/* ── Deals banner replacing the bare link ── */
+.oe-deals-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #faf8ff;
+  border: 1px dashed #d8c8ee;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font-size: 0.84rem;
+  color: #555;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.oe-deals-banner i {
+  color: var(--gold-dark);
+}
+
+/* ── Field labels ── */
+.oe-field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Subtly mark selects that affect price */
+.oe-priced-select {
+  border-color: #ddd;
+}
+
+.oe-priced-select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(87, 5, 139, 0.1);
+}
+
+/* ── Add-ons grouping ── */
+.oe-addons-group {
+  background: #faf8ff;
+  border: 1.5px solid #ede8f8;
+  border-radius: 10px;
+  padding: 1.1rem 1.1rem 0.2rem;
+}
+
+.oe-addons-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 0.9rem;
+}
+
+.oe-addons-label i {
+  color: var(--gold-dark);
+}
+
+/* ── Totals (purple-tinted final row, matches dv-/ol-totals) ── */
+.oe-totals {
+  background: #fff;
+  border: 1.5px solid #ede8f8;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.oe-totals-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1.1rem;
+  font-size: 14.5px;
+  color: #333;
+  border-bottom: 1px solid #f0eaf8;
+}
+
+.oe-totals-row--final {
+  border-bottom: none;
+  background: #f3ecff;
+  font-weight: 800;
+  color: var(--purple);
+  font-size: 18px;
+}
+
+/* ── Register button ── */
+.oe-register-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.oe-register-btn i {
+  font-size: 0.78rem;
+  transition: transform 0.2s;
+}
+
+.oe-register-btn:hover i {
+  transform: translateX(3px);
+}
+
+/* ── Secure checkout micro-note ── */
+.oe-secure-note {
+  font-size: 0.74rem;
+  color: #999;
+  margin: 1rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.oe-secure-note i {
+  color: var(--gold-dark);
+}
+
+@media (max-width: 480px) {
+  .oe-tier-row {
+    margin-top: 2rem;
+  }
+}
+   
 /* 1. Page intro: remove max-width constraint that causes overflow */
 .page-content p {
   max-width: 100%;
@@ -10043,5 +10942,647 @@ a.loc-card-link:hover .loc-directions-hint {
 
   .faq-section {
     padding: 3rem 0;
+  }
+}
+
+
+/* ════════════════════════════════════════════════════
+   Chess NYC — Home Team™ Page Styles
+   File: /assets/css/home-team.css
+   Loaded AFTER style.css — uses its tokens:
+     --purple, --purple-deep, --gold, --gold-dark
+   Prefix: ht- (no collisions with style.css)
+   Bootstrap handles: grid, spacing, flex, display,
+   text utilities. Only non-Bootstrap, non-style.css
+   rules live here.
+════════════════════════════════════════════════════ */
+
+
+/* ══ 1. HERO
+   Full-width purple gradient banner with chess-piece
+   watermark and gold underline — mirrors pe-hero / dv-hero.
+══════════════════════════════════════════════════════ */
+.ht-hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple) 60%, #7714be 100%);
+  padding: 3.5rem 1.5rem 3rem;
+  overflow: hidden;
+}
+
+/* Chess piece watermark */
+.ht-hero::before {
+  content: "♟";
+  position: absolute;
+  right: -2rem;
+  bottom: -2.5rem;
+  font-size: 20rem;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Gold accent rule at base */
+.ht-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+}
+
+/* Breadcrumb — all hero children need z-index above ::before */
+.ht-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+.ht-breadcrumb a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.ht-breadcrumb a:hover { color: var(--gold); }
+.ht-breadcrumb i       { font-size: 0.55rem; color: rgba(255, 255, 255, 0.35); }
+.ht-breadcrumb .current { color: var(--gold); }
+
+/* Eyebrow badge — same visual as .pe-hero-eyebrow / .dv-hero-eyebrow,
+   kept here because those classes live inside .pe-hero/.dv-hero selectors */
+.ht-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212, 160, 23, 0.18);
+  border: 1px solid rgba(212, 160, 23, 0.45);
+  border-radius: 50px;
+  padding: 4px 16px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.ht-hero h1 {
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 1;
+}
+.ht-hero h1 .ht-gold { color: var(--gold); }
+.ht-hero h1 .ht-tm   { font-size: 0.5em; vertical-align: super; color: var(--gold); }
+
+.ht-hero-sub {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
+  max-width: 580px;
+  margin: 0.75rem auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* "By Invitation Only" pill */
+.ht-invite-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50px;
+  padding: 4px 14px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 1rem;
+  position: relative;
+  z-index: 1;
+}
+.ht-invite-pill i { color: var(--gold); font-size: 0.62rem; }
+
+
+/* ══ 2. MAIN PRODUCT SECTION background ══════════════ */
+.ht-main { background: #f7f5fc; }
+
+
+/* ══ 3. GALLERY ════════════════════════════════════════
+   Main image + thumbnail strip.
+   .enroll-gallery-main / .enroll-thumb already exist in
+   style.css but carry fixed 4/3 aspect and different
+   active colour — ht- variants are needed here.
+══════════════════════════════════════════════════════ */
+.ht-gallery-main {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  box-shadow: 0 12px 40px rgba(87, 5, 139, 0.18);
+  transition: transform 0.35s ease;
+}
+.ht-gallery-main:hover { transform: scale(1.012); }
+
+.ht-thumb-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+}
+
+/* Reuses .enroll-thumb idea but gold active border instead of purple */
+.ht-thumb {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2.5px solid transparent;
+  opacity: 0.68;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.18s;
+}
+.ht-thumb:hover  { opacity: 0.9;  transform: translateY(-2px); }
+.ht-thumb.active { opacity: 1;    border-color: var(--gold); transform: translateY(-2px); }
+
+/* Image badge overlay */
+.ht-img-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
+  background: rgba(60, 14, 102, 0.9);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ht-img-badge i { color: var(--gold); font-size: 0.6rem; }
+
+
+/* ══ 4. PERKS GRID (what's included) ══════════════════ */
+.ht-perks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.ht-perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #ede8f8;
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+}
+
+.ht-perk-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.ht-perk-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
+.ht-perk-text span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #888;
+  margin-top: 1px;
+}
+
+
+/* ══ 5. PRODUCT PANEL (right column) ══════════════════ */
+.ht-panel {
+  background: #fff;
+  border-radius: 16px;
+  border-top: 4px solid var(--purple);
+  box-shadow: 0 8px 40px rgba(87, 5, 139, 0.12);
+  padding: 2rem 2rem 2.25rem;
+  position: sticky;
+  top: 108px; /* clears the 96px fixed header + 12px breathing room */
+}
+
+.ht-panel-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold-dark);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ht-panel-title {
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.ht-panel-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.35rem;
+}
+.ht-price-free {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--purple);
+}
+.ht-price-note {
+  font-size: 0.72rem;
+  color: #888;
+  font-weight: 500;
+}
+
+/* Schedule summary chip */
+.ht-session-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f3ecff;
+  border: 1px solid #ddd3f5;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 1.5rem;
+}
+.ht-session-chip i { color: var(--gold-dark); flex-shrink: 0; }
+
+/* Field label — same visual as .oe-field-label / .ht-field-label */
+.ht-field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #444;
+  margin-bottom: 5px;
+}
+
+/* Custom select — matches .uscf-select pattern */
+.ht-select {
+  width: 100%;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  padding: 0.65rem 2.2rem 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  font-family: "Montserrat", Arial, sans-serif;
+  color: #333;
+  background: #fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2357058b' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.85rem center;
+  appearance: none;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.ht-select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(87, 5, 139, 0.1);
+  background-color: #fff;
+}
+
+/* Plan preview chip — visible only when a plan is chosen */
+.ht-plan-preview {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #fff;
+  border: 1.5px solid var(--gold);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+}
+.ht-plan-preview.visible      { display: flex; }
+.ht-plan-preview-name         { font-weight: 700; color: #1a1a1a; }
+.ht-plan-preview-price        { font-weight: 900; color: var(--purple); font-size: 0.95rem; white-space: nowrap; }
+
+/* Totals box — mirrors .ol-totals / .dv-totals structure */
+.ht-totals {
+  background: #fff;
+  border: 1.5px solid #ede8f8;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1.25rem 0;
+}
+.ht-totals-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  color: #555;
+  border-bottom: 1px solid #f0eaf8;
+}
+.ht-totals-row:last-child {
+  border-bottom: none;
+  background: #f3ecff;
+  font-weight: 800;
+  color: var(--purple);
+  font-size: 1rem;
+}
+.ht-totals-val { font-weight: 700; }
+
+/* Quantity stepper — mirrors .uscf-qty */
+.ht-qty {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #d8d0ee;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ht-qty-btn {
+  width: 40px;
+  height: 46px;
+  border: none;
+  background: #f5f0ff;
+  color: var(--purple);
+  font-size: 1.15rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.18s;
+}
+.ht-qty-btn:hover { background: #e8dcf8; }
+.ht-qty-input {
+  width: 50px;
+  height: 46px;
+  border: none;
+  border-left: 1.5px solid #d8d0ee;
+  border-right: 1.5px solid #d8d0ee;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: "Montserrat", Arial, sans-serif;
+  color: #1a1a1a;
+  background: #fff;
+}
+.ht-qty-input:focus { outline: none; }
+
+/* Register button — gradient variant of .fntc-register-btn */
+.ht-register-btn {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(90deg, var(--purple) 0%, #9b2fbd 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  height: 46px;
+  padding: 0 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-family: "Montserrat", Arial, sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(87, 5, 139, 0.28);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+.ht-register-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(87, 5, 139, 0.38);
+  opacity: 0.93;
+  color: #fff;
+}
+.ht-register-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.ht-register-btn i                       { font-size: 0.78rem; transition: transform 0.2s; }
+.ht-register-btn:hover:not(:disabled) i  { transform: translateX(3px); }
+
+/* Secure checkout note */
+.ht-secure-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: #aaa;
+  margin-top: 0.85rem;
+}
+.ht-secure-note i { color: var(--gold-dark); font-size: 0.7rem; }
+
+
+/* ══ 6. INFO SECTION (detail cards + CTA) ════════════ */
+.ht-info {
+  border-top: 1px solid #ede8f8;
+  padding-top: 3.5rem;
+  padding-bottom: 4rem;
+}
+
+/* Section eyebrow label — same visual as .ol-section-eyebrow */
+.ht-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 0.65rem;
+}
+
+/* Section title with gold underline — mirrors .il-section-title */
+.ht-section-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1.15;
+  position: relative;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.ht-section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* Feature detail cards */
+.ht-detail-card {
+  background: #faf7ff;
+  border: 1.5px solid #ede8f8;
+  border-radius: 12px;
+  padding: 1.5rem 1.4rem;
+  height: 100%;
+  transition: box-shadow 0.22s, transform 0.22s;
+}
+.ht-detail-card:hover {
+  box-shadow: 0 8px 28px rgba(87, 5, 139, 0.1);
+  transform: translateY(-3px);
+}
+.ht-detail-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 4px 14px rgba(87, 5, 139, 0.22);
+}
+.ht-detail-card h5 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 0.35rem;
+}
+.ht-detail-card p {
+  font-size: 0.82rem;
+  color: #666;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* CTA strip — mirrors .deals-strip */
+.ht-cta-strip {
+  background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple) 100%);
+  border-radius: 14px;
+  padding: 2rem 2.25rem;
+  margin-top: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.ht-cta-strip::before {
+  content: "♟";
+  position: absolute;
+  right: -1rem;
+  bottom: -1.5rem;
+  font-size: 9rem;
+  color: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+.ht-cta-strip h3 {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+.ht-cta-strip h3 span { color: var(--gold); }
+.ht-cta-strip p {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 0;
+  position: relative;
+  z-index: 1;
+}
+.ht-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: #fff;
+  border-radius: 50px;
+  padding: 0.8rem 2rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: background 0.2s, transform 0.18s;
+}
+.ht-cta-btn:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+
+/* ══ 7. RESPONSIVE ═════════════════════════════════════ */
+@media (max-width: 991px) {
+  /* Panel loses sticky on tablet/mobile — flows naturally */
+  .ht-panel { position: static; top: auto; }
+}
+
+@media (max-width: 576px) {
+  .ht-panel       { padding: 1.5rem 1.25rem 1.75rem; border-radius: 10px; }
+  .ht-perks       { grid-template-columns: 1fr 1fr; }
+  .ht-select      { font-size: 16px; } /* prevents iOS auto-zoom */
+  .ht-cta-strip   { padding: 1.5rem 1.25rem; }
+  .ht-cta-strip .d-flex {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+  .ht-hero { padding: 2.5rem 1rem 2.25rem; }
+  .ht-hero::before { font-size: 10rem; }
+}
+
+@media (max-width: 400px) {
+  .ht-perks { grid-template-columns: 1fr; }
+}
+
+
+/* ══ 8. REDUCED MOTION ════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .ht-gallery-main,
+  .ht-thumb,
+  .ht-register-btn,
+  .ht-register-btn i,
+  .ht-cta-btn,
+  .ht-detail-card {
+    transition: none !important;
+    transform: none !important;
   }
 }
