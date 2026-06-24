@@ -47,7 +47,6 @@ class SiteHeader extends HTMLElement {
                     <a href="/chessplayngo/chessplayngo.html">Play N' Go Select – Scholastic <i class="fas fa-caret-down"></i></a>
                     <ul class="sub-menu">
                       <li><a href="/chessplayngo/events.html">Events</a></li>
-                      <li><a href="/events">Memberships</a></li>
                       <li><a href="/chessplayngo/exclusivedeals.html">Exclusive Deals</a></li>
                     </ul>
                   </li>
