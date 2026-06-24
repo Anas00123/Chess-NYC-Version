@@ -19,7 +19,7 @@
 
 <!-- ===================== HERO ===================== -->
 <section class="fntc-hero header-transparent">
-  <div class="container pt-5">
+  <div class="container pb-5">
     <div class="row">
       <div class="col-12 col-lg-8">
         <span class="fntc-hero-eyebrow fntc-reveal">
@@ -80,7 +80,7 @@
 
     <div class="accordion fntc-accordion fntc-reveal" id="campsAccordion">
 
-      <div class="accordion-item">
+      <div class="accordion-item ">
         <h3 class="accordion-header">
           <button class="accordion-button collapsed" type="button"
                   data-bs-toggle="collapse" data-bs-target="#acc1"
@@ -400,15 +400,20 @@
           <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
             <span class="fw-bold small text-secondary text-uppercase" style="letter-spacing:.1em;">QTY</span>
             <div class="input-group fntc-main-stepper">
-              <button class="btn btn-dark fntc-qty-decrease" type="button"
+              <!-- <button class="btn btn-secondary fntc-qty-decrease" type="button"
                       data-target="fntcRegisterQty">-</button>
               <input type="text" class="form-control text-center fw-bold border-0 fntc-qty-input"
                      id="fntcRegisterQty" value="1" readonly style="max-width:50px;">
-              <button class="btn btn-dark fntc-qty-increase" type="button"
+              <button class="btn btn-secondary fntc-qty-increase" type="button"
                       data-target="fntcRegisterQty">+</button>
-            </div>
+            </div> -->
+            <div class="qty-stepper d-flex align-items-center">
+            <button type="button" class="qty-btn" id="qtyDecrease" aria-label="Decrease quantity">-</button>
+            <input type="text" class="qty-input" id="qtyInput" value="1" aria-label="Quantity">
+            <button type="button" class="qty-btn" id="qtyIncrease" aria-label="Increase quantity">+</button>
+          </div>
             <a href="/camps/discount-deals.html"
-               class="fw-bold text-decoration-none small" style="color:var(--purple);">
+               class="fw-bold text-decoration-none small  " style="color:var(--purple); padding-inline: 1rem;">
               Not sure of dates? Buy camp packs here
             </a>
           </div>
