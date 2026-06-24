@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advancing In Chess&trade; &ndash; Chess NYC</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/after-school-line.css">
+</head>
+<body>
+
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+  <site-header></site-header>
+
+  <!-- ── HERO BANNER ── -->
+  <!-- <section class="aso-hero programs-hero header-transparent" style="background-image:url('/assets/images/online-programs/advancing-hero.jpg');">
+    <div class="container position-relative z-1 text-center py-5">
+      <p class="aso-hero-eyebrow">After School Online Programs</p>
+      <h1 class="aso-hero-title">Advancing In Chess&trade;</h1>
+    </div>
+  </section> -->
+
+  <!-- ── MAIN PRODUCT SECTION ── -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-3 align-items-start">
+
+        <!-- LEFT: Product Image -->
+        <div class="col-12 col-lg-6">
+          <div class="aso-img-wrap">
+            <img src="/assets/images/camps-img/advancing-in-chess-product.png"
+                 alt="Advancing In Chess" class="aso-product-img img-fluid w-100">
+            <span class="aso-img-badge">
+              <i class="fa-solid fa-wifi me-1"></i>Online Enrollment
+            </span>
+          </div>
+
+          <!-- Feature pills under image -->
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <span class="aso-feature-pill"><i class="fa-solid fa-shield-halved"></i> Safe &amp; Secure</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-users"></i> Interactive</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-certificate"></i> Certified Coaches</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-star"></i> Fun &amp; Effective</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Product Info + Form -->
+        <div class="col-12 col-lg-6">
+
+          <!-- Title block -->
+          <div class="aso-title-block mb-3">
+            <h1 class="aso-product-title">Advancing In Chess&trade;</h1>
+            <p class="aso-enrollment-badge">
+              <i class="fa-solid fa-graduation-cap me-1"></i>After School Online Enrollment
+            </p>
+          </div>
+
+          <!-- Description -->
+          <div class="aso-desc mb-4">
+            <p>Our Very Own Version Of Instruction Videos Will Get The Fun Started. Board Orientation And Piece Movement Are Emphasized Here. Students Will Play Several Variations Of "Sub-Games" Of Chess: Pawn Football, Pawns Chase The Queen And More! Once Completed,
+                 Participants Will Be Promoted Into A Same Time Session Of <a href="advancing-in-chess.html" class="aso-inline-link">Advancing In Chess</a>.</p>
+            <p>THESE PROGRAMS ARE GREAT! THEY HAVE EXCEEDED ANY EXPECTATION WE MAY HAD! SOCIAL, PERSONAL, EFFECTIVE, FUN, SAFE, SECURE, AND 100% INTERACTIVE! WHO KNEW? WE WILL NEVER DISCONTINUE THEM.</p>
+          </div>
+
+          <!-- Time badge -->
+          <div class="aso-time-badge mb-4">
+            <i class="fa-solid fa-clock me-2"></i>Time: 3:00 &ndash; 5:00PM ONLY
+          </div>
+
+          <!-- ── FORM CARD ── -->
+          <div class="aso-form-card">
+
+            <!-- Duration -->
+            <div class="aso-field-group">
+              <label class="aso-field-label" for="aicDuration">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <span>*Duration</span>
+                <span class="aso-required-badge">Required</span>
+              </label>
+              <select id="aicDuration" class="form-select aso-select" required>
+                <option value="" disabled selected>Choose A Duration</option>
+                <option value="54">2 Hour Session &ndash; $54</option>
+                <option value="89">3 Hour Session &ndash; $89</option>
+                <option value="120">Full Day &ndash; $120</option>
+              </select>
+              <p class="aso-inline-price mb-0 mt-2" id="aicInlinePrice" style="display:none;"></p>
+              <div class="invalid-feedback">Please choose a duration.</div>
+            </div>
+
+            <!-- Date -->
+            <div class="aso-field-group">
+              <label class="aso-field-label" for="aicDate">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>*Select A Date</span>
+                <span class="aso-required-badge">Required</span>
+              </label>
+              <input type="date" id="aicDate" class="form-control aso-select" required>
+              <div class="invalid-feedback">Please select a date.</div>
+            </div>
+
+            <!-- Coach -->
+            <div class="aso-field-group mb-0">
+              <label class="aso-field-label" for="aicCoach">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Select A Coach</span>
+              </label>
+              <select id="aicCoach" class="form-select aso-select">
+                <option value="" selected>Select a Coach</option>
+                <option>Coach Daniel</option>
+                <option>Coach Maria</option>
+                <option>Coach James</option>
+              </select>
+            </div>
+
+          </div><!-- /aso-form-card -->
+
+          <!-- Totals -->
+          <div class="aso-totals mt-4">
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+              <span class="text-secondary small">
+                <i class="fa-regular fa-rectangle-list me-1" style="color:var(--purple);"></i>Options Amount
+              </span>
+              <span class="text-secondary small" id="aicOptionsAmt">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-2">
+              <span class="fw-bold small">
+                <i class="fa-solid fa-circle-check me-1 text-success"></i>Final Total
+              </span>
+              <span class="fw-bold small" id="aicFinalTotalLabel">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Big price -->
+          <p class="aso-big-price mt-1 mb-4" id="aicBigPrice">$0.00</p>
+
+          <!-- QTY + Register -->
+          <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+            <!-- Qty stepper — matches the site's existing style -->
+            <div class="aso-qty-stepper d-flex align-items-center">
+              <button type="button" class="aso-qty-btn aso-qty-decrease" data-target="aicQty">−</button>
+              <input type="text" class="aso-qty-input" id="aicQty" value="1" readonly>
+              <button type="button" class="aso-qty-btn aso-qty-increase" data-target="aicQty">+</button>
+            </div>
+            <button type="button" id="aicSubmitBtn" class="btn aso-register-btn flex-grow-1">
+              <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>Register
+            </button>
+          </div>
+
+          <!-- Secure note -->
+          <p class="text-muted small d-flex align-items-center gap-1 mb-0">
+            <i class="fa-solid fa-lock"></i> Secure checkout. Confirmation delivered by email after payment.
+          </p>
+
+        </div><!-- /right col -->
+      </div><!-- /row -->
+    </div>
+  </section>
+
+  <!-- ── WHY THIS PROGRAM ── -->
+  <!-- <section class="py-5" style="background:#f9f7fd;">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="aso-section-eyebrow"><i class="fa-solid fa-chess-pawn me-1"></i>Program Highlights</p>
+        <h2 class="fw-black" style="color:var(--purple); font-size:clamp(1.5rem,3.5vw,2.2rem);">Why Advancing In Chess&trade;?</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="aso-why-card text-center p-4 h-100">
+            <div class="aso-why-icon mx-auto mb-3"><i class="fa-solid fa-brain"></i></div>
+            <h5 class="fw-bold mb-2" style="font-size:.95rem;">Tactical Thinking</h5>
+            <p class="text-secondary small mb-0">Learn opening principles, board control, attack and defense strategies.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="aso-why-card text-center p-4 h-100">
+            <div class="aso-why-icon mx-auto mb-3"><i class="fa-solid fa-trophy"></i></div>
+            <h5 class="fw-bold mb-2" style="font-size:.95rem;">USCF Competition</h5>
+            <p class="text-secondary small mb-0">Get them competing in USCF Online Matches with expert guidance.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="aso-why-card text-center p-4 h-100">
+            <div class="aso-why-icon mx-auto mb-3"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h5 class="fw-bold mb-2" style="font-size:.95rem;">Expert Coaching</h5>
+            <p class="text-secondary small mb-0">Interactive coaching sessions with Chess NYC's Championship Staff.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="aso-why-card text-center p-4 h-100">
+            <div class="aso-why-icon mx-auto mb-3"><i class="fa-solid fa-calendar-check"></i></div>
+            <h5 class="fw-bold mb-2" style="font-size:.95rem;">Flexible Schedule</h5>
+            <p class="text-secondary small mb-0">Days and times are flexible — join for a day or the whole week!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <site-footer></site-footer>
+
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script src="/assets/js/after-school-line.js" defer></script>
+</body>
+</html>
