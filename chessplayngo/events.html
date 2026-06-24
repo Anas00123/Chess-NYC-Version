@@ -15,7 +15,98 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/events.css" />
+    <style>
+      /* Contact bar — bottom right */
+      .contact-bar {
+        position: fixed;
+        bottom: 3rem;
+        right: 1.25rem;
+        z-index: 999;
+      }
+
+      /* Modal panel */
+      .cm-modal {
+        position: absolute;
+        bottom: 4rem;
+        right: 0;
+        width: 310px;
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid #e8dff5;
+        box-shadow: 0 8px 32px rgba(87, 5, 139, 0.18);
+        overflow: hidden;
+        /* hidden by default */
+        transform: translateY(10px);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.25s ease,
+          opacity 0.25s ease;
+      }
+
+      .cm-modal.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      /* Header */
+      .cm-header {
+        background: var(--purple);
+        padding: 0.85rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .cm-header p {
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .cm-header button {
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.75);
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+        padding: 0;
+      }
+
+      .cm-header button:hover {
+        color: #fff;
+      }
+
+      /* Body */
+      .cm-body {
+        padding: 1rem;
+      }
+
+      .cm-body .form-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #666;
+      }
+
+      .cm-body .form-control:focus {
+        border-color: var(--purple);
+        box-shadow: 0 0 0 3px rgba(87, 5, 139, 0.1);
+      }
+
+      .cm-send {
+        background: var(--purple);
+        border-color: var(--purple);
+      }
+      .cm-send:hover {
+        background: var(--purple-deep);
+        border-color: var(--purple-deep);
+      }
+    </style>
   </head>
   <body>
     <!-- Header Section -->
@@ -188,7 +279,7 @@
     <!-- ══════════════════════════════════════
        SECTION 3 · DEALS PROMO STRIP
   ══════════════════════════════════════ -->
-       <section class="deals-strip reveal">
+    <section class="deals-strip reveal">
       <div class="container-lg">
         <div class="row align-items-center g-3">
           <div class="col-12 col-md-7">
@@ -221,120 +312,227 @@
         </div>
       </div>
     </section>
- 
+
     <hr class="gold-rule" />
 
     <!-- ══════════════════════════════════════
        SECTION 4 · LOCATIONS
   ══════════════════════════════════════ -->
     <section class="locations-section">
-    <div class="container-lg">
-      <div class="sec-header reveal">
-        <h2>Current Locations & Online Play</h2>
+      <div class="container-lg">
+        <div class="sec-header reveal">
+          <h2>Current Locations & Online Play</h2>
+        </div>
+
+        <div class="row g-4 justify-content-center reveal">
+          <!-- PS 267 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a
+              href="https://www.google.com/search?q=ps267+east+63&rlz=1CACCCC_enUS882&oq=ps267+east+63&aqs=chrome..69i57j33i10i160l5.6672j0j7&sourceid=chrome&ie=UTF-8"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="loc-card-link"
+            >
+              <div class="loc-card">
+                <div class="">
+                  <img
+                    src="/assets/images/events/playngo.png"
+                    class="rounded-5 loc-logo-img"
+                    alt="Play N Go logo"
+                  />
+                </div>
+                <div class="loc-name">PS 267</div>
+                <div class="loc-school">Eastside Elementary</div>
+                <div class="loc-city">Manhattan</div>
+                <div class="loc-badge">
+                  <i class="fa-solid fa-users fa-xs"></i> Weekly · In Person
+                </div>
+                <div class="loc-day">Saturdays</div>
+                <div class="loc-address">
+                  <i class="fa-solid fa-location-dot fa-xs"></i>
+                  <span>213 E 63rd St,<br />New York, NY 10065</span>
+                </div>
+                <div class="loc-directions-hint">
+                  <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get
+                  Directions
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- PS 183 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a
+              href="https://www.google.com/search?q=ps+183+robert+l+stevenson&sca_esv=564199467&rlz=1CACCCC_enUS882&sxsrf=AB5stBhuPf-yo3thD93EekggYMzBZMVoyw%3A1694379280759&ei=EC3-ZMvrLYOYptQP87qeoA0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="loc-card-link"
+            >
+              <div class="loc-card">
+                <div class="">
+                  <img
+                    src="/assets/images/events/playngo.png"
+                    class="rounded-5 loc-logo-img"
+                    alt="Play N Go logo"
+                  />
+                </div>
+                <div class="loc-name">PS 183</div>
+                <div class="loc-school">Robert L. Stevenson School</div>
+                <div class="loc-city">Manhattan</div>
+                <div class="loc-badge">
+                  <i class="fa-solid fa-users fa-xs"></i> Weekly · In Person
+                </div>
+                <div class="loc-day">Sundays</div>
+                <div class="loc-address">
+                  <i class="fa-solid fa-location-dot fa-xs"></i>
+                  <span>419 E 66th St,<br />New York, NY 10065</span>
+                </div>
+                <div class="loc-directions-hint">
+                  <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get
+                  Directions
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Online -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="loc-card-link">
+              <div class="loc-card coming-soon">
+                <div class="">
+                  <img
+                    src="/assets/images/events/CNYC-LOGO-blue.png"
+                    class=""
+                    alt="Chess NYC logo"
+                  />
+                </div>
+                <div class="loc-name">Online Play</div>
+                <div class="loc-school">Chess NYC Digital</div>
+                <div class="loc-city">Anywhere</div>
+                <div
+                  class="loc-badge"
+                  style="
+                    background: rgba(87, 5, 139, 0.08);
+                    color: var(--purple);
+                  "
+                >
+                  <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming
+                  Soon
+                </div>
+                <div class="loc-day">#WeAreNewYorkCityChess</div>
+                <div
+                  class="loc-address"
+                  style="justify-content: center; color: #bbb"
+                >
+                  <i class="fa-solid fa-globe fa-xs" style="color: #bbb"></i>
+                  <span>Virtual · All Devices</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- New Locations -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="loc-card-link">
+              <div class="loc-card coming-soon">
+                <div class="">
+                  <img
+                    src="/assets/images/events/Black_question_mark.png"
+                    class=""
+                    alt="New location TBA"
+                  />
+                </div>
+                <div class="loc-name">New Locations</div>
+                <div class="loc-school">TBA</div>
+                <div class="loc-city">New York City</div>
+                <div
+                  class="loc-badge"
+                  style="
+                    background: rgba(87, 5, 139, 0.08);
+                    color: var(--purple);
+                  "
+                >
+                  <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming
+                  Soon
+                </div>
+                <div class="loc-day">#WeAreCNYC</div>
+                <div
+                  class="loc-address"
+                  style="justify-content: center; color: #bbb"
+                >
+                  <i class="fa-solid fa-map-pin fa-xs" style="color: #bbb"></i>
+                  <span>Announcements TBA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /row -->
       </div>
-
-      <div class="row g-4 justify-content-center reveal">
-
-        <!-- PS 267 -->
-        <div class="col-12 col-sm-6 col-lg-3">
-          <a href="https://www.google.com/search?q=ps267+east+63&rlz=1CACCCC_enUS882&oq=ps267+east+63&aqs=chrome..69i57j33i10i160l5.6672j0j7&sourceid=chrome&ie=UTF-8"
-             target="_blank" rel="noopener noreferrer" class="loc-card-link">
-            <div class="loc-card">
-              <div class="">
-                <img src="/assets/images/events/playngo.png" class="rounded-5 loc-logo-img" alt="Play N Go logo" />
-              </div>
-              <div class="loc-name">PS 267</div>
-              <div class="loc-school">Eastside Elementary</div>
-              <div class="loc-city">Manhattan</div>
-              <div class="loc-badge"><i class="fa-solid fa-users fa-xs"></i> Weekly · In Person</div>
-              <div class="loc-day">Saturdays</div>
-              <div class="loc-address">
-                <i class="fa-solid fa-location-dot fa-xs"></i>
-                <span>213 E 63rd St,<br>New York, NY 10065</span>
-              </div>
-              <div class="loc-directions-hint">
-                <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get Directions
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <!-- PS 183 -->
-        <div class="col-12 col-sm-6 col-lg-3">
-          <a href="https://www.google.com/search?q=ps+183+robert+l+stevenson&sca_esv=564199467&rlz=1CACCCC_enUS882&sxsrf=AB5stBhuPf-yo3thD93EekggYMzBZMVoyw%3A1694379280759&ei=EC3-ZMvrLYOYptQP87qeoA0"
-             target="_blank" rel="noopener noreferrer" class="loc-card-link">
-            <div class="loc-card">
-              <div class="">
-                <img src="/assets/images/events/playngo.png" class="rounded-5 loc-logo-img" alt="Play N Go logo" />
-              </div>
-              <div class="loc-name">PS 183</div>
-              <div class="loc-school">Robert L. Stevenson School</div>
-              <div class="loc-city">Manhattan</div>
-              <div class="loc-badge"><i class="fa-solid fa-users fa-xs"></i> Weekly · In Person</div>
-              <div class="loc-day">Sundays</div>
-              <div class="loc-address">
-                <i class="fa-solid fa-location-dot fa-xs"></i>
-                <span>419 E 66th St,<br>New York, NY 10065</span>
-              </div>
-              <div class="loc-directions-hint">
-                <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get Directions
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <!-- Online -->
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="loc-card-link">
-            <div class="loc-card coming-soon">
-              <div class="">
-                <img src="/assets/images/events/CNYC-LOGO-blue.png" class="" alt="Chess NYC logo" />
-              </div>
-              <div class="loc-name">Online Play</div>
-              <div class="loc-school">Chess NYC Digital</div>
-              <div class="loc-city">Anywhere</div>
-              <div class="loc-badge" style="background:rgba(87,5,139,.08);color:var(--purple);">
-                <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming Soon
-              </div>
-              <div class="loc-day">#WeAreNewYorkCityChess</div>
-              <div class="loc-address" style="justify-content:center;color:#bbb;">
-                <i class="fa-solid fa-globe fa-xs" style="color:#bbb;"></i>
-                <span>Virtual · All Devices</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- New Locations -->
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="loc-card-link">
-            <div class="loc-card coming-soon">
-              <div class="">
-                <img src="/assets/images/events/Black_question_mark.png" class="" alt="New location TBA" />
-              </div>
-              <div class="loc-name">New Locations</div>
-              <div class="loc-school">TBA</div>
-              <div class="loc-city">New York City</div>
-              <div class="loc-badge" style="background:rgba(87,5,139,.08);color:var(--purple);">
-                <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming Soon
-              </div>
-              <div class="loc-day">#WeAreCNYC</div>
-              <div class="loc-address" style="justify-content:center;color:#bbb;">
-                <i class="fa-solid fa-map-pin fa-xs" style="color:#bbb;"></i>
-                <span>Announcements TBA</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /row -->
-    </div>
-  </section>
+    </section>
 
     <!-- CONTACT BAR -->
     <div class="contact-bar">
-      <a href="/contact-us.html" class="btn-contact-bar">
-        <span><img src="/assets/images/events/white-logo.png" class="avatar" alt=""></i></span>
+      <!-- Modal -->
+      <div class="cm-modal" id="cm">
+        <div class="cm-header">
+          <div class="d-flex align-items-center justify-content-center gap-2">
+            <img
+              src="/assets/images/logo.png"
+              style="width: 40px; height: 40px; object-fit: contain"
+              alt="Chess NYC Logo"
+            />
+            <span class="text-white fw-bold">Chess NYC Play N' Go™</span>
+          </div>
+          <button id="cmClose" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form action="">
+          <div class="cm-body">
+            <div class="mb-2">
+              <label class="form-label" for="cm-name">Name</label>
+              <input
+                type="text"
+                id="cm-name"
+                name="name"
+                class="form-control form-control-sm"
+                placeholder="Your full name"
+              />
+            </div>
+            <div class="mb-2">
+              <label class="form-label" for="cm-email">Email</label>
+              <input
+                type="email"
+                id="cm-email"
+                name="email"
+                class="form-control form-control-sm"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div class="mb-2">
+              <label class="form-label" for="cm-msg">Message</label>
+              <textarea
+                id="cm-msg"
+                name="cm-message"
+                class="form-control form-control-sm"
+                rows="3"
+                placeholder="How can we help?"
+              ></textarea>
+            </div>
+            <button class="btn btn-primary cm-send w-100">Send message</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Trigger -->
+      <a href="/contact-us.html" class="btn-contact-bar" id="cmToggle">
+        <span
+          ><img
+            src="/assets/images/events/white-logo.png"
+            class="avatar"
+            alt=""
+        /></span>
         Contact Us
       </a>
     </div>
@@ -358,23 +556,23 @@
         if (!isOpen) item.classList.add("open");
       }
 
-     /* ── Show more / less (August) ── */
-const showMoreBtn = document.getElementById("showMoreBtn");
-const augHeader = document.getElementById("aug-header");
-let expanded = false;
+      /* ── Show more / less (August) ── */
+      const showMoreBtn = document.getElementById("showMoreBtn");
+      const augHeader = document.getElementById("aug-header");
+      let expanded = false;
 
-if (showMoreBtn) {
-  showMoreBtn.addEventListener("click", () => {
-    expanded = !expanded;
-    document.querySelectorAll(".event-item.hidden").forEach((r) => {
-      r.style.display = expanded ? "" : "none";
-    });
-    if (augHeader) augHeader.style.display = expanded ? "" : "none";
-    showMoreBtn.innerHTML = expanded
-      ? '<i class="fa-solid fa-chevron-up me-1"></i> Show Less'
-      : '<i class="fa-solid fa-chevron-down me-1"></i> Show August Events (5 more)';
-  });
-}
+      if (showMoreBtn) {
+        showMoreBtn.addEventListener("click", () => {
+          expanded = !expanded;
+          document.querySelectorAll(".event-item.hidden").forEach((r) => {
+            r.style.display = expanded ? "" : "none";
+          });
+          if (augHeader) augHeader.style.display = expanded ? "" : "none";
+          showMoreBtn.innerHTML = expanded
+            ? '<i class="fa-solid fa-chevron-up me-1"></i> Show Less'
+            : '<i class="fa-solid fa-chevron-down me-1"></i> Show August Events (5 more)';
+        });
+      }
       /* ── Scroll reveal ── */
       const obs = new IntersectionObserver(
         (entries) =>
@@ -387,6 +585,20 @@ if (showMoreBtn) {
         { threshold: 0.1 },
       );
       document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    </script>
+
+    <!-- contact model -->
+    <script>
+      const cm = document.getElementById("cm");
+
+      document.getElementById("cmToggle").addEventListener("click", (e) => {
+        e.preventDefault();
+        cm.classList.toggle("open");
+      });
+
+      document.getElementById("cmClose").addEventListener("click", () => {
+        cm.classList.remove("open");
+      });
     </script>
   </body>
 </html>
