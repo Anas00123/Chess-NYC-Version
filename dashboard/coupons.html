@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coupons | Chess NYC</title>
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  </head>
+  <body class="ds-body">
+    <script src="/components/dashboard-shell.js" defer></script>
+    <dashboard-shell active="coupons" page-title="Coupons" username="bowive1490"></dashboard-shell>
+
+    <main class="py-4 px-3 px-md-4">
+      <div class="container-fluid">
+
+        <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
+          <h2 class="h4 fw-bold ds-section-title" style="color:var(--purple);">Coupons</h2>
+          <p class="text-muted mb-4">Discounts available on your account.</p>
+
+          <div class="row g-3">
+
+            <div class="col-sm-6">
+              <div class="d-flex align-items-stretch border rounded-3 overflow-hidden">
+                <div class="d-flex flex-column align-items-center justify-content-center px-3" style="background:var(--purple);color:#fff;min-width:90px;">
+                  <span class="fw-bold" style="font-size:1.3rem;">15%</span>
+                  <span class="small">OFF</span>
+                </div>
+                <div class="p-3 flex-grow-1">
+                  <p class="fw-bold mb-1">WELCOME15</p>
+                  <p class="small text-muted mb-0">Valid on any Open Enrollment program. Expires Jul 31, 2026.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="d-flex align-items-stretch border rounded-3 overflow-hidden">
+                <div class="d-flex flex-column align-items-center justify-content-center px-3" style="background:var(--gold);color:#fff;min-width:90px;">
+                  <span class="fw-bold" style="font-size:1.3rem;">$20</span>
+                  <span class="small">OFF</span>
+                </div>
+                <div class="p-3 flex-grow-1">
+                  <p class="fw-bold mb-1">FRIEND20</p>
+                  <p class="small text-muted mb-0">Referral credit &mdash; valid on Online Lessons. No expiry.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="ds-empty-state mt-2 d-none">
+            <i class="fas fa-tag"></i>
+            <p class="mb-0">No coupons on your account yet.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <script src="/assets/bootstrap/bootstrap.js"></script>
+  </body>
+</html>

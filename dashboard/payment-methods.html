@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Methods | Chess NYC</title>
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  </head>
+  <body class="ds-body">
+    <script src="/components/dashboard-shell.js" defer></script>
+    <dashboard-shell active="payment-methods" page-title="Payment Methods" username="bowive1490"></dashboard-shell>
+
+    <main class="py-4 px-3 px-md-4">
+      <div class="container-fluid">
+
+        <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
+          <h2 class="h4 fw-bold ds-section-title" style="color:var(--purple);">Payment Methods</h2>
+          <p class="text-muted mb-4">Saved cards used for quick checkout on future registrations.</p>
+
+          <div class="row g-3 mb-4">
+
+            <div class="col-sm-6">
+              <div class="border rounded-3 p-3 d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center justify-content-center rounded-3" style="width:46px;height:34px;background:#1a1a1a;color:#fff;">
+                  <i class="fab fa-cc-visa"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <p class="fw-bold mb-0 small">Visa &bull;&bull;&bull;&bull; 4242</p>
+                  <p class="small text-muted mb-0">Expires 08/27</p>
+                </div>
+                <span class="ds-badge-pill ds-badge-pill--paid">Default</span>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="border rounded-3 p-3 d-flex flex-column align-items-center justify-content-center text-center" style="border-style:dashed;">
+                <i class="fas fa-plus mb-2" style="color:#bbb;"></i>
+                <button class="btn btn-sm" style="background:var(--purple);color:#fff;">Add Payment Method</button>
+              </div>
+            </div>
+
+          </div>
+
+          <p class="small text-muted d-flex align-items-center gap-2 mb-0">
+            <i class="fas fa-lock" style="color:var(--gold-dark);"></i> Payments are processed securely. Chess NYC never stores your full card number.
+          </p>
+
+        </div>
+
+      </div>
+    </main>
+
+    <script src="/assets/bootstrap/bootstrap.js"></script>
+  </body>
+</html>

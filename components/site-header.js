@@ -59,7 +59,7 @@ class SiteHeader extends HTMLElement {
                 <a href="#">Camps <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu">
                   <li><a href="/camps/about-camps.html">About Camps</a></li>
-                  <li><a href="/camps/fun-training-camps.html">Fun &amp; Training Camps</a></li>
+                  <li><a href="/camps/fun-training-camps.html">Fun & Training Camps</a></li>
                   <li><a href="/camps/online-camps.html">Online Camps</a></li>
                 </ul>
               </li>

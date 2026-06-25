@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Details | Chess NYC</title>
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  </head>
+  <body class="ds-body">
+    <script src="/components/dashboard-shell.js" defer></script>
+    <dashboard-shell active="account-details" page-title="Account Details" username="bowive1490"></dashboard-shell>
+
+    <main class="py-4 px-3 px-md-4">
+      <div class="container-fluid">
+
+        <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5" style="max-width:680px;">
+          <h2 class="h4 fw-bold ds-section-title" style="color:var(--purple);">Account Details</h2>
+          <p class="text-muted mb-4">Update your login email and password.</p>
+
+          <form>
+            <div class="row g-3 mb-2">
+              <div class="col-sm-6">
+                <label class="form-label fw-bold small text-uppercase">First Name</label>
+                <input type="text" class="form-control" value="Bo">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-bold small text-uppercase">Last Name</label>
+                <input type="text" class="form-control" value="Wive">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-bold small text-uppercase">Email Address</label>
+                <input type="email" class="form-control" value="bowive1490@example.com">
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <h3 class="h6 fw-bold mb-3">Password Change</h3>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-bold small text-uppercase">Current Password</label>
+                <input type="password" class="form-control" placeholder="Leave blank to keep current password">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-bold small text-uppercase">New Password</label>
+                <input type="password" class="form-control">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-bold small text-uppercase">Confirm New Password</label>
+                <input type="password" class="form-control">
+              </div>
+            </div>
+
+            <button type="submit" class="btn fw-bold mt-4" style="background:var(--purple);color:#fff;">Save Changes</button>
+          </form>
+        </div>
+
+      </div>
+    </main>
+
+    <script src="/assets/bootstrap/bootstrap.js"></script>
+  </body>
+</html>

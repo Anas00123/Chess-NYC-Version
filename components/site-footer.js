@@ -88,7 +88,7 @@ class SiteFooter extends HTMLElement {
                   </li>
                   <li>
                     <i class="fas fa-clock"></i>
-                    <span>Mon&ndash;Fri: 9am&ndash;6pm</span>
+                    <span>Mon-Fri: 9am-6pm</span>
                   </li>
                 </ul>
                 <div class="footer-badge mt-3">

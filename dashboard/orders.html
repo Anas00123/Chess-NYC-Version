@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders | Chess NYC</title>
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  </head>
+  <body class="ds-body">
+    <script src="/components/dashboard-shell.js" defer></script>
+    <dashboard-shell active="orders" page-title="Orders" username="bowive1490"></dashboard-shell>
+
+    <main class="py-4 px-3 px-md-4">
+      <div class="container-fluid">
+
+        <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
+          <h2 class="h4 fw-bold ds-section-title" style="color:var(--purple);">Order History</h2>
+          <p class="text-muted mb-4">A record of every program, lesson, and product you&rsquo;ve registered for.</p>
+
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr class="text-muted small text-uppercase">
+                  <th>Order</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-bold" style="color:var(--purple);">#10482</td>
+                  <td class="text-muted">June 12, 2026</td>
+                  <td><span class="ds-badge-pill ds-badge-pill--paid"><i class="fas fa-circle-check"></i> Paid</span></td>
+                  <td class="fw-bold">$690.00</td>
+                  <td class="text-end"><a href="#" class="btn btn-sm btn-outline-secondary">View</a></td>
+                </tr>
+                <tr>
+                  <td class="fw-bold" style="color:var(--purple);">#10417</td>
+                  <td class="text-muted">May 28, 2026</td>
+                  <td><span class="ds-badge-pill ds-badge-pill--paid"><i class="fas fa-circle-check"></i> Paid</span></td>
+                  <td class="fw-bold">$72.54</td>
+                  <td class="text-end"><a href="#" class="btn btn-sm btn-outline-secondary">View</a></td>
+                </tr>
+                <tr>
+                  <td class="fw-bold" style="color:var(--purple);">#10390</td>
+                  <td class="text-muted">May 9, 2026</td>
+                  <td><span class="ds-badge-pill ds-badge-pill--pending"><i class="fas fa-clock"></i> Pending</span></td>
+                  <td class="fw-bold">$136.00</td>
+                  <td class="text-end"><a href="#" class="btn btn-sm btn-outline-secondary">View</a></td>
+                </tr>
+                <tr>
+                  <td class="fw-bold" style="color:var(--purple);">#10311</td>
+                  <td class="text-muted">April 22, 2026</td>
+                  <td><span class="ds-badge-pill ds-badge-pill--cancelled"><i class="fas fa-circle-xmark"></i> Cancelled</span></td>
+                  <td class="fw-bold text-decoration-line-through text-muted">$36.00</td>
+                  <td class="text-end"><a href="#" class="btn btn-sm btn-outline-secondary">View</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <script src="/assets/bootstrap/bootstrap.js"></script>
+  </body>
+</html>

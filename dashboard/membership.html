@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Membership | Chess NYC</title>
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  </head>
+  <body class="ds-body">
+    <script src="/components/dashboard-shell.js" defer></script>
+    <dashboard-shell active="membership" page-title="My Membership" username="bowive1490"></dashboard-shell>
+
+    <main class="py-4 px-3 px-md-4">
+      <div class="container-fluid">
+
+        <div class="row g-4">
+
+          <div class="col-lg-8">
+            <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
+              <h2 class="h4 fw-bold ds-section-title" style="color:var(--purple);">My Membership</h2>
+
+              <div class="d-flex align-items-center gap-3 p-3 rounded-3 mb-4" style="background:linear-gradient(135deg,var(--purple-deep),var(--purple));">
+                <div class="d-flex align-items-center justify-content-center rounded-circle" style="width:48px;height:48px;background:rgba(212,160,23,.2);border:1px solid rgba(212,160,23,.45);">
+                  <i class="fas fa-chess-king" style="color:var(--gold);font-size:1.2rem;"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <p class="text-white fw-bold mb-0">Play N&rsquo; Go Select &ndash; Scholastic</p>
+                  <p class="small mb-0" style="color:rgba(255,255,255,.7);">Active &bull; Renews August 14, 2026</p>
+                </div>
+                <span class="ds-badge-pill ds-badge-pill--paid">Active</span>
+              </div>
+
+              <h3 class="h6 fw-bold mb-3">What&rsquo;s Included</h3>
+              <ul class="list-unstyled d-flex flex-column gap-2 mb-4">
+                <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1" style="color:var(--gold-dark);"></i> Access to all online tournament events</li>
+                <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1" style="color:var(--gold-dark);"></i> Exclusive member deals &amp; discount vouchers</li>
+                <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1" style="color:var(--gold-dark);"></i> Priority coach scheduling</li>
+                <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1" style="color:var(--gold-dark);"></i> Monthly ratings &amp; progress report</li>
+              </ul>
+
+              <a href="/dashboard/account-details.html" class="btn fw-bold" style="background:var(--purple);color:#fff;">Manage Membership</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="bg-white border rounded-3 shadow-sm p-4">
+              <h3 class="h6 fw-bold mb-3" style="color:var(--purple);">Membership History</h3>
+              <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small">
+                <li class="d-flex justify-content-between border-bottom pb-2">
+                  <span class="text-muted">Play N&rsquo; Go Select</span>
+                  <span class="fw-bold">2025&ndash;26</span>
+                </li>
+                <li class="d-flex justify-content-between border-bottom pb-2">
+                  <span class="text-muted">USCF Access</span>
+                  <span class="fw-bold">2024&ndash;25</span>
+                </li>
+                <li class="d-flex justify-content-between">
+                  <span class="text-muted">Chess Buddy Club</span>
+                  <span class="fw-bold">2023&ndash;24</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <script src="/assets/bootstrap/bootstrap.js"></script>
+  </body>
+</html>

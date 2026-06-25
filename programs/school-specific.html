@@ -4,122 +4,751 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>School-Specific Afterschool Programs™ | Chess NYC</title>
-  
+
   <link rel="icon" type="image/png" href="/assets/images/favicon-32.png">
   <!-- Bootstrap 5 -->
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
-  
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  
   <!-- Custom Chess NYC CSS -->
   <link rel="stylesheet" href="/assets/css/style.css">
-  
+  <!-- School-Specific Programs page styles (ssp- prefix, no collisions) -->
+ 
 </head>
 
 <body>
 
-  <!-- ═══════════════════════════════════════
-       WEB COMPONENTS: Header & Footer
-       ═══════════════════════════════════════ -->
+  <!-- Web Components: Header & Footer -->
   <script src="/components/site-header.js" defer></script>
   <script src="/components/site-footer.js" defer></script>
-
   <site-header></site-header>
 
-
-  <section class="cartoon-hero py-4">
-    <div class="container px-3">
-      <div class="cartoon-hero-wrapper">
-        <img src="/assets/images/DeepThoughts_Inperson.png" alt="Chess NYC cartoon hero – Let's host camps, citywide after-school programs, and fun chess activities" class="cartoon-hero-img img-fluid">
-      </div>
-    </div>
-  </section>
-
-
-  <section class="page-banner py-5 text-center">
-    <div class="container px-3">
-
-      <h1 class="page-title fw-bolder mb-4">School-Specific Afterschool Programs™</h1>
-
-      <div class="page-content mx-auto" style="max-width: 800px;">
-        <p>PLEASE NOTE: Run largely the same way as ChessNYC™ "House Programs"… Participants must attend these schools. You may contact them for more info.</p>
-        <p class="fw-bold mb-2">Spring 2026 Semester: January 27th through June 18th</p>
-        <p class="fw-bold">Fall 2026 Semester: September 12th through January 25th</p>
-        <p class="mt-4">Have a question about registering for a School-Specific Program? E-mail us at <a href="mailto:info@chessnyc.com" style="color: var(--purple);">info@chessnyc.com</a>!</p>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="school-list py-4">
-    <div class="container px-3">
-
-      <h2 class="enroll-title text-center fw-bold mb-5">A List Of Our School-Specific Programs</h2>
-
-      <div class="row container ps-5 pb-5">
-        <div class="col-md-6">
-          <ul class="" style="color: #1c1b22;">
-            <li class="mb-3"><a href="https://imogenfoundation.org/afterschool/ps183/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 183M</a></li>
-            <li class="mb-3"><a href="https://imogenfoundation.org/afterschool/ps-267/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 267M</a></li>
-            <li class="mb-3"><a href="https://www.ps126mat.org/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 126M</a></li>
-            <li class="mb-3"><a href="https://ps8brooklyn.org/parents/kids-cre8-after-school-clubs/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 8K</a></li>
-            <li class="mb-3"><a href="https://www.afterschoolps196.org/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 196Q</a></li>
-            <li class="mb-3"><a href="https://www.ps182q.org/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 182Q</a></li>
-            <li class="mb-3"><a href="https://318chess.com/roster.php" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">IS 318K</a></li>
-            <li class="mb-3"><a href="https://k156.org/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 156K</a></li>
-            <li class="mb-3"><a href="https://sco.org/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">SCO Family of Services</a></li>
-            <li class="mb-3"><a href="https://imogenfoundation.org/afterschool/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Imogen Roche Foundation</a></li>
-            <li class="mb-3"><a href="/product/asp/index.html" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 151 (YCS)</a></li>
-            <li class="mb-3"><a href="https://harlemvillageacademies.org/schools/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">HVA East Elementary</a></li>
-            <li class="mb-3"><a href="https://www.cs58x.com/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 58X</a></li>
-            <li class="mb-3"><a href="https://www.schools.nyc.gov/schools/X310" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 310X</a></li>
-            <li class="mb-3"><a href="https://www.transfigurationschoolnyc.org/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Transfiguration</a></li>
-            <li class="mb-3"><a href="https://nyc.uncommonschools.org/uncommon-collegiate-hs/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">UCC</a></li>
-            <li class="mb-3"><a href="https://nyc.uncommonschools.org/uncommon-prep-hs/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">UPC</a></li>
-            <li class="mb-3"><a href="https://www.storefrontacademycs.org/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Storefront Academy Harlem</a></li>
-            <li class="mb-3"><a href="https://www.storefrontacademycs.org/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Storefront Academy Bronx</a></li>
-            <li class="mb-3"><a href="https://harlemvillageacademies.org/schools/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">HVA West Elementary</a></li>
-            <li class="mb-3"><a href="https://www.sof.edu/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">School of the Future</a></li>
-          </ul>
-        </div>
-
-        <div class="col-md-6">
-          <ul class="" style="color: #1c1b22;">
-            <li class="mb-3"><a href="/product/asp/index.html" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 132K</a></li>
-            <li class="mb-3"><a href="https://www.ps152x.com/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 152X</a></li>
-            <li class="mb-3"><a href="https://www.sprucestreetnyc.org/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Spruce Street School</a></li>
-            <li class="mb-3"><a href="http://www.wagner167.org/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Robert F. Wagner Middle School</a></li>
-            <li class="mb-3"><a href="https://www.manhattan-hs.org/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Manhattan High School For Girls</a></li>
-            <li class="mb-3"><a href="https://www.kewforest.org/k-f-life/afterschool-and-mini-courses" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Kew Forest School</a></li>
-            <li class="mb-3"><a href="https://cpcsschool.org/elementary/programs/enrichments/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Community Partnership Charter School</a></li>
-            <li class="mb-3"><a href="https://www.columbiasecondary.org/school-life/sonyc-after-school" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Columbia Secondary School</a></li>
-            <li class="mb-3"><a href="https://www.sjyorkville.org/apps/pages/index.jsp?uREC_ID=1604947&type=d&pREC_ID=1733820" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">St. Joseph's School, Yorkville</a></li>
-            <li class="mb-3"><a href="https://nestmk12.net/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Nest + M</a></li>
-            <li class="mb-3"><a href="https://childcenterny.org/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">Child Center of NY</a></li>
-            <li class="mb-3"><a href="https://newyorkedge.org/" target="_blank" rel="noopener" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">New York Edge</a></li>
-            <li class="mb-3"><a href="https://harlemvillageacademies.org/schools/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">HVA West Middle</a></li>
-            <li class="mb-3"><a href="https://www.ps110k.org/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 110</a></li>
-            <li class="mb-3"><a href="https://www.ps132theshiningstar.org/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 132</a></li>
-            <li class="mb-3"><a href="https://www.sjyorkville.org/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">St Joes</a></li>
-            <li class="mb-3"><a href="https://www.ps153x.org/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 153X</a></li>
-            <li class="mb-3"><a href="https://www.ps107.org/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">PS 107</a></li>
-            <li class="mb-3"><a href="https://harlemvillageacademies.org/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">HVA East Middle</a></li>
-            <li class="mb-3"><a href="https://www.ps274brooklyn.org/" class="text-decoration-underline fw-bold" style="color: #1c1b22; font-size: 24px;">P.S. 274K</a></li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </section>
   <!-- ═══════════════════════════════════════
-       FOOTER
+       HERO — Purple gradient with chess watermark.
+       Cartoon image loads on top when available;
+       the purple background is intentional either way.
        ═══════════════════════════════════════ -->
+  <section class="ssp-hero">
+    <div class="container position-relative d-flex flex-column align-items-center" style="z-index:1;">
+      <div class="ssp-hero-eyebrow">
+        <i class="fa-solid fa-chess-pawn"></i>
+        ChessNYC™ Programs
+      </div>
+      <!-- Cartoon illustration — graceful fallback if 404 -->
+      <img
+        src="/assets/images/DeepThoughts_Inperson.png"
+        alt="Chess NYC — School-Specific Afterschool Programs"
+        class="ssp-hero-img"
+        onerror="this.style.display='none'; document.getElementById('ssp-fallback').style.display='block';"
+      >
+      <div id="ssp-fallback" class="ssp-hero-fallback" style="display:none;">♟ ♞ ♝ ♜</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       INTRO — Title, note, semester schedule, CTA
+       ═══════════════════════════════════════ -->
+  <section class="ssp-intro-section">
+    <div class="container px-3">
+      <div class="row align-items-start g-4">
+
+        <!-- Left: title + note -->
+        <div class="col-lg-7">
+          <h1 class="ssp-page-title">School-Specific<br>Afterschool Programs™</h1>
+
+          <div class="ssp-note-card">
+            <strong><i class="fa-solid fa-circle-info me-2"></i>Please note:</strong>
+            These programs run largely the same way as ChessNYC™ "House Programs."
+            Participation is limited to enrolled students at each school —
+            contact your school directly for details on how to sign up.
+          </div>
+
+          <div class="ssp-contact-row">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Questions about a School-Specific Program?</span>
+            <a href="mailto:info@chessnyc.com" class="ssp-contact-btn">
+              <i class="fa-solid fa-envelope"></i>
+              Email info@chessnyc.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: semester schedule card -->
+        <div class="col-lg-5">
+          <div class="ssp-schedule-card ssp-reveal">
+            <div class="ssp-schedule-header">
+              <i class="fa-solid fa-calendar-days"></i>
+              Program Schedule
+            </div>
+            <div class="ssp-schedule-row">
+              <span class="ssp-schedule-label">
+                <i class="fa-solid fa-sun"></i>
+                Spring 2026
+              </span>
+              <span class="ssp-schedule-dates">Jan 27 – Jun 18</span>
+            </div>
+            <div class="ssp-schedule-row">
+              <span class="ssp-schedule-label">
+                <i class="fa-solid fa-leaf"></i>
+                Fall 2026
+              </span>
+              <span class="ssp-schedule-dates">Sep 12 – Jan 25</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SCHOOL LIST — Borough-grouped with filter
+       ═══════════════════════════════════════ -->
+  <section class="ssp-list-section">
+    <div class="container px-3">
+
+      <div class="text-center mb-4">
+        <div class="ssp-section-eyebrow">
+          <i class="fa-solid fa-school"></i>
+          Partner Schools
+        </div>
+        <h2 class="ssp-section-title centered">Our School-Specific Programs</h2>
+      </div>
+
+      <!-- Filter + Search toolbar -->
+      <div class="ssp-toolbar ssp-reveal">
+        <div class="ssp-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="search"
+            class="ssp-search-input"
+            id="ssp-search"
+            placeholder="Search schools…"
+            aria-label="Search schools"
+          >
+        </div>
+        <div class="ssp-filter-tabs" role="group" aria-label="Filter by borough">
+          <button class="ssp-filter-tab active" data-borough="all">All Boroughs</button>
+          <button class="ssp-filter-tab" data-borough="manhattan">Manhattan</button>
+          <button class="ssp-filter-tab" data-borough="brooklyn">Brooklyn</button>
+          <button class="ssp-filter-tab" data-borough="queens">Queens</button>
+          <button class="ssp-filter-tab" data-borough="bronx">Bronx</button>
+          <button class="ssp-filter-tab" data-borough="org">Organizations</button>
+        </div>
+        <span class="ssp-results-count" id="ssp-count">
+          Showing <span id="ssp-count-num">41</span> programs
+        </span>
+      </div>
+
+      <!-- No results -->
+      <div class="ssp-no-results" id="ssp-no-results">
+        <i class="fa-solid fa-chess-board"></i>
+        No programs match your search.<br>Try a different name or borough.
+      </div>
+
+      <!-- ── MANHATTAN ── -->
+      <div class="ssp-borough-group ssp-reveal" data-borough-group="manhattan">
+        <div class="ssp-borough-header">
+          <i class="fa-solid fa-city"></i>
+          Manhattan
+          <span class="ssp-borough-count">9</span>
+        </div>
+        <div class="row g-3">
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="ps 183m">
+            <a href="https://imogenfoundation.org/afterschool/ps183/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 183M</div>
+                <div class="ssp-school-type">Public Elementary · Manhattan</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="ps 267m">
+            <a href="https://imogenfoundation.org/afterschool/ps-267/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 267M</div>
+                <div class="ssp-school-type">Public Elementary · Manhattan</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="ps 126m">
+            <a href="https://www.ps126mat.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 126M</div>
+                <div class="ssp-school-type">Public Elementary · Manhattan</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="columbia secondary school">
+            <a href="https://www.columbiasecondary.org/school-life/sonyc-after-school" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-knight"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Columbia Secondary School</div>
+                <div class="ssp-school-type">Secondary School · Manhattan</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="nest m nestm">
+            <a href="https://nestmk12.net/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Nest + M</div>
+                <div class="ssp-school-type">K–8 School · Manhattan</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="manhattan high school for girls">
+            <a href="https://www.manhattan-hs.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-queen"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Manhattan High School For Girls</div>
+                <div class="ssp-school-type">High School · Manhattan</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="st josephs school yorkville st joes">
+            <a href="https://www.sjyorkville.org/apps/pages/index.jsp?uREC_ID=1604947&type=d&pREC_ID=1733820" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">St. Joseph's School, Yorkville</div>
+                <div class="ssp-school-type">Catholic School · Manhattan</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="st joes st josephs yorkville">
+            <a href="https://www.sjyorkville.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">St Joes</div>
+                <div class="ssp-school-type">Catholic School · Manhattan</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="school of the future sof">
+            <a href="https://www.sof.edu/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-knight"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">School of the Future</div>
+                <div class="ssp-school-type">Secondary School · Manhattan</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+        </div>
+      </div><!-- /manhattan -->
+
+      <!-- ── BROOKLYN ── -->
+      <div class="ssp-borough-group ssp-reveal" data-borough-group="brooklyn">
+        <div class="ssp-borough-header">
+          <i class="fa-solid fa-bridge"></i>
+          Brooklyn
+          <span class="ssp-borough-count">10</span>
+        </div>
+        <div class="row g-3">
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="ps 8k ps 8">
+            <a href="https://ps8brooklyn.org/parents/kids-cre8-after-school-clubs/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 8K</div>
+                <div class="ssp-school-type">Public Elementary · Brooklyn</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="is 318k is 318 intermediate school">
+            <a href="https://318chess.com/roster.php" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-bishop"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">IS 318K</div>
+                <div class="ssp-school-type">Intermediate School · Brooklyn</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="ps 156k ps 156">
+            <a href="https://k156.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 156K</div>
+                <div class="ssp-school-type">Public Elementary · Brooklyn</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="ps 132k ps 132 shining star">
+            <a href="/product/asp/index.html" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 132K</div>
+                <div class="ssp-school-type">Public Elementary · Brooklyn</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="ucc uncommon collegiate">
+            <a href="https://nyc.uncommonschools.org/uncommon-collegiate-hs/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-knight"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">UCC</div>
+                <div class="ssp-school-type">Uncommon Collegiate Charter · Brooklyn</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="upc uncommon prep">
+            <a href="https://nyc.uncommonschools.org/uncommon-prep-hs/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-knight"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">UPC</div>
+                <div class="ssp-school-type">Uncommon Prep Charter · Brooklyn</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="community partnership charter school cpcs">
+            <a href="https://cpcsschool.org/elementary/programs/enrichments/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Community Partnership Charter School</div>
+                <div class="ssp-school-type">Charter School · Brooklyn</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="ps 110 ps 110k">
+            <a href="https://www.ps110k.org/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 110</div>
+                <div class="ssp-school-type">Public Elementary · Brooklyn</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="ps 132 shining star ps132">
+            <a href="https://www.ps132theshiningstar.org/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 132</div>
+                <div class="ssp-school-type">Public Elementary · Brooklyn</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="ps 274k ps 274">
+            <a href="https://www.ps274brooklyn.org/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">P.S. 274K</div>
+                <div class="ssp-school-type">Public Elementary · Brooklyn</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+        </div>
+      </div><!-- /brooklyn -->
+
+      <!-- ── QUEENS ── -->
+      <div class="ssp-borough-group ssp-reveal" data-borough-group="queens">
+        <div class="ssp-borough-header">
+          <i class="fa-solid fa-chess-queen"></i>
+          Queens
+          <span class="ssp-borough-count">4</span>
+        </div>
+        <div class="row g-3">
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="queens" data-name="ps 196q ps 196">
+            <a href="https://www.afterschoolps196.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 196Q</div>
+                <div class="ssp-school-type">Public Elementary · Queens</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="queens" data-name="ps 182q ps 182">
+            <a href="https://www.ps182q.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 182Q</div>
+                <div class="ssp-school-type">Public Elementary · Queens</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="queens" data-name="kew forest school">
+            <a href="https://www.kewforest.org/k-f-life/afterschool-and-mini-courses" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Kew Forest School</div>
+                <div class="ssp-school-type">Private School · Queens</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="queens" data-name="ps 107">
+            <a href="https://www.ps107.org/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 107</div>
+                <div class="ssp-school-type">Public Elementary · Queens</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+        </div>
+      </div><!-- /queens -->
+
+      <!-- ── BRONX ── -->
+      <div class="ssp-borough-group ssp-reveal" data-borough-group="bronx">
+        <div class="ssp-borough-header">
+          <i class="fa-solid fa-building"></i>
+          Bronx
+          <span class="ssp-borough-count">5</span>
+        </div>
+        <div class="row g-3">
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="bronx" data-name="ps 58x ps 58">
+            <a href="https://www.cs58x.com/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 58X</div>
+                <div class="ssp-school-type">Public Elementary · Bronx</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="bronx" data-name="ps 310x ps 310">
+            <a href="https://www.schools.nyc.gov/schools/X310" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 310X</div>
+                <div class="ssp-school-type">Public Elementary · Bronx</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="bronx" data-name="storefront academy harlem bronx">
+            <a href="https://www.storefrontacademycs.org/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Storefront Academy Harlem</div>
+                <div class="ssp-school-type">Charter School · Bronx/Harlem</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="bronx" data-name="storefront academy bronx">
+            <a href="https://www.storefrontacademycs.org/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Storefront Academy Bronx</div>
+                <div class="ssp-school-type">Charter School · Bronx</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="bronx" data-name="ps 153x ps 153">
+            <a href="https://www.ps153x.org/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 153X</div>
+                <div class="ssp-school-type">Public Elementary · Bronx</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+        </div>
+      </div><!-- /bronx -->
+
+      <!-- ── MULTI-BOROUGH NETWORKS & ORGANIZATIONS ── -->
+      <div class="ssp-borough-group ssp-reveal" data-borough-group="org">
+        <div class="ssp-borough-header">
+          <i class="fa-solid fa-network-wired"></i>
+          Multi-Borough Networks & Organizations
+          <span class="ssp-borough-count">13</span>
+        </div>
+        <div class="row g-3">
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="sco family of services">
+            <a href="https://sco.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">SCO Family of Services</div>
+                <div class="ssp-school-type">Citywide Organization</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="imogen roche foundation">
+            <a href="https://imogenfoundation.org/afterschool/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-heart"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Imogen Roche Foundation</div>
+                <div class="ssp-school-type">Citywide Organization</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="ps 151 ycs">
+            <a href="/product/asp/index.html" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 151 (YCS)</div>
+                <div class="ssp-school-type">Public Elementary</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="hva east elementary harlem village academies">
+            <a href="https://harlemvillageacademies.org/schools/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">HVA East Elementary</div>
+                <div class="ssp-school-type">Harlem Village Academies</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="hva west elementary harlem village academies">
+            <a href="https://harlemvillageacademies.org/schools/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">HVA West Elementary</div>
+                <div class="ssp-school-type">Harlem Village Academies</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="hva west middle harlem village academies">
+            <a href="https://harlemvillageacademies.org/schools/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">HVA West Middle</div>
+                <div class="ssp-school-type">Harlem Village Academies</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="hva east middle harlem village academies">
+            <a href="https://harlemvillageacademies.org/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">HVA East Middle</div>
+                <div class="ssp-school-type">Harlem Village Academies</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="ps 152x ps 152">
+            <a href="https://www.ps152x.com/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">PS 152X</div>
+                <div class="ssp-school-type">Public Elementary · Bronx</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="spruce street school">
+            <a href="https://www.sprucestreetnyc.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Spruce Street School</div>
+                <div class="ssp-school-type">Independent School</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="robert f wagner middle school rfk">
+            <a href="http://www.wagner167.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Robert F. Wagner Middle School</div>
+                <div class="ssp-school-type">Middle School</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="child center of ny">
+            <a href="https://childcenterny.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-children"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Child Center of NY</div>
+                <div class="ssp-school-type">Citywide Organization</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="new york edge">
+            <a href="https://newyorkedge.org/" target="_blank" rel="noopener" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-rook"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">New York Edge</div>
+                <div class="ssp-school-type">Citywide Organization</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="transfiguration school">
+            <a href="https://www.transfigurationschoolnyc.org/" class="ssp-school-card">
+              <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
+              <div class="ssp-school-info">
+                <div class="ssp-school-name">Transfiguration</div>
+                <div class="ssp-school-type">Catholic School</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ssp-school-arrow"></i>
+            </a>
+          </div>
+
+        </div>
+      </div><!-- /org -->
+
+      
+
+    </div>
+  </section>
+
+  <!-- Footer -->
   <site-footer></site-footer>
 
   <!-- Bootstrap JS -->
   <script src="/assets/bootstrap/bootstrap.js"></script>
 
-</body>
+  <!-- ═══════════════════════════════════════
+       SSP PAGE SCRIPT
+       - Borough filter tabs
+       - Live search
+       - Scroll-reveal
+       ═══════════════════════════════════════ -->
+  <script>
+  (function () {
+    'use strict';
 
+    // ── Filter & Search ──────────────────────────────────────
+    const searchInput  = document.getElementById('ssp-search');
+    const filterTabs   = document.querySelectorAll('.ssp-filter-tab');
+    const allCols      = document.querySelectorAll('.ssp-school-col');
+    const allGroups    = document.querySelectorAll('.ssp-borough-group');
+    const countEl      = document.getElementById('ssp-count-num');
+    const noResults    = document.getElementById('ssp-no-results');
+
+    let activeBorough = 'all';
+    let searchTerm    = '';
+
+    function applyFilters() {
+      let visible = 0;
+
+      allCols.forEach(col => {
+        const borough = col.dataset.borough;
+        const name    = col.dataset.name || '';
+
+        const boroughMatch = activeBorough === 'all' || borough === activeBorough;
+        const searchMatch  = !searchTerm   || name.includes(searchTerm);
+
+        if (boroughMatch && searchMatch) {
+          col.classList.remove('hidden');
+          visible++;
+        } else {
+          col.classList.add('hidden');
+        }
+      });
+
+      // Hide empty borough groups
+      allGroups.forEach(group => {
+        const hasVisible = group.querySelectorAll('.ssp-school-col:not(.hidden)').length > 0;
+        group.classList.toggle('hidden', !hasVisible);
+      });
+
+      countEl.textContent = visible;
+      noResults.classList.toggle('visible', visible === 0);
+    }
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeBorough = tab.dataset.borough;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchTerm = searchInput.value.toLowerCase().trim();
+      applyFilters();
+    });
+
+    // ── Scroll reveal ────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.ssp-reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+  })();
+  </script>
+
+</body>
 </html>
