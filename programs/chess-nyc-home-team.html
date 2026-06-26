@@ -1,401 +1,320 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chess NYC Home Team™ | Chess NYC</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess NYC Home Team™ | Chess NYC</title>
+  
+  <link rel="icon" type="image/png" href="/assets/images/favicon-32.png">
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  
+</head>
+<body>
+  <script src="/components/site-header.js" defer></script>
+  <site-header></site-header>
 
-    <link rel="icon" type="image/png" href="/assets/images/favicon-32.png" />
-    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="/assets/css/style.css" />
-  </head>
-  <body>
-    <script src="/components/site-header.js" defer></script>
-    <site-header></site-header>
+  <!-- ══════ HERO ══════ -->
+  <section class="ht-hero text-center">
+    
+    <div class="ht-hero-eyebrow">
+      <i class="fas fa-chess-king"></i>
+      Elite Chess Program
+    </div>
+    <h1>
+      Chess NYC <span class="ht-gold">Home Team<span class="ht-tm">™</span></span>
+    </h1>
+    <p class="ht-hero-sub">
+      The Best of Play N' Go™ — Hand-selected players, master-level coaching,
+      and USCF-rated matches every session.
+    </p>
+    <div class="ht-invite-pill">
+      <i class="fas fa-lock"></i>
+      By Invitation Only
+    </div>
+  </section>
 
-    <!-- ══════ HERO ══════ -->
-    <section class="ht-hero text-center">
-      <div class="ht-hero-eyebrow">
-        <i class="fas fa-chess-king"></i>
-        Elite Chess Program
-      </div>
-      <h1>
-        Chess NYC
-        <span class="ht-gold">Home Team<span class="ht-tm">™</span></span>
-      </h1>
-      <p class="ht-hero-sub">
-        The Best of Play N' Go™ — Hand-selected players, master-level coaching,
-        and USCF-rated matches every session.
-      </p>
-      <div class="ht-invite-pill">
-        <i class="fas fa-lock"></i>
-        By Invitation Only
-      </div>
-    </section>
+  <!-- ══════ MAIN PRODUCT SECTION ══════ -->
+  <main class="ht-main py-5">
+    <div class="container">
+      <div class="row gy-5 align-items-start">
 
-    <!-- ══════ MAIN PRODUCT SECTION ══════ -->
-    <main class="ht-main py-5">
-      <div class="container">
-        <div class="row gy-5 align-items-start">
-          <!-- ── LEFT: Gallery + perks ── -->
-          <div class="col-lg-6">
-            <!-- Main image -->
-            <div class="position-relative">
-              <img
-                id="htMainImg"
-                src="/assets/images/unnamed-1-700x933.jpg"
-                alt="Chess NYC Home Team session"
-                class="ht-gallery-main"
-              />
-              <div class="ht-img-badge">
-                <i class="fas fa-star"></i>
-                Spring Semester 2025
+        <!-- ── LEFT: Gallery + perks ── -->
+        <div class="col-lg-6">
+
+          <!-- Main image -->
+          <div class="position-relative">
+            <img
+              id="htMainImg"
+              src="/assets/images/unnamed-1-700x933.jpg"
+              alt="Chess NYC Home Team session"
+              class="ht-gallery-main"
+            >
+            <div class="ht-img-badge">
+              <i class="fas fa-star"></i>
+              Spring Semester 2025
+            </div>
+          </div>
+
+          <!-- Thumbnails -->
+          <div class="ht-thumb-row">
+            <img src="/assets/images/unnamed-1-700x933.jpg"
+                 data-full="/assets/images/unnamed-1-700x933.jpg"
+                 class="ht-thumb active"
+                 alt="Home Team session 1">
+            <img src="/assets/images/unnamed-700x933.jpg"
+                 data-full="/assets/images/unnamed-700x933.jpg"
+                 class="ht-thumb"
+                 alt="Home Team session 2">
+            <img src="/assets/images/unnamed-1.png"
+                 data-full="/assets/images/unnamed-1.png"
+                 class="ht-thumb"
+                 alt="Home Team session 3">
+            <img src="/assets/images/7685631d-5199-4576-81da-bb78ddb05465-700x691.jpg"
+                 data-full="/assets/images/7685631d-5199-4576-81da-bb78ddb05465-700x691.jpg"
+                 class="ht-thumb"
+                 alt="Play N' Go event">
+          </div>
+
+          <!-- Perks grid -->
+          <div class="ht-perks">
+            <div class="ht-perk">
+              <div class="ht-perk-icon"><i class="fas fa-chess"></i></div>
+              <div class="ht-perk-text">
+                Magnus Carlsen Set
+                <span>Official chess set included</span>
               </div>
             </div>
-
-            <!-- Thumbnails -->
-            <div class="ht-thumb-row">
-              <img
-                src="/assets/images/unnamed-1-700x933.jpg"
-                data-full="/assets/images/unnamed-1-700x933.jpg"
-                class="ht-thumb active"
-                alt="Home Team session 1"
-              />
-              <img
-                src="/assets/images/unnamed-700x933.jpg"
-                data-full="/assets/images/unnamed-700x933.jpg"
-                class="ht-thumb"
-                alt="Home Team session 2"
-              />
-              <img
-                src="/assets/images/unnamed-1.png"
-                data-full="/assets/images/unnamed-1.png"
-                class="ht-thumb"
-                alt="Home Team session 3"
-              />
-              <img
-                src="/assets/images/7685631d-5199-4576-81da-bb78ddb05465-700x691.jpg"
-                data-full="/assets/images/7685631d-5199-4576-81da-bb78ddb05465-700x691.jpg"
-                class="ht-thumb"
-                alt="Play N' Go event"
-              />
+            <div class="ht-perk">
+              <div class="ht-perk-icon"><i class="fas fa-clock"></i></div>
+              <div class="ht-perk-text">
+                Chess Clock
+                <span>Tournament-grade timer</span>
+              </div>
             </div>
-
-            <!-- Perks grid -->
-            <div class="ht-perks">
-              <div class="ht-perk">
-                <div class="ht-perk-icon"><i class="fas fa-chess"></i></div>
-                <div class="ht-perk-text">
-                  Magnus Carlsen Set
-                  <span>Official chess set included</span>
-                </div>
+            <div class="ht-perk">
+              <div class="ht-perk-icon"><i class="fas fa-tshirt"></i></div>
+              <div class="ht-perk-text">
+                Team Hoodie
+                <span>Official Home Team™ gear</span>
               </div>
-              <div class="ht-perk">
-                <div class="ht-perk-icon"><i class="fas fa-clock"></i></div>
-                <div class="ht-perk-text">
-                  Chess Clock
-                  <span>Tournament-grade timer</span>
-                </div>
-              </div>
-              <div class="ht-perk">
-                <div class="ht-perk-icon"><i class="fas fa-tshirt"></i></div>
-                <div class="ht-perk-text">
-                  Team Hoodie
-                  <span>Official Home Team™ gear</span>
-                </div>
-              </div>
-              <div class="ht-perk" style="--perk-icon-bg: var(--gold)">
-                <div class="ht-perk-icon" style="background: var(--gold)">
-                  <i class="fas fa-tag"></i>
-                </div>
-                <div class="ht-perk-text">
-                  25% Play N' Go Discount
-                  <span>On all future sessions</span>
-                </div>
+            </div>
+            <div class="ht-perk" style="--perk-icon-bg: var(--gold);">
+              <div class="ht-perk-icon" style="background: var(--gold);"><i class="fas fa-tag"></i></div>
+              <div class="ht-perk-text">
+                25% Play N' Go Discount
+                <span>On all future sessions</span>
               </div>
             </div>
           </div>
-          <!-- /.col left -->
 
-          <!-- ── RIGHT: Product panel ── -->
-          <div class="col-lg-6">
-            <div class="ht-panel">
-              <div class="ht-panel-eyebrow">
-                <i class="fas fa-chess-king" style="color: var(--gold)"></i>
-                Elite Program · Limited Spots
-              </div>
+        </div><!-- /.col left -->
 
-              <h2 class="ht-panel-title">
-                Chess NYC Home Team<sup
-                  style="font-size: 0.5em; color: var(--gold)"
-                  >™</sup
-                >
-              </h2>
+        <!-- ── RIGHT: Product panel ── -->
+        <div class="col-lg-6">
+          <div class="ht-panel">
 
-              <div class="ht-panel-price">
-                <span class="ht-price-free">$0.00</span>
-                <span class="ht-price-note"
-                  >registration · session pricing below</span
-                >
-              </div>
-
-              <div class="ht-session-chip">
-                <i class="fas fa-calendar-alt"></i>
-                Every Tuesday 4:30 – 6:30 PM · Apr 14 – Jun 16 · Village Chess @
-                SoHo
-              </div>
-
-              <!-- Duration select -->
-              <div class="mb-3">
-                <label for="htDuration" class="ht-field-label">
-                  <i
-                    class="fas fa-list-ul me-1"
-                    style="color: var(--purple)"
-                  ></i>
-                  Select A Duration *
-                </label>
-                <select id="htDuration" class="ht-select" required>
-                  <option value="" disabled selected>
-                    Choose a session plan…
-                  </option>
-                  <option value="72">
-                    Single Session (4:30 PM – 6:30 PM) — $72
-                  </option>
-                  <option value="500">
-                    Full Semester · 10 Sessions — $500
-                  </option>
-                </select>
-                <div class="ht-plan-preview" id="htPlanPreview">
-                  <span class="ht-plan-preview-name" id="htPlanName">—</span>
-                  <span class="ht-plan-preview-price" id="htPlanPrice"
-                    >$0.00</span
-                  >
-                </div>
-              </div>
-
-              <!-- Totals -->
-              <div class="ht-totals">
-                <div class="ht-totals-row">
-                  <span>Options amount</span>
-                  <span class="ht-totals-val" id="htOptionsAmt">$0.00</span>
-                </div>
-                <div class="ht-totals-row">
-                  <span>Final total</span>
-                  <span class="ht-totals-val" id="htFinalTotal">$0.00</span>
-                </div>
-              </div>
-
-              <!-- Qty + Register -->
-              <div class="d-flex align-items-center gap-3">
-                <div class="ht-qty">
-                  <button
-                    type="button"
-                    class="ht-qty-btn"
-                    id="htMinus"
-                    aria-label="Decrease quantity"
-                  >
-                    −
-                  </button>
-                  <input
-                    type="number"
-                    class="ht-qty-input"
-                    id="htQty"
-                    readonly
-                    value="1"
-                    min="1"
-                    aria-label="Quantity"
-                  />
-                  <button
-                    type="button"
-                    class="ht-qty-btn"
-                    id="htPlus"
-                    aria-label="Increase quantity"
-                  >
-                    +
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  class="btn-register"
-                  id="htRegister"
-                  disabled
-                >
-                  Register
-                  <i class="fas fa-arrow-right"></i>
-                </button>
-              </div>
-
-              <p class="ht-secure-note">
-                <i class="fas fa-lock"></i>
-                Secure registration · Confirmation sent within 24 hrs
-              </p>
+            <div class="ht-panel-eyebrow">
+              <i class="fas fa-chess-king" style="color: var(--gold);"></i>
+              Elite Program · Limited Spots
             </div>
-            <!-- /.ht-panel -->
+
+            <h2 class="ht-panel-title">
+              Chess NYC Home Team<sup style="font-size: 0.5em; color: var(--gold);">™</sup>
+            </h2>
+
+            <div class="ht-panel-price">
+              <span class="ht-price-free">$0.00</span>
+              <span class="ht-price-note">registration · session pricing below</span>
+            </div>
+
+            <div class="ht-session-chip">
+              <i class="fas fa-calendar-alt"></i>
+              Every Tuesday 4:30 – 6:30 PM · Apr 14 – Jun 16 · Village Chess @ SoHo
+            </div>
+
+            <!-- Duration select -->
+            <div class="mb-3">
+              <label for="htDuration" class="ht-field-label">
+                <i class="fas fa-list-ul me-1" style="color: var(--purple);"></i>
+                Select A Duration *
+              </label>
+              <select id="htDuration" class="ht-select" required>
+                <option value="" disabled selected>Choose a session plan…</option>
+                <option value="72">Single Session (4:30 PM – 6:30 PM) — $72</option>
+                <option value="500">Full Semester · 10 Sessions — $500</option>
+              </select>
+              <div class="ht-plan-preview" id="htPlanPreview">
+                <span class="ht-plan-preview-name" id="htPlanName">—</span>
+                <span class="ht-plan-preview-price" id="htPlanPrice">$0.00</span>
+              </div>
+            </div>
+
+            <!-- Totals -->
+            <div class="ht-totals">
+              <div class="ht-totals-row">
+                <span>Options amount</span>
+                <span class="ht-totals-val" id="htOptionsAmt">$0.00</span>
+              </div>
+              <div class="ht-totals-row">
+                <span>Final total</span>
+                <span class="ht-totals-val" id="htFinalTotal">$0.00</span>
+              </div>
+            </div>
+
+            <!-- Qty + Register -->
+            <div class="d-flex align-items-center gap-3">
+              <div class="ht-qty">
+                <button type="button" class="ht-qty-btn" id="htMinus" aria-label="Decrease quantity">−</button>
+                <input type="number" class="ht-qty-input" id="htQty" value="1" min="1" aria-label="Quantity">
+                <button type="button" class="ht-qty-btn" id="htPlus" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="ht-register-btn" id="htRegister" disabled>
+                Register
+                <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <p class="ht-secure-note">
+              <i class="fas fa-lock"></i>
+              Secure registration · Confirmation sent within 24 hrs
+            </p>
+
+          </div><!-- /.ht-panel -->
+        </div><!-- /.col right -->
+
+      </div><!-- /.row -->
+
+      <!-- ══════ INFO: detail cards + CTA strip ══════ -->
+      <div class="ht-info mt-5">
+
+        <div class="row align-items-end mb-4">
+          <div class="col-md-8">
+            <div class="ht-section-eyebrow">
+              <i class="fas fa-chess-board"></i>
+              What to expect
+            </div>
+            <h3 class="ht-section-title">Taking The Game To The Next Level</h3>
           </div>
-          <!-- /.col right -->
         </div>
-        <!-- /.row -->
 
-        <!-- ══════ INFO: detail cards + CTA strip ══════ -->
-        <div class="ht-info mt-5">
-          <div class="row align-items-end mb-4">
-            <div class="col-md-8">
-              <div class="ht-section-eyebrow">
-                <i class="fas fa-chess-board"></i>
-                What to expect
-              </div>
-              <h3 class="ht-section-title">
-                Taking The Game To The Next Level
-              </h3>
+        <div class="row g-3">
+          <div class="col-sm-6 col-lg-3">
+            <div class="ht-detail-card">
+              <div class="ht-detail-icon"><i class="fas fa-user-graduate"></i></div>
+              <h5>Hand-Selected Players</h5>
+              <p>Only the most talented players are invited by the Chess NYC team.</p>
             </div>
           </div>
-
-          <div class="row g-3">
-            <div class="col-sm-6 col-lg-3">
-              <div class="ht-detail-card">
-                <div class="ht-detail-icon">
-                  <i class="fas fa-user-graduate"></i>
-                </div>
-                <h5>Hand-Selected Players</h5>
-                <p>
-                  Only the most talented players are invited by the Chess NYC
-                  team.
-                </p>
-              </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="ht-detail-card">
+              <div class="ht-detail-icon"><i class="fas fa-video"></i></div>
+              <h5>Game Reviews</h5>
+              <p>In-depth post-game analysis to accelerate your improvement each session.</p>
             </div>
-            <div class="col-sm-6 col-lg-3">
-              <div class="ht-detail-card">
-                <div class="ht-detail-icon"><i class="fas fa-video"></i></div>
-                <h5>Game Reviews</h5>
-                <p>
-                  In-depth post-game analysis to accelerate your improvement
-                  each session.
-                </p>
-              </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="ht-detail-card">
+              <div class="ht-detail-icon"><i class="fas fa-crown"></i></div>
+              <h5>Master-Level Coaching</h5>
+              <p>World-class instruction from Chess NYC's elite coaching staff.</p>
             </div>
-            <div class="col-sm-6 col-lg-3">
-              <div class="ht-detail-card">
-                <div class="ht-detail-icon"><i class="fas fa-crown"></i></div>
-                <h5>Master-Level Coaching</h5>
-                <p>
-                  World-class instruction from Chess NYC's elite coaching staff.
-                </p>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-3">
-              <div class="ht-detail-card">
-                <div class="ht-detail-icon" style="background: var(--gold)">
-                  <i class="fas fa-trophy"></i>
-                </div>
-                <h5>USCF-Rated Matches</h5>
-                <p>
-                  Official rated games every session — build your national
-                  rating fast.
-                </p>
-              </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="ht-detail-card">
+              <div class="ht-detail-icon" style="background: var(--gold);"><i class="fas fa-trophy"></i></div>
+              <h5>USCF-Rated Matches</h5>
+              <p>Official rated games every session — build your national rating fast.</p>
             </div>
           </div>
         </div>
-        <!-- /.ht-info -->
-      </div>
-      <!-- /.container -->
-    </main>
 
-    <script src="/components/site-footer.js" defer></script>
-    <site-footer></site-footer>
-    <script src="/assets/bootstrap/bootstrap.js"></script>
+        
 
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        var mainImg = document.getElementById("htMainImg");
-        var qtyInput = document.getElementById("htQty");
-        var durationSel = document.getElementById("htDuration");
-        var planPreview = document.getElementById("htPlanPreview");
-        var planName = document.getElementById("htPlanName");
-        var planPrice = document.getElementById("htPlanPrice");
-        var registerBtn = document.getElementById("htRegister");
+      </div><!-- /.ht-info -->
 
-        var planLabels = {
-          72: "Single Session (4:30 PM – 6:30 PM)",
-          500: "Full Semester · 10 Sessions",
-        };
+    </div><!-- /.container -->
+  </main>
 
-        /* ── Gallery thumbnail swap ── */
-        document.querySelectorAll(".ht-thumb").forEach(function (thumb) {
-          thumb.addEventListener("click", function () {
-            mainImg.src = thumb.dataset.full;
-            document.querySelectorAll(".ht-thumb").forEach(function (t) {
-              t.classList.remove("active");
-            });
-            thumb.classList.add("active");
+  <script src="/components/site-footer.js" defer></script>
+  <site-footer></site-footer>
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      var mainImg      = document.getElementById('htMainImg');
+      var qtyInput     = document.getElementById('htQty');
+      var durationSel  = document.getElementById('htDuration');
+      var planPreview  = document.getElementById('htPlanPreview');
+      var planName     = document.getElementById('htPlanName');
+      var planPrice    = document.getElementById('htPlanPrice');
+      var registerBtn  = document.getElementById('htRegister');
+
+      var planLabels = {
+        '72':  'Single Session (4:30 PM – 6:30 PM)',
+        '500': 'Full Semester · 10 Sessions'
+      };
+
+      /* ── Gallery thumbnail swap ── */
+      document.querySelectorAll('.ht-thumb').forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          mainImg.src = thumb.dataset.full;
+          document.querySelectorAll('.ht-thumb').forEach(function (t) {
+            t.classList.remove('active');
           });
+          thumb.classList.add('active');
         });
-
-        /* ── Quantity stepper ── */
-        document
-          .getElementById("htMinus")
-          .addEventListener("click", function () {
-            qtyInput.value = Math.max(
-              1,
-              (parseInt(qtyInput.value, 10) || 1) - 1,
-            );
-            recalc();
-          });
-        document
-          .getElementById("htPlus")
-          .addEventListener("click", function () {
-            qtyInput.value = (parseInt(qtyInput.value, 10) || 1) + 1;
-            recalc();
-          });
-        qtyInput.addEventListener("change", recalc);
-
-        /* ── Duration select → plan preview + totals ── */
-        durationSel.addEventListener("change", function () {
-          if (durationSel.value) {
-            planName.textContent = planLabels[durationSel.value];
-            planPrice.textContent =
-              "$" + parseFloat(durationSel.value).toFixed(2);
-            planPreview.classList.add("visible");
-            registerBtn.disabled = false;
-          } else {
-            planPreview.classList.remove("visible");
-            registerBtn.disabled = true;
-          }
-          recalc();
-        });
-
-        function recalc() {
-          var price = parseFloat(durationSel.value) || 0;
-          var qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
-          var total = "$" + (price * qty).toFixed(2);
-          document.getElementById("htOptionsAmt").textContent = total;
-          document.getElementById("htFinalTotal").textContent = total;
-        }
-
-        /* ── Register submit ── */
-        registerBtn.addEventListener("click", function () {
-          if (!durationSel.value) {
-            durationSel.focus();
-            return;
-          }
-          alert(
-            "Registration received! We will reach out shortly to confirm your spot.",
-          );
-        });
-
-        /* ── CTA strip "Reserve Your Spot" → focus select ── */
-        document
-          .getElementById("htCtaScrollBtn")
-          .addEventListener("click", function (e) {
-            e.preventDefault();
-            durationSel.scrollIntoView({ behavior: "smooth", block: "center" });
-            durationSel.focus();
-          });
       });
-    </script>
-  </body>
+
+      /* ── Quantity stepper ── */
+      document.getElementById('htMinus').addEventListener('click', function () {
+        qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+        recalc();
+      });
+      document.getElementById('htPlus').addEventListener('click', function () {
+        qtyInput.value = (parseInt(qtyInput.value, 10) || 1) + 1;
+        recalc();
+      });
+      qtyInput.addEventListener('change', recalc);
+
+      /* ── Duration select → plan preview + totals ── */
+      durationSel.addEventListener('change', function () {
+        if (durationSel.value) {
+          planName.textContent  = planLabels[durationSel.value];
+          planPrice.textContent = '$' + parseFloat(durationSel.value).toFixed(2);
+          planPreview.classList.add('visible');
+          registerBtn.disabled = false;
+        } else {
+          planPreview.classList.remove('visible');
+          registerBtn.disabled = true;
+        }
+        recalc();
+      });
+
+      function recalc() {
+        var price = parseFloat(durationSel.value) || 0;
+        var qty   = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+        var total = '$' + (price * qty).toFixed(2);
+        document.getElementById('htOptionsAmt').textContent = total;
+        document.getElementById('htFinalTotal').textContent = total;
+      }
+
+      /* ── Register submit ── */
+      registerBtn.addEventListener('click', function () {
+        if (!durationSel.value) { durationSel.focus(); return; }
+        alert('Registration received! We will reach out shortly to confirm your spot.');
+      });
+
+      /* ── CTA strip "Reserve Your Spot" → focus select ── */
+      document.getElementById('htCtaScrollBtn').addEventListener('click', function (e) {
+        e.preventDefault();
+        durationSel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        durationSel.focus();
+      });
+
+    });
+  </script>
+</body>
 </html>

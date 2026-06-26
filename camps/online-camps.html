@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Worldwide Online Camps - Chess NYC</title>
+  <title>Worldwide Online Camps &ndash; Chess NYC</title>
 
   <link rel="icon" type="image/png" href="/assets/images/favicon-32.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -157,7 +157,7 @@
                   aria-expanded="true"
                   aria-controls="oc-acc1">
             <i class="fa-solid fa-caret-down oc-acc-icon me-2"></i>
-            Advancing In Chess - U500
+            Advancing In Chess &ndash; U500
           </button>
         </h3>
         <div id="oc-acc1" class="accordion-collapse collapse show"
@@ -188,7 +188,7 @@
                   aria-expanded="false"
                   aria-controls="oc-acc2">
             <i class="fa-solid fa-caret-down oc-acc-icon me-2"></i>
-            GM Inspired TAG I | TAG II - Diabolical Chess
+            GM Inspired TAG I | TAG II &ndash; Diabolical Chess
           </button>
         </h3>
         <div id="oc-acc2" class="accordion-collapse collapse"
@@ -242,7 +242,7 @@
             Seats Are Limited.
           </p>
           <a href="/membership-signup.html"
-             class="btn-register text-decoration-none">
+             class="oc-register-btn">
             Sign Up Now <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
@@ -295,13 +295,13 @@
           <div class="mb-2">
             <label class="oc-form-label" for="ocDuration">*Duration</label>
             <select id="ocDuration" class="form-select">
-              <option value="54">2 Hour Camp Session - $54</option>
-              <option value="89">Full Day Camp Session - $89</option>
-              <option value="120">Weekly Camp - $120</option>
+              <option value="54">2 Hour Camp Session &ndash; $54</option>
+              <option value="89">Full Day Camp Session &ndash; $89</option>
+              <option value="120">Weekly Camp &ndash; $120</option>
             </select>
           </div>
 
-          <!-- <p class="oc-price-tag mb-3" id="ocPriceDisplay">$54.00</p> -->
+          <p class="oc-price-tag mb-3" id="ocPriceDisplay">$54.00</p>
 
           <div class="mb-3">
             <label class="oc-form-label" for="ocCoach">Select A Coach</label>
@@ -321,9 +321,9 @@
           <div class="mb-4">
             <label class="oc-form-label" for="ocTime">Select Time</label>
             <select id="ocTime" class="form-select">
-              <option>10:00 - 12:00</option>
-              <option>12:00 - 14:00</option>
-              <option>14:00 - 16:00</option>
+              <option>10:00 &ndash; 12:00</option>
+              <option>12:00 &ndash; 14:00</option>
+              <option>14:00 &ndash; 16:00</option>
             </select>
           </div>
 
@@ -339,12 +339,12 @@
           </div>
 
           <div class="d-flex align-items-center gap-3 flex-wrap">
-             <div class="ht-qty">
-                <button type="button" class="ht-qty-btn" id="htMinus" aria-label="Decrease quantity">−</button>
-                <input type="number" class="ht-qty-input" id="htQty" readonly value="1" min="1" aria-label="Quantity">
-                <button type="button" class="ht-qty-btn" id="htPlus" aria-label="Increase quantity">+</button>
-              </div>
-            <a href="#" class="btn-register text-decoration-none">
+            <div class="oc-stepper">
+              <button type="button" class="qty-btn oc-qty-decrease" data-target="ocRegisterQty">-</button>
+              <input type="text" class="qty-input" id="ocRegisterQty" value="1" readonly>
+              <button type="button" class="qty-btn oc-qty-increase" data-target="ocRegisterQty">+</button>
+            </div>
+            <a href="#" class="oc-register-btn">
               Register Now <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
