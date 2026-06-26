@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face-to-Face Lessons (Club Location) - Chess NYC</title>
+
+  <link rel="icon" type="image/png" href="/assets/images/favicon-32.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+</head>
+<body>
+
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+  <site-header></site-header>
+
+  <!-- ── MAIN PRODUCT SECTION ── -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-3 align-items-start">
+
+        <!-- LEFT: Product Image -->
+        <div class="col-12 col-lg-6">
+          <div class="aso-img-wrap">
+            <img src="/assets/images/IMG_44231.jpg"
+                 alt="Kids playing chess at the club" class="aso-product-img img-fluid w-100">
+            <span class="aso-img-badge">
+              <i class="fa-solid fa-chess-board me-1"></i>Club Enrollment
+            </span>
+          </div>
+
+          <!-- Feature pills under image -->
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <span class="aso-feature-pill"><i class="fa-solid fa-location-dot"></i> 3 Locations</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-user-graduate"></i> 1-on-1 Coaching</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-certificate"></i> Certified Coaches</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-calendar-check"></i> Flexible Scheduling</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Product Info + Form -->
+        <div class="col-12 col-lg-6">
+
+          <!-- Title block -->
+          <div class="aso-title-block mb-3">
+            <h1 class="aso-product-title">Face-to-Face Lessons<br>(Club Location)</h1>
+            <p class="aso-enrollment-badge">
+              <i class="fa-solid fa-graduation-cap me-1"></i>Chess Club Lessons
+            </p>
+          </div>
+
+          <!-- Description -->
+          <div class="aso-desc mb-4">
+            <p>Lessons are scheduled with all level instructors in a private area of the Chess Club. Sessions run approximately 1 hour and can be scheduled weekly, bi-weekly, or on a "per session" basis. Curriculum is according to the student's appropriate level and additional "home" work is assigned to reinforce and extend the lesson.</p>
+            <p><strong>Same Day Requests Should Be Called In.</strong></p>
+          </div>
+
+          <!-- Guide download link -->
+          <a href="/assets/images/PriceList_FacetoFace-1.pdf" target="_blank" rel="noopener" class="il-guide-link mb-4">
+            <span class="il-guide-icon"><i class="fa-solid fa-file-pdf"></i></span>
+            <span class="il-guide-text">
+              <span class="il-guide-label">Download</span>
+              <span class="il-guide-title">Personal Lessons Guide</span>
+            </span>
+          </a>
+
+          <!-- ── FORM CARD ── -->
+          <div class="aso-form-card mt-4">
+
+            <!-- Location -->
+            <div class="aso-field-group">
+              <label class="aso-field-label" for="clLocation">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Location</span>
+              </label>
+              <select id="clLocation" class="form-select aso-select">
+                <option value="" selected>Please Choose An Option</option>
+                <option>PS 183 Sunday Only</option>
+                <option>PS 267 Saturday Only</option>
+                <option>Village Chess @ SoHo</option>
+              </select>
+            </div>
+
+            <!-- Time (Club Location) -->
+            <div class="aso-field-group">
+              <label class="aso-field-label" for="clTime">
+                <i class="fa-solid fa-clock"></i>
+                <span>Time (Club Location)</span>
+              </label>
+              <select id="clTime" class="form-select aso-select">
+                <option value="" selected>Please Choose An Option</option>
+                <option value="offpeak">(Off Peak) M–F 7AM – 1:45, 6:00 – 10:00PM &amp; All Day Sat &amp; Sunday</option>
+                <option value="peak">(Peak) 2:00 – 6:00PM M – F</option>
+              </select>
+            </div>
+
+            <!-- Club Lessons (Peak) — shown only when Peak selected -->
+            <div class="aso-field-group" id="clPeakGroup" style="display:none;">
+              <label class="aso-field-label" for="clPeakPackage">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <span>Club Lessons (Peak)</span>
+              </label>
+              <select id="clPeakPackage" class="form-select aso-select">
+                <option value="0" selected>Please Choose An Option</option>
+                <option value="103.54">Director's Choice Private Lesson Single – $103.54</option>
+                <option value="463.36">Director's Choice Private Lesson 5 Pack – $463.36</option>
+                <option value="817.54">Director's Choice Private Lesson 10 Pack – $817.54</option>
+                <option value="140.72">Chess Buddy Single – $140.72</option>
+                <option value="603.18">Chess Buddy 5 Pack – $603.18</option>
+                <option value="990.90">Chess Buddy 10 Pack – $990.90</option>
+              </select>
+            </div>
+
+            <!-- Club Lessons (Off Peak) — shown only when Off Peak selected, required -->
+            <div class="aso-field-group" id="clOffPeakGroup" style="display:none;">
+              <label class="aso-field-label" for="clOffPeakPackage">
+                <i class="fa-solid fa-hourglass-end"></i>
+                <span>Club Lessons (Off Peak)</span>
+                <span class="aso-required-badge">Required</span>
+              </label>
+              <select id="clOffPeakPackage" class="form-select aso-select">
+                <option value="0" selected>Please Choose An Option</option>
+                <option value="90">Director's Choice Private Lesson Single Day – $90</option>
+                <option value="390">Director's Choice Private Lesson 5 Pack – $390</option>
+                <option value="720">Director's Choice Private Lesson 10 Pack – $720</option>
+                <option value="118">Chess Buddy Single – $118</option>
+                <option value="490">Chess Buddy 5 Pack – $490</option>
+                <option value="920">Chess Buddy 10 Pack – $920</option>
+              </select>
+              <div class="invalid-feedback">Please choose an off-peak lesson package.</div>
+            </div>
+
+            <!-- Preferred first date -->
+            <div class="aso-field-group">
+              <label class="aso-field-label" for="clDate">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Tell Us Your Preferred First Date</span>
+                <span class="aso-required-badge">Required</span>
+              </label>
+              <input type="date" id="clDate" class="form-control aso-select" placeholder="You may reschedule at anytime" required>
+              <div class="invalid-feedback">Please tell us your preferred first date.</div>
+            </div>
+
+            <!-- Coach Referral -->
+            <div class="aso-field-group mb-0">
+              <label class="aso-field-label" for="clCoach">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Coach Referral</span>
+              </label>
+              <select id="clCoach" class="form-select aso-select">
+                <option value="" selected>Select a Coach</option>
+                <option>Alan P</option><option>Christian R</option><option>Gabe G</option>
+                <option>Gene P</option><option>Grant O</option><option>Jack B</option>
+                <option>Jahmar O</option><option>Jeff W</option><option>Joseph V</option>
+                <option>Kartik M</option><option>Lisa C</option><option>Maalik S</option>
+                <option>Oona G</option><option>Rebecca T</option><option>Ronald Y</option>
+                <option>Vishal C</option><option>Yunus A</option><option>Charles H</option>
+                <option>Inessa R</option><option>Lev S</option><option>Michael P</option>
+                <option>Michael V</option><option>Shabazz R</option><option>Vaibhav T</option>
+              </select>
+            </div>
+
+          </div><!-- /aso-form-card -->
+
+          <!-- Totals -->
+          <div class="aso-totals mt-4">
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+              <span class="text-secondary small">
+                <i class="fa-regular fa-rectangle-list me-1" style="color:var(--purple);"></i>Options Amount
+              </span>
+              <span class="text-secondary small" id="clOptionsAmt">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-2">
+              <span class="fw-bold small">
+                <i class="fa-solid fa-circle-check me-1 text-success"></i>Final Total
+              </span>
+              <span class="fw-bold small" id="clFinalTotalLabel">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Big price -->
+          <p class="aso-big-price mt-1 mb-4" id="clBigPrice">$0.00</p>
+
+          <!-- Register (sold individually — no qty stepper) -->
+          <div class="mb-3">
+            <button type="button" id="clSubmitBtn" class="btn aso-register-btn w-100">
+              <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>Register
+            </button>
+          </div>
+
+          <!-- Secure note -->
+          <p class="text-muted small d-flex align-items-center gap-1 mb-0">
+            <i class="fa-solid fa-lock"></i> Secure checkout. Confirmation delivered by email after payment.
+          </p>
+
+        </div><!-- /right col -->
+      </div><!-- /row -->
+
+      <!-- ── ADDITIONAL INFORMATION ── -->
+      <div class="row mt-5 pt-3">
+        <div class="col-12 col-lg-10 mx-auto">
+          <h2 class="ol-section-title"><span class="ol-section-eyebrow"><i class="fa-solid fa-circle-info"></i> Good To Know</span><br>Additional Information</h2>
+          <div class="table-responsive">
+            <table class="uscf-attr-table">
+              <tbody>
+                <tr>
+                  <th>Type</th>
+                  <td>ChessNYC Location (Club Location)</td>
+                </tr>
+                <tr>
+                  <th>Location</th>
+                  <td>Village Chess @ SoHo 108 Wooster Street, PS 183 Sunday Only, PS 267 Saturday Only</td>
+                </tr>
+                <tr>
+                  <th>Lessons</th>
+                  <td>Director's Choice Single, Director's Choice 5-Pack, Director's Choice 10-Pack, Chess Buddy Single, Chess Buddy 5-Pack, Chess Buddy 10-Pack</td>
+                </tr>
+                <tr>
+                  <th>Time</th>
+                  <td>7am – 1:45pm (Off Peak), 2:00pm – 6:00pm (Peak), 6pm – 10pm Saturday &amp; Sunday (Off Peak)</td>
+                </tr>
+                <tr>
+                  <th>Cancellation/Rescheduling</th>
+                  <td>Please note that cancellations or rescheduling can be accommodated up to 24 hours before your scheduled booking.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <site-footer></site-footer>
+
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script>
+    (function () {
+      const timeSelect    = document.getElementById('clTime');
+      const peakGroup     = document.getElementById('clPeakGroup');
+      const peakSelect    = document.getElementById('clPeakPackage');
+      const offPeakGroup  = document.getElementById('clOffPeakGroup');
+      const offPeakSelect = document.getElementById('clOffPeakPackage');
+      const optionsAmtEl  = document.getElementById('clOptionsAmt');
+      const finalLabelEl  = document.getElementById('clFinalTotalLabel');
+      const bigPriceEl    = document.getElementById('clBigPrice');
+
+      const fmt = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+      // Toggle peak / off-peak package dropdown based on Time selection.
+      // Mirrors the source product's dependency logic: Off Peak's package
+      // field is the one marked required there, so we carry that over.
+      timeSelect.addEventListener('change', () => {
+        const val = timeSelect.value;
+        peakGroup.style.display    = val === 'peak'    ? '' : 'none';
+        offPeakGroup.style.display = val === 'offpeak' ? '' : 'none';
+
+        offPeakSelect.required = (val === 'offpeak');
+
+        // Reset the hidden group's selection so it doesn't silently
+        // contribute a stale price to the total once hidden
+        if (val !== 'peak')    peakSelect.value    = '0';
+        if (val !== 'offpeak') offPeakSelect.value = '0';
+
+        recalc();
+      });
+
+      function recalc() {
+        const peakPrice    = parseFloat(peakSelect.value)    || 0;
+        const offPeakPrice = parseFloat(offPeakSelect.value) || 0;
+        const total = peakPrice + offPeakPrice;
+
+        optionsAmtEl.textContent = fmt(total);
+        finalLabelEl.textContent = fmt(total);
+        bigPriceEl.textContent   = fmt(total);
+      }
+
+      peakSelect.addEventListener('change', recalc);
+      offPeakSelect.addEventListener('change', recalc);
+
+      recalc();
+    })();
+  </script>
+</body>
+</html>

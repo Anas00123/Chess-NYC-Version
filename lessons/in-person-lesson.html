@@ -9,22 +9,30 @@
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/style.css">
+
+  <style>
+    /* Fixed-height images inside lesson option cards */
+    .lesson-option-card .il-card-img-wrap {
+      height: 220px;
+    }
+    .lesson-option-card .il-card-img-wrap img {
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
   
 </head>
-<body>
+<body >
   <script src="/components/site-header.js" defer></script>
   <script src="/components/site-footer.js" defer></script>
   <site-header></site-header>
 
   <!-- ── Hero ── -->
-  <section class="il-hero text-center header-transparent"
-           data-hero
+  <section class="il-hero text-center header-transparent data-hero "
            style="background-image:url('/assets/images/chess-board-game-e1698215305281.jpg');">
     <div class="container">
       <div class="row justify-content-center">
-        <div class="col-lg-9">
-
-          
+        <div class="col-lg-8">
 
           <span class="il-hero-eyebrow"><i class="fas fa-chess-knight"></i> Face-to-Face Coaching</span>
 
@@ -179,7 +187,7 @@
               Instruction in the comfort of the student's home, or convenience of the office. Curriculum is according to the student's appropriate level and additional "home" work is assigned to reinforce and extend the lesson.
             </p>
 
-            <a href="https://chessnyc.com/product/face-to-face-lessons-private-lessons-in-home/" class="btn-register text-decoration-none">
+            <a href="/product/face-to-face-lessons.html" class="btn-register text-decoration-none">
               Book Now <i class="fas fa-arrow-right"></i>
             </a>
           </div>
@@ -209,7 +217,7 @@
               Lessons are scheduled with all level instructors in a private area of the Chess Club. Curriculum is according to the student's appropriate level and additional "home" work is assigned to reinforce and extend the lesson.
             </p>
 
-            <a href="https://chessnyc.com/product/face-to-face-lessons-club-location/" class="btn-register text-decoration-none">
+            <a href="/product/face-to-face-club.html" class="btn-register text-decoration-none">
               Book Now <i class="fas fa-arrow-right"></i>
             </a>
           </div>
@@ -239,7 +247,7 @@
               Adult lessons and Coaching, too, are scheduled with all level instructors in a private area of the Chess Club. Training is according to the student's appropriate level and goals.
             </p>
 
-            <a href="https://chessnyc.com/product/in-person-adult/" class="btn-register text-decoration-none">
+            <a href="/product/in-person-adult.html" class="btn-register text-decoration-none">
               Book Now <i class="fas fa-arrow-right"></i>
             </a>
           </div>
@@ -269,7 +277,7 @@
               Affordable group instruction for friends and teams who wish to learn and progress together. Group play and competition allows the group to grasp learned concepts together.
             </p>
 
-            <a href="https://chessnyc.com/product/chess-buddy-club/" class="btn-register text-decoration-none">
+            <a href="/product/chess-buddy-club.html" class="btn-register text-decoration-none">
               Book Now <i class="fas fa-arrow-right"></i>
             </a>
           </div>
@@ -278,6 +286,7 @@
       </div>
     </div>
   </section>
+
   <site-footer></site-footer>
 
   <script src="/assets/bootstrap/bootstrap.js"></script>

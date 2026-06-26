@@ -61,7 +61,7 @@ body {
 }
 
 body.has-fixed-header {
-  padding-top: 96px;
+  padding-top: 75px;
 }
 
 @media (max-width: 900px) {
@@ -78,7 +78,7 @@ body.has-fixed-header {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 2rem;
-  height: 96px;
+  height: 70px;
 }
 
 /* ── Logo ── */
@@ -701,7 +701,8 @@ body.nav-open-lock {
   left: -14px;
   width: 100%;
   height: 100%;
-  background: var(--purple);
+  background: var(--gold);
+  opacity: 0.14;
   border-radius: 4px;
   z-index: 0;
 }
@@ -5500,30 +5501,22 @@ textarea.form-control {
 /* ── Hero ── */
 .ol-hero {
   position: relative;
-  min-height: 380px;
+  min-height: 360px;
   display: flex;
   align-items: center;
-  background:
-    linear-gradient(135deg,
-      rgba(60, 14, 102, 0.92) 0%,
-      rgba(20, 8, 35, 0.94) 55%,
-      rgba(8, 6, 12, 0.96) 100%),
-    url("/assets/images/young-kid-playing-chess-scaled.jpg");
   background-size: cover;
   background-position: center;
   overflow: hidden;
 }
-
 .ol-hero::before {
-  content: "♞ ♟ ♝ ♜";
+content: "";
   position: absolute;
-  right: -1rem;
-  bottom: -2rem;
-  font-size: 10rem;
-  color: rgba(255, 255, 255, 0.04);
-  pointer-events: none;
-  line-height: 1;
-  user-select: none;
+  inset: 0;
+  background: linear-gradient(135deg,
+      rgba(60, 14, 102, 0.82) 0%,
+      rgba(20, 8, 35, 0.78) 55%,
+      rgba(8, 6, 12, 0.88) 100%);
+  z-index: 0;
 }
 
 .ol-hero .container {
@@ -5597,6 +5590,9 @@ textarea.form-control {
 @media (max-width: 576px) {
   .ol-hero {
     min-height: 320px;
+  }
+  .il-hero{
+    min-height: 560px;
   }
 }
 

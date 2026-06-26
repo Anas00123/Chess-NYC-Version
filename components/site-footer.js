@@ -100,7 +100,7 @@ class SiteFooter extends HTMLElement {
               <div class="col-12 col-sm-6 col-lg-3 footer-col footer-newsletter">
                 <h3 class="footer-heading">Newsletter</h3>
                 <p class="mb-3">
-                  Sign up to get updates on chess events, fun &amp; training camps,
+                  Sign up to get updates on chess events, fun & training camps,
                   after school programs, and more.
                 </p>
                 <form class="footer-newsletter-form" novalidate>
