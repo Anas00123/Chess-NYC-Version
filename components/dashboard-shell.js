@@ -54,7 +54,7 @@ class DashboardShell extends HTMLElement {
             </button>
             <a href="/index.html" class="ds-back-link d-none d-sm-flex align-items-center gap-2 text-decoration-none">
               <i class="fas fa-arrow-left"></i>
-              <img src="/assets/images/NewCNYC_LogowTMWhite-01-285x300.png" alt="Chess NYC" class="ds-back-logo">
+              <img src="/assets/images/header-logo.png" alt="Chess NYC" class="ds-back-logo">
             </a>
             <span class="ds-divider d-none d-sm-inline"></span>
             <h1 class="ds-page-title mb-0">${pageTitle}</h1>
@@ -81,8 +81,7 @@ class DashboardShell extends HTMLElement {
         <div class="ds-sidebar-inner">
 
           <a href="/index.html" class="ds-sidebar-brand d-flex align-items-center gap-2 text-decoration-none">
-            <img src="/assets/images/NewCNYC_LogowTMWhite-01-285x300.png" alt="Chess NYC">
-            <span>Chess NYC</span>
+            <img src="/assets/images/header-logo.png" alt="Chess NYC">
           </a>
 
           <nav class="nav flex-column gap-1 ds-nav">
