@@ -30,12 +30,12 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   /* -- 3 & 4. Qty steppers + live total -- */
-  var campSelect    = document.getElementById('fntcCampType');
-  var pickupSelect  = document.getElementById('fntcPickup');
-  var pizzaSelect   = document.getElementById('fntcPizza');
-  var iceSelect     = document.getElementById('fntcIceCream');
-  var optionsEl     = document.getElementById('fntcOptionsAmount');
-  var finalEl       = document.getElementById('fntcFinalTotal');
+  var campSelect   = document.getElementById('fntcCampType');
+  var pickupSelect = document.getElementById('fntcPickup');
+  var pizzaSelect  = document.getElementById('fntcPizza');
+  var iceSelect    = document.getElementById('fntcIceCream');
+  var optionsEl    = document.getElementById('fntcOptionsAmount');
+  var finalEl      = document.getElementById('fntcFinalTotal');
 
   function getVal(selectEl) {
     return parseFloat(selectEl ? selectEl.value : 0) || 0;
@@ -44,17 +44,17 @@ document.addEventListener('DOMContentLoaded', function () {
   function recalc() {
     var campPrice   = getVal(campSelect);
     var pickupExtra = getVal(pickupSelect);
-  var qtyInputs = document.querySelectorAll(".dd-qty-input");
 
-var pizzaQty = qtyInputs.length > 0 ? parseInt(qtyInputs[0].value, 10) || 1 : 1;
-var iceQty = qtyInputs.length > 1 ? parseInt(qtyInputs[1].value, 10) || 1 : 1;
-var registerQty = qtyInputs.length > 2 ? parseInt(qtyInputs[2].value, 10) || 1 : 1;
+    var qtyInputs   = document.querySelectorAll('.dd-qty-input');
+    var pizzaQty    = qtyInputs.length > 0 ? parseInt(qtyInputs[0].value, 10) || 1 : 1;
+    var iceQty      = qtyInputs.length > 1 ? parseInt(qtyInputs[1].value, 10) || 1 : 1;
+    var registerQty = qtyInputs.length > 2 ? parseInt(qtyInputs[2].value, 10) || 1 : 1;
 
-var pizzaPrice = getVal(pizzaSelect) * pizzaQty;
-var icePrice   = getVal(iceSelect) * iceQty;
+    var pizzaPrice  = getVal(pizzaSelect) * pizzaQty;
+    var icePrice    = getVal(iceSelect) * iceQty;
 
-var options = pickupExtra + pizzaPrice + icePrice;
-var total   = (campPrice + options) * registerQty;
+    var options = pickupExtra + pizzaPrice + icePrice;
+    var total   = (campPrice + options) * registerQty;
 
     if (optionsEl) optionsEl.textContent = '$' + options.toFixed(2);
     if (finalEl)   finalEl.textContent   = '$' + total.toFixed(2);
@@ -64,35 +64,28 @@ var total   = (campPrice + options) * registerQty;
     if (sel) sel.addEventListener('change', recalc);
   });
 
-  document.querySelectorAll(".dd-qty-stepper").forEach(function (stepper) {
-
-    var minus = stepper.querySelector(".qty-minus");
-    var plus = stepper.querySelector(".qty-plus");
-    var input = stepper.querySelector(".dd-qty-input");
+  document.querySelectorAll('.dd-qty-stepper').forEach(function (stepper) {
+    var minus = stepper.querySelector('.qty-minus');
+    var plus  = stepper.querySelector('.qty-plus');
+    var input = stepper.querySelector('.dd-qty-input');
 
     if (!minus || !plus || !input) return;
 
-    minus.addEventListener("click", function () {
-
-        var qty = parseInt(input.value, 10) || 1;
-
-        if (qty > 1) {
-            input.value = qty - 1;
-            recalc();
-        }
-
-    });
-
-    plus.addEventListener("click", function () {
-
-        var qty = parseInt(input.value, 10) || 1;
-
-        input.value = qty + 1;
+    minus.addEventListener('click', function () {
+      var qty = parseInt(input.value, 10) || 1;
+      if (qty > 1) {
+        input.value = qty - 1;
         recalc();
-
+      }
     });
 
-});
+    plus.addEventListener('click', function () {
+      var qty = parseInt(input.value, 10) || 1;
+      input.value = qty + 1;
+      recalc();
+    });
+  });
+
   /* -- 5. Thumbnail / carousel sync -- */
   var carouselEl = document.getElementById('fntcCarousel');
   var thumbs     = document.querySelectorAll('.fntc-thumb');
@@ -111,31 +104,4 @@ var total   = (campPrice + options) * registerQty;
     });
   }
 
-  document.querySelectorAll('.dd-qty-stepper').forEach(function(stepper) {
-
-    var minus = stepper.querySelector('.qty-minus');
-    var plus  = stepper.querySelector('.qty-plus');
-    var input = stepper.querySelector('.dd-qty-input');
-
-    minus.addEventListener('click', function() {
-
-        var qty = parseInt(input.value, 10) || 1;
-
-        if (qty > 1) {
-            input.value = qty - 1;
-            recalc();
-        }
-
-    });
-
-    plus.addEventListener('click', function() {
-
-        var qty = parseInt(input.value, 10) || 1;
-
-        input.value = qty + 1;
-        recalc();
-
-    });
-
-});
 });

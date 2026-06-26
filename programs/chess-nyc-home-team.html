@@ -114,7 +114,9 @@
         <!-- ── RIGHT: Product panel ── -->
         <div class="col-lg-6">
           <div class="ht-panel">
-
+               <h2 class="ht-panel-title">
+              Chess NYC Home Team<sup style="font-size: 0.5em; color: var(--gold);">™</sup>
+            </h2>
               <div class="ht-panel-price">
                 <span class="ht-price-free">$0.00</span>
                 <span class="ht-price-note"
@@ -213,75 +215,14 @@
                 Secure registration · Confirmation sent within 24 hrs
               </p>
             </div>
-
-            <h2 class="ht-panel-title">
-              Chess NYC Home Team<sup style="font-size: 0.5em; color: var(--gold);">™</sup>
-            </h2>
-
-            <div class="ht-panel-price">
-              <span class="ht-price-free">$0.00</span>
-              <span class="ht-price-note">registration · session pricing below</span>
-            </div>
-
-            <div class="ht-session-chip">
-              <i class="fas fa-calendar-alt"></i>
-              Every Tuesday 4:30 – 6:30 PM · Apr 14 – Jun 16 · Village Chess @ SoHo
-            </div>
-
-            <!-- Duration select -->
-            <div class="mb-3">
-              <label for="htDuration" class="ht-field-label">
-                <i class="fas fa-list-ul me-1" style="color: var(--purple);"></i>
-                Select A Duration *
-              </label>
-              <select id="htDuration" class="ht-select" required>
-                <option value="" disabled selected>Choose a session plan…</option>
-                <option value="72">Single Session (4:30 PM – 6:30 PM) — $72</option>
-                <option value="500">Full Semester · 10 Sessions — $500</option>
-              </select>
-              <div class="ht-plan-preview" id="htPlanPreview">
-                <span class="ht-plan-preview-name" id="htPlanName">—</span>
-                <span class="ht-plan-preview-price" id="htPlanPrice">$0.00</span>
-              </div>
-            </div>
-
-            <!-- Totals -->
-            <div class="ht-totals">
-              <div class="ht-totals-row">
-                <span>Options amount</span>
-                <span class="ht-totals-val" id="htOptionsAmt">$0.00</span>
-              </div>
-              <div class="ht-totals-row">
-                <span>Final total</span>
-                <span class="ht-totals-val" id="htFinalTotal">$0.00</span>
-              </div>
-            </div>
-
-            <!-- Qty + Register -->
-            <div class="d-flex align-items-center gap-3">
-              <div class="ht-qty">
-                <button type="button" class="ht-qty-btn" id="htMinus" aria-label="Decrease quantity">−</button>
-                <input type="number" class="ht-qty-input" id="htQty" value="1" min="1" aria-label="Quantity">
-                <button type="button" class="ht-qty-btn" id="htPlus" aria-label="Increase quantity">+</button>
-              </div>
-              <button type="button" class="ht-register-btn" id="htRegister" disabled>
-                Register
-                <i class="fas fa-arrow-right"></i>
-              </button>
-            </div>
-
-            <p class="ht-secure-note">
-              <i class="fas fa-lock"></i>
-              Secure registration · Confirmation sent within 24 hrs
-            </p>
-
           </div><!-- /.ht-panel -->
         </div><!-- /.col right -->
 
       </div><!-- /.row -->
 
       <!-- ══════ INFO: detail cards + CTA strip ══════ -->
-      <div class="ht-info mt-5">
+     <div class="container">
+       <div class="ht-info mt-5">
 
         <div class="row align-items-end mb-4">
           <div class="col-md-8">
@@ -323,10 +264,8 @@
             </div>
           </div>
         </div>
-
-        
-
-      </div><!-- /.ht-info -->
+      </div>
+     </div>
 
     </div><!-- /.container -->
   </main>
