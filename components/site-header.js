@@ -7,7 +7,7 @@ class SiteHeader extends HTMLElement {
           <!-- Logo -->
           <div class="header-logo">
             <a href="/index.html" class="d-flex align-items-center text-decoration-none">
-              <img src="/assets/images/NewCNYC_LogowTMWhite-01-285x300.png" alt="Chess NYC">
+              <img src="/assets/images/header-logo.png" alt="Chess NYC">
             </a>
           </div>
 
@@ -16,7 +16,7 @@ class SiteHeader extends HTMLElement {
 
             <div class="header-nav-logo">
               <a href="/index.html">
-                <img src="/assets/images/NewCNYC_LogowTMWhite-01-285x300.png" alt="Chess NYC">
+                <img src="/assets/images/header-logo.png" alt="Chess NYC">
               </a>
             </div>
 

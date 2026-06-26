@@ -34,7 +34,7 @@ class SiteFooter extends HTMLElement {
               <!-- Col 1: Logo + Tagline + Social -->
               <div class="col-12 col-sm-6 col-lg-3 footer-col">
                 <div class="footer-logo mb-3">
-                  <img src="/assets/images/NewCNYC_LogowTMWhite-01-285x300.png" alt="Chess NYC Logo" loading="lazy">
+                  <img src="/assets/images/header-logo.png" alt="Chess NYC Logo" loading="lazy">
                 </div>
                 <p class="footer-tagline mb-3">
                   Chess NYC has long established itself as the leader in chess excellence
@@ -92,7 +92,8 @@ class SiteFooter extends HTMLElement {
                   </li>
                 </ul>
                 <div class="footer-badge mt-3">
-                  <img src="https://seal-newyork.bbb.org/seals/blue-seal-200-42-bbb-167935.png" alt="BBB Trust Badge" loading="lazy">
+<a href="https://www.bbb.org/us/ny/new-york/profile/chess-instruction/new-york-city-chess-inc-0121-167935/#sealclick" target="_blank">                  <img src="/assets/images/footer-bbb-rating.png" alt="BBB Trust Badge" loading="lazy">
+</a>
                 </div>
               </div>
 

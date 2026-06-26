@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy & Policy | Chess NYC</title>
+  <link rel="icon" type="image/png" href="/assets/images/favicon-32.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <style>
+    /* ═══════════════════════════════
+       Privacy & Policy — page styles
+       Prefix: pp-
+       Only what Bootstrap can't do.
+       Tokens from style.css:
+         --purple, --gold, --purple-deep, --gold-dark
+    ═══════════════════════════════ */
+
+    .pp-hero {
+      background: linear-gradient(135deg, rgba(60,14,102,.82) 0%, rgba(20,8,35,.78) 100%),
+                  url("/assets/images/about-img/about-us.jpg") center/cover no-repeat;
+    }
+
+    /* Sidebar stays fixed in place; only the content column scrolls.
+       96px = fixed site header height. */
+    .pp-layout-row {
+      align-items: flex-start;
+    }
+
+    .pp-sidebar {
+      position: sticky;
+      top: calc(96px + 1.5rem);
+      max-height: calc(100vh - 96px - 3rem);
+      overflow-y: auto;
+    }
+
+    .pp-content-col {
+      max-height: calc(100vh - 96px - 3rem);
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+
+    .pp-sidebar-nav a.active {
+      background: #f9f7fd;
+      border-left: 3px solid var(--purple);
+      color: var(--purple) !important;
+    }
+
+    .pp-sidebar-nav a i {
+      color: var(--purple);
+      width: 16px;
+    }
+
+    .pp-section {
+      scroll-margin-top: 110px;
+    }
+
+    .pp-sec-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--purple);
+    }
+
+    .pp-contact {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-deep) 100%);
+    }
+
+    .pp-contact::before {
+      content: "♟";
+      position: absolute;
+      right: -1rem;
+      bottom: -1.5rem;
+      font-size: 9rem;
+      color: rgba(255,255,255,0.05);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border: none;
+      transition: background .2s, transform .15s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    #pp-scroll-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: var(--purple);
+      color: #fff;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity .2s, visibility .2s, transform .2s, background .2s;
+      z-index: 999;
+    }
+
+    #pp-scroll-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #pp-scroll-top:hover {
+      background: var(--purple-deep);
+    }
+
+    @media (max-width: 991px) {
+      .pp-sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+  <site-header></site-header>
+
+  <!-- ── HERO ── -->
+  <section class="pp-hero py-5">
+    <div class="container py-5 text-center text-white">
+      <span class="badge rounded-pill bg-white bg-opacity-10 border border-white-50 text-uppercase fw-bold px-3 py-2 mb-3" style="letter-spacing:.1em;font-size:.7rem;color:var(--gold);">
+        <i class="fa fa-shield-halved me-1"></i> Legal
+      </span>
+      <h1 class="fw-bold display-5">Privacy &amp; <span style="color:var(--gold);">Policy</span></h1>
+      <p class="mb-0 text-white-50">How we collect, use, and protect your information at Chess NYC</p>
+    </div>
+  </section>
+
+  <!-- ── MAIN LAYOUT ── -->
+  <div class="container py-5">
+    <div class="row g-4 pp-layout-row">
+
+      <!-- SIDEBAR -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="pp-sidebar">
+          <div class="card border shadow-sm">
+            <div class="card-header text-white fw-bold text-uppercase small" style="background:var(--purple);letter-spacing:.08em;">
+              <i class="fa fa-list me-2" style="color:var(--gold);"></i>On This Page
+            </div>
+            <ul class="list-unstyled pp-sidebar-nav m-0 py-2">
+              <li><a href="#pp-intro" class="active d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-info-circle"></i>Introduction</a></li>
+              <li><a href="#pp-collection" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-database"></i>Collection of Info</a></li>
+              <li><a href="#pp-derivative" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-code-branch"></i>Derivative Data</a></li>
+              <li><a href="#pp-financial" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-credit-card"></i>Financial Data</a></li>
+              <li><a href="#pp-mobile" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-mobile-alt"></i>Mobile Device</a></li>
+              <li><a href="#pp-thirdparty" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-share-nodes"></i>Third-Party Data</a></li>
+              <li><a href="#pp-geo" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-location-dot"></i>Geo-Location</a></li>
+              <li><a href="#pp-use" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-gear"></i>Use of Information</a></li>
+              <li><a href="#pp-disclosure" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-eye"></i>Disclosure</a></li>
+              <li><a href="#pp-tracking" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-cookie-bite"></i>Tracking</a></li>
+              <li><a href="#pp-security" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-lock"></i>Security</a></li>
+              <li><a href="#pp-children" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-child"></i>Policy for Children</a></li>
+              <li><a href="#pp-california" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-star"></i>California Rights</a></li>
+              <li><a href="#pp-contact" class="d-flex align-items-center gap-2 px-3 py-2 text-decoration-none text-secondary small fw-semibold"><i class="fa fa-envelope"></i>Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="col-lg-9 pp-content-col">
+        <div class="card border shadow-sm">
+
+          <div class="card-header bg-white d-flex align-items-center justify-content-between flex-wrap gap-2 py-3 px-4">
+            <h2 class="h6 fw-bold mb-0" style="color:var(--purple);"><i class="fa fa-file-shield me-2"></i>Website Privacy Policy</h2>
+            <span class="badge bg-light text-secondary border fw-normal px-3 py-2">
+              <i class="fa fa-calendar me-1" style="color:var(--gold);"></i>Last Updated: June 2025
+            </span>
+          </div>
+
+          <div class="card-body p-4">
+
+            <!-- INTRODUCTION -->
+            <section class="pp-section mb-4" id="pp-intro">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-info text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Introduction</h3>
+              </div>
+              <p>ChessNYC.com respects the privacy of our users ("you"). This Privacy Notice explains how we collect, use, disclose, and safeguard your information when you visit our website ChessNYC.com, including any other media form, media channel, mobile website, or mobile application related or connected thereto.</p>
+              <div class="border-start border-4 rounded-end p-3 mb-3" style="border-color:var(--purple) !important;background:#f9f7fd;">
+                <p class="mb-0"><strong>Please read this policy carefully.</strong> If you disagree with its terms, please discontinue use of the site. We reserve the right to make changes at any time. You will be notified of material changes by updating the "Last Updated" date.</p>
+              </div>
+              <p class="mb-0">You are encouraged to periodically review this Privacy Policy to stay informed of updates. Your continued use of the site after any changes are posted constitutes acceptance of those changes.</p>
+            </section>
+
+            <hr>
+
+            <!-- COLLECTION OF INFORMATION -->
+            <section class="pp-section mb-4" id="pp-collection">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-database text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Collection of Your Information</h3>
+              </div>
+              <p>We may collect information about you in a variety of ways. The information we may collect on the site includes:</p>
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Personal Data</p>
+              <p>Personally identifiable information, such as your name, shipping address, email address, and telephone number, and demographic information that you voluntarily give to us when you register with ChessNYC.com or when you choose to participate in various activities related to the site.</p>
+              <div class="border-start border-4 rounded-end p-3 mb-0" style="border-color:var(--gold) !important;background:#fdf8ed;">
+                <p class="mb-0"><i class="fa fa-circle-info me-2" style="color:var(--gold-dark);"></i>You are under no obligation to provide us with personal information of any kind; however, your refusal to do so may prevent you from using certain features of the site.</p>
+              </div>
+            </section>
+
+            <hr>
+
+            <!-- DERIVATIVE DATA -->
+            <section class="pp-section mb-4" id="pp-derivative">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-code-branch text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Derivative Data</h3>
+              </div>
+              <p>Information our servers automatically collect when you access the site, such as your IP address, your browser type, your operating system, your access times, and the pages you have viewed directly before and after accessing the site.</p>
+              <p class="mb-0">If you are using our mobile application, this information may also include your device name and type, your operating system, your phone number, your country, your likes and replies to a post, and other interactions with the application and other users via server log files, as well as any other information you choose to provide.</p>
+            </section>
+
+            <hr>
+
+            <!-- FINANCIAL DATA -->
+            <section class="pp-section mb-4" id="pp-financial">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-credit-card text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Financial Data</h3>
+              </div>
+              <p>Financial information, such as data related to your payment method (e.g. valid credit card number, card brand, expiration date) that we may collect when you purchase, order, return, exchange, or request information about our services from the site.</p>
+              <div class="border-start border-4 rounded-end p-3 mb-0" style="border-color:var(--purple) !important;background:#f9f7fd;">
+                <p class="mb-0">We store only very limited, if any, financial information that we collect. Otherwise, all financial information is stored by our payment processor, <a href="#" class="fw-bold text-decoration-none" style="color:var(--purple);">Stripe</a>, and you are encouraged to review their privacy policy and contact them directly for responses to your questions.</p>
+              </div>
+            </section>
+
+            <hr>
+
+            <!-- MOBILE DEVICE DATA -->
+            <section class="pp-section mb-4" id="pp-mobile">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-mobile-alt text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Mobile Device Data</h3>
+              </div>
+              <p class="mb-0">Device information such as your mobile device ID, model, and manufacturer, and information about the location of your device, if you access the site from a mobile device.</p>
+            </section>
+
+            <hr>
+
+            <!-- THIRD-PARTY DATA -->
+            <section class="pp-section mb-4" id="pp-thirdparty">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-share-nodes text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Data from Contests, Giveaways &amp; Surveys</h3>
+              </div>
+              <p>Personal and other information you may provide when entering contests or giveaways and/or responding to surveys.</p>
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Mobile Application Information</p>
+              <p>If you connect using our mobile application, we may request access to push notifications, geo-location, Bluetooth, calendar, camera, contacts, microphone, reminders, sensors, SMS messages, social media accounts, and storage. If you wish to change our access or permissions, you may do so in your device's settings.</p>
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Push Notifications</p>
+              <p class="mb-0">We may request to send you push notifications regarding your account or the mobile application. If you wish to opt out from receiving these types of communications, you may turn them off in your device's settings.</p>
+            </section>
+
+            <hr>
+
+            <!-- GEO-LOCATION -->
+            <section class="pp-section mb-4" id="pp-geo">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-location-dot text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Geo-Location Information</h3>
+              </div>
+              <p class="mb-0">We may request access or permission to and track location-based information from your mobile device, either continuously or while you are using our mobile application, to provide location-based services. If you wish to change our access or permissions, you may do so in your device's settings.</p>
+            </section>
+
+            <hr>
+
+            <!-- USE OF INFORMATION -->
+            <section class="pp-section mb-4" id="pp-use">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-gear text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Use of Your Information</h3>
+              </div>
+              <p>Having accurate information about you permits us to provide you with a smooth, efficient, and customized experience. Specifically, we may use information collected about you via the site to:</p>
+              <ul class="mb-0">
+                <li>Administer sweepstakes, promotions, and contests.</li>
+                <li>Assist law enforcement and respond to subpoena.</li>
+                <li>Compile anonymous statistical data and analysis for use internally or with third parties.</li>
+                <li>Create and manage your account.</li>
+                <li>Deliver targeted advertising, coupons, newsletters, and other information regarding promotions to you.</li>
+                <li>Email you regarding your account or order.</li>
+                <li>Enable user-to-user communications.</li>
+                <li>Fulfill and manage purchases, orders, payments, and other transactions related to the site.</li>
+                <li>Generate a personal profile about you to make future visits more personalized.</li>
+                <li>Monitor and analyze usage and trends to improve your experience with the site.</li>
+                <li>Notify you of updates to the site.</li>
+                <li>Offer new products, services, and/or recommendations to you.</li>
+                <li>Process payments and refunds.</li>
+                <li>Prevent fraudulent transactions, monitor against theft, and protect against criminal activity.</li>
+                <li>Send you a newsletter.</li>
+                <li>Solicit support for the site.</li>
+              </ul>
+            </section>
+
+            <hr>
+
+            <!-- DISCLOSURE -->
+            <section class="pp-section mb-4" id="pp-disclosure">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-eye text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Disclosure of Your Information</h3>
+              </div>
+              <p>We may share information we have collected about you in certain situations. Your information may be disclosed as follows:</p>
+
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">By Law or to Protect Rights</p>
+              <p>If we believe the release of information about you is necessary to respond to legal process, to investigate or remedy potential violations of our policies, or to protect the rights, property, and safety of others, we may share your information as permitted or required by any applicable law, rule, or regulation.</p>
+
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Third-Party Service Providers</p>
+              <p>We may share your information with third parties that perform services for us on our behalf, including payment processing, data analysis, email delivery, hosting services, customer service, and marketing assistance.</p>
+
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Marketing Communications</p>
+              <p>With your consent, or with an opportunity for you to withdraw consent, we may share your information with third parties for marketing purposes.</p>
+
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Interactions with Other Users</p>
+              <p>If you interact with other users of the site, those users may see your name, profile photo, and descriptions of your activity, including sending invitations to other users, chatting with other users, liking posts, and following blogs.</p>
+
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Third-Party Advertisers</p>
+              <p>We may use third-party advertising companies to serve ads when you visit the site. These companies may use information about your visits to the site and other websites contained in web cookies to provide advertisements about goods and services of interest to you.</p>
+
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Affiliates</p>
+              <p>We may share your information with our affiliates, in which case we will require those affiliates to honor this privacy policy.</p>
+
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Business Partners</p>
+              <p class="mb-0">We may share your information with our business partners to offer you certain products, services, or promotions.</p>
+            </section>
+
+            <hr>
+
+            <!-- TRACKING -->
+            <section class="pp-section mb-4" id="pp-tracking">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-cookie-bite text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Tracking Technologies</h3>
+              </div>
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Cookies and Web Beacons</p>
+              <p>We may use cookies, web beacons, tracking pixels, and other tracking technologies on the site to help customize the site and improve your experience. For more information on how we use cookies, please refer to our Cookie Policy.</p>
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Website Analytics</p>
+              <p>We may also partner with selected third-party vendors, such as Google Analytics, to allow tracking technologies and remarketing services on the site through the use of first-party and third-party cookies to analyze and track users' use of the site, determine the popularity of certain content, and better understand online activity.</p>
+              <div class="border-start border-4 rounded-end p-3 mb-0" style="border-color:var(--gold) !important;background:#fdf8ed;">
+                <p class="mb-0"><i class="fa fa-circle-info me-2" style="color:var(--gold-dark);"></i>You should be aware that getting a new computer, installing a new browser, upgrading an existing browser, or erasing or otherwise altering your browser's cookies files may also clear certain opt-out cookies, plug-ins, or settings.</p>
+              </div>
+            </section>
+
+            <hr>
+
+            <!-- SECURITY -->
+            <section class="pp-section mb-4" id="pp-security">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-lock text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Security of Your Information</h3>
+              </div>
+              <p>We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable, and no method of data transmission can be guaranteed against any interception or other type of misuse.</p>
+              <div class="border-start border-4 rounded-end p-3 mb-0" style="border-color:var(--purple) !important;background:#f9f7fd;">
+                <p class="mb-0">Any information disclosed online is vulnerable to interception and misuse by unauthorized parties. Therefore, we cannot guarantee complete security if you provide personal information.</p>
+              </div>
+            </section>
+
+            <hr>
+
+            <!-- POLICY FOR CHILDREN -->
+            <section class="pp-section mb-4" id="pp-children">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-child text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Policy for Children</h3>
+              </div>
+              <p>We do not knowingly solicit information from or market to children under the age of 13. If you become aware of any data we have collected from children under age 13, please contact us using the contact information provided below.</p>
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Controls for Do-Not-Track Features</p>
+              <p class="mb-0">Most web browsers and some mobile operating systems include a Do-Not-Track ("DNT") feature or setting you can activate to signal your privacy preference not to have data about your online browsing activities monitored and collected.</p>
+            </section>
+
+            <hr>
+
+            <!-- CALIFORNIA RIGHTS -->
+            <section class="pp-section mb-4" id="pp-california">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-star text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">California Privacy Rights</h3>
+              </div>
+              <p>California Civil Code Section 1798.83, also known as the "Shine the Light" law, permits our users who are California residents to request and obtain from us, once a year and free of charge, information about categories of personal information (if any) we disclosed to third parties for direct marketing purposes and the names and addresses of all third parties with which we shared personal information in the immediately preceding calendar year.</p>
+              <p class="fw-bold text-uppercase small mb-1" style="color:var(--purple-deep);">Your Rights</p>
+              <ul class="mb-3">
+                <li>Right to know what personal data is being collected about you.</li>
+                <li>Right to know whether your personal data is sold or disclosed and to whom.</li>
+                <li>Right to say no to the sale of personal data.</li>
+                <li>Right to access your personal data.</li>
+                <li>Right to equal service and price, even if you exercise your privacy rights.</li>
+              </ul>
+              <p class="mb-0">If you are a California resident and would like to make such a request, please submit your request in writing to us using the contact information provided below.</p>
+            </section>
+
+            <hr>
+
+            <!-- EMAILS & COMMUNICATIONS -->
+            <section class="pp-section mb-4">
+              <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                <div class="pp-sec-icon rounded d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-envelope-open-text text-white small"></i>
+                </div>
+                <h3 class="h6 fw-bold text-uppercase mb-0" style="color:var(--purple);letter-spacing:.05em;">Emails and Communications</h3>
+              </div>
+              <p>If you no longer wish to receive correspondence, emails, or other communications from us, you may opt-out by noting your preferences at the time you register your account with the site, logging into your account settings and updating your preferences, or contacting us using the contact information provided below.</p>
+              <p class="mb-0">If you no longer wish to receive correspondence, emails, or other communications from third parties, you are responsible for contacting the third party directly.</p>
+            </section>
+
+            <!-- CONTACT -->
+            <div class="pp-contact rounded-3 p-5 text-center position-relative overflow-hidden" id="pp-contact">
+              <i class="fa fa-headset fa-2x mb-3 position-relative" style="color:var(--gold);z-index:1;"></i>
+              <h4 class="fw-bold text-white position-relative mb-2" style="z-index:1;">Contact Us</h4>
+              <p class="text-white-50 position-relative mb-4" style="z-index:1;">If you have questions or comments about this Privacy Policy, please contact us.</p>
+              <a href="mailto:info@chessnyc.com" class="btn btn-gold rounded-pill text-white fw-bold px-4 py-2 position-relative" style="z-index:1;">
+                <i class="fa fa-envelope me-2"></i>info@chessnyc.com
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <site-footer></site-footer>
+
+  <!-- Scroll-to-top button -->
+  <button id="pp-scroll-top" title="Back to top" aria-label="Back to top">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script>
+    /* ── Scroll-to-top ── */
+    const scrollBtn = document.getElementById('pp-scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('show', window.scrollY > 400);
+    });
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ── Active sidebar on scroll ── */
+    const ppSections = document.querySelectorAll('.pp-section[id]');
+    const ppLinks    = document.querySelectorAll('.pp-sidebar-nav a');
+
+    const ppObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          ppLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.pp-sidebar-nav a[href="#${e.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-108px 0px -60% 0px' });
+
+    ppSections.forEach(s => ppObserver.observe(s));
+
+    /* ── Smooth scroll sidebar links ── */
+    ppLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
