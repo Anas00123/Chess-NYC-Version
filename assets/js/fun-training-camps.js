@@ -44,12 +44,17 @@ document.addEventListener('DOMContentLoaded', function () {
   function recalc() {
     var campPrice   = getVal(campSelect);
     var pickupExtra = getVal(pickupSelect);
-    var pizzaPrice  = getVal(pizzaSelect)  * (parseInt(document.getElementById('fntcPizzaQty')   ? document.getElementById('fntcPizzaQty').value   : 1) || 1);
-    var icePrice    = getVal(iceSelect)    * (parseInt(document.getElementById('fntcIceCreamQty') ? document.getElementById('fntcIceCreamQty').value : 1) || 1);
-    var qty         = parseInt(document.getElementById('fntcRegisterQty') ? document.getElementById('fntcRegisterQty').value : 1) || 1;
+  var qtyInputs = document.querySelectorAll(".dd-qty-input");
 
-    var options = pickupExtra + pizzaPrice + icePrice;
-    var total   = (campPrice + options) * qty;
+var pizzaQty = qtyInputs.length > 0 ? parseInt(qtyInputs[0].value, 10) || 1 : 1;
+var iceQty = qtyInputs.length > 1 ? parseInt(qtyInputs[1].value, 10) || 1 : 1;
+var registerQty = qtyInputs.length > 2 ? parseInt(qtyInputs[2].value, 10) || 1 : 1;
+
+var pizzaPrice = getVal(pizzaSelect) * pizzaQty;
+var icePrice   = getVal(iceSelect) * iceQty;
+
+var options = pickupExtra + pizzaPrice + icePrice;
+var total   = (campPrice + options) * registerQty;
 
     if (optionsEl) optionsEl.textContent = '$' + options.toFixed(2);
     if (finalEl)   finalEl.textContent   = '$' + total.toFixed(2);
@@ -59,27 +64,35 @@ document.addEventListener('DOMContentLoaded', function () {
     if (sel) sel.addEventListener('change', recalc);
   });
 
-  function clamp(input, delta) {
-    var v = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
-    input.value = v;
-  }
+  document.querySelectorAll(".dd-qty-stepper").forEach(function (stepper) {
 
-  document.querySelectorAll('.fntc-qty-decrease').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var input = document.getElementById(btn.dataset.target);
-      if (input) { clamp(input, -1); recalc(); }
+    var minus = stepper.querySelector(".qty-minus");
+    var plus = stepper.querySelector(".qty-plus");
+    var input = stepper.querySelector(".dd-qty-input");
+
+    if (!minus || !plus || !input) return;
+
+    minus.addEventListener("click", function () {
+
+        var qty = parseInt(input.value, 10) || 1;
+
+        if (qty > 1) {
+            input.value = qty - 1;
+            recalc();
+        }
+
     });
-  });
 
-  document.querySelectorAll('.fntc-qty-increase').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var input = document.getElementById(btn.dataset.target);
-      if (input) { clamp(input, 1); recalc(); }
+    plus.addEventListener("click", function () {
+
+        var qty = parseInt(input.value, 10) || 1;
+
+        input.value = qty + 1;
+        recalc();
+
     });
-  });
 
-  recalc();
-
+});
   /* -- 5. Thumbnail / carousel sync -- */
   var carouselEl = document.getElementById('fntcCarousel');
   var thumbs     = document.querySelectorAll('.fntc-thumb');
@@ -98,4 +111,31 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  document.querySelectorAll('.dd-qty-stepper').forEach(function(stepper) {
+
+    var minus = stepper.querySelector('.qty-minus');
+    var plus  = stepper.querySelector('.qty-plus');
+    var input = stepper.querySelector('.dd-qty-input');
+
+    minus.addEventListener('click', function() {
+
+        var qty = parseInt(input.value, 10) || 1;
+
+        if (qty > 1) {
+            input.value = qty - 1;
+            recalc();
+        }
+
+    });
+
+    plus.addEventListener('click', function() {
+
+        var qty = parseInt(input.value, 10) || 1;
+
+        input.value = qty + 1;
+        recalc();
+
+    });
+
+});
 });

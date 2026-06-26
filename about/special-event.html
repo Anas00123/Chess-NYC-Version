@@ -20,103 +20,181 @@
 
 <site-header></site-header>
 
-<!-- ===================== PAGE TITLE ===================== -->
-<section class="container text-center pt-5 pb-4">
-  <h1 class="events-title">Chess NYC Special Events!</h1>
-</section>
+<section class="container py-5">
 
-<!-- ===================== EVENT PHOTOS ===================== -->
-<!-- FIX: d-flex justify-content-center gap-4 centers both photos together -->
-<section class="container pb-4">
-  <div class="d-flex justify-content-center flex-wrap event-photos">
-    <img src="/assets/images/about-img/chess event-1.jpg"
-         alt="Chess NYC special event with instructor and guests"
-         class=" event-photo">
-    <img src="/assets/images/about-img/chess event-2.jpg"
-         alt="Chess NYC special event group playing chess"
-         class=" event-photo">
-  </div>
-</section>
+    <h1 class="events-title py-5">
+        Chess NYC Special Events !
+    </h1>
 
-<!-- ===================== INTRO COPY ===================== -->
-<section class="container pb-4 ">
-  <div class="row justify-content-center ">
-    <div class="col-12 col-lg-10 intro-text">
-      <p class="events-copy text-center fw-bold">
-        At Chess NYC, We Specialize In Creating Memorable, Interactive Experiences Through Chess. Our
-        Boutique Event Packages Are Designed For Groups Of All Shapes And Sizes, From Corporate
-        Gatherings To Children's Birthday Parties And Everything In Between!
-      </p>
-      <p class="events-copy text-center fw-bold">
-        Our Experienced Instructors And Event Hosts Bring Energy, Expertise, And A Love For The Game
-        To Every Event. Guests Can Enjoy Guided Play, Mini-Lessons, Casual Matches, Rated Games, And
-        Fun Chess Challenges That Engage Beginners And Experienced Players Alike. Chess Is The
-        Perfect Activity To Spark Friendly Competition, Encourage Strategic Thinking, And Bring People
-        Together In A Unique Way!
-      </p>
-      <p class="events-copy text-center fw-bold">
-        Events Can Be Hosted At Your Location Or At Our Beautiful Chess Club In The Heart Of SoHo,
-        Where Our Space Offers An Inviting, Inspiring Atmosphere For Guests To Relax, Learn, And Enjoy
-        The Timeless Game Of Kings And Queens!
-      </p>
-      <p class="events-copy text-center fw-bold">
-        Whether You're Organizing A Small Private Celebration Or A Larger Group Event, Our Team Will
-        Work With You To Customize The Experience To Match Your Goals, Group Size, And Schedule.
-      </p>
-      <p class="events-copy text-center fw-bold mb-5">
-        Fill Out Our Form Below And Receive A Personalized Quote!
-      </p>
-      <hr class="events-divider">
+    <div class="row justify-content-center align-items-center g-3">
+
+        <div class="col-md-5 d-flex justify-content-center">
+            <div class="event-card">
+                <img src="/assets/images/about-img/chess event-1.jpg"
+                     alt=""
+                     class="img-fluid">
+            </div>
+        </div>
+
+        <div class="col-md-5 d-flex justify-content-center">
+            <div class="event-card">
+                <img src="/assets/images/about-img/chess event-2.jpg"
+                     alt=""
+                     class="img-fluid">
+            </div>
+        </div>
+
     </div>
-  </div>
+
 </section>
 
-<!-- ===================== QUOTE FORM ===================== -->
+<!-- INTRO -->
 <section class="container pb-5">
-  <div class="row justify-content-center">
-    <div class="col-12 col-lg-10 text-black fs-5 fw-medium">
-      <h2 class="form-title mb-4">Chess NYC Special Events</h2>
+    <div class="row justify-content-center">
 
-      <form id="specialEventsForm" novalidate>
-        <div class="mb-4">
-          <label for="fullName" class="form-label">Full Name <span class="required-mark">*</span></label>
-          <input type="text" class="form-control" id="fullName" placeholder="Example: John Doe" required>
+        <div class="col-lg-10">
+
+            <div class="events-content">
+
+                <p>
+                    At Chess NYC, We Specialize In Creating Memorable,
+                    Interactive Experiences Through Chess.
+                </p>
+
+                <p>
+                    Our Boutique Event Packages Are Designed For Groups
+                    Of All Shapes And Sizes, From Corporate Gatherings
+                    To Children's Birthday Parties And Everything
+                    In Between.
+                </p>
+
+                <p>
+                    Our Experienced Instructors Bring Energy,
+                    Expertise And A Love For The Game To Every Event.
+                </p>
+
+                <p>
+                    Whether You're Organizing A Small Private
+                    Celebration Or A Large Group Event, Our Team
+                    Will Customize The Experience Around Your Goals.
+                </p>
+
+            </div>
+
         </div>
 
-        <div class="mb-4">
-          <label for="email" class="form-label">Email (Required) <span class="required-mark">*</span></label>
-          <input type="email" class="form-control" id="email" required>
-        </div>
-
-        <div class="mb-4">
-          <label for="phone" class="form-label">Phone Number <span class="required-mark">*</span></label>
-          <input type="tel" class="form-control" id="phone" required>
-        </div>
-
-        <div class="mb-4">
-          <label for="participants" class="form-label">Number Of Participants At Your Event <span class="required-mark">*</span></label>
-          <input type="number" class="form-control" id="participants" min="1" required>
-        </div>
-
-        <div class="mb-4">
-          <label for="eventDate" class="form-label">Prospective Event Date(S) <span class="required-mark">*</span></label>
-          <input type="text" class="form-control" id="eventDate" required>
-        </div>
-
-        <div class="mb-4">
-          <label for="location" class="form-label">Location <span class="required-mark">*</span></label>
-          <input type="text" class="form-control" id="location" required>
-        </div>
-
-        <div class="mb-4">
-          <label for="notes" class="form-label">Notes</label>
-          <textarea class="form-control" id="notes" rows="3" maxlength="2000"></textarea>
-          <div class="form-text">Limit 2000 Characters</div>
-        </div>
-        <button type="submit" class="git-btn w-100">Get a Quote</button>
-      </form>
     </div>
-  </div>
+</section>
+
+<!-- FORM -->
+<section class="container pb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-10">
+
+            <div class="events-form-card">
+
+                <div class="form-header">
+
+                    <span class="form-badge">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Event Inquiry
+                    </span>
+
+                    <h2>Request A Personalized Quote</h2>
+
+                    <p>
+                        Tell us about your event and we'll create
+                        the perfect Chess NYC experience.
+                    </p>
+
+                </div>
+
+                <form id="specialEventsForm">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-4">
+                            <label>Full Name *</label>
+                            <div class="input-icon">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text"
+                                       class="form-control"
+                                       placeholder="Enter your name">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label>Email *</label>
+                            <div class="input-icon">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email"
+                                       class="form-control"
+                                       placeholder="you@email.com">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label>Phone *</label>
+                            <div class="input-icon">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel"
+                                       class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label>Participants *</label>
+                            <div class="input-icon">
+                                <i class="fa-solid fa-users"></i>
+                                <input type="number"
+                                       class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label>Event Date *</label>
+                            <div class="input-icon">
+                                <i class="fa-solid fa-calendar"></i>
+                                <input type="date"
+                                       class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label>Location *</label>
+                            <div class="input-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <input type="text"
+                                       class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="col-12 mb-4">
+                            <label>Notes</label>
+                            <textarea class="form-control"
+                                      rows="5"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit"
+                                    class="events-btn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Get My Quote
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
 <site-footer></site-footer>

@@ -1,103 +1,206 @@
-// about-us js
-// Replace the thumbnail with a real YouTube embed on click
-// Video: "Chess NYC representing on Good Day NY" - https://www.youtube.com/watch?v=eWQdQ--qa54
+document.addEventListener("DOMContentLoaded", function () {
 
-function initDirectorVideo() {
-  var btn = document.getElementById('videoPlayBtn');
-  var wrap = document.getElementById('directorVideoWrap');
-  var videoId = 'eWQdQ--qa54';
+    /*====================================================
+      1. SCROLL REVEAL (ABOUT PAGE)
+    ====================================================*/
 
-  if (!btn || !wrap) {
-    console.warn('[about-us.js] videoPlayBtn or directorVideoWrap not found in DOM.');
-    return;
-  }
-
-  btn.addEventListener('click', function (e) {
-    e.preventDefault();
-
-    var iframe = document.createElement('iframe');
-    iframe.setAttribute('src', 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0');
-    iframe.setAttribute('title', 'Chess NYC representing on Good Day NY');
-    iframe.setAttribute('frameborder', '0');
-    iframe.setAttribute(
-      'allow',
-      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+    const revealItems = document.querySelectorAll(
+        ".ab-reveal, .ab-reveal-left, .ab-reveal-right"
     );
-    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    iframe.setAttribute('allowfullscreen', 'true');
-    iframe.style.width = '100%';
-    iframe.style.height = '100%';
-    iframe.style.border = '0';
 
-    var ratioDiv = document.createElement('div');
-    ratioDiv.className = 'ratio ratio-16x9';
-    ratioDiv.appendChild(iframe);
+    if (revealItems.length) {
 
-    wrap.innerHTML = '';
-    wrap.appendChild(ratioDiv);
-  });
-}
+        if ("IntersectionObserver" in window) {
 
-// Run now if DOM is already parsed (script loaded at end of body without defer),
-// otherwise wait for DOMContentLoaded (covers the case where this script
-// itself is given a defer/async attribute or moved into <head> later).
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initDirectorVideo);
-} else {
-  initDirectorVideo();
-}
+            const revealObserver = new IntersectionObserver((entries, observer) => {
 
+                entries.forEach(entry => {
 
-// videos.js — lazy-loads the YouTube embeds on the Videos page.
-// Each iframe ships with a data-src instead of src so nothing hits
-// YouTube's servers until the card scrolls near the viewport.
+                    if (!entry.isIntersecting) return;
 
-document.addEventListener('DOMContentLoaded', function () {
-  var lazyVideos = document.querySelectorAll('.lazy-video');
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
 
-  if (!lazyVideos.length) return;
+                });
 
-  // Fallback for older browsers without IntersectionObserver support:
-  // just load everything immediately.
-  if (!('IntersectionObserver' in window)) {
-    lazyVideos.forEach(function (iframe) {
-      iframe.src = iframe.dataset.src;
-    });
-    return;
-  }
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -40px 0px"
+            });
 
-  var observer = new IntersectionObserver(function (entries, obs) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
+            revealItems.forEach(item => revealObserver.observe(item));
 
-      var iframe = entry.target;
-      iframe.src = iframe.dataset.src;
-      obs.unobserve(iframe);
-    });
-  }, { rootMargin: '200px 0px' });
+        } else {
 
-  lazyVideos.forEach(function (iframe) {
-    observer.observe(iframe);
-  });
+            revealItems.forEach(item => item.classList.add("is-visible"));
+
+        }
+    }
+
+    /*====================================================
+      2. COUNTER (ABOUT PAGE)
+    ====================================================*/
+
+    const counters = document.querySelectorAll(".ab-stat-number[data-count]");
+
+    if (counters.length) {
+
+        counters.forEach(counter => {
+
+            const target = parseInt(counter.dataset.count);
+            const suffix = counter.dataset.suffix || "";
+
+            const observer = new IntersectionObserver((entries, obs) => {
+
+                if (!entries[0].isIntersecting) return;
+
+                obs.disconnect();
+
+                let current = 0;
+                const steps = 50;
+                const increment = target / steps;
+
+                const timer = setInterval(() => {
+
+                    current += increment;
+
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+
+                    counter.textContent = Math.floor(current) + suffix;
+
+                }, 20);
+
+            }, {
+                threshold: 0.6
+            });
+
+            observer.observe(counter);
+
+        });
+
+    }
+
+    /*====================================================
+      3. ABOUT PAGE VIDEO
+    ====================================================*/
+
+    const playBtn = document.getElementById("videoPlayBtn");
+    const videoWrap = document.getElementById("directorVideoWrap");
+
+    if (playBtn && videoWrap) {
+
+        playBtn.addEventListener("click", function () {
+
+            videoWrap.innerHTML = `
+                <div class="ratio ratio-16x9">
+                    <iframe
+                        src="https://www.youtube.com/embed/eWQdQ--qa54?autoplay=1&rel=0"
+                        title="Chess NYC Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            `;
+
+        });
+
+    }
+
+    /*====================================================
+      4. VIDEOS PAGE (LAZY LOAD)
+    ====================================================*/
+
+    const lazyVideos = document.querySelectorAll(".lazy-video");
+
+    if (lazyVideos.length) {
+
+        if (!("IntersectionObserver" in window)) {
+
+            lazyVideos.forEach(video => {
+                video.src = video.dataset.src;
+            });
+
+        } else {
+
+            const videoObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (!entry.isIntersecting) return;
+
+                    const iframe = entry.target;
+
+                    iframe.src = iframe.dataset.src;
+
+                    observer.unobserve(iframe);
+
+                });
+
+            }, {
+                rootMargin: "200px"
+            });
+
+            lazyVideos.forEach(video => videoObserver.observe(video));
+
+        }
+
+    }
+
+    /*====================================================
+      5. DONATION IMAGE GALLERY
+    ====================================================*/
+
+    const donationImage = document.getElementById("donationMainImg");
+    const thumbnails = document.querySelectorAll(".donation-thumb");
+
+    if (donationImage && thumbnails.length) {
+
+        thumbnails.forEach(thumb => {
+
+            thumb.addEventListener("click", function () {
+
+                thumbnails.forEach(t => t.classList.remove("active"));
+
+                this.classList.add("active");
+
+                donationImage.src = this.dataset.img;
+
+            });
+
+        });
+
+    }
+
+    /*====================================================
+      6. DONATION QUANTITY
+    ====================================================*/
+
+    const qtyInput = document.getElementById("qtyInput");
+    const qtyMinus = document.getElementById("qtyDecrease");
+    const qtyPlus = document.getElementById("qtyIncrease");
+
+    if (qtyInput && qtyMinus && qtyPlus) {
+
+        qtyMinus.addEventListener("click", function () {
+
+            let value = parseInt(qtyInput.value) || 1;
+
+            qtyInput.value = Math.max(1, value - 1);
+
+        });
+
+        qtyPlus.addEventListener("click", function () {
+
+            let value = parseInt(qtyInput.value) || 1;
+
+            qtyInput.value = value + 1;
+
+        });
+
+    }
+
 });
-
-
- // Swap main image when a thumbnail is clicked
-  document.querySelectorAll('.donation-thumb').forEach(function (thumb) {
-    thumb.addEventListener('click', function () {
-      document.querySelectorAll('.donation-thumb').forEach(function (t) { t.classList.remove('active'); });
-      thumb.classList.add('active');
-      document.getElementById('donationMainImg').src = thumb.getAttribute('data-img');
-    });
-  });
-
-  // Quantity stepper
-  var qtyInput = document.getElementById('qtyInput');
-  document.getElementById('qtyDecrease').addEventListener('click', function () {
-    var val = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
-    qtyInput.value = val;
-  });
-  document.getElementById('qtyIncrease').addEventListener('click', function () {
-    var val = (parseInt(qtyInput.value, 10) || 1) + 1;
-    qtyInput.value = val;
-  });

@@ -327,14 +327,11 @@
                   <option value="5">Cheese Slice &ndash; $5</option>
                   <option value="5">Pepperoni Slice &ndash; $5</option>
                 </select>
-                <div class="input-group fntc-mini-stepper">
-                  <button class="btn btn-outline-secondary fntc-qty-decrease"
-                          type="button" data-target="fntcPizzaQty">-</button>
-                  <input type="text" class="form-control text-center fw-semibold fntc-qty-input"
-                         id="fntcPizzaQty" value="1" readonly style="max-width:44px;">
-                  <button class="btn btn-outline-secondary fntc-qty-increase"
-                          type="button" data-target="fntcPizzaQty">+</button>
-                </div>
+                <div class="dd-qty-stepper">
+    <button type="button" class="dd-qty-btn qty-minus">-</button>
+    <input type="text" class="dd-qty-input" value="1" readonly>
+    <button type="button" class="dd-qty-btn qty-plus">+</button>
+</div>
               </div>
             </div>
 
@@ -346,14 +343,11 @@
                   <option value="4">Vanilla Cup &ndash; $4</option>
                   <option value="4">Chocolate Cup &ndash; $4</option>
                 </select>
-                <div class="input-group fntc-mini-stepper">
-                  <button class="btn btn-outline-secondary fntc-qty-decrease"
-                          type="button" data-target="fntcIceCreamQty">-</button>
-                  <input type="text" class="form-control text-center fw-semibold fntc-qty-input"
-                         id="fntcIceCreamQty" value="1" readonly style="max-width:44px;">
-                  <button class="btn btn-outline-secondary fntc-qty-increase"
-                          type="button" data-target="fntcIceCreamQty">+</button>
-                </div>
+               <div class="dd-qty-stepper">
+    <button type="button" class="dd-qty-btn qty-minus">-</button>
+    <input type="text" class="dd-qty-input" value="1" readonly>
+    <button type="button" class="dd-qty-btn qty-plus">+</button>
+</div>
               </div>
             </div>
 
@@ -401,18 +395,14 @@
           <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
             <span class="fw-bold small text-secondary text-uppercase" style="letter-spacing:.1em;">QTY</span>
             <div class="input-group fntc-main-stepper">
-              <!-- <button class="btn btn-secondary fntc-qty-decrease" type="button"
-                      data-target="fntcRegisterQty">-</button>
-              <input type="text" class="form-control text-center fw-bold border-0 fntc-qty-input"
-                     id="fntcRegisterQty" value="1" readonly style="max-width:50px;">
-              <button class="btn btn-secondary fntc-qty-increase" type="button"
-                      data-target="fntcRegisterQty">+</button>
-            </div> -->
-            <div class="qty-stepper d-flex align-items-center">
-            <button type="button" class="qty-btn" id="qtyDecrease" aria-label="Decrease quantity">-</button>
-            <input type="text" class="qty-input" id="qtyInput" value="1" aria-label="Quantity">
-            <button type="button" class="qty-btn" id="qtyIncrease" aria-label="Increase quantity">+</button>
-          </div>
+
+<div class="dd-qty-stepper">
+    <button type="button" class="dd-qty-btn qty-minus">-</button>
+    <input type="text" class="dd-qty-input" value="1" readonly>
+    <button type="button" class="dd-qty-btn qty-plus">+</button>
+</div>
+
+
             <a href="/product/discount-deals-vouchers-for-all-programs.html"
                class="fw-bold text-decoration-none small  " style="color:var(--purple); padding-inline: 1rem;">
               Not sure of dates? Buy camp packs here
