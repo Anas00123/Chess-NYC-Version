@@ -1,204 +1,219 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Chess NYC Special Events</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess NYC Special Events</title>
 
+    <link rel="icon" type="image/png" href="/assets/images/favicon-32.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
 
-  <link rel="icon" type="image/png" href="/assets/images/favicon-32.png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+  <body>
+    <script src="/components/site-header.js" defer></script>
+    <script src="/components/site-footer.js" defer></script>
 
-<link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
-<link rel="stylesheet" href="/assets/css/style.css">
+    <site-header></site-header>
 
-</head>
-<body>
+    <section class="container py-5">
+      <h1 class="events-title py-5">Chess NYC Special Events !</h1>
 
-<script src="/components/site-header.js" defer></script>
-<script src="/components/site-footer.js" defer></script>
-
-<site-header></site-header>
-
-<section class="container py-5">
-
-    <h1 class="events-title py-5">
-        Chess NYC Special Events !
-    </h1>
-
-    <div class="row justify-content-center align-items-center g-3">
-
+      <div class="row justify-content-center align-items-center g-3">
         <div class="col-md-5 d-flex justify-content-center">
-            <div class="event-card">
-                <img src="/assets/images/about-img/chess event-1.jpg"
-                     alt=""
-                     class="img-fluid">
-            </div>
+          <div class="event-card">
+            <img
+              src="/assets/images/about-img/chess event-1.jpg"
+              alt=""
+              class="img-fluid"
+            />
+          </div>
         </div>
 
         <div class="col-md-5 d-flex justify-content-center">
-            <div class="event-card">
-                <img src="/assets/images/about-img/chess event-2.jpg"
-                     alt=""
-                     class="img-fluid">
-            </div>
+          <div class="event-card">
+            <img
+              src="/assets/images/about-img/chess event-2.jpg"
+              alt=""
+              class="img-fluid"
+            />
+          </div>
         </div>
+      </div>
+    </section>
 
-    </div>
-
-</section>
-
-<!-- INTRO -->
-<section class="container pb-5">
-    <div class="row justify-content-center">
-
+    <!-- INTRO -->
+    <section class="container pb-5">
+      <div class="row justify-content-center">
         <div class="col-lg-10">
+          <div class="events-content">
+            <p>
+              At Chess NYC, We Specialize In Creating Memorable, Interactive
+              Experiences Through Chess.
+            </p>
 
-            <div class="events-content">
+            <p>
+              Our Boutique Event Packages Are Designed For Groups Of All Shapes
+              And Sizes, From Corporate Gatherings To Children's Birthday
+              Parties And Everything In Between.
+            </p>
 
-                <p>
-                    At Chess NYC, We Specialize In Creating Memorable,
-                    Interactive Experiences Through Chess.
-                </p>
+            <p>
+              Our Experienced Instructors Bring Energy, Expertise And A Love For
+              The Game To Every Event.
+            </p>
 
-                <p>
-                    Our Boutique Event Packages Are Designed For Groups
-                    Of All Shapes And Sizes, From Corporate Gatherings
-                    To Children's Birthday Parties And Everything
-                    In Between.
-                </p>
+            <p>
+              Whether You're Organizing A Small Private Celebration Or A Large
+              Group Event, Our Team Will Customize The Experience Around Your
+              Goals.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <p>
-                    Our Experienced Instructors Bring Energy,
-                    Expertise And A Love For The Game To Every Event.
-                </p>
+          <!-- FORM -->
+    <section class="container pb-5">
+      <div class="row">
+        <div class="col-12 col-lg-12">
+          <div class="git-card">
+            <div class="d-flex align-items-center flex-column pb-5">
+              <span class="form-badge">
+                <i class="fa-solid fa-calendar-check"></i>
+                Event Inquiry
+              </span>
+              <h2 class="fw-bolder " style="color:var(--purple);">Request A Personalized Quote</h2>
 
-                <p>
-                    Whether You're Organizing A Small Private
-                    Celebration Or A Large Group Event, Our Team
-                    Will Customize The Experience Around Your Goals.
-                </p>
-
+              <p>
+                Tell us about your event and we'll create the perfect Chess NYC
+                experience.
+              </p>
             </div>
 
-        </div>
-
-    </div>
-</section>
-
-<!-- FORM -->
-<section class="container pb-5">
-
-    <div class="row justify-content-center">
-
-        <div class="col-lg-10">
-
-            <div class="events-form-card">
-
-                <div class="form-header">
-
-                    <span class="form-badge">
-                        <i class="fa-solid fa-calendar-check"></i>
-                        Event Inquiry
-                    </span>
-
-                    <h2>Request A Personalized Quote</h2>
-
-                    <p>
-                        Tell us about your event and we'll create
-                        the perfect Chess NYC experience.
-                    </p>
-
-                </div>
-
-                <form id="specialEventsForm">
-
-                    <div class="row">
-
-                        <div class="col-md-6 mb-4">
-                            <label>Full Name *</label>
-                            <div class="input-icon">
-                                <i class="fa-solid fa-user"></i>
-                                <input type="text"
-                                       class="form-control"
-                                       placeholder="Enter your name">
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 mb-4">
-                            <label>Email *</label>
-                            <div class="input-icon">
-                                <i class="fa-solid fa-envelope"></i>
-                                <input type="email"
-                                       class="form-control"
-                                       placeholder="you@email.com">
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 mb-4">
-                            <label>Phone *</label>
-                            <div class="input-icon">
-                                <i class="fa-solid fa-phone"></i>
-                                <input type="tel"
-                                       class="form-control">
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 mb-4">
-                            <label>Participants *</label>
-                            <div class="input-icon">
-                                <i class="fa-solid fa-users"></i>
-                                <input type="number"
-                                       class="form-control">
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 mb-4">
-                            <label>Event Date *</label>
-                            <div class="input-icon">
-                                <i class="fa-solid fa-calendar"></i>
-                                <input type="date"
-                                       class="form-control">
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 mb-4">
-                            <label>Location *</label>
-                            <div class="input-icon">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <input type="text"
-                                       class="form-control">
-                            </div>
-                        </div>
-
-                        <div class="col-12 mb-4">
-                            <label>Notes</label>
-                            <textarea class="form-control"
-                                      rows="5"></textarea>
-                        </div>
-
-                        <div class="col-12">
-                            <button type="submit"
-                                    class="events-btn">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                Get My Quote
-                            </button>
-                        </div>
-
+            <div class="px-lg-5">
+              <form action="" method="post">
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6">
+                    <label class="git-form-label"
+                      >Name <span class="text-danger">*</span></label
+                    >
+                    <div class="git-input-wrap">
+                      <input
+                        type="text"
+                        class="git-input"
+                        placeholder="Your full name"
+                        required
+                      />
+                      <i class="fa-solid fa-user git-input-icon"></i>
                     </div>
+                  </div>
 
-                </form>
+                  <div class="col-12 col-sm-6">
+                    <label class="git-form-label"
+                      >Email <span class="text-danger">*</span></label
+                    >
+                    <div class="git-input-wrap">
+                      <input
+                        type="email"
+                        class="git-input"
+                        placeholder="your@email.com"
+                        required
+                      />
+                      <i class="fa-solid fa-envelope git-input-icon"></i>
+                    </div>
+                  </div>
 
+                  <div class="col-12 col-sm-6">
+                    <label class="git-form-label"
+                      >Phone Number <span class="text-danger">*</span></label
+                    >
+                    <div class="git-input-wrap">
+                      <input
+                        type="tel"
+                        class="git-input"
+                        placeholder="Phone number"
+                        required
+                      />
+                      <i class="fa-solid fa-phone git-input-icon"></i>
+                    </div>
+                  </div>
+
+                    <div class="col-12 col-sm-6">
+                    <label class="git-form-label"
+                      >Number of Participants at Your Event <span class="text-danger">*</span></label
+                    >
+                    <div class="git-input-wrap">
+                      <input
+                        type="number"
+                        class="git-input"
+                        placeholder="Number of Participants"
+                        required
+                      />
+                      <i class="fa-solid fa-users git-input-icon"></i>
+                    </div>
+                  </div>
+
+                    <div class="col-12 col-sm-6">
+                    <label class="git-form-label"
+                      >Prospective Event Date(s) <span class="text-danger">*</span></label
+                    >
+                    <div class="git-input-wrap">
+                      <input
+                        type="date"
+                        class="git-input"
+                        placeholder="Choose date"
+                        required
+                      />
+                      <i class="fa-solid fa-calendar git-input-icon"></i>
+                    </div>
+                  </div>
+
+                    <div class="col-12 col-sm-6">
+                    <label class="git-form-label"
+                      >Location <span class="text-danger">*</span></label
+                    >
+                    <div class="git-input-wrap">
+                      <input
+                        type="text"
+                        class="git-input"
+                        placeholder="Your Location"
+                        required
+                      />
+                      <i class="fa-solid fa-location-dot git-input-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="git-form-label">Notes</label>
+                    <div class="git-input-wrap textarea-wrap">
+                      <textarea
+                        class="git-input git-textarea"
+                        placeholder="Write your message here..."
+                      ></textarea>
+                      <i class="fa-solid fa-message git-input-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="col-12 mt-1">
+                    <button type="submit" class="git-btn">
+                      <i class="fa-solid fa-paper-plane"></i> SEND MESSAGE
+                    </button>
+                  </div>
+                </div>
+              </form>
             </div>
-
+          </div>
         </div>
+      </div>
+    </section>
 
-    </div>
+    <site-footer></site-footer>
 
-</section>
-
-<site-footer></site-footer>
-
-<script src="/assets/bootstrap/bootstrap.js"></script>
-</body>
+    <script src="/assets/bootstrap/bootstrap.js"></script>
+  </body>
 </html>

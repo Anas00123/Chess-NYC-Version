@@ -2683,18 +2683,6 @@ body{
    FORM CARD
 ========================= */
 
-.events-form-card {
-  background: white;
-  border-radius: 30px;
-  padding: 50px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, .08);
-}
-
-.form-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
 .form-badge {
   display: inline-block;
   padding: 8px 18px;
@@ -2705,72 +2693,6 @@ body{
   margin-bottom: 20px;
 }
 
-.form-header h2 {
-  color: var(--purple-deep);
-  font-weight: 800;
-  margin-bottom: 10px;
-}
-
-.form-header p {
-  color: #666;
-}
-
-/* =========================
-   INPUTS
-========================= */
-
-.input-icon {
-  position: relative;
-}
-
-.input-icon i {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--purple);
-}
-
-.input-icon .form-control {
-  padding-left: 50px;
-}
-
-.form-control {
-  min-height: 55px;
-  border-radius: 14px;
-  border: 1px solid #ddd;
-}
-
-textarea.form-control {
-  min-height: 140px;
-}
-
-.form-control:focus {
-  border-color: var(--purple);
-  box-shadow: 0 0 0 .2rem rgba(87, 5, 139, .15);
-}
-
-/* =========================
-   BUTTON
-========================= */
-
-.events-btn {
-  width: 100%;
-  border: none;
-  border-radius: 14px;
-  padding: 16px;
-  font-weight: 700;
-  color: white;
-  background: linear-gradient(135deg,
-      var(--purple-deep),
-      var(--purple));
-  transition: .3s;
-}
-
-.events-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(87, 5, 139, .25);
-}
 
 /* =========================
    MOBILE
