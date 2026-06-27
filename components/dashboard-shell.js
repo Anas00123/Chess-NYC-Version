@@ -53,11 +53,10 @@ class DashboardShell extends HTMLElement {
               <span></span><span></span><span></span>
             </button>
             <a href="/index.html" class="ds-back-link d-none d-sm-flex align-items-center gap-2 text-decoration-none">
-              <i class="fas fa-arrow-left"></i>
-              <img src="/assets/images/header-logo.png" alt="Chess NYC" class="ds-back-logo">
+              <i class="fas fs-4 fa-arrow-left"></i>
             </a>
             <span class="ds-divider d-none d-sm-inline"></span>
-            <h1 class="ds-page-title mb-0">${pageTitle}</h1>
+            <h1 class="ds-page-title mb-0 " style="color:var(--purple);">Welcome back</h1>
           </div>
 
           <div class="d-flex align-items-center gap-2 gap-md-3">
