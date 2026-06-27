@@ -91,32 +91,6 @@
       transform: translateY(-1px);
     }
 
-    #pp-scroll-top {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      width: 42px;
-      height: 42px;
-      border: none;
-      border-radius: 50%;
-      background: var(--purple);
-      color: #fff;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(10px);
-      transition: opacity .2s, visibility .2s, transform .2s, background .2s;
-      z-index: 999;
-    }
-
-    #pp-scroll-top.show {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    #pp-scroll-top:hover {
-      background: var(--purple-deep);
-    }
 
     @media (max-width: 991px) {
       .pp-sidebar {
@@ -463,20 +437,9 @@
   <script src="/assets/js/move-to-top.js"></script>
   <site-footer></site-footer>
 
-  <!-- Scroll-to-top button -->
-  <button id="pp-scroll-top" title="Back to top" aria-label="Back to top">
-    <i class="fa fa-arrow-up"></i>
-  </button>
 
   <script src="/assets/bootstrap/bootstrap.js"></script>
   <script>
-    /* ── Scroll-to-top ── */
-    const scrollBtn = document.getElementById('pp-scroll-top');
-    window.addEventListener('scroll', () => {
-      scrollBtn.classList.toggle('show', window.scrollY > 400);
-    });
-    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
     /* ── Active sidebar on scroll ── */
     const ppSections = document.querySelectorAll('.pp-section[id]');
     const ppLinks    = document.querySelectorAll('.pp-sidebar-nav a');
