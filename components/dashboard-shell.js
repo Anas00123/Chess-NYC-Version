@@ -65,7 +65,7 @@ class DashboardShell extends HTMLElement {
               <i class="fas fa-shopping-cart"></i>
             </a>
             <div class="ds-avatar">${initial}</div>
-            <a href="/" class="ds-icon-btn d-none d-sm-inline-flex" aria-label="Sign out" title="Sign out">
+            <a href="/index.html" class="ds-icon-btn d-none d-sm-inline-flex" aria-label="Sign out" title="Sign out">
               <i class="fas fa-right-from-bracket"></i>
             </a>
           </div>
@@ -87,7 +87,7 @@ class DashboardShell extends HTMLElement {
           <nav class="nav flex-column gap-1 ds-nav">
             ${navLinksHtml}
             <hr class="my-2">
-            <a class="nav-link text-danger d-flex align-items-center gap-2 px-3 py-2" href="/">
+            <a class="nav-link text-danger d-flex align-items-center gap-2 px-3 py-2" href="/index.html">
               <i class="fas fa-right-from-bracket"></i> Logout
             </a>
           </nav>
