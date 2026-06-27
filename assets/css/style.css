@@ -796,7 +796,7 @@ body.nav-open-lock {
 .join-section {
   position: relative;
   min-height: 340px;
-  background-image: url("/assets/images/shared/chess-piece-farmer-bg.jpg");
+  background-image: url("/assets/images/chess-chess-piece-farmer-400283.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1301,6 +1301,38 @@ a.footer-contact-item:focus-visible {
   border-radius: 3px;
 }
 
+.footer-badge-logo {
+  display: block;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.9;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.footer-badge-logo:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.footer-badge-logo--chess {
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.footer-badge-logo--yelp {
+  height: 36px;
+  /* Yelp logo has white text — add subtle bg for dark footer */
+  background: rgba(255, 255, 255, 0.08);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-badge-logo {
+    transition: none;
+  }
+}
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
 
@@ -1543,7 +1575,7 @@ body{
     justify-content:center;
     text-align:center;
     color:#fff;
-    background:url("/assets/images/about/about-us-hero.jpg") center/cover no-repeat;
+    background:url("/assets/images/about-img/about-us.jpg") center/cover no-repeat;
 }
 
 .about-hero::before{
@@ -1980,7 +2012,7 @@ body{
 .donate-hero {
   background-image:
     linear-gradient(180deg, rgba(10, 5, 15, .35) 0%, rgba(10, 5, 15, .75) 100%),
-    url('/assets/images/about/banner-hero.jpg');
+    url('/assets/images/about-img/banner-4-scaled-1.jpg');
   background-size: cover;
   background-position: center top;
   background-attachment: scroll;
@@ -2727,7 +2759,7 @@ body{
   display: flex;
   align-items: center;
   justify-content: center;
-  background: url("/assets/images/about/banner-hero.jpg") center center/cover no-repeat;
+  background: url("/assets/images/about-img/banner-4-scaled-1.jpg") center center/cover no-repeat;
   text-align: center;
 }
 
@@ -4172,7 +4204,7 @@ body{
 
 .videos-hero {
   position: relative;
-  background-image: url("/assets/images/about/video-hero.jpg");
+  background-image: url("/assets/images/about-img/video-hero-img.jpg");
   background-size: cover;
   background-position: center;
   min-height: 420px;
@@ -4360,7 +4392,7 @@ body{
 /* ── Hero ── */
 .camps-hero {
   position: relative;
-  background-image: url('/assets/images/camps/camps-about-hero.jpg');
+  background-image: url('/assets/images/camps-img/camps-about-hero.jpg');
   background-size: cover;
   background-position: center;
   min-height: 440px;
@@ -7630,7 +7662,7 @@ a.loc-card-link:hover .loc-directions-hint {
 /* ── Hero ── */
 .oc-hero {
   min-height: 450px;
-  background: url('/assets/images/camps/online-camps-hero.jpg') center/cover no-repeat;
+  background: url('/assets/images/camps-img/online-camps-hero.jpg') center/cover no-repeat;
   position: relative;
 }
 
@@ -7726,7 +7758,7 @@ a.loc-card-link:hover .loc-directions-hint {
 
 /* ── Hero ── */
 .fntc-hero {
-  background-image: url('/assets/images/camps/fun-training-hero.jpg');
+  background-image: url('/assets/images/camps-img/fun-training-hero.jpg');
   padding-top: 7rem;
   padding-inline: 2rem;
 }
@@ -8615,7 +8647,7 @@ a.loc-card-link:hover .loc-directions-hint {
 
   min-height: 520px;
 
-  background: url('/assets/images/camps/online-camps-hero.jpg') center/cover no-repeat;
+  background: url('/assets/images/camps-img/online-camps-hero.jpg') center/cover no-repeat;
 
   position: relative;
 
@@ -9278,7 +9310,7 @@ a.loc-card-link:hover .loc-directions-hint {
 
 /* -- Hero -- */
 .fntc-hero {
-  background-image: url('/assets/images/camps/fun-training-hero.jpg');
+  background-image: url('/assets/images/camps-img/fun-training-hero.jpg');
   background-size: cover;
   background-position: center;
   position: relative;
@@ -11265,7 +11297,7 @@ a.loc-card-link:hover .loc-directions-hint {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/assets/images/ngo/ngo-cover.png") center/100% 100% no-repeat;
+  background: url("/assets/images/ngo/cover.png") center/100% 100% no-repeat;
   pointer-events: none;
 }
 
@@ -13008,7 +13040,10 @@ a.loc-card-link:hover .loc-directions-hint {
    the purple background is intentional, not a broken state.    */
 .ssp-hero {
   position: relative;
-  background-color: #f7f5fc;
+  background: linear-gradient(135deg,
+      var(--purple-deep) 0%,
+      var(--purple) 60%,
+      #7714be 100%);
   padding: 3rem 1.5rem 2.5rem;
   overflow: hidden;
   text-align: center;
@@ -13016,7 +13051,7 @@ a.loc-card-link:hover .loc-directions-hint {
 
 /* Chess-piece watermark — identical motif to .ht-hero::before */
 .ssp-hero::before {
-  content: "";
+  content: "♟ ♞ ♝ ♜";
   position: absolute;
   right: -1rem;
   bottom: -2rem;
@@ -13058,8 +13093,9 @@ a.loc-card-link:hover .loc-directions-hint {
 
 .ssp-hero-img {
   max-height: 280px;
+  max-width: 720px;
   width: 100%;
-  
+  object-fit: contain;
   position: relative;
   z-index: 1;
   /* image-specific drop shadow so it reads over the gradient */
