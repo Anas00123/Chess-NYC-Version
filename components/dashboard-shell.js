@@ -125,7 +125,7 @@ class DashboardShell extends HTMLElement {
 </div>
  
           <div class="d-flex align-items-center gap-2 gap-md-3">
-<a href="/cart.html" class="ds-icon-btn" aria-label="View cart" title="View cart">
+<a href="/dashboard/cart.html" class="ds-icon-btn" aria-label="View cart" title="View cart">
 <i class="fas fa-shopping-cart"></i>
 </a>
 <div class="ds-avatar">${initial}</div>
