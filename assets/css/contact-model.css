@@ -1,0 +1,92 @@
+
+      /* Contact bar — bottom right */
+      .contact-bar {
+        position: fixed;
+        bottom: 6rem;
+        right: 1.25rem;
+        z-index: 999;
+      }
+
+      /* Modal panel */
+      .cm-modal {
+        position: absolute;
+        bottom: 4rem;
+        right: 0;
+        width: 310px;
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid #e8dff5;
+        box-shadow: 0 8px 32px rgba(87, 5, 139, 0.18);
+        overflow: hidden;
+        /* hidden by default */
+        transform: translateY(10px);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.25s ease,
+          opacity 0.25s ease;
+      }
+
+      .cm-modal.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      /* Header */
+      .cm-header {
+        background: var(--purple);
+        padding: 0.85rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .cm-header p {
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .cm-header button {
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.75);
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+        padding: 0;
+      }
+
+      .cm-header button:hover {
+        color: #fff;
+      }
+
+      /* Body */
+      .cm-body {
+        padding: 1rem;
+      }
+
+      .cm-body .form-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #666;
+      }
+
+      .cm-body .form-control:focus {
+        border-color: var(--purple);
+        box-shadow: 0 0 0 3px rgba(87, 5, 139, 0.1);
+      }
+
+      .cm-send {
+        background: var(--purple);
+        border-color: var(--purple);
+      }
+      .cm-send:hover {
+        background: var(--purple-deep);
+        border-color: var(--purple-deep);
+      }
+  

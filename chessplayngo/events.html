@@ -16,98 +16,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/assets/css/style.css" />
-    <style>
-      /* Contact bar — bottom right */
-      .contact-bar {
-        position: fixed;
-        bottom: 3rem;
-        right: 1.25rem;
-        z-index: 999;
-      }
-
-      /* Modal panel */
-      .cm-modal {
-        position: absolute;
-        bottom: 4rem;
-        right: 0;
-        width: 310px;
-        background: #fff;
-        border-radius: 12px;
-        border: 1px solid #e8dff5;
-        box-shadow: 0 8px 32px rgba(87, 5, 139, 0.18);
-        overflow: hidden;
-        /* hidden by default */
-        transform: translateY(10px);
-        opacity: 0;
-        pointer-events: none;
-        transition:
-          transform 0.25s ease,
-          opacity 0.25s ease;
-      }
-
-      .cm-modal.open {
-        transform: translateY(0);
-        opacity: 1;
-        pointer-events: all;
-      }
-
-      /* Header */
-      .cm-header {
-        background: var(--purple);
-        padding: 0.85rem 1rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .cm-header p {
-        color: #fff;
-        font-size: 0.85rem;
-        font-weight: 700;
-        margin: 0;
-      }
-
-      .cm-header button {
-        background: none;
-        border: none;
-        color: rgba(255, 255, 255, 0.75);
-        cursor: pointer;
-        font-size: 18px;
-        line-height: 1;
-        padding: 0;
-      }
-
-      .cm-header button:hover {
-        color: #fff;
-      }
-
-      /* Body */
-      .cm-body {
-        padding: 1rem;
-      }
-
-      .cm-body .form-label {
-        font-size: 0.72rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #666;
-      }
-
-      .cm-body .form-control:focus {
-        border-color: var(--purple);
-        box-shadow: 0 0 0 3px rgba(87, 5, 139, 0.1);
-      }
-
-      .cm-send {
-        background: var(--purple);
-        border-color: var(--purple);
-      }
-      .cm-send:hover {
-        background: var(--purple-deep);
-        border-color: var(--purple-deep);
-      }
-    </style>
+    <link rel="stylesheet" href="/assets/css/contact-model.css">
   </head>
   <body>
     <!-- Header Section -->
@@ -187,7 +96,7 @@
                 </div>
               </div>
               <i class="fa-solid fa-chevron-down event-chevron"></i>
-              <a href="#" class="btn-ticket" onclick="event.stopPropagation()"
+              <a href="/chessplayngo/event-details.html" class="btn-ticket" onclick="event.stopPropagation()"
                 ><i class="fa-solid fa-ticket"></i> Tickets</a
               >
             </button>
@@ -237,7 +146,7 @@
                 </div>
               </div>
               <i class="fa-solid fa-chevron-down event-chevron"></i>
-              <a href="#" class="btn-ticket" onclick="event.stopPropagation()"
+              <a href="/chessplayngo/event-details.html" class="btn-ticket" onclick="event.stopPropagation()"
                 ><i class="fa-solid fa-ticket"></i> Tickets</a
               >
             </button>
@@ -472,71 +381,8 @@
       </div>
     </section>
 
-    <!-- CONTACT BAR -->
-    <div class="contact-bar">
-      <!-- Modal -->
-      <div class="cm-modal" id="cm">
-        <div class="cm-header">
-          <div class="d-flex align-items-center justify-content-center gap-2">
-            <img
-              src="/assets/images/logo.png"
-              style="width: 40px; height: 40px; object-fit: contain"
-              alt="Chess NYC Logo"
-            />
-            <span class="text-white fw-bold">Chess NYC Play N' Go™</span>
-          </div>
-          <button id="cmClose" aria-label="Close">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-        <form action="">
-          <div class="cm-body">
-            <div class="mb-2">
-              <label class="form-label" for="cm-name">Name</label>
-              <input
-                type="text"
-                id="cm-name"
-                name="name"
-                class="form-control form-control-sm"
-                placeholder="Your full name"
-              />
-            </div>
-            <div class="mb-2">
-              <label class="form-label" for="cm-email">Email</label>
-              <input
-                type="email"
-                id="cm-email"
-                name="email"
-                class="form-control form-control-sm"
-                placeholder="you@example.com"
-              />
-            </div>
-            <div class="mb-2">
-              <label class="form-label" for="cm-msg">Message</label>
-              <textarea
-                id="cm-msg"
-                name="cm-message"
-                class="form-control form-control-sm"
-                rows="3"
-                placeholder="How can we help?"
-              ></textarea>
-            </div>
-            <button class="btn btn-primary cm-send w-100">Send message</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Trigger -->
-      <a href="/" class="btn-contact-bar" id="cmToggle">
-        <span
-          ><img
-            src="/assets/images/events/white-logo.png"
-            class="avatar"
-            alt=""
-        /></span>
-        Contact Us
-      </a>
-    </div>
+  <!-- contact bar -->
+   <contact-bar></contact-bar>
 
     <!-- Footer Section -->
     <site-footer></site-footer>
@@ -544,8 +390,10 @@
 <script src="/components/scroll-to-top.js" defer></script>
     <script src="/components/site-header.js"></script>
     <script src="/components/site-footer.js"></script>
+    <script src="/components/contact-bar.js"></script>
+    <script src="/assets/bootstrap/bootstrap.js"></script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+   
     <script>
       /* ── Accordion toggle ── */
       function toggleEvent(triggerBtn) {
