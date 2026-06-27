@@ -53,10 +53,11 @@ class DashboardShell extends HTMLElement {
               <span></span><span></span><span></span>
             </button>
             <a href="/index.html" class="ds-back-link d-none d-sm-flex align-items-center gap-2 text-decoration-none">
-              <i class="fas fs-4 fa-arrow-left"></i>
+              <i class="fas fa-arrow-left"></i>
+              <img src="/assets/images/shared/header-logo.png" alt="Chess NYC" class="ds-back-logo">
             </a>
             <span class="ds-divider d-none d-sm-inline"></span>
-            <h1 class="ds-page-title mb-0 " style="color:var(--purple);">Welcome back</h1>
+            <h1 class="ds-page-title mb-0">${pageTitle}</h1>
           </div>
 
           <div class="d-flex align-items-center gap-2 gap-md-3">
@@ -64,7 +65,7 @@ class DashboardShell extends HTMLElement {
               <i class="fas fa-shopping-cart"></i>
             </a>
             <div class="ds-avatar">${initial}</div>
-            <a href="/dashboard/customer-logout.html" class="ds-icon-btn d-none d-sm-inline-flex" aria-label="Sign out" title="Sign out">
+            <a href="/" class="ds-icon-btn d-none d-sm-inline-flex" aria-label="Sign out" title="Sign out">
               <i class="fas fa-right-from-bracket"></i>
             </a>
           </div>
@@ -80,13 +81,13 @@ class DashboardShell extends HTMLElement {
         <div class="ds-sidebar-inner">
 
           <a href="/index.html" class="ds-sidebar-brand d-flex align-items-center gap-2 text-decoration-none">
-            <img src="/assets/images/header-logo.png" alt="Chess NYC">
+            <img src="/assets/images/shared/header-logo.png" alt="Chess NYC">
           </a>
 
           <nav class="nav flex-column gap-1 ds-nav">
             ${navLinksHtml}
             <hr class="my-2">
-            <a class="nav-link text-danger d-flex align-items-center gap-2 px-3 py-2" href="/dashboard/customer-logout.html">
+            <a class="nav-link text-danger d-flex align-items-center gap-2 px-3 py-2" href="/">
               <i class="fas fa-right-from-bracket"></i> Logout
             </a>
           </nav>
