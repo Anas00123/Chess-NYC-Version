@@ -742,21 +742,17 @@ body.nav-open-lock {
 #sect1 {
   background: var(--purple);
 }
-
 .adv-header .label {
   color: var(--gold);
   letter-spacing: 0.12em;
 }
-
 .adv-header h2 {
   font-size: clamp(40px, 5vw, 58px);
   color: var(--gold);
 }
-
 .adv-header p {
   color: #fff;
 }
-
 .adv-card {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   display: flex;
@@ -764,8 +760,29 @@ body.nav-open-lock {
   align-items: flex-start;
 }
 
-.adv-card:not(:nth-child(3n + 1)) {
-  border-left: 1px solid rgba(255, 255, 255, 0.15);
+/* Desktop: 3 cols — left border on every card except col 1, 4 */
+@media (min-width: 992px) {
+  .adv-card:not(:nth-child(3n + 1)) {
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Tablet: 2 cols — left border on every even card */
+@media (min-width: 768px) and (max-width: 991px) {
+  .adv-grid .col-12 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  .adv-card:nth-child(even) {
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Mobile: 1 col — no side borders */
+@media (max-width: 767px) {
+  .adv-card {
+    border-left: none !important;
+  }
 }
 
 .adv-icon {
@@ -774,29 +791,21 @@ body.nav-open-lock {
   object-fit: contain;
   flex-shrink: 0;
 }
-
 .adv-text h4 {
   font-size: 22px;
   font-weight: 800;
   color: #fff;
 }
-
 .adv-text p {
   font-size: 14px;
   color: rgba(255, 255, 255, 0.82);
-}
-
-@media (max-width: 768px) {
-  .adv-card {
-    border-left: none !important;
-  }
 }
 
 /* ── JOIN SECTION ── */
 .join-section {
   position: relative;
   min-height: 340px;
-  background-image: url("/assets/images/chess-chess-piece-farmer-400283.jpg");
+  background-image: url("/assets/images/shared/chess-piece-farmer-bg.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1024,6 +1033,16 @@ a.footer-contact-item:focus-visible {
 .footer-grid {
   position: relative;
   z-index: 1;
+}
+
+
+@media (max-width: 991px) {
+  .footer-grid{
+    align-items: center;
+  }
+  .footer-grid div{
+    padding-bottom: 1rem;
+  }
 }
 
 .footer-heading {
@@ -2012,7 +2031,7 @@ body{
 .donate-hero {
   background-image:
     linear-gradient(180deg, rgba(10, 5, 15, .35) 0%, rgba(10, 5, 15, .75) 100%),
-    url('/assets/images/about-img/banner-4-scaled-1.jpg');
+    url('/assets/images/about/banner-hero.jpg');
   background-size: cover;
   background-position: center top;
   background-attachment: scroll;
@@ -3113,7 +3132,7 @@ body{
 /* ════════════════ Contact page ════════════════ */
 
 .contact-header {
-  background-image: url("../images/contact-us/contact-hero.png");
+  background-image: url("/assets/images/contact/contact-hero.png");
   background-size: cover;
   background-position: center;
   position: relative;
@@ -4204,7 +4223,7 @@ body{
 
 .videos-hero {
   position: relative;
-  background-image: url("/assets/images/about-img/video-hero-img.jpg");
+  background-image: url("/assets/images/about/video-hero.jpg");
   background-size: cover;
   background-position: center;
   min-height: 420px;
@@ -4392,7 +4411,7 @@ body{
 /* ── Hero ── */
 .camps-hero {
   position: relative;
-  background-image: url('/assets/images/camps-img/camps-about-hero.jpg');
+  background-image: url('/assets/images/camps/camps-about-hero.jpg');
   background-size: cover;
   background-position: center;
   min-height: 440px;
@@ -7822,7 +7841,7 @@ a.loc-card-link:hover .loc-directions-hint {
 
 /* ── Hero ── */
 .fntc-hero {
-  background-image: url('/assets/images/camps-img/fun-training-hero.jpg');
+  background-image: url('/assets/images/camps/fun-training-hero.jpg');
   padding-top: 7rem;
   padding-inline: 2rem;
 }
@@ -9374,7 +9393,7 @@ a.loc-card-link:hover .loc-directions-hint {
 
 /* -- Hero -- */
 .fntc-hero {
-  background-image: url('/assets/images/camps-img/fun-training-hero.jpg');
+  background-image: url('/assets/images/camps/fun-training-hero.jpg');
   background-size: cover;
   background-position: center;
   position: relative;
@@ -11223,7 +11242,7 @@ a.loc-card-link:hover .loc-directions-hint {
 }
 
 .award-banner {
-  background-image: url("../images/ngo/ngo-hero.png");
+  background-image: url("/assets/images/ngo/ngo-hero.png");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -11879,13 +11898,15 @@ a.loc-card-link:hover .loc-directions-hint {
   margin-bottom: 1.5rem;
 }
 
-.who-logo {
-  width: 200px;
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.5rem;
-  text-align: center;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+
+@media (max-width: 575.98px) {
+  .who-logo {
+    width: 200px;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+   
+  }
 }
 
 .who-logo img {
@@ -13156,7 +13177,7 @@ a.loc-card-link:hover .loc-directions-hint {
   max-height: 280px;
   
   width: 100%;
-  object-fit: contain;
+  
   position: relative;
   z-index: 1;
   /* image-specific drop shadow so it reads over the gradient */

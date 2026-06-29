@@ -3,86 +3,234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Donation To Chess NYC™</title>
-
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png">
+  <title>Donation To Chess NYC™ - Chess NYC</title>
+  
+  <link rel="icon" type="image/png" href="/assets/images/favicon-32.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
   <link rel="stylesheet" href="/assets/css/style.css">
   
 </head>
 <body>
 
-<script src="/components/site-header.js" defer></script>
-<script src="/components/site-footer.js" defer></script>
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+  <site-header></site-header>
 
-<site-header></site-header>
+  <!-- ── MAIN PRODUCT SECTION ── -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-3 align-items-start">
 
-<!-- ===================== DONATION PRODUCT ===================== -->
-<section class="py-5">
-  <div class="container">
-    <div class="row g-4 ">
-
-      <!-- Gallery -->
-      <div class="col-12 col-lg-6 py-5">
-        <div class="donation-gallery">
-          <img id="donationMainImg"
-               src="/assets/images/about/banner-hero.jpg"
-               alt="Child putting a coin into a donation box"
-               class="donation-main-img">
-        </div>
-        <div class="donation-thumbs d-flex mt-3">
-          <button type="button" class="donation-thumb active" data-img="/assets/images/about/banner-hero.jpg">
-            <img src="/assets/images/about/banner-hero.jpg" alt="Donation box thumbnail">
-          </button>
-          <button type="button" class="donation-thumb" data-img="/assets/images/about/donation-children-group.jpg">
-            <img src="/assets/images/about/donation-children-group.jpg" alt="Students in classroom thumbnail">
-          </button>
-        </div>
-      </div>
-
-      <!-- Details -->
-      <div class="col-12 col-lg-6">
-        <h1 class="donation-title">Donation To Chess NYC&trade;</h1>
-        <hr class="donation-divider">
-
-        <p class="donation-subtext">Choose An Option Below To <br>Donate A Custom Amount.</p>
-
-        <div class="row align-items-center g-3 mt-2">
-          <div class="col-auto">
-            <label for="donationAmount" class="donation-label mb-0">Donation Amount</label>
+        <!-- LEFT: Product Image -->
+        <div class="col-12 col-lg-6">
+          <div class="aso-img-wrap">
+            <img id="donationMainImg"
+                 src="/assets/images/about/banner-hero.jpg"
+                 alt="Donation To Chess NYC"
+                 class="aso-product-img img-fluid w-100">
+            <span class="aso-img-badge">
+              <i class="fa-solid fa-heart me-1"></i>Support Chess NYC
+            </span>
           </div>
-          <div class="col-auto">
-            <select id="donationAmount" class="form-select donation-select">
-              <option selected>Choose an option</option>
-              <option value="10">$10</option>
-              <option value="25">$25</option>
-              <option value="50">$50</option>
-              <option value="100">$100</option>
-              <option value="custom">Custom Amount</option>
-            </select>
+
+          <!-- Thumbnails -->
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="button" class="donation-thumb active" data-img="/assets/images/about-img/banner-4-scaled-1.jpg">
+              <img src="/assets/images/about/banner-hero.jpg" alt="Donation thumbnail 1">
+            </button>
+            <button type="button" class="donation-thumb" data-img="/assets/images/about-img/donation-children-group.jpg">
+              <img src="/assets/images/about/donation-children-group.jpg" alt="Donation thumbnail 2">
+            </button>
+          </div>
+
+          <!-- Feature pills under image -->
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <span class="aso-feature-pill"><i class="fa-solid fa-shield-halved"></i> Secure Donation</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-children"></i> Kids Benefit</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-certificate"></i> Non-Profit</span>
+            <span class="aso-feature-pill"><i class="fa-solid fa-star"></i> Make An Impact</span>
           </div>
         </div>
 
-        <div class="d-flex align-items-center gap-3 mt-4">
-          <div class="qty-stepper d-flex align-items-center">
-            <button type="button" class="qty-btn" id="qtyDecrease" aria-label="Decrease quantity">-</button>
-            <input type="text" class="qty-input" id="qtyInput" value="1" aria-label="Quantity">
-            <button type="button" class="qty-btn" id="qtyIncrease" aria-label="Increase quantity">+</button>
-          </div>
-          <a href="/my-account.html" class="btn-register text-decoration-none" >Register</a>
-        </div>
-      </div>
+        <!-- RIGHT: Product Info + Form -->
+        <div class="col-12 col-lg-6">
 
+          <!-- Title block -->
+          <div class="aso-title-block mb-3">
+            <h1 class="aso-product-title">Donation To Chess NYC&trade;</h1>
+            <p class="aso-enrollment-badge">
+              <i class="fa-solid fa-hand-holding-heart me-1"></i>Support Our Mission
+            </p>
+          </div>
+
+          <!-- Description -->
+          <div class="aso-desc mb-4">
+            <p>Your generous donation helps Chess NYC bring the transformative power of chess to children across New York City. Every contribution — big or small — funds programs, equipment, and coaching for students who need it most.</p>
+            <p>Chess NYC is a 501(c)(3) non-profit organization. All donations are tax-deductible to the extent permitted by law. Choose an amount below and help us grow the next generation of strategic thinkers.</p>
+          </div>
+
+          <!-- ── FORM CARD ── -->
+          <div class="aso-form-card">
+
+            <!-- Donation Amount -->
+            <div class="aso-field-group">
+              <label class="aso-field-label" for="donationAmount">
+                <i class="fa-solid fa-dollar-sign"></i>
+                <span>*Donation Amount</span>
+                <span class="aso-required-badge">Required</span>
+              </label>
+              <select id="donationAmount" class="form-select aso-select" required>
+                <option value="" disabled selected>Choose An Amount</option>
+                <option value="10">$10 — Starter Support</option>
+                <option value="25">$25 — Community Supporter</option>
+                <option value="50">$50 — Chess Champion</option>
+                <option value="100">$100 — Grand Patron</option>
+                <option value="custom">Custom Amount</option>
+              </select>
+              <p class="aso-inline-price mb-0 mt-2" id="donInlinePrice" style="display:none;"></p>
+              <div class="invalid-feedback">Please choose a donation amount.</div>
+            </div>
+
+            <!-- Custom Amount (shown conditionally) -->
+            <div class="aso-field-group" id="customAmountGroup" style="display:none;">
+              <label class="aso-field-label" for="customAmount">
+                <i class="fa-solid fa-pen"></i>
+                <span>*Enter Custom Amount ($)</span>
+                <span class="aso-required-badge">Required</span>
+              </label>
+              <input type="number" id="customAmount" class="form-control aso-select"
+                     placeholder="e.g. 75" min="1" step="1">
+              <div class="invalid-feedback">Please enter a valid amount.</div>
+            </div>
+
+            <!-- Dedication / Note -->
+            <div class="aso-field-group mb-0">
+              <label class="aso-field-label" for="donNote">
+                <i class="fa-solid fa-message"></i>
+                <span>Dedication / Note (Optional)</span>
+              </label>
+              <input type="text" id="donNote" class="form-control aso-select"
+                     placeholder="e.g. In honor of someone special">
+            </div>
+
+          </div><!-- /aso-form-card -->
+
+          <!-- Totals -->
+          <div class="aso-totals mt-4">
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+              <span class="text-secondary small">
+                <i class="fa-regular fa-rectangle-list me-1" style="color:var(--purple);"></i>Donation Amount
+              </span>
+              <span class="text-secondary small" id="donOptionsAmt">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-2">
+              <span class="fw-bold small">
+                <i class="fa-solid fa-circle-check me-1 text-success"></i>Total Donation
+              </span>
+              <span class="fw-bold small" id="donFinalTotalLabel">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Big price -->
+          <p class="aso-big-price mt-1 mb-4" id="donBigPrice">$0.00</p>
+
+          <!-- QTY + Register -->
+          <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+            <div class="aso-qty-stepper d-flex align-items-center">
+              <button type="button" class="aso-qty-btn aso-qty-decrease" data-target="donQty">−</button>
+              <input type="text" class="aso-qty-input" id="donQty" value="1" readonly>
+              <button type="button" class="aso-qty-btn aso-qty-increase" data-target="donQty">+</button>
+            </div>
+            <button type="button" id="donSubmitBtn" class="btn aso-register-btn flex-grow-1">
+              <i class="fa-solid fa-heart me-2"></i>Donate Now
+            </button>
+          </div>
+
+          <!-- Secure note -->
+          <p class="text-muted small d-flex align-items-center gap-1 mb-0">
+            <i class="fa-solid fa-lock"></i> Secure checkout. Receipt delivered by email after payment.
+          </p>
+
+        </div><!-- /right col -->
+      </div><!-- /row -->
     </div>
-  </div>
-</section>
+  </section>
 
-<site-footer></site-footer>
+  <site-footer></site-footer>
 
-<script src="/components/scroll-to-top.js" defer></script>
-<script src="/assets/bootstrap/bootstrap.js"></script>
-<script src="/assets/js/about.js"></script>
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script>
+    // ── Thumbnail swap
+    document.querySelectorAll('.donation-thumb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.donation-thumb').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('donationMainImg').src = btn.dataset.img;
+      });
+    });
+
+    // ── Price logic
+    const amountMap = { '10': 10, '25': 25, '50': 50, '100': 100 };
+
+    function getBasePrice() {
+      const val = document.getElementById('donationAmount').value;
+      if (val === 'custom') {
+        const c = parseFloat(document.getElementById('customAmount').value);
+        return isNaN(c) || c < 1 ? 0 : c;
+      }
+      return amountMap[val] || 0;
+    }
+
+    function updateTotals() {
+      const qty   = parseInt(document.getElementById('donQty').value) || 1;
+      const base  = getBasePrice();
+      const total = base * qty;
+      const fmt   = v => '$' + v.toFixed(2);
+
+      document.getElementById('donOptionsAmt').textContent      = fmt(base);
+      document.getElementById('donFinalTotalLabel').textContent  = fmt(total);
+      document.getElementById('donBigPrice').textContent         = fmt(total);
+
+      const pill = document.getElementById('donInlinePrice');
+      if (base > 0) { pill.textContent = fmt(base); pill.style.display = 'block'; }
+      else           { pill.style.display = 'none'; }
+    }
+
+    // Amount select
+    document.getElementById('donationAmount').addEventListener('change', function () {
+      const customGroup = document.getElementById('customAmountGroup');
+      customGroup.style.display = this.value === 'custom' ? 'block' : 'none';
+      updateTotals();
+    });
+
+    // Custom amount input
+    document.getElementById('customAmount').addEventListener('input', updateTotals);
+
+    // Qty stepper
+    document.querySelectorAll('.aso-qty-decrease, .aso-qty-increase').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.target);
+        let val = parseInt(input.value) || 1;
+        if (btn.classList.contains('aso-qty-increase')) val = Math.min(val + 1, 99);
+        if (btn.classList.contains('aso-qty-decrease')) val = Math.max(val - 1, 1);
+        input.value = val;
+        updateTotals();
+      });
+    });
+
+    // Submit
+    document.getElementById('donSubmitBtn').addEventListener('click', () => {
+      const sel = document.getElementById('donationAmount');
+      if (!sel.value) { sel.classList.add('is-invalid'); return; }
+      sel.classList.remove('is-invalid');
+      if (sel.value === 'custom') {
+        const c = document.getElementById('customAmount');
+        if (!c.value || parseFloat(c.value) < 1) { c.classList.add('is-invalid'); return; }
+        c.classList.remove('is-invalid');
+      }
+      window.location.href = '/my-account.html';
+    });
+  </script>
 </body>
 </html>

@@ -29,10 +29,10 @@ class SiteFooter extends HTMLElement {
 
         <div class="footer-top">
           <div class="container">
-            <div class="row g-4 footer-grid">
+            <div class="row g-4 justify-content-center footer-grid">
 
               <!-- Col 1: Logo + Tagline + Social -->
-              <div class="col-12 col-sm-6 col-lg-3 footer-col">
+              <div class="col-12  col-md-4 col-sm-6 col-lg-3 footer-col">
                 <div class="footer-logo mb-3">
                   <img src="/assets/images/shared/header-logo.png" alt="Chess NYC Logo" loading="lazy">
                 </div>
@@ -57,7 +57,7 @@ class SiteFooter extends HTMLElement {
               </div>
 
               <!-- Col 2: Company -->
-              <div class="col-12 col-sm-6 col-lg-2 footer-col">
+              <div class="col-6 col-md-4 col-sm-6 col-lg-2 footer-col">
                 <h3 class="footer-heading">Company</h3>
                 <ul class="footer-links">
                   <li><a href="/about/about-us.html"><i class="fas fa-chevron-right"></i>About</a></li>
@@ -68,7 +68,7 @@ class SiteFooter extends HTMLElement {
               </div>
 
               <!-- Col 3: Support -->
-              <div class="col-12 col-sm-6 col-lg-2 footer-col">
+              <div class="col-6 col-md-4 col-sm-6 col-lg-2 footer-col">
                 <h3 class="footer-heading">Support</h3>
                 <ul class="footer-links">
                   <li><a href="/contact-us.html"><i class="fas fa-chevron-right"></i>Contact Us</a></li>
@@ -79,7 +79,7 @@ class SiteFooter extends HTMLElement {
               </div>
 
               <!-- Col 4: Locations / Visit Us -->
-              <div class="col-12 col-sm-6 col-lg-2 footer-col">
+              <div class="col-12  col-md-6 col-sm-6 col-lg-2 footer-col">
                 <h3 class="footer-heading">Visit Us</h3>
                 <ul class="footer-links footer-links--locations">
                   <li>
@@ -96,17 +96,17 @@ class SiteFooter extends HTMLElement {
 </a>
  <div class="d-flex flex-wrap align-items-center  gap-4">
               <a href="https://www.chessnyc.com" target="_blank" rel="noopener" aria-label="Chess NYC">
-                <img src="/assets/images/chess-nyc-logo-rounded.png" alt="Chess NYC Logo" loading="lazy" class="footer-badge-logo footer-badge-logo--chess">
+                <img src="/assets/images/shared/chess-nyc-logo-rounded.png" alt="Chess NYC Logo" loading="lazy" class="footer-badge-logo footer-badge-logo--chess">
               </a>
               <a href="https://www.yelp.com/biz/chess-nyc-new-york" target="_blank" rel="noopener" aria-label="Yelp">
-                <img src="/assets/images/yelp-logo.png" alt="Yelp Logo" loading="lazy" class="footer-badge-logo footer-badge-logo--yelp">
+                <img src="/assets/images/shared/yelp-logo.png" alt="Yelp Logo" loading="lazy" class="footer-badge-logo footer-badge-logo--yelp">
               </a>
             </div>
                 </div>
               </div>
 
               <!-- Col 5: Newsletter -->
-              <div class="col-12 col-sm-6 col-lg-3 footer-col footer-newsletter">
+              <div class="col-12 col-md-6 col-sm-6 col-lg-3 footer-col footer-newsletter">
                 <h3 class="footer-heading">Newsletter</h3>
                 <p class="mb-3">
                   Sign up to get updates on chess events, fun & training camps,
