@@ -11286,6 +11286,7 @@ a.loc-card-link:hover .loc-directions-hint {
   font-weight: 800;
   letter-spacing: 0.06em;
   border-radius: 3px;
+  padding: 0.5rem 1rem;
   text-decoration: none;
   transition: opacity 0.2s;
   margin-top: 0.25rem;

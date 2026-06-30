@@ -5,7 +5,7 @@ class ContactBar extends HTMLElement {
 
   connectedCallback() {
     // Read optional attributes for customization
-    const logoSrc = this.getAttribute("logo-src") || "/assets/images/logo.png";
+    const logoSrc = this.getAttribute("logo-src") || "/assets/images/shared/logo.png";
     const avatarSrc =
       this.getAttribute("avatar-src") || "/assets/images/events/white-logo.png";
     const brandName =
