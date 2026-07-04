@@ -11,7 +11,7 @@
   style.textContent = `
     #stt-btn {
       position: fixed;
-      bottom: 3rem;
+      bottom: 4.2rem;
       right: 30px;
       width: 44px;
       height: 44px;

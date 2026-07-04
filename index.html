@@ -3,29 +3,680 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chess NYC</title>
+  <title>Chess NYC — Everything Chess In NYC</title>
+  <meta name="description" content="ChessNYC™ offers after-school chess programs, camps, private lessons, and online play for ages 4 to 104. Book your free evaluation today.">
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
   <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/style.css">
-  
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+   Homepage — Enhanced UI (v2)
+   Prefix: hp- (Homepage) — zero collisions with style.css.
+   Reuses existing tokens only: --purple, --purple-deep, --gold,
+   --gold-dark, --red.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── PROMO CAROUSEL: native swipe, scroll-snap, shows every card ── */
+.promo-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-left: 1rem;
+  padding-bottom: 0.5rem;
+  transform: none !important;
+}
+
+.promo-track::-webkit-scrollbar {
+  height: 5px;
+}
+.promo-track::-webkit-scrollbar-thumb {
+  background: rgba(87, 5, 139, 0.25);
+  border-radius: 10px;
+}
+
+.promo-card,
+.hp-promo-card {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+/* Desktop: ~3-4 cards visible */
+.promo-card,
+.hp-promo-card {
+  width: min(280px, 30vw);
+  aspect-ratio: 1 / 1;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .promo-card,
+  .hp-promo-card {
+    width: min(240px, 42vw);
+  }
+}
+
+/* Mobile: one full card + a peek of the next = obvious swipe cue */
+@media (max-width: 767px) {
+  .promo-track {
+    gap: 0.85rem;
+  }
+  .promo-card,
+  .hp-promo-card {
+    width: 68%;
+    border-width: 3px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .promo-track {
+    gap: 0.6rem;
+  }
+  .promo-card,
+  .hp-promo-card {
+    width: 72%;
+  }
+  .hp-promo-title {
+    font-size: 0.72rem;
+  }
+  .hp-promo-cta {
+    font-size: 0.58rem;
+  }
+  .hp-promo-badge {
+    font-size: 0.5rem;
+    padding: 2px 7px;
+  }
+}
+
+/* ── 1. HERO ENHANCEMENTS ── */
+
+.hp-brand-shine {
+  background: linear-gradient(90deg, var(--gold) 0%, #fff3d0 45%, var(--gold) 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hpShine 5s linear infinite;
+}
+
+@keyframes hpShine {
+  0% { background-position: 0% center; }
+  100% { background-position: -200% center; }
+}
+
+.hp-hero-deco {
+  position: absolute;
+  right: 2%;
+  bottom: -6%;
+  font-size: clamp(8rem, 16vw, 16rem);
+  color: rgba(255, 255, 255, 0.05);
+  z-index: 1;
+  pointer-events: none;
+  line-height: 1;
+  animation: hpFloat 7s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes hpFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(-4deg); }
+}
+
+/* ── 2. SHIMMER BUTTON ── */
+.hp-btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.hp-btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+
+.hp-btn-shimmer:hover::after {
+  left: 130%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-brand-shine,
+  .hp-hero-deco,
+  .hp-btn-shimmer::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── 3. GLASS STAT CARDS ── */
+.hp-stat-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 1.5rem 1rem 1.25rem;
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+  height: 100%;
+}
+
+.hp-stat-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+}
+
+.hp-stat-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 0.65rem;
+  background: rgba(212, 160, 23, 0.18);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 1.05rem;
+}
+
+/* ── 4. PROMO CARDS v2 — overlay caption + badge ── */
+.hp-promo-card {
+  position: relative;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  border: 6px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.hp-promo-card:hover,
+.hp-promo-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 38px rgba(60, 14, 102, 0.3);
+}
+
+.hp-promo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.hp-promo-card:hover img {
+  transform: scale(1.08);
+}
+
+.hp-promo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  background: linear-gradient(
+    180deg,
+    rgba(60, 14, 102, 0) 40%,
+    rgba(20, 6, 35, 0.88) 100%
+  );
+}
+
+.hp-promo-title {
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.hp-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: translateX(-4px);
+  opacity: 0.85;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.hp-promo-card:hover .hp-promo-cta {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.hp-promo-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 50px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.hp-promo-badge--red {
+  background: var(--red);
+}
+
+/* ── 5. SERVICE ROW ICON BADGE + HOVER LIFT ── */
+.hp-service-row {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hp-service-row:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 42px rgba(87, 5, 139, 0.12);
+}
+
+.hp-service-icon-badge {
+  position: absolute;
+  top: -18px;
+  left: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--purple);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 20px rgba(87, 5, 139, 0.35);
+  z-index: 2;
+}
+
+.hp-service-img-wrap {
+  position: relative;
+  margin-top: 10px;
+}
+
+/* ── 6. STEP CONNECTOR (How It Works) ── */
+@media (min-width: 768px) {
+  .hp-steps-row {
+    position: relative;
+  }
+
+  .hp-steps-row::before {
+    content: "";
+    position: absolute;
+    top: 34px;
+    left: 16.5%;
+    right: 16.5%;
+    height: 3px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--gold) 0px,
+      var(--gold) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+    background-size: 200% 100%;
+    animation: hpDashFlow 4s linear infinite;
+    z-index: 0;
+  }
+}
+
+@keyframes hpDashFlow {
+  0% { background-position: 0 0; }
+  100% { background-position: -40px 0; }
+}
+
+.hp-step-num {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(212, 160, 23, 0.4);
+}
+
+.hiw-card {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 7. TESTIMONIAL v2 ── */
+.hp-testi-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #ede8f8;
+  border-top: 4px solid var(--gold);
+  box-shadow: 0 6px 24px rgba(87, 5, 139, 0.08);
+  padding: 1.75rem 1.75rem 1.5rem;
+  position: relative;
+  height: 100%;
+}
+
+.hp-testi-quote-mark {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 3rem;
+  font-family: Georgia, serif;
+  color: rgba(87, 5, 139, 0.08);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hp-testi-avatar {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── 8. STICKY MOBILE BOOK-NOW BAR ── */
+.hp-sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1500;
+  background: var(--purple-deep);
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.hp-sticky-cta.visible {
+  transform: translateY(0);
+}
+
+.hp-sticky-cta-text {
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hp-sticky-cta-text span {
+  display: block;
+  color: var(--gold);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hp-sticky-cta-btn {
+  flex-shrink: 0;
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.6rem 1.3rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+  .hp-sticky-cta { display: none; }
+}
+
+/* ── 9. MISC ── */
+.hp-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(212, 160, 23, 0.12);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-radius: 50px;
+  padding: 4px 14px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-steps-row::before {
+    animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════
+   Mobile Refinements + Hero Polish (v3)
+═══════════════════════════════════════ */
+
+.btn-hero.hp-btn-shimmer {
+  padding: 1rem 2.1rem;
+  font-size: 1rem;
+  border-radius: 50px;
+  box-shadow: 0 10px 28px rgba(212, 160, 23, 0.4);
+}
+
+.hero-text h1 {
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 767px) {
+  .hero .hero-inner .row {
+    padding-block: 2.75rem 3rem !important;
+  }
+  .welcome-tag { font-size: 13px; }
+  .hero-text h1 {
+    font-size: clamp(26px, 8vw, 34px);
+    margin-bottom: 0.85rem !important;
+  }
+  .hero-text p {
+    font-size: 14px;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 1rem !important;
+  }
+  .feature-pills { gap: 0.35rem; }
+  .feature-pill { font-size: 0.62rem; padding: 3px 9px; }
+  .hero-buttons { gap: 0.6rem !important; }
+  .btn-hero.hp-btn-shimmer,
+  .il-btn-hero-secondary {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .value-text p,
+  .adv-text p,
+  .hiw-card p,
+  .join-inner p,
+  .featured-card p,
+  .prod-description,
+  .oc-card-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hp-testi-card p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 575px) {
+  .oc-stats.py-5,
+  .promo-carousel-section.py-5,
+  .affiliates-section.py-5,
+  .value-strip,
+  .hiw-section,
+  .faq-section,
+  .testimonials-section.py-5 {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.25rem !important;
+  }
+  .service-row.hp-service-row {
+    padding: 1.75rem 1.25rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .sec-header { padding: 1.5rem 1rem 1rem; }
+  .sec-header h2 { font-size: 1.15rem; }
+  h2 { font-size: clamp(1.3rem, 6vw, 1.8rem) !important; }
+}
+
+@media (max-width: 575px) {
+  .hp-hero-deco,
+  .footer-top::before {
+    display: none;
+  }
+  .service-list li { font-size: 0.85rem; }
+  .hp-stat-card { padding: 1.1rem 0.6rem 0.95rem; }
+  .oc-stat-number { font-size: 1.6rem; }
+  .oc-stat-label { font-size: 0.62rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text p,
+  .value-text p,
+  .adv-text p,
+  .hiw-card p,
+  .hp-testi-card p {
+    -webkit-line-clamp: unset;
+  }
+}
+
+/* ═══════════════════════════════════════
+   Mobile Image-Size Fixes (v4)
+═══════════════════════════════════════ */
+
+/* ── Affiliates logo scroll: 150x150 is huge on phones ── */
+@media (max-width: 767px) {
+  .logo-track {
+    gap: 45px;
+  }
+  .logo-track img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-track {
+    gap: 30px;
+  }
+  .logo-track img {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* ── Service row images: large squares → shorter on mobile ── */
+@media (max-width: 767px) {
+  .service-img-wrap img {
+    max-height: 220px;
+    width: 100%;
+    object-fit: cover;
+  }
+  .hp-service-icon-badge {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+    top: -14px;
+    left: 16px;
+  }
+}
+
+/* ── Deep Thoughts banner: full-bleed image often oversized ── */
+@media (max-width: 767px) {
+  .deep-thoughts-banner img {
+    max-height: 160px;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 480px) {
+  .deep-thoughts-banner img {
+    max-height: 120px;
+  }
+}
+  </style>
 </head>
 <body>
+
+  <!-- Skip link for keyboard / screen-reader users -->
+  <a class="visually-hidden-focusable btn btn-light position-absolute top-0 start-0 m-2" style="z-index:2000;" href="#main-content">Skip to main content</a>
 
   <script src="/components/site-header.js" defer></script>
   <script src="/components/site-footer.js" defer></script>
   <site-header></site-header>
 
   <!-- ══ HERO ══ -->
-  <section class="hero header-transparent">
-    <img src="/assets/images/index/index-hero.jpg" class="hero-video" alt="">
+  <section class="hero header-transparent" id="main-content">
+    <img src="/assets/images/index/index-hero.jpg" class="hero-video" alt="" loading="eager">
     <div class="hero-overlay"></div>
+    <span class="hp-hero-deco" aria-hidden="true">♞</span>
     <div class="hero-inner px-0">
       <div class="row align-items-center g-4 mx-auto" style="padding: 5rem 2rem;">
         <div class="col-12 col-lg-6 hero-text">
           <span class="welcome-tag d-block mb-3">Welcome to ChessNYC™</span>
           <h1 class="text-white mb-4">
-            Discover Why, <span class="brand">ChessNYC™</span>
+            Discover Why, <span class="brand hp-brand-shine">ChessNYC™</span>
             Is The Standard For "Everything Chess In NYC!"
           </h1>
           <p class="text-white mb-4">
@@ -35,13 +686,24 @@
             enthusiastic, mainstream, sporting, and fun approach to beginners and advanced players alike.
             Ages 4 to 104!
           </p>
-          <div class="hero-buttons d-flex flex-column align-items-start gap-3">
-            <a class="btn-hero" href="/product/one-time-personal-evaluation.html">Book Your One-Time Free Evaluation!</a>
-            <a class="btn-hero" href="/product/discount-deals-vouchers-for-all-programs.html">Get Season Deals Here!</a>
+
+          <!-- Quick trust pills -->
+          <div class="feature-pills mb-3" role="list" aria-label="Program highlights">
+            <span class="feature-pill" role="listitem"><i class="fas fa-child-reaching"></i> Ages 4–104</span>
+            <span class="feature-pill" role="listitem"><i class="fas fa-map-marker-alt"></i> NYC-Based Programs</span>
+            <span class="feature-pill" role="listitem"><i class="fas fa-star"></i> Highly-Rated Coaches</span>
+            <span class="feature-pill" role="listitem"><i class="fas fa-globe"></i> In-Person &amp; Online</span>
+          </div>
+
+          <div class="hero-buttons d-flex flex-wrap align-items-start gap-3">
+            <a class="btn-hero hp-btn-shimmer" href="/product/one-time-personal-evaluation.html">Book Your One-Time Free Evaluation!</a>
+            <a class="il-btn-hero-secondary" href="/programs/open-enrollment.html">
+              <i class="fas fa-compass"></i> Explore Programs
+            </a>
           </div>
         </div>
         <div class="col-lg-6 hero-image d-none d-lg-flex justify-content-center">
-          <img src="/assets/images/index/hero-king-piece.png" alt="Golden Chess King" class="img-fluid">
+          <img src="/assets/images/index/hero-king-piece.png" alt="Golden Chess King" class="img-fluid" loading="eager">
         </div>
       </div>
     </div>
@@ -50,98 +712,120 @@
   <!-- ══ PROMO CAROUSEL ══ -->
   <section class="promo-carousel-section py-5 bg-light">
     <div class="container">
+      <div class="sec-header reveal">
+        <h2>Explore Our Programs</h2>
+        <p>From after-school clubs to worldwide online play — find the right fit below.</p>
+      </div>
       <div class="overflow-hidden">
         <div class="promo-track" id="promoTrack">
-          <a class="promo-card" href="/programs/open-enrollment.html"><img src="/assets/images/index/open-enrollment-promo.png" alt="Cool Club"></a>
-          <a class="promo-card" href="/chessplayngo/chessplayngo.html"><img src="/assets/images/index/chessplayngo-promo.png" alt="Play N Go"></a>
-          <a class="promo-card" href="/lessons/in-person-lesson.html"><img src="/assets/images/index/in-person-lesson-promo.png" alt="Private Lessons"></a>
-          <a class="promo-card" href="/product/fun-training-camps.html"><img src="/assets/images/index/fun-training-camps-promo.png" alt="Juneteenth Camp"></a>
+          <a class="promo-card hp-promo-card" href="/programs/open-enrollment.html" aria-label="Open Enrollment programs">
+            <span class="hp-promo-badge">Popular</span>
+            <img src="/assets/images/index/open-enrollment-promo.png" alt="Open Enrollment" loading="lazy">
+            <span class="hp-promo-overlay">
+              <span class="hp-promo-title">Open Enrollment</span>
+              <span class="hp-promo-cta">View Program <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
+          <a class="promo-card hp-promo-card" href="/chessplayngo/chessplayngo.html" aria-label="Play N' Go Online">
+            <span class="hp-promo-badge hp-promo-badge--red">New</span>
+            <img src="/assets/images/index/chessplayngo-promo.png" alt="Play N' Go Online" loading="lazy">
+            <span class="hp-promo-overlay">
+              <span class="hp-promo-title">Play N' Go™ Online</span>
+              <span class="hp-promo-cta">View Program <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
+          <a class="promo-card hp-promo-card" href="/lessons/in-person-lesson.html" aria-label="Private Lessons">
+            <img src="/assets/images/index/in-person-lesson-promo.png" alt="Private Lessons" loading="lazy">
+            <span class="hp-promo-overlay">
+              <span class="hp-promo-title">Private Lessons</span>
+              <span class="hp-promo-cta">View Program <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
+          <a class="promo-card hp-promo-card" href="/product/fun-training-camps.html" aria-label="Fun and Training Camps">
+            <img src="/assets/images/index/fun-training-camps-promo.png" alt="Fun and Training Camps" loading="lazy">
+            <span class="hp-promo-overlay">
+              <span class="hp-promo-title">Fun &amp; Training Camps™</span>
+              <span class="hp-promo-cta">View Program <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
         </div>
-      </div>
-      <div class="carousel-dots d-flex justify-content-center gap-2 mt-3" id="promoDots">
-        <button class="active"></button>
-        <button></button>
       </div>
     </div>
   </section>
 
   <!-- ══ DEEP THOUGHTS BANNER ══ -->
-  <div class="deep-thoughts-banner px-5">
-    <img src="/assets/images/index/deep-thought-banner.png" alt="Deep Thoughts" class="img-fluid w-100">
+  <div class="deep-thoughts-banner">
+    <img src="/assets/images/index/deep-thought-banner.png" alt="Deep Thoughts" class="img-fluid w-100" loading="lazy">
   </div>
 
   <!-- ══ AFFILIATES ══ -->
-  <!-- data-fontsize="50" from Elementor -->
   <section class="affiliates-section py-5 bg-white text-center">
     <div class="container">
       <h2 class="fw-black mb-4" style="font-size: clamp(32px, 4vw, 50px);">Our Affiliates And Partner Schools</h2>
     </div>
     <div class="logo-carousel-wrapper position-relative overflow-hidden" style="max-width:1200px; margin:0 auto;">
       <div class="logo-track" id="logoTrack">
-        <img src="/assets/images/shared/affiliates/affiliate-1.png" alt="Partner 1">
-        <img src="/assets/images/shared/affiliates/affiliate-2.png" alt="Partner 4">
-        <img src="/assets/images/shared/affiliates/affiliate-3.png" alt="Partner 2">
-        <img src="/assets/images/shared/affiliates/affiliate-4.png" alt="Short Castle">
-        <img src="/assets/images/shared/affiliates/affiliate-5.png" alt="Chesslang">
-        <img src="/assets/images/shared/affiliates/affiliate-6.png" alt="Store">
-        <img src="/assets/images/shared/affiliates/affiliate-spur.jpg" alt="Spur">
-        <img src="/assets/images/shared/affiliates/affiliate-ps132.jpg" alt="PS132">
-        <img src="/assets/images/shared/affiliates/affiliate-ps182.jpg" alt="PS182">
-        <img src="/assets/images/shared/affiliates/affiliate-kew.jpg" alt="KEW">
-        <img src="/assets/images/shared/affiliates/affiliate-is392.jpg" alt="IS392">
-        <img src="/assets/images/shared/affiliates/affiliate-nydoc.jpg" alt="NYDOC">
-        <img src="/assets/images/shared/affiliates/affiliate-ps196.jpg" alt="PS196">
-        <img src="/assets/images/shared/affiliates/affiliate-ps174.jpg" alt="PS174">
-        <img src="/assets/images/shared/affiliates/affiliate-ps156.jpg" alt="PS156">
-        <img src="/assets/images/shared/affiliates/affiliate-ps153.jpg" alt="PS153">
-        <img src="/assets/images/shared/affiliates/affiliate-ps110.jpg" alt="PS110">
-        <img src="/assets/images/shared/affiliates/affiliate-ps42.jpg" alt="PS42">
-        <img src="/assets/images/shared/affiliates/affiliate-ycs.jpg" alt="YCS">
-        <img src="/assets/images/shared/affiliates/affiliate-wagner.jpg" alt="Wagner">
-        <img src="/assets/images/shared/affiliates/affiliate-ps267.jpg" alt="PS267">
-        <img src="/assets/images/shared/affiliates/affiliate-ps183.jpg" alt="PS183">
-        <img src="/assets/images/shared/affiliates/affiliate-ps8.jpg" alt="PS8">
-        <img src="/assets/images/shared/affiliates/affiliate-nest.jpg" alt="NEST">
-        <img src="/assets/images/shared/affiliates/affiliate-mhs.jpg" alt="MHS">
-        <img src="/assets/images/shared/affiliates/affiliate-hva.jpg" alt="HVA">
-        <img src="/assets/images/shared/affiliates/affiliate-eastny.jpg" alt="EastNY">
-        <img src="/assets/images/shared/affiliates/affiliate-css.jpg" alt="CSS">
-        <img src="/assets/images/shared/affiliates/affiliate-cpcs.jpg" alt="CPCS">
-        <img src="/assets/images/shared/affiliates/affiliate-ps107.jpg" alt="PS107">
+        <img src="/assets/images/shared/affiliates/affiliate-1.png" alt="Partner 1" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-2.png" alt="Partner 4" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-3.png" alt="Partner 2" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-4.png" alt="Short Castle" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-5.png" alt="Chesslang" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-6.png" alt="Store" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-spur.jpg" alt="Spur" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps132.jpg" alt="PS132" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps182.jpg" alt="PS182" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-kew.jpg" alt="KEW" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-is392.jpg" alt="IS392" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-nydoc.jpg" alt="NYDOC" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps196.jpg" alt="PS196" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps174.jpg" alt="PS174" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps156.jpg" alt="PS156" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps153.jpg" alt="PS153" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps110.jpg" alt="PS110" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps42.jpg" alt="PS42" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ycs.jpg" alt="YCS" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-wagner.jpg" alt="Wagner" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps267.jpg" alt="PS267" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps183.jpg" alt="PS183" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps8.jpg" alt="PS8" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-nest.jpg" alt="NEST" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-mhs.jpg" alt="MHS" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-hva.jpg" alt="HVA" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-eastny.jpg" alt="EastNY" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-css.jpg" alt="CSS" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-cpcs.jpg" alt="CPCS" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps107.jpg" alt="PS107" loading="lazy">
         <!-- duplicate set for infinite scroll -->
-        <img src="/assets/images/shared/affiliates/affiliate-1.png" alt="Partner 1">
-        <img src="/assets/images/shared/affiliates/affiliate-2.png" alt="Partner 4">
-        <img src="/assets/images/shared/affiliates/affiliate-3.png" alt="Partner 2">
-        <img src="/assets/images/shared/affiliates/affiliate-4.png" alt="Short Castle">
-        <img src="/assets/images/shared/affiliates/affiliate-5.png" alt="Chesslang">
-        <img src="/assets/images/shared/affiliates/affiliate-6.png" alt="Store">
-        <img src="/assets/images/shared/affiliates/affiliate-spur.jpg" alt="Spur">
-        <img src="/assets/images/shared/affiliates/affiliate-ps132.jpg" alt="PS132">
-        <img src="/assets/images/shared/affiliates/affiliate-ps182.jpg" alt="PS182">
-        <img src="/assets/images/shared/affiliates/affiliate-kew.jpg" alt="KEW">
-        <img src="/assets/images/shared/affiliates/affiliate-eastny.jpg" alt="EastNY">
-        <img src="/assets/images/shared/affiliates/affiliate-css.jpg" alt="CSS">
-        <img src="/assets/images/shared/affiliates/affiliate-cpcs.jpg" alt="CPCS">
-        <img src="/assets/images/shared/affiliates/affiliate-ps107.jpg" alt="PS107">
+        <img src="/assets/images/shared/affiliates/affiliate-1.png" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-2.png" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-3.png" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-4.png" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-5.png" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-6.png" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-spur.jpg" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps132.jpg" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps182.jpg" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-kew.jpg" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-eastny.jpg" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-css.jpg" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-cpcs.jpg" alt="" aria-hidden="true" loading="lazy">
+        <img src="/assets/images/shared/affiliates/affiliate-ps107.jpg" alt="" aria-hidden="true" loading="lazy">
       </div>
     </div>
   </section>
 
   <!-- ══════════════════════════════════════════════
-       SERVICE ROWS  (6 sections from Elementor doc)
-       All use:  .service-img-wrap  .service-list  .btn-learn
-       from style.css + Bootstrap grid/spacing only.
-       Alternating image sides: odd = img-left, even = img-right
+       SERVICE ROWS
   ═══════════════════════════════════════════════ -->
   <section class="services-section bg-light py-4">
 
-    <!-- ── 1. After School Programs — img LEFT, text RIGHT ── -->
-    <!-- data-fontsize="34" from Elementor -->
-    <div class="service-row container bg-white rounded p-5 mb-4">
+    <!-- 1. After School Programs -->
+    <div class="service-row hp-service-row container bg-white rounded p-5 mb-4 reveal position-relative">
       <div class="row align-items-center g-5">
         <div class="col-12 col-md-6">
-          <div class="service-img-wrap">
-            <img src="/assets/images/index/after-school-programs.png" alt="After School Programs" class="img-fluid">
+          <div class="service-img-wrap hp-service-img-wrap">
+            <span class="hp-service-icon-badge" aria-hidden="true"><i class="fas fa-school"></i></span>
+            <img src="/assets/images/index/after-school-programs.png" alt="After School Programs" class="img-fluid" loading="lazy">
           </div>
         </div>
         <div class="col-12 col-md-6">
@@ -164,17 +848,18 @@
               Join Our Growing Community Today!
             </li>
           </ul>
-          <a class="btn-learn" href="/programs/open-enrollment.html">Learn More</a>
+          <a class="btn-learn" href="/programs/open-enrollment.html">Learn More <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
 
-    <!-- ── 2. Fun and Training Camps™ — img LEFT, text RIGHT ── -->
-    <div class="service-row container bg-white rounded p-5 mb-4">
+    <!-- 2. Fun and Training Camps™ -->
+    <div class="service-row hp-service-row container bg-white rounded p-5 mb-4 reveal position-relative">
       <div class="row align-items-center g-5">
         <div class="col-12 col-md-6">
-          <div class="service-img-wrap">
-            <img src="/assets/images/index/fun-training-camps-service.png" alt="Fun and Training Camps" class="img-fluid">
+          <div class="service-img-wrap hp-service-img-wrap">
+            <span class="hp-service-icon-badge" aria-hidden="true"><i class="fas fa-umbrella-beach"></i></span>
+            <img src="/assets/images/index/fun-training-camps-service.png" alt="Fun and Training Camps" class="img-fluid" loading="lazy">
           </div>
         </div>
         <div class="col-12 col-md-6">
@@ -197,19 +882,18 @@
               Not Just Indoors, Park Play Every Day There's Good Weather!
             </li>
           </ul>
-          <a class="btn-learn" href="/camps/fun-training-camps.html">Learn More</a>
+          <a class="btn-learn" href="/camps/fun-training-camps.html">Learn More <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
 
-    
-
-    <!-- ── 4. Play N' Go™ Online — img LEFT, text RIGHT ── -->
-    <div class="service-row container bg-white rounded p-5 mb-4">
+    <!-- 3. Play N' Go™ Online -->
+    <div class="service-row hp-service-row container bg-white rounded p-5 mb-4 reveal position-relative">
       <div class="row align-items-center g-5">
         <div class="col-12 col-md-6">
-          <div class="service-img-wrap">
-            <img src="/assets/images/index/playngo-online-service.png" alt="Play N Go Online" class="img-fluid">
+          <div class="service-img-wrap hp-service-img-wrap">
+            <span class="hp-service-icon-badge" aria-hidden="true"><i class="fas fa-globe"></i></span>
+            <img src="/assets/images/index/playngo-online-service.png" alt="Play N Go Online" class="img-fluid" loading="lazy">
           </div>
         </div>
         <div class="col-12 col-md-6">
@@ -232,20 +916,19 @@
               Our Fair Play Enforcement Tools Ensure an Equal Playing Field For All Competitors!
             </li>
           </ul>
-          <a class="btn-learn" href="/chessplayngo/chessplayngo.html">Learn More</a>
+          <a class="btn-learn" href="/chessplayngo/chessplayngo.html">Learn More <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
 
-    <!-- ── 5. Online Chess Teachers — img LEFT, text RIGHT ── -->
-    <!-- NEW — was in Elementor doc but missing from index.html -->
-    <!-- data-fontsize="34" from Elementor heading widget -->
-    <div class="service-row container bg-white rounded p-5 mb-4">
+    <!-- 4. Online Chess Teachers -->
+    <div class="service-row hp-service-row container bg-white rounded p-5 mb-4 reveal position-relative">
       <div class="row align-items-center g-5">
         <div class="col-12 col-md-6">
-          <div class="service-img-wrap">
+          <div class="service-img-wrap hp-service-img-wrap">
+            <span class="hp-service-icon-badge" aria-hidden="true"><i class="fas fa-chalkboard-teacher"></i></span>
             <img src="/assets/images/index/online-chess-teachers-service.png"
-                 alt="Online Chess Teachers" class="img-fluid">
+                 alt="Online Chess Teachers" class="img-fluid" loading="lazy">
           </div>
         </div>
         <div class="col-12 col-md-6">
@@ -268,19 +951,18 @@
               Learn from the Best! Put Your Skills to the Test!
             </li>
           </ul>
-          <a class="btn-learn" href="https://www.onlinechessteachers.com/">Learn More</a>
+          <a class="btn-learn" href="https://www.onlinechessteachers.com/">Learn More <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
 
-    <!-- ── 6. Private Lessons — img LEFT, text RIGHT ── -->
-    <!-- NEW — was in Elementor doc but missing from index.html -->
-    <!-- data-fontsize="34" from Elementor heading widget -->
-    <div class="service-row container bg-white rounded p-5 mb-4">
+    <!-- 5. Private Lessons -->
+    <div class="service-row hp-service-row container bg-white rounded p-5 mb-4 reveal position-relative">
       <div class="row align-items-center g-5">
         <div class="col-12 col-md-6">
-          <div class="service-img-wrap">
-            <img src="/assets/images/index/private-lessons-service.png" alt="Private Lessons" class="img-fluid">
+          <div class="service-img-wrap hp-service-img-wrap">
+            <span class="hp-service-icon-badge" aria-hidden="true"><i class="fas fa-user-tie"></i></span>
+            <img src="/assets/images/index/private-lessons-service.png" alt="Private Lessons" class="img-fluid" loading="lazy">
           </div>
         </div>
         <div class="col-12 col-md-6">
@@ -303,17 +985,18 @@
               In-Club, At-Home Citywide, or Online Too!
             </li>
           </ul>
-          <a class="btn-learn" href="/lessons/in-person-lesson.html">Learn More</a>
+          <a class="btn-learn" href="/lessons/in-person-lesson.html">Learn More <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
 
-    <!-- ── 7. Online Programs — img LEFT, text RIGHT ── -->
-    <div class="service-row container bg-white rounded p-5 mb-4">
+    <!-- 6. Online Programs -->
+    <div class="service-row hp-service-row container bg-white rounded p-5 mb-4 reveal position-relative">
       <div class="row align-items-center g-5">
         <div class="col-12 col-md-6">
-          <div class="service-img-wrap">
-            <img src="/assets/images/index/online-programs-service.png" alt="Online Programs" class="img-fluid">
+          <div class="service-img-wrap hp-service-img-wrap">
+            <span class="hp-service-icon-badge" aria-hidden="true"><i class="fas fa-laptop"></i></span>
+            <img src="/assets/images/index/online-programs-service.png" alt="Online Programs" class="img-fluid" loading="lazy">
           </div>
         </div>
         <div class="col-12 col-md-6">
@@ -332,12 +1015,60 @@
               Looking for Online Tournaments and Lessons? Scroll up and Look Under Play N' Go™ Online and Online Chess Teachers
             </li>
           </ul>
-          <a class="btn-learn" href="/programs/online-program.html">Learn More</a>
+          <a class="btn-learn" href="/programs/online-program.html">Learn More <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
 
   </section><!-- /services-section -->
+
+  <!-- ══ WHY PARENTS CHOOSE US (value strip) ══ -->
+  <section class="value-strip reveal" aria-labelledby="why-choose-heading">
+    <div class="container">
+      <div class="sec-header mb-4">
+        <h2 id="why-choose-heading">Why Parents Choose ChessNYC™</h2>
+        <p>Real coaching, real curriculum, real results — not just an after-school babysitter.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="value-item h-100">
+            <div class="value-icon"><i class="fas fa-user-graduate"></i></div>
+            <div class="value-text">
+              <h5>Certified Coaches</h5>
+              <p>Every instructor is vetted for both chess skill and how they connect with kids.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="value-item h-100">
+            <div class="value-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="value-text">
+              <h5>Flexible Scheduling</h5>
+              <p>In-school, online, or after-hours — pick the format that fits your family's week.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="value-item h-100">
+            <div class="value-icon"><i class="fas fa-book-open"></i></div>
+            <div class="value-text">
+              <h5>Proven Curriculum</h5>
+              <p>A structured path from first moves to tournament play, built for every skill level.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="value-item h-100">
+            <div class="value-icon"><i class="fas fa-shield-heart"></i></div>
+            <div class="value-text">
+              <h5>Safe &amp; Supportive</h5>
+              <p>A welcoming environment where every student, from beginner to master, feels at home.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ══ ADVANTAGES ══ -->
   <section id="sect1" class="py-5">
@@ -352,29 +1083,63 @@
       </div>
       <div class="row g-0 adv-grid">
         <div class="col-12 col-md-6 col-lg-4 adv-card p-4">
-          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-personalized-coaching.png" alt="">
+          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-personalized-coaching.png" alt="" loading="lazy">
           <div class="adv-text"><h4>Personalized Coaching</h4><p>Get tailored lessons from experienced instructors.</p></div>
         </div>
         <div class="col-12 col-md-6 col-lg-4 adv-card p-4">
-          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-group-strategy.png" alt="">
+          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-group-strategy.png" alt="" loading="lazy">
           <div class="adv-text"><h4>Group Strategy Sessions</h4><p>Collaborate with peers to solve puzzles and discuss tactics.</p></div>
         </div>
         <div class="col-12 col-md-6 col-lg-4 adv-card p-4">
-          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-creative-workshops.png" alt="">
+          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-creative-workshops.png" alt="" loading="lazy">
           <div class="adv-text"><h4>Creative Chess Workshops</h4><p>Participate in engaging activities that enhance chess skills.</p></div>
         </div>
         <div class="col-12 col-md-6 col-lg-4 adv-card p-4">
-          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-interactive-play.png" alt="">
+          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-interactive-play.png" alt="" loading="lazy">
           <div class="adv-text"><h4>Interactive Game Play</h4><p>Practice different strategies in a fun group setting.</p></div>
         </div>
         <div class="col-12 col-md-6 col-lg-4 adv-card p-4">
-          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-live-analysis.png" alt="">
+          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-live-analysis.png" alt="" loading="lazy">
           <div class="adv-text"><h4>Live Match Analysis</h4><p>Get real-time feedback and insights from coaches.</p></div>
         </div>
         <div class="col-12 col-md-6 col-lg-4 adv-card p-4">
-          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-chess-history.png" alt="">
+          <img class="adv-icon me-3" src="/assets/images/shared/icons/icon-chess-history.png" alt="" loading="lazy">
           <div class="adv-text"><h4>Chess History and Stories</h4><p>Learn about the history and legends of chess.</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ HOW IT WORKS ══ -->
+  <section class="hiw-section reveal" aria-labelledby="hiw-heading">
+    <div class="container">
+      <div class="text-center">
+        <span class="hp-eyebrow-badge"><i class="fas fa-signs-post"></i> Your Path Forward</span>
+      </div>
+      <h2 id="hiw-heading">Getting Started Is Easy</h2>
+      <p class="hiw-sub">Three simple steps between your family and your first move.</p>
+      <div class="hiw-cards-row hp-steps-row">
+        <div class="hiw-card">
+          <span class="hp-step-num">1</span>
+          <div class="hiw-icon"><i class="fas fa-clipboard-check"></i></div>
+          <h4>Book a Free Evaluation</h4>
+          <p>We assess your child's current level and interests in a single, no-pressure session.</p>
+        </div>
+        <div class="hiw-card">
+          <span class="hp-step-num">2</span>
+          <div class="hiw-icon"><i class="fas fa-route"></i></div>
+          <h4>Get Matched to a Program</h4>
+          <p>We recommend the after-school, camp, private, or online track that fits best.</p>
+        </div>
+        <div class="hiw-card">
+          <span class="hp-step-num">3</span>
+          <div class="hiw-icon"><i class="fas fa-chess-king"></i></div>
+          <h4>Start Learning &amp; Playing</h4>
+          <p>Join a class, meet a coach, and start building real chess skill — and confidence.</p>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a class="btn-hero hp-btn-shimmer" href="/product/one-time-personal-evaluation.html">Book Your Free Evaluation</a>
       </div>
     </div>
   </section>
@@ -389,7 +1154,7 @@
         Your membership includes a $36 value online lesson and placement evaluation.
         Sign up now for exclusive member benefits and a Lifetime Membership offer.
       </p>
-      <a class="btn-join" href="/my-account.html">Join Now</a>
+      <a class="btn-join hp-btn-shimmer" href="/my-account.html">Join Now</a>
     </div>
   </section>
 
@@ -400,18 +1165,22 @@
       <h2 class="fw-black display-5 fw-bold">Hear From Our Community</h2>
       <p class="text-muted mt-3">Discover why campers and parents love the Chess NYC experience!</p>
     </div>
-    <div class="testi-wrapper">
-      <button class="testi-btn testi-btn-prev d-flex align-items-center justify-content-center">
+    <div class="testi-wrapper" role="region" aria-roledescription="carousel" aria-label="Parent testimonials">
+      <button class="testi-btn testi-btn-prev d-flex align-items-center justify-content-center" aria-label="Previous testimonial">
         <i class="fas fa-chevron-left"></i>
       </button>
       <div class="testi-carousel">
         <div class="testi-track" id="testiTrack">
 
-          <div class="testi-card p-4 p-md-5">
+          <div class="testi-card hp-testi-card p-4 p-md-5">
+            <span class="hp-testi-quote-mark" aria-hidden="true">&ldquo;</span>
             <div class="testi-top d-flex justify-content-between align-items-start mb-3">
-              <div class="d-flex flex-column gap-1">
-                <span class="fw-bold">Nizan G.P</span>
-                <span class="testi-stars">★★★★★</span>
+              <div class="d-flex align-items-center gap-3">
+                <div class="hp-testi-avatar" aria-hidden="true">NG</div>
+                <div class="d-flex flex-column gap-1">
+                  <span class="fw-bold">Nizan G.P</span>
+                  <span class="testi-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                </div>
               </div>
               <div class="testi-google d-flex align-items-center justify-content-center">
                 <i class="fab fa-google-plus-g"></i>
@@ -420,11 +1189,15 @@
             <p>This chess camp is an absolute gem! My kids absolutely adore it and can't wait to go back. The perfect mix of chess instruction and outdoor fun keeps them engaged from start to finish. The coaches are incredible, creating a fun, welcoming environment. Highly recommend!</p>
           </div>
 
-          <div class="testi-card p-4 p-md-5">
+          <div class="testi-card hp-testi-card p-4 p-md-5">
+            <span class="hp-testi-quote-mark" aria-hidden="true">&ldquo;</span>
             <div class="testi-top d-flex justify-content-between align-items-start mb-3">
-              <div class="d-flex flex-column gap-1">
-                <span class="fw-bold">Hadi A</span>
-                <span class="testi-stars">★★★★★</span>
+              <div class="d-flex align-items-center gap-3">
+                <div class="hp-testi-avatar" aria-hidden="true">HA</div>
+                <div class="d-flex flex-column gap-1">
+                  <span class="fw-bold">Hadi A</span>
+                  <span class="testi-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                </div>
               </div>
               <div class="testi-google d-flex align-items-center justify-content-center">
                 <i class="fab fa-google-plus-g"></i>
@@ -433,11 +1206,15 @@
             <p>Outstanding experience from start to finish. The instructors are incredibly knowledgeable with a natural talent for teaching kids. My child not only learned chess rules but also developed critical thinking and problem-solving skills. Highly recommend!</p>
           </div>
 
-          <div class="testi-card p-4 p-md-5">
+          <div class="testi-card hp-testi-card p-4 p-md-5">
+            <span class="hp-testi-quote-mark" aria-hidden="true">&ldquo;</span>
             <div class="testi-top d-flex justify-content-between align-items-start mb-3">
-              <div class="d-flex flex-column gap-1">
-                <span class="fw-bold">Josh F</span>
-                <span class="testi-stars">★★★★★</span>
+              <div class="d-flex align-items-center gap-3">
+                <div class="hp-testi-avatar" aria-hidden="true">JF</div>
+                <div class="d-flex flex-column gap-1">
+                  <span class="fw-bold">Josh F</span>
+                  <span class="testi-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                </div>
               </div>
               <div class="testi-google d-flex align-items-center justify-content-center">
                 <i class="fab fa-google-plus-g"></i>
@@ -446,11 +1223,15 @@
             <p>Our 10 yr old loves the camp. Every day she tells us some new opening, strategy or other learning at chess. Friendly staff, pleasant kids, and conveniently located at our local school.</p>
           </div>
 
-          <div class="testi-card p-4 p-md-5">
+          <div class="testi-card hp-testi-card p-4 p-md-5">
+            <span class="hp-testi-quote-mark" aria-hidden="true">&ldquo;</span>
             <div class="testi-top d-flex justify-content-between align-items-start mb-3">
-              <div class="d-flex flex-column gap-1">
-                <span class="fw-bold">Nancy S</span>
-                <span class="testi-stars">★★★★★</span>
+              <div class="d-flex align-items-center gap-3">
+                <div class="hp-testi-avatar" aria-hidden="true">NS</div>
+                <div class="d-flex flex-column gap-1">
+                  <span class="fw-bold">Nancy S</span>
+                  <span class="testi-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                </div>
               </div>
               <div class="testi-google d-flex align-items-center justify-content-center">
                 <i class="fab fa-google-plus-g"></i>
@@ -459,12 +1240,16 @@
             <p>Our 4 year old joined ChessNYC for summer camp and within minutes of arrival was sitting with other kids and a coach learning and having a blast! Coach Alan really helped make my son comfortable. Definitely recommend!</p>
           </div>
 
-          <div class="testi-card p-4 p-md-5">
+          <div class="testi-card hp-testi-card p-4 p-md-5">
+            <span class="hp-testi-quote-mark" aria-hidden="true">&ldquo;</span>
             <div class="testi-top d-flex justify-content-between align-items-start mb-3">
-              <div class="d-flex flex-column gap-1">
-                <span class="fw-bold">Tal S</span>
-                <span class="testi-stars">★★★★★</span>
-                <span class="text-muted small">Local Guide</span>
+              <div class="d-flex align-items-center gap-3">
+                <div class="hp-testi-avatar" aria-hidden="true">TS</div>
+                <div class="d-flex flex-column gap-1">
+                  <span class="fw-bold">Tal S</span>
+                  <span class="testi-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                  <span class="text-muted small">Local Guide</span>
+                </div>
               </div>
               <div class="testi-google d-flex align-items-center justify-content-center">
                 <i class="fab fa-google-plus-g"></i>
@@ -475,15 +1260,199 @@
 
         </div>
       </div><!-- /testi-carousel -->
-      <button class="testi-btn testi-btn-next d-flex align-items-center justify-content-center">
+      <button class="testi-btn testi-btn-next d-flex align-items-center justify-content-center" aria-label="Next testimonial">
         <i class="fas fa-chevron-right"></i>
       </button>
     </div><!-- /testi-wrapper -->
   </section>
-<script src="/components/scroll-to-top.js" defer></script>
+
+  <!-- ══ FAQ ══ -->
+  <section class="faq-section reveal" aria-labelledby="faq-heading">
+    <div class="container" style="max-width:840px;">
+      <div class="text-center">
+        <span class="hp-eyebrow-badge"><i class="fas fa-circle-question"></i> Good To Know</span>
+      </div>
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <p class="faq-sub">New to ChessNYC™? Start here.</p>
+
+      <div class="accordion" id="homeFaqAccordion">
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1">
+              What ages does ChessNYC™ teach?
+            </button>
+          </h3>
+          <div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#homeFaqAccordion">
+            <div class="accordion-body">
+              Our programs welcome players ages 4 to 104 — from complete beginners in After School Programs to advanced players preparing for tournament play.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+              Do you offer both online and in-person lessons?
+            </button>
+          </h3>
+          <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#homeFaqAccordion">
+            <div class="accordion-body">
+              Yes. Choose in-club or at-home private lessons across NYC, join a Play N' Go™ Online tournament, or work with one of our Online Chess Teachers from anywhere.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+              What happens during the free evaluation?
+            </button>
+          </h3>
+          <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#homeFaqAccordion">
+            <div class="accordion-body">
+              A coach spends one session getting to know your child's current chess level and interests, then recommends the program that fits best — no pressure, no obligation.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading4">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+              Does my child need chess experience to join?
+            </button>
+          </h3>
+          <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#homeFaqAccordion">
+            <div class="accordion-body">
+              Not at all. Programs are grouped by age and skill level, so complete beginners and experienced players both land in the right group.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading5">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5">
+              Where are your programs located?
+            </button>
+          </h3>
+          <div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#homeFaqAccordion">
+            <div class="accordion-body">
+              We run After School Programs and Camps at partner schools across Uptown and Downtown Manhattan, plus private lessons citywide and online programs worldwide.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ Sticky mobile "book now" bar ══ -->
+  <div class="hp-sticky-cta" id="hpStickyCta" aria-hidden="true">
+    <div class="hp-sticky-cta-text">
+      <span>Free Evaluation</span>
+      Start your child's chess journey today
+    </div>
+    <a class="hp-sticky-cta-btn" id="hpStickyCtaLink" href="/product/one-time-personal-evaluation.html" tabindex="-1">Book Now</a>
+  </div>
+
+  <script src="/components/scroll-to-top.js" defer></script>
 
   <site-footer></site-footer>
   <script src="/assets/js/script.js"></script>
   <script src="/assets/bootstrap/bootstrap.js"></script>
+
+  <!-- ══ Homepage UX enhancements: scroll-reveal + animated stat counters ══ -->
+  <script>
+    (function () {
+      // Scroll-reveal for sections marked with .reveal
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      // Animated count-up for the trust/stats band
+      var counters = document.querySelectorAll('.oc-stat-number[data-count]');
+      if (counters.length) {
+        var animateCount = function (el) {
+          var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+          var duration = 1200;
+          var start = null;
+          function step(ts) {
+            if (!start) start = ts;
+            var progress = Math.min((ts - start) / duration, 1);
+            el.textContent = Math.floor(progress * target).toLocaleString();
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              el.textContent = target.toLocaleString() + (el.dataset.suffix || '');
+            }
+          }
+          requestAnimationFrame(step);
+        };
+
+        if ('IntersectionObserver' in window) {
+          var statIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                animateCount(entry.target);
+                statIo.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.5 });
+          counters.forEach(function (el) { statIo.observe(el); });
+        } else {
+          counters.forEach(animateCount);
+        }
+      }
+
+      // Sticky mobile "Book Now" bar — appears once the hero is scrolled past
+      var stickyCta = document.getElementById('hpStickyCta');
+      var stickyCtaLink = document.getElementById('hpStickyCtaLink');
+      var heroSection = document.querySelector('.hero.header-transparent');
+      var pastHero = false;
+
+      function updateStickyVisibility() {
+        var show = pastHero && !nearFooter;
+        stickyCta.classList.toggle('visible', show);
+        stickyCta.setAttribute('aria-hidden', String(!show));
+        if (stickyCtaLink) {
+          if (show) {
+            stickyCtaLink.removeAttribute('tabindex');
+          } else {
+            stickyCtaLink.setAttribute('tabindex', '-1');
+          }
+        }
+      }
+
+      var nearFooter = false;
+
+      if (stickyCta && heroSection && 'IntersectionObserver' in window) {
+        var heroIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            pastHero = !entry.isIntersecting;
+            updateStickyVisibility();
+          });
+        }, { threshold: 0 });
+        heroIo.observe(heroSection);
+      }
+
+      // Hide the sticky bar once the footer is about to enter view,
+      // so it never overlaps the copyright / bottom bar.
+      var siteFooter = document.querySelector('site-footer');
+      if (stickyCta && siteFooter && 'IntersectionObserver' in window) {
+        var footerIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            nearFooter = entry.isIntersecting;
+            updateStickyVisibility();
+          });
+        }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+        footerIo.observe(siteFooter);
+      }
+    })();
+  </script>
 </body>
 </html>

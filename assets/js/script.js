@@ -1,20 +1,4 @@
-// ── Promo Carousel ──
-const promoTrack = document.getElementById('promoTrack');
-const promoDots = document.querySelectorAll('#promoDots button');
 
-if (promoTrack && promoDots.length) {
-  let promoCur = 0;
-
-  function promoGoTo(i) {
-    promoCur = (i + promoDots.length) % promoDots.length;
-    const w = promoTrack.children[0].offsetWidth + 24;
-    promoTrack.style.transform = `translateX(-${promoCur * w}px)`;
-    promoDots.forEach((d, idx) => d.classList.toggle('active', idx === promoCur));
-  }
-
-  promoDots.forEach((d, i) => d.addEventListener('click', () => promoGoTo(i)));
-  setInterval(() => promoGoTo(promoCur + 1), 3000);
-}
 
 // ── Testimonials Carousel ──
 const testiTrack = document.getElementById('testiTrack');
