@@ -47,26 +47,34 @@
           Citywide Open Enrollment<br />After School Programs™
         </h1>
 
-        <div class="page-content px-3">
-          <p>
-            Chess NYC is now accepting limited registration for our famous FUN
-            "After-School Groups" for <strong>The Fall Semester 2026!</strong>
-          </p>
-          <p>
-            Grouped by skill level and age, children will grow through sections
-            beginning with Head Start™ for absolute beginners, Advancing
-            (planning a game), and GM Inspired Tactics™ (diabolical). All levels
-            will emphasize the fun and sport of the game.
-          </p>
-          <p>
-            Promotions within sections will automatically occur during the
-            semester, but the schedule remains the same.
-          </p>
-          <p>Light pizza snack is always served. :)</p>
+        <div class="rm-content" id="rm-oe-intro" style="--rm-collapsed-height: 140px;">
+          <div class="page-content px-3">
+            <p>
+              Chess NYC is now accepting limited registration for our famous FUN
+              "After-School Groups" for <strong>The Fall Semester 2026!</strong>
+            </p>
+            <p>
+              Grouped by skill level and age, children will grow through sections
+              beginning with Head Start™ for absolute beginners, Advancing
+              (planning a game), and GM Inspired Tactics™ (diabolical). All levels
+              will emphasize the fun and sport of the game.
+            </p>
+            <p>
+              Promotions within sections will automatically occur during the
+              semester, but the schedule remains the same.
+            </p>
+            <p>Light pizza snack is always served. :)</p>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button type="button" class="rm-btn" data-target="rm-oe-intro" aria-expanded="false">
+            <span>Read More</span> <i class="fas fa-chevron-down"></i>
+          </button>
         </div>
 
         <!-- Quick-glance program tiers -->
-        <div class="row g-3 oe-tier-row">
+        <div class="row g-3 oe-tier-row mt-4">
           <div class="col-12 col-md-4">
             <div class="oe-tier-card">
               <div class="oe-tier-icon">
@@ -195,7 +203,7 @@
                 <p class="oe-deals-banner">
                   <i class="fa-solid fa-tag"></i>
                   Save more by bundling —
-                  <a
+                  
                     href="/product/discount-deals-vouchers-for-all-programs.html"
                     class="enroll-deals-link"
                     >check out Deals here</a
@@ -244,7 +252,15 @@
                       <label class="form-label oe-field-label"
                         >Select A Date</label
                       >
-                      <input type="date" class="form-control" id="oeDate" />
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="oeDate"
+                        placeholder="MM/DD/YYYY"
+                        inputmode="numeric"
+                        maxlength="10"
+                        autocomplete="off"
+                      />
                     </div>
                   </div>
 
@@ -365,6 +381,7 @@
 
     <script src="/components/scroll-to-top.js" defer></script>
     <script src="/assets/bootstrap/bootstrap.js"></script>
+    <script src="/components/read-more.js" defer></script>
 
     <script>
       // Gallery thumbnail swap
@@ -376,6 +393,19 @@
             .forEach((t) => t.classList.remove("active"));
           thumb.classList.add("active");
         });
+      });
+
+      /* ── MM/DD/YYYY date field formatting (consistent on all devices) ── */
+      const oeDateInput = document.getElementById("oeDate");
+      oeDateInput.addEventListener("input", (e) => {
+        let digits = e.target.value.replace(/\D/g, "").slice(0, 8);
+        let formatted = digits;
+        if (digits.length > 4) {
+          formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+        } else if (digits.length > 2) {
+          formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+        }
+        e.target.value = formatted;
       });
 
       /* ── Live price + qty calculator ─────────────────────────── */

@@ -130,7 +130,7 @@ class SiteFooter extends HTMLElement {
         <!-- Bottom bar -->
         <div id="ftr-btm">
           <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-            <p class="mb-0">Copyright &copy; 2026 New York City Chess Inc. All rights reserved.</p>
+            <p class="mb-0">Copyright &copy; 2026 New York City Chess Inc. All rights reserved.     <a href="https://barrownz.com" target="_blank" rel="noopener" class="ftr-btm-link" style="color:#ffffff;">Developed by Barrownz Group</a></p>
             <a href="/about/privacy-policy.html" class="ftr-btm-link">Privacy Policy</a>
           </div>
         </div>

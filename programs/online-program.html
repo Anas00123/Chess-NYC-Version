@@ -51,16 +51,23 @@
         <p class="oip-semester mb-4">
           <strong>Spring Semester 2026 — January 27th Through June 18th!</strong>
         </p>
-        <p class="oip-body">
-          Chess NYC is now accepting limited registration for our famous FUN
-          &ldquo;After-School Groups&rdquo; for Fall 2025! For a limited time, register now
-          for <strong>$100 Off</strong> the Fall Semester! Grouped by skill level and age,
-          children will grow through sections beginning with Head Start™ for absolute
-          beginners, Advancing (planning a game), and GM Inspired Tactics™ (diabolical).
-          All levels will emphasize the fun and sport of the game. Promotions within sections
-          will automatically occur during the semester, but the schedule remains the same.
-          Light pizza snack is always served. :)
-        </p>
+
+        <div class="rm-content" id="rm-oip-body" style="--rm-collapsed-height: 100px;">
+          <p class="oip-body">
+            Chess NYC is now accepting limited registration for our famous FUN
+            &ldquo;After-School Groups&rdquo; for Fall 2025! For a limited time, register now
+            for <strong>$100 Off</strong> the Fall Semester! Grouped by skill level and age,
+            children will grow through sections beginning with Head Start™ for absolute
+            beginners, Advancing (planning a game), and GM Inspired Tactics™ (diabolical).
+            All levels will emphasize the fun and sport of the game. Promotions within sections
+            will automatically occur during the semester, but the schedule remains the same.
+            Light pizza snack is always served. :)
+          </p>
+        </div>
+
+        <button type="button" class="rm-btn" data-target="rm-oip-body" aria-expanded="false">
+          <span>Read More</span> <i class="fas fa-chevron-down"></i>
+        </button>
 
       </div>
     </div>
@@ -135,5 +142,6 @@
   
 <script src="/components/scroll-to-top.js" defer></script>
   <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script src="/components/read-more.js" defer></script>
 </body>
 </html>
