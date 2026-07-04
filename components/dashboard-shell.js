@@ -145,7 +145,7 @@ class DashboardShell extends HTMLElement {
 <div class="ds-sidebar-inner">
  
           <a href="/index.html" class="ds-sidebar-brand d-flex align-items-center gap-2 text-decoration-none">
-<img src="/assets/images/header-logo.png" alt="Chess NYC">
+<img src="/assets/images/shared/header-logo.png" alt="Chess NYC">
 </a>
  
           <nav class="nav flex-column gap-1 ds-nav">

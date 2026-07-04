@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Events – Chess NYC Play N' Go™</title>
 
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png">
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/images/shared/favicon.png"
+    />
     <!-- Bootstrap 5 CDN (standalone preview) -->
     <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
     <!-- Font Awesome -->
@@ -16,7 +20,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/contact-model.css">
+    <link rel="stylesheet" href="/assets/css/contact-model.css" />
   </head>
   <body>
     <!-- Header Section -->
@@ -96,7 +100,10 @@
                 </div>
               </div>
               <i class="fa-solid fa-chevron-down event-chevron"></i>
-              <a href="/chessplayngo/event-details.html" class="btn-ticket" onclick="event.stopPropagation()"
+              <a
+                href="/chessplayngo/event-details.html"
+                class="btn-ticket"
+                onclick="event.stopPropagation()"
                 ><i class="fa-solid fa-ticket"></i> Tickets</a
               >
             </button>
@@ -146,7 +153,10 @@
                 </div>
               </div>
               <i class="fa-solid fa-chevron-down event-chevron"></i>
-              <a href="/chessplayngo/event-details.html" class="btn-ticket" onclick="event.stopPropagation()"
+              <a
+                href="/chessplayngo/event-details.html"
+                class="btn-ticket"
+                onclick="event.stopPropagation()"
                 ><i class="fa-solid fa-ticket"></i> Tickets</a
               >
             </button>
@@ -236,7 +246,7 @@
 
         <div class="row g-4 justify-content-center reveal">
           <!-- PS 267 -->
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-6 col-sm-6 col-lg-3">
             <a
               href="https://www.google.com/search?q=ps267+east+63&rlz=1CACCCC_enUS882&oq=ps267+east+63&aqs=chrome..69i57j33i10i160l5.6672j0j7&sourceid=chrome&ie=UTF-8"
               target="_blank"
@@ -271,7 +281,7 @@
           </div>
 
           <!-- PS 183 -->
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-6 col-sm-6 col-lg-3">
             <a
               href="https://www.google.com/search?q=ps+183+robert+l+stevenson&sca_esv=564199467&rlz=1CACCCC_enUS882&sxsrf=AB5stBhuPf-yo3thD93EekggYMzBZMVoyw%3A1694379280759&ei=EC3-ZMvrLYOYptQP87qeoA0"
               target="_blank"
@@ -306,7 +316,7 @@
           </div>
 
           <!-- Online -->
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-6 col-sm-6 col-lg-3">
             <div class="loc-card-link">
               <div class="loc-card coming-soon">
                 <div class="">
@@ -342,7 +352,7 @@
           </div>
 
           <!-- New Locations -->
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-6 col-sm-6 col-lg-3">
             <div class="loc-card-link">
               <div class="loc-card coming-soon">
                 <div class="">
@@ -381,19 +391,22 @@
       </div>
     </section>
 
-  <!-- contact bar -->
-   <contact-bar></contact-bar>
+    <!-- contact bar -->
+    <contact-bar></contact-bar>
+
+    <book-now-bar></book-now-bar>
 
     <!-- Footer Section -->
     <site-footer></site-footer>
-    
-<script src="/components/scroll-to-top.js" defer></script>
+
+    <script src="/components/book-now-bar.js"></script>
+    <script src="/components/scroll-to-top.js" defer></script>
     <script src="/components/site-header.js"></script>
     <script src="/components/site-footer.js"></script>
     <script src="/components/contact-bar.js"></script>
+
     <script src="/assets/bootstrap/bootstrap.js"></script>
 
-   
     <script>
       /* ── Accordion toggle ── */
       function toggleEvent(triggerBtn) {

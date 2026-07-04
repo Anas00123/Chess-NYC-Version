@@ -70,7 +70,7 @@ body.has-fixed-header {
 
 @media (max-width: 900px) {
   body.has-fixed-header {
-    padding-top: 84px;
+    padding-top: 75px;
     /* mobile header height */
   }
 }
@@ -320,7 +320,7 @@ body.has-fixed-header {
 @media (max-width: 900px) {
   .header-inner {
     grid-template-columns: auto 1fr auto;
-    height: 84px;
+    height: 70px;
   }
 
   .header-logo img {
@@ -366,7 +366,7 @@ body.has-fixed-header {
     position: fixed;
     top: 0;
     right: 0;
-    height: 84px;
+    height: inherit;
     display: flex;
     align-items: center;
     padding-right: 1.25rem;
@@ -4381,17 +4381,21 @@ body {
   height: 1px;
   background: linear-gradient(to right, transparent, #d0bfee, transparent);
 }
-
 .flip-wrapper {
-  perspective: 1000px;
+  perspective: 2000px;
   max-width: 520px;
   margin: 0 auto;
 }
 
 .flip-inner {
   position: relative;
+  display: grid;
   transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  will-change: transform;
+
+  /* smoother easing */
+  transition:
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .flip-inner.flipped {
@@ -4399,17 +4403,76 @@ body {
 }
 
 .flip-front,
-.flip-back {
+.flip-back,
+.flip-front *,
+.flip-back * {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
+.flip-front,
 .flip-back {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  transform: rotateY(180deg);
+  grid-area: 1 / 1;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  /* smooth fade */
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear;
+}
+
+/* FRONT */
+.flip-front {
+  visibility: visible;
+  opacity: 1;
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+/* BACK */
+.flip-back {
+  visibility: hidden;
+  opacity: 0;
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+/* When flipped */
+.flip-inner.flipped .flip-front {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.flip-inner.flipped .flip-back {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Prevent icon flicker */
+.field-icon,
+.eye-btn,
+.eye-btn i {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Hardware acceleration */
+.flip-front,
+.flip-back,
+.flip-inner {
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner,
+  .flip-front,
+  .flip-back {
+    transition: none;
+  }
 }
 
 /* ════════════════ Programs inner pages ════════════════ */

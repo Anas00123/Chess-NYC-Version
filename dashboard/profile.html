@@ -20,14 +20,14 @@
       username="bowive1490"
     ></dashboard-shell>
 
-    <main class="py-4 px-3 px-md-4">
+    <main class="py-4 px-lg-3 px-md-4">
       <div class="container-fluid">
         <div
-          class="bg-white border rounded-3 shadow-sm p-4 p-md-5"
+          class="bg-white border rounded-3 shadow-sm p-lg-4 p-md-5"
           style="max-width: 820px"
         >
           <form action="" method="post" novalidate>
-            <span class="section-label">My Profile</span>
+            <span class="section-label m-2">My Profile</span>
 
             <div id="students-container"></div>
 
@@ -53,18 +53,46 @@
 
     <script src="/assets/bootstrap/bootstrap.js"></script>
     <script>
-      /* ── Helpers ── */
-
-      function selectField(name, label, options, required = false) {
+      /* ---------- Field Helpers ---------- */
+      function selectField(
+        name,
+        label,
+        options,
+        required = false,
+        icon = "",
+        id = name,
+      ) {
         return `
-<div class="col-sm-6">
-<label class="field-label">${label}${required ? ' <span class="req">*</span>' : ""}</label>
-<select class="form-select" name="${name}"${required ? " required" : ""}>
-<option value="">Choose an option</option>
+    <div class="col-sm-6">
+      <label class="field-label" for="${id}">
+        ${label}
+        ${required ? '<span class="req">*</span>' : ""}
+      </label>
 
-              ${options.map((o) => `<option value="${o.value ?? o}">${o.label ?? o}</option>`).join("")}
-</select>
-</div>`;
+      <div class="ol-select-wrap">
+        ${icon ? `<i class="ol-select-icon fa-solid fa-${icon}"></i>` : ""}
+
+        <select
+          class="form-select"
+          id="${id}"
+          name="${name}"
+          ${required ? "required" : ""}
+        >
+          <option value="">Choose an option</option>
+
+          ${options
+            .map(
+              (o) => `
+                <option value="${o.value ?? o}">
+                  ${o.label ?? o}
+                </option>
+              `,
+            )
+            .join("")}
+        </select>
+      </div>
+    </div>
+  `;
       }
 
       function inputField(
@@ -74,14 +102,44 @@
         placeholder = "",
         required = false,
         colClass = "col-sm-6",
+        icon = "",
+        id = name,
+        extraAttrs = "",
       ) {
+        const input = `
+    <input
+      type="${type}"
+      class="form-control"
+      id="${id}"
+      name="${name}"
+      placeholder="${placeholder}"
+      ${required ? "required" : ""}
+      ${extraAttrs}
+    />
+  `;
+
         return `
-<div class="${colClass}">
-<label class="field-label">${label}${required ? ' <span class="req">*</span>' : ""}</label>
-<input type="${type}" class="form-control" name="${name}" placeholder="${placeholder}"${required ? " required" : ""} />
-</div>`;
+    <div class="${colClass}">
+      <label class="field-label" for="${id}">
+        ${label}
+        ${required ? '<span class="req">*</span>' : ""}
+      </label>
+
+      ${
+        icon
+          ? `
+          <div class="input-icon-wrap">
+            <i class="field-icon fa-solid fa-${icon}"></i>
+            ${input}
+          </div>
+        `
+          : input
+      }
+    </div>
+  `;
       }
 
+      /* ---------- Options ---------- */
       const competitiveOpts = [
         "Very Competitive",
         "Competitive",
@@ -140,109 +198,288 @@
         "12",
       ];
 
+      /* ---------- Student Counter ---------- */
+      let studentUID = 0;
+
+      /* ---------- Add Student ---------- */
       function addStudent() {
         const container = document.getElementById("students-container");
+        if (!container) return;
 
-        const count = container.children.length + 1;
+        studentUID++;
+        const uid = studentUID;
+        const displayNum = container.children.length + 1;
 
         const block = document.createElement("div");
-
         block.className = "student-block";
+        block.dataset.uid = uid;
 
         block.innerHTML = `
-<div class="student-header mb-3">
-<div class="student-title">
-<span class="student-num">${count}</span>
+    <div class="student-header mb-3">
+      <div class="student-title">
+        <span class="student-num">${displayNum}</span>
+        Student ${displayNum}
+      </div>
 
-              Student ${count}
-</div>
+      <button
+        type="button"
+        class="sr-remove"
+        aria-label="Remove student"
+      >
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </div>
 
-            ${
-              count > 1
-                ? `
-<button type="button" class="sr-remove" aria-label="Remove student ${count}"
+    <div class="row g-3">
 
-              onclick="this.closest('.student-block').remove(); updateStudents();">
-<i class="fa-solid fa-trash me-1"></i>
-</button>`
-                : "<span></span>"
-            }
-</div>
- 
-          <div class="row g-3">
- 
-            <span class="sub-label col-12 mb-0">Basic Details</span>
+      ${inputField(
+        `student_name_${uid}`,
+        "Student Name",
+        "text",
+        "Full name",
+        true,
+        "col-12",
+        "user",
+        `student_name_${uid}`,
+      )}
 
-            ${inputField(`student_name_${count}`, "Student Name", "text", "Full name", true, "col-12")}
+      ${selectField(
+        `competitive_${uid}`,
+        "How Competitive?",
+        competitiveOpts,
+        true,
+        "trophy",
+        `competitive_${uid}`,
+      )}
 
-            ${inputField(`dob_${count}`, "Date of Birth", "date", "", true)}
+      ${selectField(
+        `focus_${uid}`,
+        "How's Their Focus?",
+        focusOpts,
+        true,
+        "eye",
+        `focus_${uid}`,
+      )}
 
-            ${selectField(`grade_${count}`, "Grade", gradeOpts)}
+      ${selectField(
+        `academics_${uid}`,
+        "Enjoy Academics?",
+        academicsOpts,
+        true,
+        "book",
+        `academics_${uid}`,
+      )}
 
-            ${inputField(`school_${count}`, "School", "text", "School name (if applicable)")}
+      ${selectField(
+        `personality_${uid}`,
+        "Outgoing or Introverted?",
+        personalityOpts,
+        true,
+        "comments",
+        `personality_${uid}`,
+      )}
 
-            ${inputField(`classroom_${count}`, "Classroom", "text", "e.g. 2-210 — enter N/A for non-school programs", true, "col-12")}
- 
-            <span class="sub-label col-12 mb-0">Personality &amp; Interests</span>
+      ${selectField(
+        `sports_${uid}`,
+        "Enjoy Sports?",
+        sportsOpts,
+        true,
+        "futbol",
+        `sports_${uid}`,
+      )}
 
-            ${selectField(`competitive_${count}`, "How Competitive?", competitiveOpts, true)}
+      ${selectField(
+        `skill_${uid}`,
+        "Chess Skill Level",
+        skillOpts,
+        true,
+        "chess-knight",
+        `skill_${uid}`,
+      )}
 
-            ${selectField(`focus_${count}`, "How's Their Focus?", focusOpts, true)}
+      ${selectField(
+        `confidence_${uid}`,
+        "Confidence Level?",
+        confidenceOpts,
+        true,
+        "bolt",
+        `confidence_${uid}`,
+      )}
 
-            ${selectField(`academics_${count}`, "Enjoy Academics?", academicsOpts, true)}
+      ${selectField(
+        `math_${uid}`,
+        "Like Math?",
+        mathOpts,
+        true,
+        "calculator",
+        `math_${uid}`,
+      )}
 
-            ${selectField(`personality_${count}`, "Outgoing or Introverted?", personalityOpts, true)}
+      ${inputField(
+        `school_${uid}`,
+        "School (if applicable)",
+        "text",
+        "School name",
+        false,
+        "col-sm-6",
+        "school",
+        `school_${uid}`,
+      )}
 
-            ${selectField(`sports_${count}`, "Enjoy Sports?", sportsOpts, true)}
+      ${selectField(
+        `grade_${uid}`,
+        "Grade (optional)",
+        gradeOpts,
+        false,
+        "graduation-cap",
+        `grade_${uid}`,
+      )}
 
-            ${selectField(`math_${count}`, "Like Math?", mathOpts, true)}
- 
-            <span class="sub-label col-12 mb-0">Chess Background</span>
+      ${inputField(
+        `classroom_${uid}`,
+        "Class Room",
+        "text",
+        "e.g. 2-210 — enter N/A for non-school programs",
+        true,
+        "col-12",
+        "door-open",
+        `classroom_${uid}`,
+      )}
 
-            ${selectField(`skill_${count}`, "Chess Skill Level", skillOpts, true)}
+      ${inputField(
+        `dob_${uid}`,
+        "Date of Birth",
+        "date",
+        "",
+        true,
+        "col-sm-6",
+        "cake-candles",
+        `dob_${uid}`,
+      )}
 
-            ${selectField(`confidence_${count}`, "Confidence Level?", confidenceOpts, true)}
+      ${inputField(
+        `uscf_id_${uid}`,
+        "USCF Identification Number",
+        "text",
+        "Leave blank if none",
+        false,
+        "col-sm-6",
+        "id-card",
+        `uscf_id_${uid}`,
+      )}
 
-            ${inputField(`uscf_id_${count}`, "USCF ID", "text", "Leave blank if none")}
+      ${inputField(
+        `non_uscf_${uid}`,
+        "For International Chess Competitors: Non-USCF rating? Please provide details here",
+        "text",
+        "Provide details if applicable",
+        false,
+        "col-12",
+        "earth-americas",
+        `non_uscf_${uid}`,
+      )}
 
-            ${inputField(`uscf_rating_${count}`, "USCF Current Rating", "text", "e.g. 1200")}
+      ${inputField(
+        `uscf_rating_${uid}`,
+        "USCF Current Rating",
+        "text",
+        "e.g. 1200",
+        false,
+        "col-sm-6",
+        "chess-king",
+        `uscf_rating_${uid}`,
+      )}
 
-            ${inputField(`non_uscf_${count}`, "Non-USCF Rating (International)", "text", "Provide details if applicable", false, "col-12")}
- 
-            <span class="sub-label col-12 mb-0">Additional Info</span>
+      ${inputField(
+        `extra_details_${uid}`,
+        "Please Provide Details Here",
+        "text",
+        "Any additional info",
+        false,
+        "col-12",
+        "comment-dots",
+        `extra_details_${uid}`,
+      )}
 
-            ${inputField(`extra_details_${count}`, "Additional Details", "text", "Any other info we should know", false, "col-12")}
- 
-          </div>`;
+    </div>
+  `;
 
         container.appendChild(block);
 
-        block.scrollIntoView({ behavior: "smooth", block: "start" });
-
-        block.querySelector("input[type=text]")?.focus();
-      }
-
-      function updateStudents() {
-        document.querySelectorAll(".student-block").forEach((block, i) => {
-          const n = i + 1;
-
-          block.querySelector(".student-num").textContent = n;
-
-          const title = block.querySelector(".student-title");
-
-          title.childNodes[title.childNodes.length - 1].textContent =
-            ` Student ${n}`;
-
-          const removeBtn = block.querySelector(".sr-remove");
-
-          if (removeBtn)
-            removeBtn.setAttribute("aria-label", `Remove student ${n}`);
+        block.querySelector(".sr-remove").addEventListener("click", () => {
+          block.remove();
+          updateStudents();
         });
+
+        updateStudents();
+
+        const firstInput = block.querySelector("input[type='text']");
+        if (firstInput) firstInput.focus();
       }
 
-      // Start with one student
+      /* ---------- Update Student Numbers ---------- */
+      function updateStudents() {
+        const blocks = document.querySelectorAll(".student-block");
 
-      addStudent();
+        blocks.forEach((block, index) => {
+          const num = index + 1;
+
+          block.querySelector(".student-num").textContent = num;
+          block.querySelector(".student-title").innerHTML = `
+      <span class="student-num">${num}</span>
+      Student ${num}
+    `;
+        });
+
+        const counter = document.getElementById("student-count");
+
+        if (counter) {
+          counter.textContent = `${blocks.length} Student${
+            blocks.length === 1 ? "" : "s"
+          }`;
+        }
+      }
+
+      /* ---------- Password Validation ---------- */
+      function checkPasswordsMatch() {
+        const pw = document.getElementById("pw");
+        const confirm = document.getElementById("pw-confirm");
+        const feedback = document.getElementById("pw-match-feedback");
+
+        if (!pw || !confirm || !feedback) return true;
+
+        if (confirm.value && pw.value !== confirm.value) {
+          confirm.classList.add("is-invalid");
+          feedback.classList.remove("d-none");
+          return false;
+        }
+
+        confirm.classList.remove("is-invalid");
+        feedback.classList.add("d-none");
+        return true;
+      }
+
+      /* ---------- Initialize ---------- */
+      document.addEventListener("DOMContentLoaded", () => {
+        addStudent();
+
+        const pwConfirm = document.getElementById("pw-confirm");
+
+        if (pwConfirm) {
+          pwConfirm.addEventListener("input", checkPasswordsMatch);
+        }
+
+        const form = document.getElementById("signup-form");
+
+        if (form) {
+          form.addEventListener("submit", (e) => {
+            if (!checkPasswordsMatch()) {
+              e.preventDefault();
+              pwConfirm.focus();
+            }
+          });
+        }
+      });
     </script>
   </body>
 </html>

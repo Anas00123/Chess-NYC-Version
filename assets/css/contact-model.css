@@ -2,7 +2,7 @@
       /* Contact bar — bottom right */
       .contact-bar {
         position: fixed;
-        bottom: 6rem;
+        bottom: 7.5rem;
         right: 1.25rem;
         z-index: 999;
       }
