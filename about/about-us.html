@@ -8,10 +8,85 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
   <link rel="stylesheet" href="/assets/css/style.css">
-  
-  <style>
-   
-  </style>
+<style>/* ── Director bio read-more (mobile only) ──
+   Wraps the two bio paragraphs inside .ab-director-card. On phones
+   the bio collapses to a short preview with a fade edge and a
+   toggle button; tablet/desktop are untouched — the full bio
+   always shows there, exactly as it does today. */
+.ab-readmore-content {
+  position: relative;
+}
+
+.ab-readmore-btn {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .ab-readmore-content {
+    max-height: 160px;
+    overflow: hidden;
+    transition: max-height 0.45s ease;
+  }
+
+  .ab-readmore-content::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 88%);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .ab-readmore-content.ab-expanded {
+    max-height: 2000px;
+  }
+
+  .ab-readmore-content.ab-expanded::after {
+    opacity: 0;
+  }
+
+  .ab-readmore-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 0.75rem;
+    background: none;
+    border: 1.5px solid var(--purple);
+    color: var(--purple);
+    border-radius: 50px;
+    padding: 0.5rem 1.3rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    font-family: "Montserrat", Arial, sans-serif;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .ab-readmore-btn:hover,
+  .ab-readmore-btn:focus-visible {
+    background: var(--purple);
+    color: #fff;
+  }
+
+  .ab-readmore-btn i {
+    font-size: 0.7rem;
+    transition: transform 0.25s ease;
+  }
+
+  .ab-readmore-btn[aria-expanded="true"] i {
+    transform: rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-readmore-content {
+    transition: none;
+  }
+}</style>
 </head>
 <body>
 
@@ -246,17 +321,24 @@
         <i class="fa-solid fa-user-tie"></i> Leadership
       </span>
       <h3>ABOUT OUR DIRECTOR</h3>
-      <p>
-        A Native New Yorker, Mr. Propper Has Hustled His Way Through The NYC Business World
-        By Starting His Career As A Teenager Retailing In The Streets Of NYC, To Becoming
-        The Owner Of A Telecommunications Start-Up, To A New York City School Board President,
-        And Current Co-Director Of Chess NYC And President Of Chess NYC Services Inc.
-      </p>
-      <p>
-        Under his leadership Chess NYC has grown to serve thousands of students across all
-        five boroughs, building one of the most recognized and respected chess education
-        organizations in New York City.
-      </p>
+
+      <div class="ab-readmore-content" id="ab-read-director">
+        <p>
+          A Native New Yorker, Mr. Propper Has Hustled His Way Through The NYC Business World
+          By Starting His Career As A Teenager Retailing In The Streets Of NYC, To Becoming
+          The Owner Of A Telecommunications Start-Up, To A New York City School Board President,
+          And Current Co-Director Of Chess NYC And President Of Chess NYC Services Inc.
+        </p>
+        <p>
+          Under his leadership Chess NYC has grown to serve thousands of students across all
+          five boroughs, building one of the most recognized and respected chess education
+          organizations in New York City.
+        </p>
+      </div>
+      <button type="button" class="ab-readmore-btn" data-target="ab-read-director" aria-expanded="false">
+        <span>Read More</span> <i class="fas fa-chevron-down"></i>
+      </button>
+
       <div class="d-flex flex-wrap gap-3 mt-3">
         <span style="font-size:.8rem;font-weight:700;color:var(--purple);display:inline-flex;align-items:center;gap:6px;">
           <i class="fa-solid fa-briefcase" style="color:var(--gold-dark);"></i> NYC Entrepreneur
@@ -277,5 +359,19 @@
 <site-footer></site-footer>
 <script src="/assets/bootstrap/bootstrap.js"></script>
 <script src="/assets/js/about.js"></script>
+
+<!-- Mobile read-more toggle for the Director bio -->
+<script>
+  document.querySelectorAll('.ab-readmore-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      if (!target) return;
+      var expanded = target.classList.toggle('ab-expanded');
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.querySelector('span').textContent = expanded ? 'Show Less' : 'Read More';
+    });
+  });
+</script>
+
 </body>
 </html>

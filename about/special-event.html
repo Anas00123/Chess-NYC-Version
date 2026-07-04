@@ -10,6 +10,93 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
+    <style>/* ════════════════════════════════════════════════════════════════
+   SHARED COMPONENT — Read More (mobile)
+   Generic, page-agnostic: drop .readmore-content around any block
+   of copy and a .readmore-btn right after it with a matching
+   data-target/id pair. Collapses on phones only; tablet/desktop
+   always show the full content, untouched.
+   Already used by: About Us (director bio uses page-scoped
+   .ab-readmore-* — safe to leave as-is or migrate later).
+   New pages should use this shared version instead of inventing
+   another prefix.
+   ════════════════════════════════════════════════════════════════ */
+
+.readmore-content {
+  position: relative;
+}
+
+.readmore-btn {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .readmore-content {
+    max-height: 190px;
+    overflow: hidden;
+    transition: max-height 0.45s ease;
+  }
+
+  .readmore-content::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 88%);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .readmore-content.readmore-expanded {
+    max-height: 3000px;
+  }
+
+  .readmore-content.readmore-expanded::after {
+    opacity: 0;
+  }
+
+  .readmore-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 0.75rem;
+    background: none;
+    border: 1.5px solid var(--purple);
+    color: var(--purple);
+    border-radius: 50px;
+    padding: 0.5rem 1.3rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    font-family: "Montserrat", Arial, sans-serif;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .readmore-btn:hover,
+  .readmore-btn:focus-visible {
+    background: var(--purple);
+    color: #fff;
+  }
+
+  .readmore-btn i {
+    font-size: 0.7rem;
+    transition: transform 0.25s ease;
+  }
+
+  .readmore-btn[aria-expanded="true"] i {
+    transform: rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .readmore-content {
+    transition: none;
+  }
+}
+*/</style>
 
     <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
     <link rel="stylesheet" href="/assets/css/style.css" />
@@ -52,28 +139,36 @@
       <div class="row justify-content-center">
         <div class="col-lg-10">
           <div class="events-content">
-            <p>
-              At Chess NYC, We Specialize In Creating Memorable, Interactive
-              Experiences Through Chess.
-            </p>
 
-            <p>
-              Our Boutique Event Packages Are Designed For Groups Of All Shapes
-              And Sizes, From Corporate Gatherings To Children's Birthday
-              Parties And Everything In Between.
-            </p>
+            <div class="readmore-content" id="read-events-intro">
+              <p>
+                At Chess NYC, We Specialize In Creating Memorable, Interactive
+                Experiences Through Chess.
+              </p>
 
-            <p>
-              Our Experienced Instructors Bring Energy, Expertise And A Love For
-              The Game To Every Event.
-            </p>
+              <p>
+                Our Boutique Event Packages Are Designed For Groups Of All Shapes
+                And Sizes, From Corporate Gatherings To Children's Birthday
+                Parties And Everything In Between.
+              </p>
 
-            <p>
-              Whether You're Organizing A Small Private Celebration Or A Large
-              Group Event, Our Team Will Customize The Experience Around Your
-              Goals.
-            </p>
+              <p>
+                Our Experienced Instructors Bring Energy, Expertise And A Love For
+                The Game To Every Event.
+              </p>
+
+              <p>
+                Whether You're Organizing A Small Private Celebration Or A Large
+                Group Event, Our Team Will Customize The Experience Around Your
+                Goals.
+              </p>
+            </div>
+            <button type="button" class="readmore-btn" data-target="read-events-intro" aria-expanded="false">
+              <span>Read More</span> <i class="fas fa-chevron-down"></i>
+            </button>
+
           </div>
+          
         </div>
       </div>
     </section>
@@ -218,5 +313,18 @@
     <site-footer></site-footer>
 
     <script src="/assets/bootstrap/bootstrap.js"></script>
+
+    <!-- Shared read-more toggle (works for any .readmore-btn on the page) -->
+    <script>
+      document.querySelectorAll('.readmore-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-target'));
+          if (!target) return;
+          var expanded = target.classList.toggle('readmore-expanded');
+          btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          btn.querySelector('span').textContent = expanded ? 'Show Less' : 'Read More';
+        });
+      });
+    </script>
   </body>
 </html>

@@ -11,13 +11,202 @@
   <link rel="stylesheet" href="/assets/css/style.css">
 
   <style>
-    /* Fixed-height images inside lesson option cards */
+    /* Fixed-height images inside lesson option cards —
+       trimmed down so the photo supports the copy instead of
+       dominating the card; a touch taller again on desktop where
+       the card itself has more room. */
     .lesson-option-card .il-card-img-wrap {
-      height: 220px;
+      height: 148px;
     }
     .lesson-option-card .il-card-img-wrap img {
       height: 100%;
       object-fit: cover;
+    }
+
+    @media (min-width: 768px) {
+      .lesson-option-card .il-card-img-wrap {
+        height: 172px;
+      }
+    }
+
+    /* ════════════════════════════════════════════════════════
+       In-Person Lessons — copy-block polish + mobile read-more
+       Prefix: il- (matches existing page classes, no collisions)
+       Move into style.css whenever convenient — kept here so
+       this file stays a single, testable page in the meantime.
+       ════════════════════════════════════════════════════════ */
+
+    /* ── Tag pills under each intro paragraph ── */
+    .il-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .il-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3ecff;
+      border: 1px solid #ddd3f5;
+      color: var(--purple);
+      border-radius: 50px;
+      padding: 6px 15px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .il-tag-pill i {
+      color: var(--gold-dark);
+      font-size: 0.7rem;
+    }
+
+    .il-tag-pill {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .il-tag-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(87, 5, 139, 0.15);
+    }
+
+    /* ── Feature photos (Private Lessons / Chess Buddy) ──
+       Capped height instead of an uncropped full-bleed image, so
+       the photo matches the weight of the copy beside it, plus a
+       gentle zoom on hover for a livelier feel. */
+    .il-img-wrap img {
+      max-height: 300px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .il-img-wrap:hover img {
+      transform: scale(1.045);
+    }
+
+    @media (min-width: 992px) {
+      .il-img-wrap img {
+        max-height: 370px;
+      }
+    }
+
+    /* ── Scroll reveal ──
+       Content fades/slides in as it enters view; photos pop in
+       with a soft scale instead, so the two motions read as
+       distinct without competing for attention. */
+    .il-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .il-reveal.il-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .il-reveal-pop {
+      opacity: 0;
+      transform: scale(0.93);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .il-reveal-pop.il-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .il-reveal,
+      .il-reveal-pop,
+      .il-img-wrap img,
+      .il-tag-pill {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+
+    /* ── Read-more wrapper ──
+       Applies at every breakpoint: clips to a preview height with
+       a fade-out edge, and reveals a Read More / Show Less toggle.
+       Desktop gets a taller preview since its wider column fits
+       more text per line than the stacked mobile layout. */
+    .il-readmore-content {
+      position: relative;
+      max-height: 215px;
+      overflow: hidden;
+      transition: max-height 0.45s ease;
+    }
+
+    .il-readmore-content::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 88%);
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .il-readmore-content.il-expanded {
+      max-height: 2000px;
+    }
+
+    .il-readmore-content.il-expanded::after {
+      opacity: 0;
+    }
+
+    .il-readmore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 0.9rem;
+      margin-bottom: 0.5rem;
+      background: none;
+      border: 1.5px solid var(--purple);
+      color: var(--purple);
+      border-radius: 50px;
+      padding: 0.5rem 1.3rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      font-family: "Montserrat", Arial, sans-serif;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .il-readmore-btn:hover,
+    .il-readmore-btn:focus-visible {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .il-readmore-btn i {
+      font-size: 0.7rem;
+      transition: transform 0.25s ease;
+    }
+
+    .il-readmore-btn[aria-expanded="true"] i {
+      transform: rotate(180deg);
+    }
+
+    @media (min-width: 992px) {
+      .il-readmore-content {
+        max-height: 265px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .il-readmore-content,
+      .il-readmore-btn i {
+        transition: none;
+      }
     }
   </style>
   
@@ -32,7 +221,7 @@
            style="background-image:url('/assets/images/lessons/in-person-lesson-hero.jpg');">
     <div class="container">
       <div class="row justify-content-center">
-        <div class="col-lg-8">
+        <div class="col-lg-8 il-reveal">
 
           <span class="il-hero-eyebrow"><i class="fas fa-chess-knight"></i> Face-to-Face Coaching</span>
 
@@ -62,29 +251,41 @@
       <div class="row align-items-center g-3 g-lg-5">
 
         <!-- Left: heading + copy -->
-        <div class="col-lg-6">
+        <div class="col-lg-6 il-reveal">
           <span class="il-section-eyebrow"><i class="fas fa-chess-king"></i> One-on-One Coaching</span>
           <h2 class="il-section-title fw-bolder text-uppercase" style="font-size: clamp(28px, 4vw, 40px); letter-spacing: .5px;">
             Private Lessons
           </h2>
 
-          <p class="mb-4" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
-            Please tell us a bit about the student and we will "literally" guarantee an effective pairing of Coach to Student.
-          </p>
+          <div class="il-tag-row">
+            <span class="il-tag-pill"><i class="fas fa-user-graduate"></i> Ages 4-104</span>
+            <span class="il-tag-pill"><i class="fas fa-layer-group"></i> Beginner to Master</span>
+            <span class="il-tag-pill"><i class="fas fa-hand-holding-heart"></i> Handpicked Coaches</span>
+          </div>
 
-          <p class="mb-4" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
-            Chess NYC offers a unique brand of quality of Chess Instruction for all levels, beginners to advanced. Evolving, tried, true and tested teaching methods by handpicked and trained Team members with a commitment to excellence, ensures every student receives appropriate instruction based on their individual needs.
-            <br><br>
-            Chess NYC students range in ages from 4 up to 104 and their Chess needs range accordingly. Chess NYC boasts students from those first being introduced to the game, as well as Experts and Masters looking to gain an edge in tournament competition...and everything else in between! At Chess NYC the emphasis is on sport, fun and growth.
-          </p>
+          <div class="il-readmore-content" id="il-read-private">
+            <p class="mb-4" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
+              Please tell us a bit about the student and we will "literally" guarantee an effective pairing of Coach to Student.
+            </p>
 
-          <p class="mb-0 fw-bold" style="font-size: 16px; line-height: 1.8; color: var(--purple);">
-            <i class="fas fa-check-circle me-2"></i>All level Coaches available for all levels of play...Even Grandmasters
-          </p>
+            <p class="mb-4" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
+              Chess NYC offers a unique brand of quality of Chess Instruction for all levels, beginners to advanced. Evolving, tried, true and tested teaching methods by handpicked and trained Team members with a commitment to excellence, ensures every student receives appropriate instruction based on their individual needs.
+              <br><br>
+              Chess NYC students range in ages from 4 up to 104 and their Chess needs range accordingly. Chess NYC boasts students from those first being introduced to the game, as well as Experts and Masters looking to gain an edge in tournament competition...and everything else in between! At Chess NYC the emphasis is on sport, fun and growth.
+            </p>
+
+            <p class="mb-0 fw-bold" style="font-size: 16px; line-height: 1.8; color: var(--purple);">
+              <i class="fas fa-check-circle me-2"></i>All level Coaches available for all levels of play...Even Grandmasters
+            </p>
+          </div>
+
+          <button type="button" class="il-readmore-btn" data-target="il-read-private" aria-expanded="false">
+            <span>Read More</span> <i class="fas fa-chevron-down"></i>
+          </button>
         </div>
 
         <!-- Right: photo -->
-        <div class="col-lg-6">
+        <div class="col-lg-6 il-reveal-pop" style="transition-delay: 0.12s;">
           <div class="il-img-wrap">
             <img src="/assets/images/lessons/in-person-lesson-coach.jpg"
                  alt="Coach instructing students during a private chess lesson"
@@ -104,7 +305,7 @@
       <div class="row align-items-center g-3 g-lg-5">
 
         <!-- Left: photo -->
-        <div class="col-lg-6 order-lg-1 order-2">
+        <div class="col-lg-6 order-lg-1 order-2 il-reveal-pop">
           <div class="il-img-wrap il-img-wrap--left">
             <img src="/assets/images/lessons/in-person-lesson-location.jpg"
                  alt="Students gathered around chess boards for a group lesson"
@@ -115,33 +316,45 @@
         </div>
 
         <!-- Right: heading + copy + buttons -->
-        <div class="col-lg-6 order-lg-2 order-1">
+        <div class="col-lg-6 order-lg-2 order-1 il-reveal" style="transition-delay: 0.12s;">
           <span class="il-section-eyebrow"><i class="fas fa-people-group"></i> Social & Affordable</span>
           <h2 class="il-section-title fw-bolder text-uppercase" style="font-size: clamp(28px, 4vw, 40px); letter-spacing: .5px;">
             Chess Buddy Tutoring
           </h2>
 
-          <p class="mb-4" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
-            Chess Buddy Tutoring creates affordability for ALL ages and levels of chess instruction. Originally designed for groups of 3/4 friends and competitive Teams who wish to learn and progress together, Chess Buddies has evolved into one of our most effective, social chess learning tools. Curriculum is developed for the appropriate level of the group. Group play and competition, further allows the group to grasp learned concepts together.
-          </p>
-
-          <div class="d-flex flex-wrap gap-3">
-            <a href="/assets/images/shared/pricelist-face-to-face.pdf" class="il-guide-link" download>
-              <span class="il-guide-icon"><i class="fas fa-file-pdf"></i></span>
-              <span class="il-guide-text">
-                <span class="il-guide-label">Download Guide</span>
-                <span class="il-guide-title">Face-to-Face Lessons</span>
-              </span>
-            </a>
-
-            <a href="/assets/images/shared/pricelist-online.pdf" class="il-guide-link" download>
-              <span class="il-guide-icon"><i class="fas fa-file-pdf"></i></span>
-              <span class="il-guide-text">
-                <span class="il-guide-label">Download Guide</span>
-                <span class="il-guide-title">Online Lessons</span>
-              </span>
-            </a>
+          <div class="il-tag-row">
+            <span class="il-tag-pill"><i class="fas fa-people-group"></i> Groups of 3-4</span>
+            <span class="il-tag-pill"><i class="fas fa-sitemap"></i> Level-Matched Curriculum</span>
+            <span class="il-tag-pill"><i class="fas fa-sack-dollar"></i> Budget-Friendly</span>
           </div>
+
+          <div class="il-readmore-content" id="il-read-buddy">
+            <p class="mb-4" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
+              Chess Buddy Tutoring creates affordability for ALL ages and levels of chess instruction. Originally designed for groups of 3/4 friends and competitive Teams who wish to learn and progress together, Chess Buddies has evolved into one of our most effective, social chess learning tools. Curriculum is developed for the appropriate level of the group. Group play and competition, further allows the group to grasp learned concepts together.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="/assets/images/shared/pricelist-face-to-face.pdf" class="il-guide-link" download>
+                <span class="il-guide-icon"><i class="fas fa-file-pdf"></i></span>
+                <span class="il-guide-text">
+                  <span class="il-guide-label">Download Guide</span>
+                  <span class="il-guide-title">Face-to-Face Lessons</span>
+                </span>
+              </a>
+
+              <a href="/assets/images/shared/pricelist-online.pdf" class="il-guide-link" download>
+                <span class="il-guide-icon"><i class="fas fa-file-pdf"></i></span>
+                <span class="il-guide-text">
+                  <span class="il-guide-label">Download Guide</span>
+                  <span class="il-guide-title">Online Lessons</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <button type="button" class="il-readmore-btn" data-target="il-read-buddy" aria-expanded="false">
+            <span>Read More</span> <i class="fas fa-chevron-down"></i>
+          </button>
         </div>
 
       </div>
@@ -153,7 +366,7 @@
   <section class="lesson-options-section py-5 py-lg-5" id="lesson-options">
     <div class="container py-4">
 
-      <div class="il-options-header">
+      <div class="il-options-header il-reveal">
         <span class="il-section-eyebrow"><i class="fas fa-map-pin"></i> Choose Your Setting</span>
         <h2 class="fw-bolder text-uppercase" style="font-size: clamp(26px, 3.5vw, 36px); color: #1a1a1a;">
           Where Would You Like to Play?
@@ -164,7 +377,7 @@
       <div class="row g-4 pt-4">
 
         <!-- In-Home Lessons -->
-        <div class="col-md-6">
+        <div class="col-md-6 il-reveal-pop" style="transition-delay: 0s;">
           <div class="lesson-option-card h-100">
             <div class="il-card-icon"><i class="fas fa-house-chimney"></i></div>
             <div class="il-card-img-wrap">
@@ -194,7 +407,7 @@
         </div>
 
         <!-- In-Club Location -->
-        <div class="col-md-6">
+        <div class="col-md-6 il-reveal-pop" style="transition-delay: 0.08s;">
           <div class="lesson-option-card h-100">
             <div class="il-card-icon"><i class="fas fa-chess-rook"></i></div>
             <div class="il-card-img-wrap">
@@ -224,7 +437,7 @@
         </div>
 
         <!-- Adult Lessons -->
-        <div class="col-md-6">
+        <div class="col-md-6 il-reveal-pop" style="transition-delay: 0.16s;">
           <div class="lesson-option-card h-100">
             <div class="il-card-icon"><i class="fas fa-user-tie"></i></div>
             <div class="il-card-img-wrap">
@@ -254,7 +467,7 @@
         </div>
 
         <!-- Chess Buddy -->
-        <div class="col-md-6">
+        <div class="col-md-6 il-reveal-pop" style="transition-delay: 0.24s;">
           <div class="lesson-option-card h-100">
             <div class="il-card-icon"><i class="fas fa-people-group"></i></div>
             <div class="il-card-img-wrap">
@@ -291,6 +504,39 @@
 
 <script src="/components/scroll-to-top.js" defer></script>
   <script src="/assets/bootstrap/bootstrap.js"></script>
+
+  <!-- Scroll-reveal animations for text blocks, photos, and cards -->
+  <script>
+    (function () {
+      var targets = document.querySelectorAll('.il-reveal, .il-reveal-pop');
+      if (!('IntersectionObserver' in window) || !targets.length) {
+        targets.forEach(function (el) { el.classList.add('il-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('il-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      targets.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+
+  <!-- Mobile read-more toggle for Private Lessons / Chess Buddy Tutoring -->
+  <script>
+    document.querySelectorAll('.il-readmore-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-target'));
+        if (!target) return;
+        var expanded = target.classList.toggle('il-expanded');
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        btn.querySelector('span').textContent = expanded ? 'Show Less' : 'Read More';
+      });
+    });
+  </script>
 
 </body>
 </html>
