@@ -8,20 +8,20 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap");
 
 :root {
-  --purple: #1d3557;
-  --purple-rgb: 29, 53, 87;
+  --purple: #57058b;
+  --purple-rgb: 87, 5, 139;
 
-  --purple-deep: #0b2545;
-  --purple-deep-rgb: 11, 37, 69;
+  --purple-deep: #3c0e66;
+  --purple-deep-rgb: 60, 14, 102;
 
-  --gold: #e9b949;
-  --gold-rgb: 233, 185, 73;
+  --gold: #d4a017;
+  --gold-rgb: 212, 160, 23;
 
-  --gold-dark: #b8871f;
-  --gold-dark-rgb: 184, 135, 31;
+  --gold-dark: #b8860b;
+  --gold-dark-rgb: 184, 134, 11;
 
-  --red: #e63946;
-  --red-rgb: 230, 57, 70;
+  --red: #ef4444;
+  --red-rgb: 239, 68, 68;
 }
 
 * {
@@ -512,8 +512,8 @@ body.nav-open-lock {
   z-index: 1;
   background: linear-gradient(
     to left,
-    rgba(var(--purple-rgb), 0.15),
-    rgba(var(--purple-deep-rgb), 0.95)
+    rgba(90, 20, 150, 0.1),
+    rgba(90, 20, 150, 1)
   );
 }
 
