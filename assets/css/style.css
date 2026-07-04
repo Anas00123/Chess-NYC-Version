@@ -2471,15 +2471,7 @@ body {
   overflow: hidden;
 }
 
-.ab-director-section::before {
-  content: "♟";
-  position: absolute;
-  right: -2rem;
-  bottom: -2rem;
-  font-size: 16rem;
-  color: rgba(87, 5, 139, 0.06);
-  pointer-events: none;
-}
+
 
 /* Video frame upgrade */
 .ab-video-frame {
@@ -2601,15 +2593,6 @@ body {
   text-align: center;
 }
 
-.ab-cta-strip::before {
-  content: "♟";
-  position: absolute;
-  right: -1rem;
-  bottom: -2rem;
-  font-size: 14rem;
-  color: rgba(255, 255, 255, 0.05);
-  pointer-events: none;
-}
 
 .ab-cta-strip h2 {
   font-size: clamp(1.3rem, 3vw, 1.9rem);
@@ -4022,9 +4005,7 @@ body {
   background: #f5f3fb;
 }
 
-.membership-inner {
-  max-width: 860px;
-}
+
 
 .purple-card {
   background: #fff;
@@ -4101,7 +4082,7 @@ body {
   }
 
   .membership-body {
-    padding: 1.5rem 1.25rem 2rem;
+    padding: 1.5rem 0.25rem 2rem;
   }
 }
 
@@ -4179,7 +4160,7 @@ body {
   background: #faf8ff;
   border: 1.5px solid #ede8f8;
   border-radius: 10px;
-  padding: 1.25rem 1.25rem 1rem;
+  padding: 1.25rem 0.25rem 1rem;
   margin-bottom: 12px;
   transition:
     border-color 0.2s,
@@ -4968,16 +4949,7 @@ body {
   overflow: hidden;
 }
 
-.pe-hero::before {
-  content: "♟";
-  position: absolute;
-  right: -1rem;
-  bottom: -2rem;
-  font-size: 10rem;
-  color: rgba(255, 255, 255, 0.05);
-  pointer-events: none;
-  line-height: 1;
-}
+
 
 .pe-breadcrumb {
   display: flex;
@@ -5947,15 +5919,7 @@ body {
   overflow: hidden;
 }
 
-.ol-eval-card::before {
-  content: "♟";
-  position: absolute;
-  right: -0.5rem;
-  bottom: -1rem;
-  font-size: 6rem;
-  color: rgba(255, 255, 255, 0.06);
-  pointer-events: none;
-}
+
 
 .ol-eval-icon {
   width: 46px;
@@ -6816,15 +6780,7 @@ body {
   overflow: hidden;
 }
 
-.deals-strip::after {
-  content: "♟";
-  position: absolute;
-  right: -1rem;
-  bottom: -1.5rem;
-  font-size: 10rem;
-  color: rgba(255, 255, 255, 0.05);
-  pointer-events: none;
-}
+
 
 .deals-strip-label {
   display: inline-flex;
@@ -7157,17 +7113,6 @@ a.loc-card-link:hover .loc-directions-hint {
   pointer-events: none;
 }
 
-.deals-hero::after {
-  content: "♟";
-  position: absolute;
-  right: -1rem;
-  bottom: -2rem;
-  font-size: 18rem;
-  color: rgba(255, 255, 255, 0.07);
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
-}
 
 .deals-hero-eyebrow {
   display: inline-flex;
@@ -9872,16 +9817,7 @@ a.loc-card-link:hover .loc-directions-hint {
   overflow: hidden;
 }
 
-.shop-hero::before {
-  content: "♟";
-  position: absolute;
-  right: -2rem;
-  top: -2rem;
-  font-size: 22rem;
-  color: rgba(255, 255, 255, 0.04);
-  pointer-events: none;
-  line-height: 1;
-}
+
 
 .shop-hero::after {
   content: "";
@@ -10366,15 +10302,7 @@ a.loc-card-link:hover .loc-directions-hint {
   box-shadow: 0 8px 40px rgba(87, 5, 139, 0.25);
 }
 
-.featured-card::before {
-  content: "♟";
-  position: absolute;
-  right: -1.5rem;
-  bottom: -2rem;
-  font-size: 14rem;
-  color: rgba(255, 255, 255, 0.05);
-  pointer-events: none;
-}
+
 
 .featured-card-eyebrow {
   display: inline-flex;
@@ -11712,16 +11640,7 @@ a.loc-card-link:hover .loc-directions-hint {
   overflow: hidden;
 }
 
-.prizes-section::before {
-  content: "♟";
-  position: absolute;
-  right: -40px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 300px;
-  opacity: 0.06;
-  color: #fff;
-}
+
 
 .prizes-section h2 {
   font-size: clamp(26px, 4vw, 42px);
@@ -12706,17 +12625,7 @@ a.loc-card-link:hover .loc-directions-hint {
 }
 
 /* Chess piece watermark */
-.ht-hero::before {
-  content: "♟";
-  position: absolute;
-  right: -2rem;
-  bottom: -2.5rem;
-  font-size: 20rem;
-  color: rgba(255, 255, 255, 0.04);
-  pointer-events: none;
-  line-height: 1;
-  user-select: none;
-}
+
 
 /* Gold accent rule at base */
 .ht-hero::after {
@@ -13347,15 +13256,7 @@ a.loc-card-link:hover .loc-directions-hint {
   overflow: hidden;
 }
 
-.ht-cta-strip::before {
-  content: "♟";
-  position: absolute;
-  right: -1rem;
-  bottom: -1.5rem;
-  font-size: 9rem;
-  color: rgba(255, 255, 255, 0.05);
-  pointer-events: none;
-}
+
 
 .ht-cta-strip h3 {
   font-size: clamp(1.1rem, 2.5vw, 1.5rem);
@@ -13996,15 +13897,7 @@ a.loc-card-link:hover .loc-directions-hint {
   gap: 1.5rem;
   flex-wrap: wrap;
 }
-.ssp-cta-strip::before {
-  content: "♟";
-  position: absolute;
-  right: -1rem;
-  bottom: -1.5rem;
-  font-size: 9rem;
-  color: rgba(255, 255, 255, 0.05);
-  pointer-events: none;
-}
+
 .ssp-cta-strip h3 {
   font-size: clamp(1rem, 2.5vw, 1.4rem);
   font-weight: 900;
@@ -14098,17 +13991,7 @@ a.loc-card-link:hover .loc-directions-hint {
   overflow: hidden;
   text-align: center;
 }
-.ev-hero::before {
-  content: "♟";
-  position: absolute;
-  right: -2rem;
-  bottom: -3rem;
-  font-size: 22rem;
-  color: rgba(255, 255, 255, 0.04);
-  pointer-events: none;
-  line-height: 1;
-  user-select: none;
-}
+
 .ev-hero::after {
   content: "";
   position: absolute;
