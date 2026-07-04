@@ -183,6 +183,184 @@
         width: 56px;
       }
     }
+
+    /* ════════════════════════════════════════════════════════
+       Extra pass — hero CTA, schedule redesign, tag pills
+       ════════════════════════════════════════════════════════ */
+
+    /* Hero eyebrow + CTA row, matching the eyebrow/gold-pill
+       pattern used on In-Person Lessons */
+    .cp-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(212, 160, 23, 0.16);
+      border: 1px solid rgba(212, 160, 23, 0.4);
+      border-radius: 50px;
+      padding: 4px 14px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .cp-hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .cp-btn-hero-primary,
+    .cp-btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.2s;
+    }
+
+    .cp-btn-hero-primary {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(212, 160, 23, 0.35);
+    }
+
+    .cp-btn-hero-primary:hover,
+    .cp-btn-hero-primary:focus-visible {
+      background: var(--gold-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(212, 160, 23, 0.45);
+      color: #fff;
+    }
+
+    .cp-btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    .cp-btn-hero-secondary:hover,
+    .cp-btn-hero-secondary:focus-visible {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--gold);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Alternating light section background for visual rhythm */
+    .cp-section-alt {
+      background: #f7f5fc;
+    }
+
+    /* Tag pills under location / program headings */
+    .cp-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.5rem 0 0.9rem;
+    }
+
+    .cp-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3ecff;
+      border: 1px solid #ddd3f5;
+      color: var(--purple);
+      border-radius: 50px;
+      padding: 5px 13px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cp-tag-pill i {
+      color: var(--gold-dark);
+      font-size: 0.68rem;
+    }
+
+    .camp-location-card h3 i {
+      color: var(--gold-dark);
+      font-size: 0.85em;
+      margin-right: 8px;
+    }
+
+    /* Redesigned schedule: time badge + description row,
+       replacing the plain bullet list with a scannable card */
+    .cp-schedule-card {
+      background: #fff;
+      border: 1.5px solid #ede8f8;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(87, 5, 139, 0.06);
+      height: 100%;
+    }
+
+    .cp-schedule-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid #f0eaf8;
+      transition: background 0.2s;
+    }
+
+    .cp-schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    .cp-schedule-row:hover {
+      background: #faf7ff;
+    }
+
+    .cp-schedule-time {
+      min-width: 96px;
+      flex-shrink: 0;
+      background: var(--purple);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border-radius: 8px;
+      padding: 0.4rem 0.5rem;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .cp-schedule-text {
+      font-size: 0.85rem;
+      color: #333;
+      line-height: 1.6;
+      padding-top: 0.2rem;
+    }
+
+    .cp-schedule-note {
+      font-size: 0.78rem;
+      color: #888;
+      font-style: italic;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .cp-program-icon {
+      color: var(--gold-dark);
+      margin-right: 8px;
+    }
+
+    @media (max-width: 767px) {
+      .cp-schedule-time {
+        min-width: 84px;
+        font-size: 0.64rem;
+      }
+    }
   </style>
 
 </head>
@@ -197,52 +375,92 @@
 <section class="camps-hero d-flex align-items-center header-transparent justify-content-center text-center">
   <div class="container">
     <div class="cp-reveal">
+      <span class="cp-hero-eyebrow"><i class="fas fa-chess-knight"></i> Every School Break, Covered</span>
       <h1 class="fs-1 mb-2">IN-PERSON CAMPS</h1>
       <p class="mb-1">JUST ABOUT EVERY DAY SCHOOL IS CLOSED!</p>
+      <div class="cp-hero-cta-group">
+        <a href="fun-training-camps.html" class="cp-btn-hero-primary">
+          <i class="fas fa-chess-board"></i> Register Now
+        </a>
+        <a href="#camps-locations" class="cp-btn-hero-secondary">
+          <i class="fas fa-location-dot"></i> View Locations
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ===================== APPROXIMATE SCHEDULE ===================== -->
-<section class="py-5">
+<section class="py-5 cp-section-alt">
   <div class="container">
     <h2 class="camps-heading cp-title cp-reveal">APPROXIMATE SCHEDULE</h2>
 
     <div class="row g-4 mb-4">
       <div class="col-12 col-md-6 cp-reveal">
-        <ul class="camps-schedule-list ">
-          <li><i class="fa-solid fa-circle-info"></i><span>8:45 &ndash; 9:15 Drop Off &ndash; Settling In Time</span></li>
-          <li><i class="fa-solid fa-circle-info"></i><span>9:15 &ndash; 10:00 Chess Coaching, Evaluation &amp; Grouping</span></li>
-          <li><i class="fa-solid fa-circle-info"></i><span>10:00 -11:30 Chess Group Activities (Coaching, Play &amp; More!)</span></li>
-          <li><i class="fa-solid fa-circle-info"></i><span>11:30 &ndash; 1:00 Lunch Stations (Games, Gym, Playground&hellip; Always Chess!)</span></li>
-          <li><i class="fa-solid fa-circle-info"></i><span>1:00 &ndash; 2:30 Trip To The Park (Weather Permitting, (May Be Replaced By Special Indoor Activities) With Playgrounds, Sports, Chess &amp; More Followed By Ice Cream!</span></li>
-        </ul>
+        <div class="cp-schedule-card">
+          <div class="cp-schedule-row">
+            <span class="cp-schedule-time">8:45–9:15</span>
+            <span class="cp-schedule-text">Drop Off &ndash; Settling In Time</span>
+          </div>
+          <div class="cp-schedule-row">
+            <span class="cp-schedule-time">9:15–10:00</span>
+            <span class="cp-schedule-text">Chess Coaching, Evaluation &amp; Grouping</span>
+          </div>
+          <div class="cp-schedule-row">
+            <span class="cp-schedule-time">10:00–11:30</span>
+            <span class="cp-schedule-text">Chess Group Activities (Coaching, Play &amp; More!)</span>
+          </div>
+          <div class="cp-schedule-row">
+            <span class="cp-schedule-time">11:30–1:00</span>
+            <span class="cp-schedule-text">Lunch Stations (Games, Gym, Playground&hellip; Always Chess!)</span>
+          </div>
+         
+        </div>
       </div>
       <div class="col-12 col-md-6 cp-reveal" style="transition-delay: 0.1s;">
-        <ul class="camps-schedule-list">
-          <li><i class="fa-solid fa-circle-info"></i><span>2:30 &ndash; 4:00 Chess Group Activities (Coaching, Playing &amp; More!)</span></li>
-          <li><i class="fa-solid fa-circle-info"></i><span>4:00 &ndash; 5:15 Social Time, Chess Recap, And Acknowledgements!</span></li>
-          <li><i class="fa-solid fa-circle-info"></i><span>4:45 &ndash; 5:15 Pick Up</span></li>
-          <li><i class="fa-solid fa-circle-info"></i><span>*Half Days Are 8:45 AM &ndash; 1:00 PM For AM Half Days Or 1:00 PM &ndash; 5:15 PM For PM Days, Same Sites&nbsp;;&nbsp;)</span></li>
-        </ul>
+        <div class="cp-schedule-card">
+           <div class="cp-schedule-row">
+            <span class="cp-schedule-time">1:00–2:30</span>
+            <span class="cp-schedule-text">Trip To The Park (Weather Permitting &ndash; May Be Replaced By Special Indoor Activities) With Playgrounds, Sports, Chess &amp; More Followed By Ice Cream!</span>
+          </div>
+          <div class="cp-schedule-row">
+            <span class="cp-schedule-time">2:30–4:00</span>
+            <span class="cp-schedule-text">Chess Group Activities (Coaching, Playing &amp; More!)</span>
+          </div>
+          <div class="cp-schedule-row">
+            <span class="cp-schedule-time">4:00–5:15</span>
+            <span class="cp-schedule-text">Social Time, Chess Recap, And Acknowledgements!</span>
+          </div>
+          <div class="cp-schedule-row">
+            <span class="cp-schedule-time">4:45–5:15</span>
+            <span class="cp-schedule-text">Pick Up</span>
+          </div>
+        </div>
+        <p class="cp-schedule-note">
+          *Half Days Are 8:45 AM &ndash; 1:00 PM For AM Half Days Or 1:00 PM &ndash; 5:15 PM For PM Days, Same Sites.
+        </p>
       </div>
     </div>
 
-    <div class="text-center">
-      <a href="fun-training-camps.html" class="btn-camps">Register Now</a>
+    <div class="text-center pt-5">
+      <a href="fun-training-camps.html" class="btn-camps">Register Now <i class="fas fa-arrow-right ms-1"></i></a>
     </div>
   </div>
 </section>
 
 <!-- ===================== CAMPS LOCATIONS ===================== -->
-<section class="py-5">
+<section class="py-5" id="camps-locations">
   <div class="container">
     <h2 class="camps-heading cp-title cp-reveal">CAMPS LOCATIONS</h2>
 
     <div class="camp-location-card mb-4 cp-reveal-pop">
       <div class="row g-4 align-items-center">
         <div class="col-12 col-md-7">
-          <h3>Village Chess @ SoHo 108 Wooster Street #C2</h3>
+          <h3><i class="fas fa-location-dot"></i>Village Chess @ SoHo 108 Wooster Street #C2</h3>
+          <div class="cp-tag-row">
+            <span class="cp-tag-pill"><i class="fas fa-users"></i> Capped at 40 Kids</span>
+            <span class="cp-tag-pill"><i class="fas fa-tree"></i> Steps From Washington Sq. Park</span>
+          </div>
 
           <div class="cp-readmore-content cp-readmore-content--sm" id="cp-read-loc-soho">
             <p>
@@ -272,7 +490,11 @@
     <div class="camp-location-card mb-4 cp-reveal-pop" style="transition-delay: 0.1s;">
       <div class="row g-4 align-items-center">
         <div class="col-12 col-md-7">
-          <h3>PS 183 Upper East Side 419 East 66th Street</h3>
+          <h3><i class="fas fa-location-dot"></i>PS 183 Upper East Side 419 East 66th Street</h3>
+          <div class="cp-tag-row">
+            <span class="cp-tag-pill"><i class="fas fa-basketball"></i> Gym &amp; Playground</span>
+            <span class="cp-tag-pill"><i class="fas fa-ice-cream"></i> Daily Ice Cream Treat</span>
+          </div>
 
           <div class="cp-readmore-content cp-readmore-content--sm" id="cp-read-loc-ps183">
             <p>
@@ -300,7 +522,7 @@
     </div>
 
     <div class="text-center mt-4">
-      <a href="fun-training-camps.html" class="btn-camps">Register Now</a>
+      <a href="fun-training-camps.html" class="btn-camps">Register Now <i class="fas fa-arrow-right ms-1"></i></a>
     </div>
   </div>
 </section>
@@ -357,7 +579,7 @@
     <div class="row g-4 mt-4">
       <div class="col-12 col-md-4 cp-reveal-pop">
         <div class="program-card h-100">
-          <h4>FUN &amp; TRAINING&trade;</h4>
+          <h4><i class="fas fa-chess-pawn cp-program-icon"></i>FUN &amp; TRAINING&trade;</h4>
 
           <div class="cp-readmore-content cp-readmore-content--sm" id="cp-read-prog-fun">
             <p>
@@ -373,14 +595,14 @@
             <span>Read More</span> <i class="fas fa-chevron-down"></i>
           </button>
           <div>
-            <a href="fun-training-camps.html" class="btn-camps mt-3">Learn More</a>
+            <a href="fun-training-camps.html" class="btn-camps mt-3">Learn More <i class="fas fa-arrow-right ms-1"></i></a>
           </div>
         </div>
       </div>
 
       <div class="col-12 col-md-4 cp-reveal-pop" style="transition-delay: 0.1s;">
         <div class="program-card h-100">
-          <h4>GM-INSPIRED TAG &ndash; DIABOLICAL TRAINING</h4>
+          <h4><i class="fas fa-chess-king cp-program-icon"></i>GM-INSPIRED TAG &ndash; DIABOLICAL TRAINING</h4>
 
           <div class="cp-readmore-content cp-readmore-content--sm" id="cp-read-prog-gm">
             <p>
@@ -398,14 +620,14 @@
             <span>Read More</span> <i class="fas fa-chevron-down"></i>
           </button>
           <div>
-            <a href="#" class="btn-camps mt-3">Learn More</a>
+            <a href="#" class="btn-camps mt-3">Learn More <i class="fas fa-arrow-right ms-1"></i></a>
           </div>
         </div>
       </div>
 
       <div class="col-12 col-md-4 cp-reveal-pop" style="transition-delay: 0.2s;">
         <div class="program-card h-100">
-          <h4>ONLINE CAMPS</h4>
+          <h4><i class="fas fa-globe cp-program-icon"></i>ONLINE CAMPS</h4>
 
           <div class="cp-readmore-content cp-readmore-content--sm" id="cp-read-prog-online">
             <p>
@@ -420,7 +642,7 @@
             <span>Read More</span> <i class="fas fa-chevron-down"></i>
           </button>
           <div>
-            <a href="online-camps.html" class="btn-camps mt-3">Learn More</a>
+            <a href="online-camps.html" class="btn-camps mt-3">Learn More <i class="fas fa-arrow-right ms-1"></i></a>
           </div>
         </div>
       </div>

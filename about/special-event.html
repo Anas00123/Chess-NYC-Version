@@ -10,97 +10,57 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <style>/* ════════════════════════════════════════════════════════════════
-   SHARED COMPONENT — Read More (mobile)
-   Generic, page-agnostic: drop .readmore-content around any block
-   of copy and a .readmore-btn right after it with a matching
-   data-target/id pair. Collapses on phones only; tablet/desktop
-   always show the full content, untouched.
-   Already used by: About Us (director bio uses page-scoped
-   .ab-readmore-* — safe to leave as-is or migrate later).
-   New pages should use this shared version instead of inventing
-   another prefix.
-   ════════════════════════════════════════════════════════════════ */
-
-.readmore-content {
-  position: relative;
-}
-
-.readmore-btn {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .readmore-content {
-    max-height: 190px;
-    overflow: hidden;
-    transition: max-height 0.45s ease;
-  }
-
-  .readmore-content::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 56px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 88%);
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-
-  .readmore-content.readmore-expanded {
-    max-height: 3000px;
-  }
-
-  .readmore-content.readmore-expanded::after {
-    opacity: 0;
-  }
-
-  .readmore-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 0.75rem;
-    background: none;
-    border: 1.5px solid var(--purple);
-    color: var(--purple);
-    border-radius: 50px;
-    padding: 0.5rem 1.3rem;
-    font-size: 0.8rem;
-    font-weight: 800;
-    font-family: "Montserrat", Arial, sans-serif;
-    letter-spacing: 0.03em;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-  }
-
-  .readmore-btn:hover,
-  .readmore-btn:focus-visible {
-    background: var(--purple);
-    color: #fff;
-  }
-
-  .readmore-btn i {
-    font-size: 0.7rem;
-    transition: transform 0.25s ease;
-  }
-
-  .readmore-btn[aria-expanded="true"] i {
-    transform: rotate(180deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .readmore-content {
-    transition: none;
-  }
-}
-*/</style>
-
     <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
     <link rel="stylesheet" href="/assets/css/style.css" />
-    
+
+    <!-- ADD THIS BLOCK TO /assets/css/style.css UNDER THE
+         "════════════════ Special Events page ════════════════" SECTION,
+         THEN DELETE THIS <style> TAG. Kept inline here only so this
+         file previews correctly on its own. -->
+    <style>
+      /* ════════════════ Special Events page — compact image frame ════════════════ */
+      .se-img-frame {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .se-img-frame img {
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+
+      @media (min-width: 768px) {
+        .se-img-frame {
+          max-width: 340px;
+        }
+      }
+
+      @media (min-width: 992px) {
+        .se-img-frame {
+          max-width: 320px;
+        }
+      }
+
+      /* Date input never reaches :placeholder-shown, so the site-wide
+         .git-input:not(:placeholder-shown):invalid rule was permanently
+         showing a red border here even before the visitor touches the
+         field. Scoped to this one input only — no other field changes. */
+      #event-date-input:invalid {
+        border-color: #e8e8e8;
+      }
+
+      #event-date-input:focus {
+        border-color: var(--purple);
+      }
+
+      /* Prevent iOS Safari from auto-zooming the page when this field
+         is tapped on small screens. */
+      @media (max-width: 576px) {
+        #event-date-input {
+          font-size: 16px;
+        }
+      }
+    </style>
   </head>
   <body>
     <script src="/components/site-header.js" defer></script>
@@ -108,82 +68,224 @@
 
     <site-header></site-header>
 
-    <section class="container py-5">
-      <h1 class="events-title py-5">Chess NYC Special Events !</h1>
-
-      <div class="row justify-content-center align-items-center g-3">
-        <div class="col-md-5 d-flex justify-content-center">
-          <div class="event-card">
-            <img
-              src="/assets/images/about/special-event-1.jpg"
-              alt=""
-              class="img-fluid"
-            />
+    <!-- ══════════════════════════════
+         HERO — reuses the same .ab-section image+text split as
+         "Chess Experiences Built Around You" below, instead of a
+         full-bleed background hero.
+    ══════════════════════════════ -->
+    <section class="ab-section pt-5 pb-5" style="padding-top: 3.5rem;">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-4 reveal">
+            <div class="ab-img-wrap se-img-frame">
+              <img
+                src="/assets/images/about/special-event-1.jpg"
+                alt="Chess NYC instructor leading a private lesson at a special event"
+              />
+              <span class="ab-img-badge">
+                <i class="fa-solid fa-chess-knight"></i> Private &amp; Group Events
+              </span>
+            </div>
           </div>
-        </div>
 
-        <div class="col-md-5 d-flex justify-content-center">
-          <div class="event-card">
-            <img
-              src="/assets/images/about/special-event-2.jpg"
-              alt=""
-              class="img-fluid"
-            />
+          <div class="col-lg-8 reveal">
+            <span class="ab-section-eyebrow">
+              <i class="fa-solid fa-chess-knight"></i> Private &amp; Group Events
+            </span>
+            <h1 class="section-title ab-section-title">
+              Special Events, <span class="hp-brand-shine">Beautifully Played</span>
+            </h1>
+
+            <p class="mb-4">
+              From corporate off-sites to birthday parties, Chess NYC brings
+              boutique-built chess experiences to any group, any venue, any
+              skill level.
+            </p>
+
+            <div class="feature-pills mb-4">
+              <span class="feature-pill text-secondary"><i class="fa-solid fa-briefcase"></i> Corporate</span>
+              <span class="feature-pill text-secondary "><i class="fa-solid fa-cake-candles"></i> Birthdays</span>
+              <span class="feature-pill text-secondary"><i class="fa-solid fa-people-group"></i> Team Building</span>
+              <span class="feature-pill text-secondary"><i class="fa-solid fa-star"></i> All Skill Levels</span>
+            </div>
+
+            <a href="#request-quote" class="il-btn-hero-primary">
+              Get Your Custom Quote <i class="fa-solid fa-arrow-right"></i>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INTRO -->
-    <section class="container pb-5">
-      <div class="row justify-content-center">
-        <div class="col-lg-10">
-          <div class="events-content">
+    <section class="ab-section py-5">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-4 reveal">
+            <div class="ab-img-wrap ab-img-left se-img-frame">
+              <img
+                src="/assets/images/about/special-event-2.jpg"
+                alt="Guests enjoying a chess-themed birthday celebration"
+              />
+              <span class="ab-img-badge">
+                <i class="fa-solid fa-location-dot"></i> On-Site At Your Venue
+              </span>
+            </div>
+          </div>
 
-            <div class="readmore-content" id="read-events-intro">
+          <div class="col-lg-8 reveal">
+            <span class="ab-section-eyebrow">
+              <i class="fa-solid fa-chess-board"></i> Who We Are
+            </span>
+            <h2 class="section-title ab-section-title">
+              Chess Experiences Built Around You
+            </h2>
+
+            <div class="rm-content" id="read-events-intro" style="--rm-collapsed-height:190px;">
               <p>
-                At Chess NYC, We Specialize In Creating Memorable, Interactive
-                Experiences Through Chess.
+                At Chess NYC, we specialize in creating memorable, interactive
+                experiences through chess.
               </p>
-
               <p>
-                Our Boutique Event Packages Are Designed For Groups Of All Shapes
-                And Sizes, From Corporate Gatherings To Children's Birthday
-                Parties And Everything In Between.
+                Our boutique event packages are designed for groups of all
+                shapes and sizes, from corporate gatherings to children's
+                birthday parties and everything in between.
               </p>
-
               <p>
-                Our Experienced Instructors Bring Energy, Expertise And A Love For
-                The Game To Every Event.
+                Our experienced instructors bring energy, expertise, and a
+                love for the game to every event.
               </p>
-
               <p>
-                Whether You're Organizing A Small Private Celebration Or A Large
-                Group Event, Our Team Will Customize The Experience Around Your
-                Goals.
+                Whether you're organizing a small private celebration or a
+                large group event, our team will customize the experience
+                around your goals.
               </p>
             </div>
-            <button type="button" class="readmore-btn" data-target="read-events-intro" aria-expanded="false">
+            <button
+              type="button"
+              class="rm-btn"
+              data-target="read-events-intro"
+              aria-expanded="false"
+            >
               <span>Read More</span> <i class="fas fa-chevron-down"></i>
             </button>
 
+            <div class="ab-callout mt-4">
+              <strong>Our promise:</strong> every board, every instructor, every
+              detail — tailored to the group in front of us, not a template.
+            </div>
           </div>
-          
         </div>
       </div>
     </section>
 
-          <!-- FORM -->
-    <section class="container pb-5">
+    <!-- ══════════════════════════════
+         WHY CHOOSE US — reuses .ab-feature-card / .ab-feature-icon
+    ══════════════════════════════ -->
+    <section class="ab-program-section py-5">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="ab-section-eyebrow d-inline-flex">
+            <i class="fa-solid fa-award"></i> Why Chess NYC
+          </span>
+          <h2 class="section-title ab-section-title d-inline-block">
+            Four Reasons Groups Book Us
+          </h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="ab-feature-card">
+              <div class="ab-feature-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <h5>Corporate Gatherings</h5>
+              <p>Team-building sessions that get colleagues thinking, laughing, and competing together.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="ab-feature-card">
+              <div class="ab-feature-icon"><i class="fa-solid fa-cake-candles"></i></div>
+              <h5>Birthday Celebrations</h5>
+              <p>A hands-on party activity that keeps kids and adults engaged from first move to last.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="ab-feature-card">
+              <div class="ab-feature-icon"><i class="fa-solid fa-chess-king"></i></div>
+              <h5>Expert Instructors</h5>
+              <p>Energetic, experienced coaches who tailor every session to the room's skill level.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="ab-feature-card">
+              <div class="ab-feature-icon"><i class="fa-solid fa-sliders"></i></div>
+              <h5>Fully Customized</h5>
+              <p>Group size, format, and venue all shaped around your goals — not a fixed package.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+         HOW IT WORKS — reuses .hiw-card / .hp-steps-row / .hp-step-num
+    ══════════════════════════════ -->
+    <section class="hiw-section">
+      <div class="container">
+        <h2 class="reveal">How Booking Works</h2>
+        <p class="hiw-sub reveal">
+          From first message to the final checkmate, we handle the details.
+        </p>
+
+        <div class="row g-4 hp-steps-row">
+          <div class="col-md-4 reveal">
+            <div class="hiw-card">
+              <span class="hp-step-num">1</span>
+              <div class="hiw-icon"><i class="fa-solid fa-comments"></i></div>
+              <h4>Tell Us Your Vision</h4>
+              <p>Share your group size, occasion, and date using the form below.</p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="hiw-card">
+              <span class="hp-step-num">2</span>
+              <div class="hiw-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+              <h4>We Design Your Package</h4>
+              <p>We build a custom quote around your goals, venue, and budget.</p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="hiw-card">
+              <span class="hp-step-num">3</span>
+              <div class="hiw-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+              <h4>Enjoy Game Day</h4>
+              <p>Our instructors arrive ready to run a session your group won't forget.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+         TRUST STRIP — reuses .ev-trust / .ev-trust-item
+    ══════════════════════════════ -->
+    <section class="ev-trust reveal">
+      <div class="container d-flex flex-wrap justify-content-center gap-4">
+        <span class="ev-trust-item"><i class="fa-solid fa-bolt"></i> Fast Response</span>
+        <span class="ev-trust-item"><i class="fa-solid fa-tags"></i> Custom Pricing</span>
+        <span class="ev-trust-item"><i class="fa-solid fa-map-location-dot"></i> All 5 Boroughs</span>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="container py-5" id="request-quote">
       <div class="row">
         <div class="col-12 col-lg-12">
-          <div class="git-card">
+          <div class="git-card reveal">
             <div class="d-flex align-items-center flex-column pb-5">
               <span class="form-badge">
                 <i class="fa-solid fa-calendar-check"></i>
                 Event Inquiry
               </span>
-              <h2 class="fw-bolder " style="color:var(--purple);">Request A Personalized Quote</h2>
+              <h2 class="fw-bolder" style="color:var(--purple);">Request A Personalized Quote</h2>
 
               <p>
                 Tell us about your event and we'll create the perfect Chess NYC
@@ -239,7 +341,7 @@
                     </div>
                   </div>
 
-                    <div class="col-12 col-sm-6">
+                  <div class="col-12 col-sm-6">
                     <label class="git-form-label"
                       >Number of Participants at Your Event <span class="text-danger">*</span></label
                     >
@@ -254,13 +356,14 @@
                     </div>
                   </div>
 
-                    <div class="col-12 col-sm-6">
+                  <div class="col-12 col-sm-6">
                     <label class="git-form-label"
                       >Prospective Event Date(s) <span class="text-danger">*</span></label
                     >
                     <div class="git-input-wrap">
                       <input
                         type="date"
+                        id="event-date-input"
                         class="git-input"
                         placeholder="Choose date"
                         required
@@ -269,7 +372,7 @@
                     </div>
                   </div>
 
-                    <div class="col-12 col-sm-6">
+                  <div class="col-12 col-sm-6">
                     <label class="git-form-label"
                       >Location <span class="text-danger">*</span></label
                     >
@@ -308,23 +411,98 @@
       </div>
     </section>
 
+    <!-- ══════════════════════════════
+         CLOSING CTA — reuses .ab-cta-strip / .ab-cta-btn
+    ══════════════════════════════ -->
+    <section class="ab-cta-strip reveal">
+      <h2>Ready To Make Your Event <span>Unforgettable?</span></h2>
+      <p>Get a custom quote in one business day — no obligation.</p>
+      <a href="#request-quote" class="ab-cta-btn">
+        <i class="fa-solid fa-chess"></i> Start Your Quote
+      </a>
+    </section>
 
-<script src="/components/scroll-to-top.js" defer></script>
+    <script src="/components/scroll-to-top.js" defer></script>
     <site-footer></site-footer>
 
     <script src="/assets/bootstrap/bootstrap.js"></script>
 
-    <!-- Shared read-more toggle (works for any .readmore-btn on the page) -->
+    <!-- Shared read-more toggle (works for any .rm-btn on the page) -->
     <script>
-      document.querySelectorAll('.readmore-btn').forEach(function (btn) {
+      document.querySelectorAll('.rm-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var target = document.getElementById(btn.getAttribute('data-target'));
           if (!target) return;
-          var expanded = target.classList.toggle('readmore-expanded');
+          var expanded = target.classList.toggle('rm-expanded');
           btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
           btn.querySelector('span').textContent = expanded ? 'Show Less' : 'Read More';
         });
       });
+    </script>
+
+    <!-- Scroll-reveal for .reveal elements (used across the site) -->
+    <script>
+      (function () {
+        var items = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window) || !items.length) {
+          items.forEach(function (el) { el.classList.add('visible'); });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        items.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+
+    <!-- Count-up animation for the stats bar -->
+    <script>
+      (function () {
+        var nums = document.querySelectorAll('.ab-stat-number[data-count]');
+        if (!nums.length) return;
+
+        function animate(el) {
+          var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+          var suffix = el.getAttribute('data-suffix') || '';
+          var duration = 1200;
+          var start = null;
+
+          function step(ts) {
+            if (!start) start = ts;
+            var progress = Math.min((ts - start) / duration, 1);
+            var value = Math.floor(progress * target);
+            el.textContent = value + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+            else el.textContent = target + suffix;
+          }
+          requestAnimationFrame(step);
+        }
+
+        if (!('IntersectionObserver' in window)) {
+          nums.forEach(animate);
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                animate(entry.target);
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.4 }
+        );
+        nums.forEach(function (el) { io.observe(el); });
+      })();
     </script>
   </body>
 </html>
