@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Chess NYC</title>
+
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+   Product Detail Page (pdp-)
+   Mirrors the Fun & Training Camps™ / Online Camps visual system.
+   Prefix: pdp- (zero collisions with style.css)
+   Tokens reused: --purple, --purple-deep, --gold, --gold-dark
+   ════════════════════════════════════════════════════════════════ */
+
+    /* ── Skeleton shimmer ── */
+    .pdp-skeleton {
+      background: linear-gradient(90deg, #ece5f7 25%, #f7f2ff 50%, #ece5f7 75%);
+      background-size: 200% 100%;
+      animation: pdpLoading 1.5s infinite;
+      border-radius: 6px;
+    }
+
+    @keyframes pdpLoading {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    /* ── HERO ── */
+    .pdp-hero {
+      position: relative;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      padding: 6.5rem 1.5rem 6rem;
+      background-size: cover;
+      background-position: center;
+      background-color: var(--purple-deep);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .pdp-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+          rgba(var(--purple-deep-rgb), 0.9) 0%,
+          rgba(10, 5, 20, 0.78) 55%,
+          rgba(0, 0, 0, 0.6) 100%);
+      z-index: 0;
+    }
+
+    .pdp-hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      z-index: 1;
+    }
+
+    .pdp-hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .pdp-breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 1.25rem;
+    }
+
+    .pdp-breadcrumb a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .pdp-breadcrumb a:hover {
+      color: var(--gold);
+    }
+
+    .pdp-breadcrumb i {
+      font-size: 0.6rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .pdp-breadcrumb .current {
+      color: var(--gold);
+    }
+
+    .pdp-hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .pdp-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(var(--gold-rgb), 0.16);
+      border: 1px solid rgba(var(--gold-rgb), 0.4);
+      border-radius: 50px;
+      padding: 4px 15px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.1rem;
+    }
+
+    .pdp-hero-title {
+      color: #fff;
+      font-weight: 900;
+      font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Legacy hero short-description style (kept for compatibility, no longer used by default markup) */
+    .pdp-hero-short {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.94rem;
+      line-height: 1.75;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* NEW — Hero subtitle: gold accent rule on the left, per spec */
+    .pdp-hero-sub {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.7;
+      max-width: 580px;
+      border-left: 3px solid var(--gold);
+      padding-left: 1rem;
+      margin: 1.1rem auto 0;
+      text-align: left;
+    }
+
+    @media (max-width: 576px) {
+      .pdp-hero {
+        padding: 6rem 1rem 2.25rem;
+        min-height: 300px;
+      }
+
+      .pdp-hero-sub {
+        font-size: 0.88rem;
+        padding-left: 0.85rem;
+      }
+    }
+
+    /* ── TABS ── */
+    .pdp-tabs-section {
+      background: #f7f5fc;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .pdp-tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    .pdp-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #fff;
+      border: 1.5px solid #ddd3f5;
+      color: var(--purple);
+      border-radius: 50px;
+      padding: 0.7rem 1.6rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      font-family: "Montserrat", Arial, sans-serif;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.18s;
+    }
+
+    .pdp-tab-btn i {
+      color: var(--gold-dark);
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+
+    .pdp-tab-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple);
+    }
+
+    .pdp-tab-btn[aria-selected="true"] {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    .pdp-tab-btn[aria-selected="true"] i {
+      color: var(--gold);
+    }
+
+    @media (max-width: 576px) {
+      .pdp-tab-nav {
+        gap: 0.5rem;
+      }
+
+      .pdp-tab-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 0.65rem 1rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    .pdp-tab-panel {
+      display: none;
+      animation: pdpTabFade 0.35s ease;
+    }
+
+    .pdp-tab-panel.pdp-tab-active {
+      display: block;
+    }
+
+    @keyframes pdpTabFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pdp-tab-panel {
+        animation: none;
+      }
+    }
+
+    /* ── GALLERY CAROUSEL (Enroll tab, left col) ── */
+    .pdp-carousel {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(var(--purple-rgb), 0.16);
+      aspect-ratio: 4 / 3;
+      background: #ece5f7;
+    }
+
+    .pdp-carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .pdp-carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pdp-carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(20, 8, 32, 0.45);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(2px);
+      transition: background 0.2s, transform 0.2s;
+      z-index: 3;
+    }
+
+    .pdp-carousel-arrow:hover {
+      background: rgba(var(--purple-rgb), 0.85);
+      transform: translateY(-50%) scale(1.07);
+    }
+
+    .pdp-carousel-arrow.prev {
+      left: 12px;
+    }
+
+    .pdp-carousel-arrow.next {
+      right: 12px;
+    }
+
+    .pdp-carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      z-index: 3;
+    }
+
+    .pdp-carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .pdp-carousel-dot.active {
+      background: var(--gold);
+      transform: scale(1.25);
+    }
+
+    .pdp-carousel-count {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(20, 8, 32, 0.55);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      z-index: 3;
+      letter-spacing: 0.02em;
+    }
+
+    /* Single-image case: no arrows/dots needed, handled in JS by omission */
+
+    /* ── FORM PANEL (right col) ── */
+    .pdp-panel {
+      background: #fff;
+      border-radius: 16px;
+      border-top: 4px solid var(--purple);
+      box-shadow: 0 8px 40px rgba(var(--purple-rgb), 0.12);
+      padding: 2rem 2.1rem 2.35rem;
+    }
+
+    @media (max-width: 576px) {
+      .pdp-panel {
+        padding: 1.5rem 1.25rem 1.75rem;
+        border-radius: 10px;
+      }
+    }
+
+    /* Field groups laid out as clean stacked "cards" instead of bare selects */
+    .pdp-field-group {
+      background: #faf8ff;
+      border: 1.5px solid #ede8f8;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pdp-field-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    .pdp-field-label .req {
+      color: #ef4444;
+      font-weight: 400;
+    }
+
+    .pdp-field-group .form-select,
+    .pdp-field-group .form-control {
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 13.5px;
+      background: #fff;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      padding: 0.6rem 0.85rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pdp-field-group .form-select:focus,
+    .pdp-field-group .form-control:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(var(--purple-rgb), 0.1);
+      outline: none;
+    }
+
+    /* NEW — Redesigned LABEL-type attribute display: bold highlighted badge/note */
+    .pdp-field-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.14), rgba(var(--purple-rgb), 0.06));
+      border: 1.5px solid rgba(var(--gold-rgb), 0.45);
+      border-radius: 8px;
+      padding: 0.65rem 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pdp-field-note i {
+      color: var(--gold-dark);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .pdp-field-note strong {
+      font-weight: 800;
+      color: var(--purple-deep);
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
+    }
+
+    /* Add-ons group */
+    .pdp-addons-group {
+      background: #fff;
+      border: 1.5px dashed #ddd3f5;
+      border-radius: 10px;
+      padding: 1rem 1.1rem 0.15rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pdp-addons-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 0.9rem;
+    }
+
+    .pdp-addons-label i {
+      color: var(--gold-dark);
+    }
+
+    /* Student field — visually distinct since it's the final required step */
+    .pdp-student-group {
+      background: #f3ecff;
+      border: 1.5px solid var(--purple);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin: 1.25rem 0;
+    }
+
+    .pdp-student-group .pdp-field-label {
+      color: var(--purple-deep);
+    }
+
+    /* Totals */
+    .pdp-totals {
+      background: #fff;
+      border: 1.5px solid #ede8f8;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .pdp-totals-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1.1rem;
+      font-size: 0.85rem;
+      color: #555;
+      border-bottom: 1px solid #f0eaf8;
+    }
+
+    .pdp-totals-row:last-child {
+      border-bottom: none;
+      background: #f3ecff;
+      font-weight: 800;
+      color: var(--purple);
+      font-size: 0.98rem;
+    }
+
+    /* Qty + submit row */
+    .pdp-action-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .pdp-qty {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #d8d0ee;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .pdp-qty-btn {
+      width: 40px;
+      height: 46px;
+      border: none;
+      background: #f5f0ff;
+      color: var(--purple);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .pdp-qty-btn:hover {
+      background: #e8dcf8;
+    }
+
+    .pdp-qty-input {
+      width: 50px;
+      height: 46px;
+      border: none;
+      border-left: 1.5px solid #d8d0ee;
+      border-right: 1.5px solid #d8d0ee;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #fff;
+    }
+
+    .pdp-qty-input:focus {
+      outline: none;
+    }
+
+    .pdp-register-btn {
+      flex: 1;
+      min-width: 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--purple) 0%, #9b2fbd 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      height: 46px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(var(--purple-rgb), 0.28);
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .pdp-register-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(var(--purple-rgb), 0.38);
+      opacity: 0.93;
+      color: #fff;
+    }
+
+    .pdp-register-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .pdp-secure-note {
+      font-size: 0.74rem;
+      color: #999;
+      margin: 1rem 0 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pdp-secure-note i {
+      color: var(--gold-dark);
+    }
+
+    /* ── DETAILS TAB (redesigned: breadcrumb-style meta, name, short desc, long desc) ── */
+    .pdp-details-content {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(var(--purple-rgb), 0.08);
+      padding: 2.25rem 2.25rem 2.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .pdp-details-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 0.9rem;
+    }
+
+    .pdp-details-meta .sep {
+      color: #ccc;
+      font-weight: 400;
+    }
+
+    .pdp-details-meta .cat-pill {
+      background: rgba(var(--purple-rgb), 0.08);
+      border: 1px solid rgba(var(--purple-rgb), 0.2);
+      border-radius: 50px;
+      padding: 3px 12px;
+    }
+
+    .pdp-details-meta .subcat-pill {
+      background: rgba(var(--gold-rgb), 0.14);
+      border: 1px solid rgba(var(--gold-rgb), 0.35);
+      color: var(--gold-dark);
+      border-radius: 50px;
+      padding: 3px 12px;
+    }
+
+    .pdp-details-name {
+      font-weight: 900;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      color: var(--purple-deep);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.85rem;
+    }
+
+    .pdp-details-short {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #444;
+      border-left: 3px solid var(--gold);
+      padding-left: 1rem;
+      margin-bottom: 1.75rem;
+      font-style: italic;
+    }
+
+    .pdp-details-divider {
+      border: none;
+      border-top: 1.5px dashed #e5ddf5;
+      margin: 0 0 1.75rem;
+    }
+
+    .pdp-details-long {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #222;
+    }
+
+    .pdp-details-long img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .pdp-details-long h1,
+    .pdp-details-long h2,
+    .pdp-details-long h3 {
+      color: var(--purple-deep);
+      font-weight: 800;
+    }
+
+    .pdp-empty-note {
+      color: #999;
+      font-style: italic;
+      text-align: center;
+    }
+
+    @media (max-width: 576px) {
+      .pdp-details-content {
+        padding: 1.5rem 1.25rem;
+        border-radius: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .pdp-tab-btn,
+      .pdp-carousel-arrow,
+      .pdp-carousel-dot,
+      .pdp-register-btn {
+        transition: none;
+      }
+
+      .pdp-carousel-track {
+        transition: none;
+      }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       FLATPICKR — Chess NYC theme
+       Targets flatpickr's own classes (mounted to <body> by
+       default since product-detail.js doesn't set appendTo).
+       Matches --purple / --purple-deep / --gold / --gold-dark.
+       ══════════════════════════════════════════════════════════ */
+.flatpickr-calendar {
+  box-shadow: 0 20px 56px rgba(var(--purple-rgb), 0.22),
+    0 2px 8px rgba(var(--purple-deep-rgb), 0.12) !important;
+  border: 1px solid #ede8f8 !important;
+  border-radius: 16px !important;
+  padding: 10px !important;
+  font-family: "Montserrat", Arial, sans-serif !important;
+  width: auto !important;
+  overflow: visible;
+}
+
+    .flatpickr-calendar::before,
+    .flatpickr-calendar::after {
+      display: none !important;
+      /* remove default caret arrow */
+    }
+    
+
+    .flatpickr-innerContainer,
+    .flatpickr-rContainer {
+      width: 100%;
+    }
+
+    /* ── Month header ── */
+    .flatpickr-months {
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .flatpickr-months .flatpickr-month {
+      background: linear-gradient(90deg, var(--purple-deep), var(--purple)) !important;
+      color: #fff !important;
+      border-radius: 10px !important;
+      padding: 10px 0 !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    .flatpickr-current-month {
+      position: relative;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.92rem !important;
+      padding: 0 !important;
+      width: 100% !important;
+      left: 0 !important;
+      transform: none !important;
+    }
+
+    .flatpickr-current-month .flatpickr-monthDropdown-months {
+      position: static !important;
+      width: auto !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      border-radius: 6px !important;
+      color: #fff !important;
+      font-weight: 800 !important;
+      font-size: 0.85rem !important;
+      padding: 3px 22px 3px 8px !important;
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath fill='%23fff' d='M1 1l4 4 4-4'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 6px center !important;
+    }
+
+    /* Open dropdown option list — most browsers only respect
+       color/background here, not fonts/padding/hover states.
+       Keep it plain and readable rather than fighting the OS. */
+    .flatpickr-current-month .flatpickr-monthDropdown-months option {
+      background: #fff;
+      color: #1a1a1a;
+      font-weight: 600;
+      padding: 6px;
+    }
+
+    .flatpickr-current-month input.cur-year {
+      position: static !important;
+      width: 52px !important;
+      height: auto !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      border-radius: 6px !important;
+      color: #fff !important;
+      font-weight: 800 !important;
+      font-size: 0.85rem !important;
+      padding: 3px 4px !important;
+      margin-left: 0 !important;
+    }
+
+    .numInputWrapper span {
+      display: none !important;
+      /* hide native up/down year steppers */
+    }
+
+    /* Prev/next month buttons — round pill, gold on hover */
+    .flatpickr-months .flatpickr-prev-month,
+    .flatpickr-months .flatpickr-next-month {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12) !important;
+      fill: #fff !important;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .flatpickr-months .flatpickr-prev-month {
+      left: 8px;
+    }
+
+    .flatpickr-months .flatpickr-next-month {
+      right: 8px;
+    }
+
+    .flatpickr-months .flatpickr-prev-month svg,
+    .flatpickr-months .flatpickr-next-month svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .flatpickr-months .flatpickr-prev-month:hover,
+    .flatpickr-months .flatpickr-next-month:hover {
+      background: var(--gold) !important;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .flatpickr-months .flatpickr-prev-month:hover svg,
+    .flatpickr-months .flatpickr-next-month:hover svg {
+      fill: #fff !important;
+    }
+
+    /* ── Weekday row ── */
+    .flatpickr-weekdays {
+      background: #faf8ff;
+      border-radius: 8px;
+      margin: 8px 0 4px;
+    }
+
+    span.flatpickr-weekday {
+      color: var(--purple-deep) !important;
+      font-weight: 800 !important;
+      font-size: 0.7rem !important;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Day cells ── */
+    .dayContainer {
+      padding-top: 2px;
+    }
+
+    .flatpickr-day {
+      border-radius: 10px !important;
+      font-weight: 700 !important;
+      font-size: 0.85rem !important;
+      color: #333 !important;
+      max-width: none;
+      height: 38px;
+      line-height: 38px;
+      margin: 1px 0;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .flatpickr-day:hover,
+    .flatpickr-day:focus {
+      background: rgba(var(--purple-rgb), 0.1) !important;
+      border-color: transparent !important;
+      color: var(--purple) !important;
+    }
+
+    /* Today marker — gold outline */
+    .flatpickr-day.today {
+      border: 1.5px solid var(--gold-dark) !important;
+      color: var(--gold-dark) !important;
+    }
+
+    .flatpickr-day.today:hover {
+      color: #fff !important;
+      background: var(--gold-dark) !important;
+    }
+
+    .flatpickr-day.selected,
+    .flatpickr-day.startRange,
+    .flatpickr-day.endRange,
+    .flatpickr-day.selected.inRange,
+    .flatpickr-day.startRange.inRange,
+    .flatpickr-day.endRange.inRange,
+    .flatpickr-day.selected:focus,
+    .flatpickr-day.startRange:focus,
+    .flatpickr-day.endRange:focus,
+    .flatpickr-day.selected:hover,
+    .flatpickr-day.startRange:hover,
+    .flatpickr-day.endRange:hover,
+    .flatpickr-day.selected.prevMonthDay,
+    .flatpickr-day.startRange.prevMonthDay,
+    .flatpickr-day.endRange.prevMonthDay,
+    .flatpickr-day.selected.nextMonthDay,
+    .flatpickr-day.startRange.nextMonthDay,
+    .flatpickr-day.endRange.nextMonthDay {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-deep) 100%) !important;
+      border-color: var(--purple) !important;
+      color: #fff !important;
+      box-shadow: 0 6px 16px rgba(var(--purple-rgb), 0.4) !important;
+    }
+
+    .flatpickr-day.prevMonthDay,
+    .flatpickr-day.nextMonthDay {
+      color: #ccc !important;
+    }
+
+    .flatpickr-day.flatpickr-disabled,
+    .flatpickr-day.flatpickr-disabled:hover {
+      color: #dcd6e8 !important;
+      background: transparent !important;
+      font-weight: 500 !important;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    /* ── Time picker (if enabled) ── */
+    .flatpickr-time {
+      border-top: 1px solid #ede8f8 !important;
+    }
+
+    .flatpickr-time input {
+      color: var(--purple-deep) !important;
+      font-weight: 700 !important;
+    }
+
+    .flatpickr-time .flatpickr-time-separator,
+    .flatpickr-time .flatpickr-am-pm {
+      color: var(--purple) !important;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       FLATPICKR RESPONSIVE
+       ══════════════════════════════════════════════════════════ */
+    @media (max-width: 576px) {
+      .flatpickr-calendar {
+        width: calc(100vw - 32px) !important;
+        max-width: 340px !important;
+        border-radius: 18px !important;
+        padding: 12px !important;
+      }
+
+      .flatpickr-day {
+        height: 42px;
+        line-height: 42px;
+        font-size: 0.9rem !important;
+      }
+
+      .flatpickr-current-month {
+        font-size: 0.98rem !important;
+      }
+
+      .flatpickr-months .flatpickr-prev-month,
+      .flatpickr-months .flatpickr-next-month {
+        width: 34px;
+        height: 34px;
+      }
+
+      span.flatpickr-weekday {
+        font-size: 0.66rem !important;
+      }
+    }
+
+    /* ── Flatpickr reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+
+      .flatpickr-day,
+      .flatpickr-months .flatpickr-prev-month,
+      .flatpickr-months .flatpickr-next-month {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <script src="/components/page-loader.js"></script>
+  <page-loader></page-loader>
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+
+  <site-header></site-header>
+
+  <!-- ═══════════════ HERO (populated by JS) ═══════════════ -->
+  <section class="pdp-hero" id="pdpHero">
+    <div class="container">
+
+
+      <div class="pdp-hero-inner">
+        <span class="pdp-hero-pill" id="pdpHeroPill">
+          <i class="fa-solid fa-chess-knight"></i> <span id="pdpHeroPillText">Program</span>
+        </span>
+        <h1 class="pdp-hero-title" id="pdpHeroTitle">
+          <span class="pdp-skeleton" style="width:60%;height:38px;display:inline-block;"></span>
+        </h1>
+        <p class="pdp-hero-sub" id="pdpHeroShort"></p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TABS ═══════════════ -->
+  <section class="pdp-tabs-section">
+    <div class="container">
+      <div class="pdp-tab-nav" role="tablist">
+        <button type="button" class="pdp-tab-btn" data-tab="enroll" aria-selected="true">
+          <i class="fa-solid fa-cart-shopping"></i> Enroll Now
+        </button>
+        <button type="button" class="pdp-tab-btn" data-tab="details" aria-selected="false">
+          <i class="fa-solid fa-circle-info"></i> Program Details
+        </button>
+      </div>
+
+      <!-- ── TAB 1: Purchase ── -->
+      <div class="pdp-tab-panel pdp-tab-active" data-panel="enroll">
+        <div class="row g-4" id="productDetailWrapper">
+          <!-- Skeleton (replaced by JS) -->
+          <div class="col-12 col-lg-5 pdp-skeleton-wrap">
+            <div class="pdp-skeleton" style="width:100%;aspect-ratio:4/3;border-radius:12px;"></div>
+          </div>
+          <div class="col-12 col-lg-7 pdp-skeleton-wrap">
+            <div class="pdp-skeleton" style="width:100%;height:60px;margin-bottom:1rem;border-radius:8px;"></div>
+            <div class="pdp-skeleton" style="width:100%;height:60px;margin-bottom:1rem;border-radius:8px;"></div>
+            <div class="pdp-skeleton" style="width:100%;height:50px;border-radius:50px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB 2: Full description (redesigned) ── -->
+      <div class="pdp-tab-panel" data-panel="details">
+        <div class="pdp-details-content" id="pdpFullDescription">
+          <div class="pdp-empty-note">Loading program details…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <site-footer></site-footer>
+
+  <script src="/components/scroll-to-top.js" defer></script>
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="/assets/js/product-detail.js"></script>
+</body>
+
+</html>

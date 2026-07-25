@@ -1,66 +1,312 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Account Details | Chess NYC</title>
-    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
-  </head>
-  <body class="ds-body">
-    <script src="/components/dashboard-shell.js" defer></script>
-    <dashboard-shell active="account-details" page-title="Account Details" username="bowive1490"></dashboard-shell>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Details | Chess NYC</title>
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
+<body class="ds-body">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/components/dashboard-shell.js" defer></script>
+  <dashboard-shell active="account-details" page-title="My Profile"></dashboard-shell>
 
-    <main class="py-4 px-3 px-md-4">
-      <div class="container-fluid">
+  <main class="py-4 px-3 px-md-4">
+    <div class="container-fluid">
+      <div class="row g-4 justify-content-center">
 
-        <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5" style="max-width:680px;">
-          <h2 class="h4 fw-bold ds-section-title" style="color:var(--purple);">Account Details</h2>
-          <p class="text-muted mb-4">Update your login email and password.</p>
-
-          <form>
-            <div class="row g-3 mb-2">
-              <div class="col-sm-6">
-                <label class="form-label fw-bold small text-uppercase">First Name</label>
-                <input type="text" class="form-control">
+        <!-- Profile Info Card -->
+        <div class="col-lg-8 ds-animate">
+          <div class="ds-card p-4">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="ds-quick-icon" style="width:48px;height:48px;min-width:48px;font-size:1.1rem;">
+                <i class="fas fa-user"></i>
               </div>
-              <div class="col-sm-6">
-                <label class="form-label fw-bold small text-uppercase">Last Name</label>
-                <input type="text" class="form-control">
-              </div>
-              <div class="col-12">
-                <label class="form-label fw-bold small text-uppercase">Email Address</label>
-                <input type="email" class="form-control">
+              <div>
+                <h2 class="ds-section-title mb-0" style="padding-bottom:0;">Account Details</h2>
+                <p class="text-muted mb-0" style="font-size:0.82rem;">Update your name and manage login credentials.</p>
               </div>
             </div>
 
-            <hr class="my-4">
+            <div id="formAlerts"></div>
 
-            <h3 class="h6 fw-bold mb-3">Password Change</h3>
-            <div class="row g-3">
-              <div class="col-12">
-                <label class="form-label fw-bold small text-uppercase">Current Password</label>
-                <input type="password" class="form-control" placeholder="Leave blank to keep current password">
+            <form id="accountDetailsForm">
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label">First Name</label>
+                  <input type="text" class="form-control" id="firstName" name="firstName" autocomplete="given-name" placeholder="John">
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label">Last Name</label>
+                  <input type="text" class="form-control" id="lastName" name="lastName" autocomplete="family-name" placeholder="Doe">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control" id="email" name="email" autocomplete="email" required disabled
+                    style="background:#faf9ff;opacity:0.75;">
+                  <div class="mt-1" style="font-size:0.75rem;color:#9ca3af;">Your email address cannot be changed.</div>
+                </div>
               </div>
-              <div class="col-sm-6">
-                <label class="form-label fw-bold small text-uppercase">New Password</label>
-                <input type="password" class="form-control">
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label fw-bold small text-uppercase">Confirm New Password</label>
-                <input type="password" class="form-control">
-              </div>
-            </div>
 
-            <button type="submit" class="btn fw-bold mt-4" style="background:var(--purple);color:#fff;">Save Changes</button>
-          </form>
+              <hr class="form-divider">
+
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                  <div class="fw-700 mb-1" style="font-size:0.95rem;font-weight:700;color:#1e0a3c;">Password Management</div>
+                  <p class="text-muted mb-0" style="font-size:0.82rem;">Change or reset your account password.</p>
+                </div>
+                <button type="button" class="btn-ds-ghost" data-bs-toggle="modal" data-bs-target="#passwordModal">
+                  <i class="fas fa-key"></i> Manage Password
+                </button>
+              </div>
+
+              <div class="mt-4">
+                <button type="submit" class="btn-save" id="saveBtn">
+                  <i class="fas fa-save me-2"></i>Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
 
       </div>
-    </main>
+    </div>
+  </main>
 
-    <script src="/assets/bootstrap/bootstrap.js"></script>
-  </body>
+  <!-- ── Password Modal ── -->
+  <div class="modal fade" id="passwordModal" tabindex="-1" aria-labelledby="passwordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="passwordModalLabel"><i class="fas fa-key me-2"></i>Manage Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalAlerts"></div>
+
+          <!-- Step 1: change with current password -->
+          <form id="passwordForm">
+            <div class="mb-3">
+              <label class="form-label">Current Password</label>
+              <input type="password" class="form-control" id="currentPassword" required placeholder="••••••••">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">New Password</label>
+              <input type="password" class="form-control" id="newPassword" required placeholder="Min. 6 characters">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Confirm New Password</label>
+              <input type="password" class="form-control" id="confirmNewPassword" required placeholder="Repeat new password">
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <button type="button" class="btn-ds-ghost" id="forgotBtn" style="font-size:0.82rem;">Forgot Password?</button>
+              <button type="submit" class="btn-save" id="savePasswordBtn">Change Password</button>
+            </div>
+          </form>
+
+          <!-- Step 2: OTP-based reset (hidden by default) -->
+          <form id="otpResetForm" class="d-none">
+            <p class="text-muted mb-3" style="font-size:0.875rem;" id="otpSentMsg">
+              A reset code has been sent to your email address. Enter it below along with your new password.
+            </p>
+            <div class="mb-3">
+              <label class="form-label">OTP Code</label>
+              <input type="text" class="form-control text-center fw-bold" id="otpCode"
+                inputmode="numeric" autocomplete="one-time-code" required
+                placeholder="6-digit code" maxlength="6" style="letter-spacing:4px;font-size:1.1rem;">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">New Password</label>
+              <input type="password" class="form-control" id="otpNewPassword" required placeholder="Min. 6 characters">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Confirm New Password</label>
+              <input type="password" class="form-control" id="otpConfirmNewPassword" required placeholder="Repeat new password">
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+              <button type="button" class="btn-ds-ghost" id="resendOtpBtn" style="font-size:0.82rem;">Resend Code</button>
+              <button type="submit" class="btn-save" id="submitOtpResetBtn">Reset Password</button>
+            </div>
+            <button type="button" class="btn btn-link btn-sm text-decoration-none mt-2 p-0" id="backToChangeBtn"
+              style="color:#7c3aed;font-size:0.8rem;">
+              ← Back to change password
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const form       = document.getElementById("accountDetailsForm");
+      const saveBtn    = document.getElementById("saveBtn");
+      const alerts     = document.getElementById("formAlerts");
+
+      function showAlert(msg, type = "danger") {
+        alerts.innerHTML = `<div class="alert alert-${type} rounded-3" style="font-size:0.875rem;">${msg}</div>`;
+      }
+      function clearAlerts() { alerts.innerHTML = ""; }
+
+      const passwordForm   = document.getElementById("passwordForm");
+      const savePasswordBtn= document.getElementById("savePasswordBtn");
+      const modalAlerts    = document.getElementById("modalAlerts");
+      const forgotBtn      = document.getElementById("forgotBtn");
+      const otpResetForm   = document.getElementById("otpResetForm");
+      const resendOtpBtn   = document.getElementById("resendOtpBtn");
+      const backToChangeBtn= document.getElementById("backToChangeBtn");
+      const submitOtpResetBtn = document.getElementById("submitOtpResetBtn");
+
+      function showModalAlert(msg, type = "danger") {
+        modalAlerts.innerHTML = `<div class="alert alert-${type} rounded-3" style="font-size:0.875rem;">${msg}</div>`;
+      }
+      function clearModalAlerts() { modalAlerts.innerHTML = ""; }
+
+      function showOtpStep() {
+        clearModalAlerts();
+        passwordForm.classList.add("d-none");
+        otpResetForm.classList.remove("d-none");
+      }
+      function showPasswordStep() {
+        clearModalAlerts();
+        otpResetForm.classList.add("d-none");
+        otpResetForm.reset();
+        passwordForm.classList.remove("d-none");
+      }
+
+      async function sendResetOtp() {
+        const email = document.getElementById("email").value.trim();
+        if (!email) { showModalAlert("Email is required."); return false; }
+        await api.post("/api/auth/forgot-password", { email });
+        return true;
+      }
+
+      // Load profile
+      try {
+        const profile = await api.get(ENDPOINTS.USERS_ME);
+        if (profile) {
+          document.getElementById("firstName").value = profile.firstName || "";
+          document.getElementById("lastName").value  = profile.lastName  || "";
+          document.getElementById("email").value     = profile.email     || "";
+        }
+      } catch (error) {
+        showAlert("Failed to load profile details.");
+      }
+
+      // Save profile
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearAlerts();
+        const originalLabel = saveBtn.innerHTML;
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving…';
+        try {
+          await api.put(ENDPOINTS.USERS_ME, {
+            firstName: document.getElementById("firstName").value.trim(),
+            lastName:  document.getElementById("lastName").value.trim(),
+            email:     document.getElementById("email").value.trim()
+          });
+          showAlert("Account details updated successfully!", "success");
+        } catch (err) {
+          showAlert(err.body?.errors?.[0] || err.message || "Failed to update profile.");
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = originalLabel;
+        }
+      });
+
+      // Change password
+      passwordForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearModalAlerts();
+        if (document.getElementById("newPassword").value !== document.getElementById("confirmNewPassword").value) {
+          return showModalAlert("New passwords do not match.");
+        }
+        const orig = savePasswordBtn.innerHTML;
+        savePasswordBtn.disabled = true;
+        savePasswordBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Saving…';
+        try {
+          await api.put(ENDPOINTS.USERS_ME, {
+            currentPassword: document.getElementById("currentPassword").value,
+            password: document.getElementById("newPassword").value
+          });
+          showModalAlert("Password changed successfully!", "success");
+          passwordForm.reset();
+        } catch (err) {
+          showModalAlert(err.body?.errors?.[0] || err.message || "Failed to change password.");
+        } finally {
+          savePasswordBtn.disabled = false;
+          savePasswordBtn.innerHTML = orig;
+        }
+      });
+
+      forgotBtn.addEventListener("click", async () => {
+        clearModalAlerts();
+        const orig = forgotBtn.innerHTML;
+        forgotBtn.disabled = true;
+        forgotBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>';
+        try {
+          if (await sendResetOtp()) {
+            showOtpStep();
+            showModalAlert("A reset code has been sent to your email.", "success");
+          }
+        } catch (err) {
+          showModalAlert(err.body?.errors?.[0] || err.message || "Failed to send reset link.");
+        } finally {
+          forgotBtn.disabled = false;
+          forgotBtn.innerHTML = orig;
+        }
+      });
+
+      resendOtpBtn.addEventListener("click", async () => {
+        clearModalAlerts();
+        const orig = resendOtpBtn.innerHTML;
+        resendOtpBtn.disabled = true;
+        resendOtpBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>';
+        try {
+          await sendResetOtp();
+          showModalAlert("A new reset code has been sent.", "success");
+        } catch (err) {
+          showModalAlert(err.body?.errors?.[0] || err.message || "Failed to resend OTP.");
+        } finally {
+          resendOtpBtn.disabled = false;
+          resendOtpBtn.innerHTML = orig;
+        }
+      });
+
+      backToChangeBtn.addEventListener("click", () => showPasswordStep());
+
+      otpResetForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearModalAlerts();
+        if (document.getElementById("otpNewPassword").value !== document.getElementById("otpConfirmNewPassword").value) {
+          return showModalAlert("Passwords do not match.");
+        }
+        const orig = submitOtpResetBtn.innerHTML;
+        submitOtpResetBtn.disabled = true;
+        submitOtpResetBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Resetting…';
+        try {
+          await api.post("/api/auth/reset-password", {
+            email: document.getElementById("email").value.trim(),
+            otpCode: document.getElementById("otpCode").value.trim(),
+            newPassword: document.getElementById("otpNewPassword").value
+          });
+          showModalAlert("Password reset successfully!", "success");
+          otpResetForm.reset();
+        } catch (err) {
+          showModalAlert(err.body?.errors?.[0] || err.message || "Failed to reset password.");
+        } finally {
+          submitOtpResetBtn.disabled = false;
+          submitOtpResetBtn.innerHTML = orig;
+        }
+      });
+    });
+  </script>
+</body>
 </html>

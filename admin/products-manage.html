@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Products - Chess NYC Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.35.0/dist/tabler-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/admin.css">
+  <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .modal-backdrop {
+      z-index: 3040 !important;
+    }
+
+    .modal {
+      z-index: 3050 !important;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+    }
+
+    .section-block {
+      margin-bottom: 2rem;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-label i {
+      color: var(--gold-dark);
+      font-size: 15px;
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--admin-muted);
+      margin-bottom: 1rem;
+      max-width: 60ch;
+    }
+
+    .field-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--admin-text);
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--admin-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .form-select:disabled {
+      background-color: var(--admin-bg);
+      cursor: not-allowed;
+      color: var(--admin-muted);
+    }
+
+    .btn-ghost-purple {
+      border: 1.5px solid rgba(var(--purple-rgb), 0.3);
+      background: rgba(var(--purple-rgb), 0.06);
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-ghost-purple:hover {
+      background: rgba(var(--purple-rgb), 0.14);
+      color: var(--purple);
+    }
+
+    .attr-block {
+      border: 1px solid var(--admin-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--admin-surface);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .attr-block:has(.attr-toggle:checked) {
+      border-color: rgba(var(--purple-rgb), 0.35);
+      background: var(--purple-faint);
+    }
+
+    .attr-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--admin-text);
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    .attr-toggle-row .attr-toggle {
+      flex: 0 0 auto;
+      margin: 0;
+      cursor: pointer;
+      accent-color: var(--purple);
+    }
+
+    .attr-toggle-row .attr-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .attr-toggle-row .field-type-tag {
+      flex: 0 0 auto;
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold-dark);
+      background: var(--gold-faint);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .attr-block .opts {
+      margin-top: 12px;
+      padding: 12px 0 0 26px;
+      display: none;
+      border-top: 1px dashed var(--admin-border);
+    }
+
+    .attr-block .opts.open {
+      display: block;
+    }
+
+    .existing-options-select {
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    .opt-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .opt-row input[type="text"] {
+      flex: 2;
+      font-size: 12.5px;
+    }
+
+    .opt-row input[type="text"].opt-address {
+      flex: 1.5;
+      font-size: 12.5px;
+    }
+
+    .opt-row input[type="number"] {
+      flex: 1;
+      font-size: 12.5px;
+    }
+
+    .opt-row button,
+    .addon-head button {
+      width: 34px;
+      flex-shrink: 0;
+      border: 1px solid var(--admin-border);
+      border-radius: var(--radius-sm);
+      background: var(--admin-surface);
+      color: var(--red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .opt-row button:hover,
+    .addon-head button:hover {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .opt-row .depend-btn {
+      color: var(--purple);
+    }
+
+    .opt-row .depend-btn:hover {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+
+    .opt-row .depend-btn.has-dependency {
+      background: var(--purple-faint);
+      color: var(--purple);
+      border-color: rgba(var(--purple-rgb), 0.35);
+    }
+
+    .opt-row-wrap {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 8px;
+    }
+
+    .opt-row-wrap .opt-row {
+      margin-bottom: 0;
+    }
+
+    .dependency-badge {
+      font-size: 10.5px;
+      color: var(--purple);
+      margin-top: 4px;
+      padding-left: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dependency-badge button {
+      border: none;
+      background: none;
+      color: var(--red);
+      font-size: 10px;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .dependency-picker {
+      padding: 10px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+      border: 1px dashed rgba(var(--purple-rgb), 0.4);
+      border-radius: var(--radius-md);
+      background: var(--purple-faint);
+    }
+
+    .dependency-picker select {
+      font-size: 12px;
+    }
+
+    .addon-block {
+      border: 1px solid var(--admin-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: var(--admin-surface);
+    }
+
+    .addon-head {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .addon-head input[type="text"] {
+      flex: 2;
+      min-width: 140px;
+      font-size: 12.5px;
+    }
+
+    .addon-head select {
+      flex: 1;
+      min-width: 110px;
+      font-size: 12.5px;
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--purple);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 0;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    #form-p-desc-editor {
+      background: var(--admin-surface);
+      border-radius: 0 0 8px 8px;
+    }
+
+    #form-p-desc-editor .ql-editor {
+      min-height: 140px;
+      font-size: 13px;
+      color: var(--admin-text);
+    }
+
+    .ql-toolbar.ql-snow {
+      border-color: var(--admin-border) !important;
+      border-radius: 8px 8px 0 0;
+      background: var(--admin-surface-2);
+    }
+
+    .ql-container.ql-snow {
+      border-color: var(--admin-border) !important;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .modal-body-scroll {
+      padding-left: 0.25rem;
+      padding-right: 0.25rem;
+    }
+
+    @media (min-width: 992px) {
+      .col-lg-7.pe-lg-4 {
+        padding-right: 2.25rem !important;
+      }
+
+      .col-lg-5.ps-lg-4 {
+        padding-left: 2.25rem !important;
+        border-left: 1px solid var(--admin-border);
+      }
+    }
+
+    .cat-subcat-hint {
+      font-size: 11.5px;
+      color: var(--admin-muted);
+      margin-top: 4px;
+    }
+
+    .product-thumb {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      background: var(--admin-bg);
+      border: 1px solid var(--admin-border);
+    }
+
+    .product-row-name {
+      font-weight: 700;
+      color: var(--admin-text);
+      margin-bottom: 1px;
+    }
+
+    .product-row-sub {
+      font-size: 11.5px;
+      color: var(--admin-muted);
+    }
+
+    .cat-chip,
+    .subcat-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .cat-chip {
+      background: var(--purple-faint);
+      color: var(--purple);
+    }
+
+    .subcat-chip {
+      background: var(--gold-faint);
+      color: var(--gold-dark);
+      margin-top: 3px;
+    }
+
+    .status-select {
+      border: 1.5px solid var(--admin-border);
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 1.6rem 0.3rem 0.75rem;
+      font-size: 11.5px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-repeat: no-repeat;
+      background-position: right 0.55rem center;
+      background-size: 10px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .status-select.status-ACTIVE {
+      background-color: rgba(var(--green-rgb), 0.10);
+      color: var(--green);
+      border-color: rgba(var(--green-rgb), 0.3);
+    }
+
+    .status-select.status-INACTIVE {
+      background-color: rgba(var(--red-rgb), 0.10);
+      color: var(--red);
+      border-color: rgba(var(--red-rgb), 0.3);
+    }
+
+    .status-select.status-DRAFT {
+      background-color: var(--gold-faint);
+      color: var(--gold-dark);
+      border-color: rgba(var(--gold-rgb), 0.35);
+    }
+
+    .status-select.status-OUT_OF_STOCK {
+      background-color: rgba(var(--blue-rgb), 0.10);
+      color: var(--blue);
+      border-color: rgba(var(--blue-rgb), 0.3);
+    }
+
+    .featured-star {
+      cursor: pointer;
+      font-size: 16px;
+      background: none;
+      border: none;
+    }
+
+    .featured-star.on {
+      color: var(--gold);
+    }
+
+    .featured-star.off {
+      color: var(--admin-border);
+    }
+
+    .product-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .product-search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      min-width: 200px;
+    }
+
+    .product-search-wrap i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--admin-muted);
+      font-size: 0.82rem;
+      pointer-events: none;
+    }
+
+    .product-search-wrap input {
+      width: 100%;
+      border: 1.5px solid var(--admin-border);
+      border-radius: var(--radius-pill);
+      padding: 0.5rem 1rem 0.5rem 2.3rem;
+      font-size: 0.85rem;
+      outline: none;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--admin-surface);
+      color: var(--admin-text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .product-search-wrap input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(var(--purple-rgb), 0.10);
+    }
+
+    .product-action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--admin-border);
+      background: var(--admin-bg);
+      color: var(--purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .product-action-btn:hover {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .product-action-btn.danger:hover {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .skeleton-row td {
+      padding: 1rem;
+    }
+
+    .skeleton-bar {
+      height: 14px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, var(--admin-bg) 25%, var(--admin-border) 37%, var(--admin-bg) 63%);
+      background-size: 400% 100%;
+      animation: skeleton-loading 1.4s ease infinite;
+    }
+
+    @keyframes skeleton-loading {
+      0% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0 50%;
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--admin-muted);
+    }
+
+    .empty-state i {
+      font-size: 2.2rem;
+      color: var(--admin-border);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 3100;
+      background: var(--admin-text);
+      color: #fff;
+      padding: 0.7rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-msg.error {
+      background: var(--red);
+    }
+
+    .toast-msg.success {
+      background: var(--green);
+    }
+
+    .img-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--admin-bg);
+      border: 1px dashed var(--admin-border);
+      color: var(--admin-muted);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .img-placeholder i {
+      font-size: 28px;
+      opacity: 0.55;
+    }
+
+    .img-placeholder span {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.7;
+    }
+
+    .view-gallery-strip {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .view-gallery-strip img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--admin-border);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .view-gallery-strip img.active-thumb {
+      border-color: var(--purple);
+      border-width: 2px;
+    }
+
+    #viewProductModal .row.g-3 {
+      row-gap: 1.5rem !important;
+    }
+
+    .form-image-preview-item {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--admin-border);
+    }
+
+    .form-image-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .form-image-preview-item .hero-badge {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(var(--purple-rgb), 0.85);
+      color: #fff;
+      padding: 2px 0;
+    }
+
+    .form-image-preview-item.is-new img {
+      opacity: 0.85;
+      border-color: var(--gold);
+    }
+
+    .form-image-preview-item.is-new .hero-badge {
+      background: rgba(var(--gold-rgb), 0.9);
+      color: var(--admin-text);
+    }
+
+    .form-image-preview-item .remove-img-btn {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      line-height: 1;
+      border-radius: 50%;
+      border: none;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    #deleteModal .modal-danger .modal-header {
+      background: linear-gradient(135deg, #8b0000, #b91c1c);
+    }
+
+    /* ---------------- View Details — plain-language layout ---------------- */
+    .vpd-body {
+      padding: 1.75rem;
+    }
+
+    .vpd-hero {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .vpd-hero-img {
+      width: 140px;
+      height: 140px;
+      min-width: 140px;
+      border-radius: var(--radius-lg);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .vpd-hero-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .vpd-price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--purple);
+    }
+
+    .vpd-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      background: var(--admin-surface-2);
+      border: 1px solid var(--admin-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin: 14px 0 1.5rem;
+    }
+
+    .vpd-fact {
+      text-align: left;
+    }
+
+    .vpd-fact .vpd-fact-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--admin-muted);
+      margin-bottom: 3px;
+    }
+
+    .vpd-fact .vpd-fact-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--admin-text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .vpd-fact .vpd-fact-value i {
+      color: var(--purple);
+      font-size: 14px;
+    }
+
+    .vpd-section {
+      margin-bottom: 1.75rem;
+    }
+
+    .vpd-section-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--admin-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .vpd-section-title i {
+      color: var(--gold-dark);
+      font-size: 16px;
+    }
+
+    .vpd-note {
+      font-size: 12px;
+      color: var(--admin-muted);
+      margin: 0 0 10px;
+      max-width: 65ch;
+    }
+
+    .vpd-card {
+      border: 1px solid var(--admin-border);
+      border-radius: var(--radius-md);
+      background: var(--admin-surface-2);
+      padding: 14px 16px;
+    }
+
+    .vpd-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--admin-muted);
+      margin-bottom: 4px;
+    }
+
+    .vpd-richtext {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--admin-text);
+    }
+
+    .vpd-empty {
+      font-size: 12.5px;
+      color: var(--admin-muted);
+      font-style: italic;
+      padding: 10px 2px;
+    }
+
+    .vpd-choice-card {
+      border: 1px solid var(--admin-border);
+      border-radius: var(--radius-md);
+      background: var(--admin-surface);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .vpd-choice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .vpd-choice-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--admin-text);
+    }
+
+    .vpd-req-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .vpd-req-tag.required {
+      background: rgba(var(--red-rgb), 0.1);
+      color: var(--red);
+    }
+
+    .vpd-req-tag.optional {
+      background: var(--purple-faint);
+      color: var(--purple);
+    }
+
+    .vpd-choice-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vpd-opt-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--gold-faint);
+      color: var(--gold-dark);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+    }
+
+    .vpd-opt-pill .price {
+      font-weight: 800;
+    }
+
+    /* Pagination theme overrides */
+    .pagination .page-link {
+      color: var(--purple);
+      border-color: var(--admin-border);
+      background-color: var(--admin-surface);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    
+    .pagination .page-link:hover {
+      background-color: var(--purple-faint);
+      color: var(--purple);
+      border-color: rgba(var(--purple-rgb), 0.35);
+    }
+    
+    .pagination .page-item.active .page-link {
+      background-color: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+    
+    .pagination .page-item.disabled .page-link {
+      color: var(--admin-muted);
+      background-color: var(--admin-bg);
+      border-color: var(--admin-border);
+    }
+  </style>
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
+
+<body>
+  <div id="overlay" class="overlay"></div>
+
+  <admin-topbar></admin-topbar>
+  <admin-sidebar active="products-manage"></admin-sidebar>
+
+  <main id="content" class="content py-10">
+    <div class="container-fluid">
+
+      <div class="row anim-item anim-delay-1">
+        <div class="col-12">
+          <div class="page-header">
+            <div>
+              <span class="page-heading-eyebrow"><i class="ti ti-package"></i> Product Catalog</span>
+              <h1>Manage Products</h1>
+              <p>Edit, update status, or remove products from your catalog.</p>
+            </div>
+            <a href="products-add.html" class="btn-add-new text-decoration-none" id="addProductBtn"><i
+                class="ti ti-plus"></i> Add Product</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-xl-4 col-md-6 col-12 anim-item anim-delay-2">
+          <div class="stat-card stat-card-accent accent-purple">
+            <div class="stat-icon stat-icon--purple"><i class="ti ti-package"></i></div>
+            <div>
+              <div class="stat-label">Total Products</div>
+              <div class="stat-value" id="statTotal">–</div>
+              <div class="stat-sub">Across all categories</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-md-6 col-12 anim-item anim-delay-3">
+          <div class="stat-card stat-card-accent accent-green">
+            <div class="stat-icon stat-icon--green"><i class="ti ti-circle-check"></i></div>
+            <div>
+              <div class="stat-label">Active</div>
+              <div class="stat-value" id="statActive">–</div>
+              <div class="stat-sub">Currently visible to customers</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-md-6 col-12 anim-item anim-delay-4">
+          <div class="stat-card stat-card-accent accent-gold">
+            <div class="stat-icon stat-icon--gold"><i class="ti ti-star"></i></div>
+            <div>
+              <div class="stat-label">Featured</div>
+              <div class="stat-value" id="statFeatured">–</div>
+              <div class="stat-sub">Highlighted on the storefront</div>
+            </div>
+          </div>
+        </div>
+        <!-- <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-5">
+          <div class="stat-card stat-card-accent accent-red">
+            <div class="stat-icon stat-icon--red"><i class="ti ti-power"></i></div>
+            <div>
+              <div class="stat-label">Inactive</div>
+              <div class="stat-value" id="statInactive">–</div>
+              <div class="stat-sub">Hidden from store catalog</div>
+            </div>
+          </div>
+        </div> -->
+      </div>
+
+      <div class="card mb-3 anim-item anim-delay-5">
+        <div class="card-body p-3">
+          <div class="d-flex flex-wrap gap-1 align-items-center">
+            <div class="search-input-wrapper">
+              <!-- <i class="ti ti-search search-icon"></i> -->
+              <input type="text" class="form-control" id="searchInput" placeholder="Search by product name or slug…">
+            </div>
+            <select class="filter-select" id="categoryFilter">
+              <option value="">All Categories</option>
+            </select>
+            <select class="filter-select" id="subcategoryFilter" disabled>
+              <option value="">All Subcategories</option>
+            </select>
+            <select class="filter-select" id="visibilityFilter">
+              <option value="">Any Visibility</option>
+              <option value="navbar">Navbar</option>
+              <option value="wwo">What We Offer</option>
+            </select>
+            <select class="filter-select" id="statusFilter">
+              <option value="">All Statuses</option>
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+            </select>
+            <select class="filter-select" id="sortSelect">
+              <option value="createdAt:desc">Sort: Recently Added</option>
+              <option value="name:asc">Sort: Name (A–Z)</option>
+              <option value="price:asc">Sort: Price (Low–High)</option>
+              <option value="price:desc">Sort: Price (High–Low)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive-card anim-item anim-delay-6">
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="ps-4">Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th class="text-center">Featured</th>
+                <th class="text-end pe-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTbody">
+              <tr class="skeleton-row">
+                <td colspan="6">
+                  <div class="skeleton-bar" style="width:100%;height:44px;"></div>
+                </td>
+              </tr>
+              <tr class="skeleton-row">
+                <td colspan="6">
+                  <div class="skeleton-bar" style="width:100%;height:44px;"></div>
+                </td>
+              </tr>
+              <tr class="skeleton-row">
+                <td colspan="6">
+                  <div class="skeleton-bar" style="width:100%;height:44px;"></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between px-4 py-3 border-top">
+          <span class="small text-secondary" id="pageSummary">Loading…</span>
+          <nav>
+            <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+          </nav>
+        </div>
+      </div>
+
+      <admin-footer></admin-footer>
+    </div>
+  </main>
+
+  <!-- View Details Modal -->
+  <div class="modal fade" id="viewProductModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="viewProductModalTitle"><i class="ti ti-package"></i> Product Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body vpd-body">
+
+          <!-- Hero -->
+          <div class="vpd-hero">
+            <div id="viewProductImage" class="vpd-hero-img img-placeholder">
+              <i class="ti ti-photo"></i><span>No image</span>
+            </div>
+            <div class="vpd-hero-info">
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <span class="cat-chip" id="viewProductCategory"></span>
+                <span class="subcat-chip d-none" id="viewProductSubcategory"></span>
+              </div>
+              <h4 class="fw-bold mb-1" id="viewProductName"></h4>
+              <p class="text-secondary small mb-2" id="viewProductSlug"></p>
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <span class="badge-status" id="viewProductStatusBadge"></span>
+                <span class="badge-status" id="viewProductFeaturedBadge"></span>
+              </div>
+              <div class="vpd-price" id="viewProductPrice"></div>
+            </div>
+          </div>
+          <div class="view-gallery-strip" id="viewProductGalleryStrip"></div>
+
+          <!-- Quick facts, plain language -->
+          <div class="vpd-facts" id="viewProductFacts"></div>
+
+          <!-- Description -->
+          <div class="vpd-section">
+            <h6 class="vpd-section-title"><i class="ti ti-align-left"></i> What customers see</h6>
+            <p class="vpd-note">This is the short line shown on the shop card, and the fuller description shown on the
+              product's own page.</p>
+            <div class="vpd-card">
+              <div class="vpd-label">Card summary</div>
+              <p id="viewProductShortDesc" class="mb-3"></p>
+              <div class="vpd-label">Full details</div>
+              <div id="viewProductDesc" class="vpd-richtext"></div>
+            </div>
+          </div>
+
+          <!-- Options -->
+          <div class="vpd-section">
+            <h6 class="vpd-section-title"><i class="ti ti-adjustments"></i> Choices customers make</h6>
+            <p class="vpd-note">Questions or preferences customers answer before checking out — e.g. size, preferred
+              day, location.</p>
+            <div id="viewProductAttributes"></div>
+          </div>
+
+          <!-- Add-ons -->
+          <div class="vpd-section mb-0">
+            <h6 class="vpd-section-title"><i class="ti ti-puzzle"></i> Extras customers can add</h6>
+            <p class="vpd-note">Optional add-ons customers can include with their order, like an extra pizza topping or
+              a party upgrade.</p>
+            <div id="viewProductAddons"></div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-purple text-white" id="viewProductEditBtn"><i
+              class="ti ti-pencil me-1"></i>Edit This Product</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div class="modal fade" id="productFormModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <form id="productForm">
+          <div class="modal-header">
+            <h5 class="modal-title" id="productFormTitle"><i class="ti ti-box"></i> Add Product</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body modal-body-scroll" style="max-height: calc(100vh - 200px); overflow-y: auto;">
+
+            <div id="modalAlert" class="alert d-none mb-3 py-2 px-3 small" style="border-radius:8px;"></div>
+
+            <div class="row g-4 container">
+              <div class=" col-lg-5 pe-lg-4">
+
+                <div class="section-block">
+                  <h6 class="section-label"><i class="ti ti-info-circle"></i> Basic Information</h6>
+                  <p class="section-sub">The essentials every product needs — name, price, and where it belongs in your
+                    shop.</p>
+
+                  <div class="row g-3">
+                    <div class="col-12 field-group">
+                      <label class="form-label">Product Name</label>
+                      <input type="text" class="form-control" id="form-p-name" placeholder="e.g. Chess Buddy Lessons"
+                        required>
+                    </div>
+
+                    <div class="col-12 field-group">
+                      <label class="form-label">Page Link</label>
+                      <input type="text" class="form-control" id="form-p-slug" placeholder="e.g. chess-buddy-lessons"
+                        required>
+                      <div class="field-hint">Filled in automatically from the name. Becomes part of the web address
+                        customers use to open this product's page.</div>
+                    </div>
+
+                    <div class="col-md-6 field-group">
+                      <label class="form-label">Category</label>
+                      <select class="form-select" id="form-p-cat" required>
+                        <option value="" selected disabled>--- Select a category ---</option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6 field-group">
+                      <label class="form-label">Subcategory <span
+                          class="fw-normal text-secondary">(optional)</span></label>
+                      <select class="form-select" id="form-p-subcat" disabled>
+                        <option value="">--- Select a category first ---</option>
+                      </select>
+                      <div class="cat-subcat-hint" id="subcatHint">Choose a category above to see its subcategories.
+                      </div>
+                    </div>
+
+                    <div class="col-md-6 field-group">
+                      <label class="form-label">Price ($)</label>
+                      <input type="number" class="form-control" id="form-p-price" value="0" min="0" step="0.01"
+                        required>
+                    </div>
+
+                    <div class="col-md-6 field-group">
+                      <label class="form-label">Visibility</label>
+                      <select class="form-select" id="form-p-status" required>
+                        <option value="ACTIVE">Active (visible to customers)</option>
+                        <option value="INACTIVE">Inactive (hidden)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="border-top:1px solid var(--admin-border); margin: 1.75rem 0;"></div>
+
+                <div class="section-block">
+                  <h6 class="section-label"><i class="ti ti-file-description"></i> Descriptions</h6>
+                  <p class="section-sub">What customers will read on the shop page and on the product's own page.</p>
+
+                  <div class="field-group">
+                    <label class="form-label">Card Summary <span class="fw-normal text-secondary">(1 short line shown on
+                        the shop page)</span></label>
+                    <input type="text" class="form-control" id="form-p-shortdesc"
+                      placeholder="e.g. Weekly small-group chess lessons for beginners">
+                  </div>
+
+                  <div class="field-group mb-0">
+                    <label class="form-label">Full Details <span class="fw-normal text-secondary">(shown on the
+                        product's
+                        own page)</span></label>
+                    <div id="form-p-desc-editor"></div>
+                  </div>
+                </div>
+
+                <div style="border-top:1px solid var(--admin-border); margin: 1.75rem 0;"></div>
+
+                <div class="section-block mb-0">
+                  <h6 class="section-label"><i class="ti ti-photo"></i> Photos</h6>
+                  <p class="section-sub">The first photo becomes the main photo shown on the shop. Any extra photos are
+                    added to the product's photo gallery.</p>
+
+                  <div class="row g-3">
+                    <div class="col-md-8 field-group">
+                      <label class="form-label">Upload Photos</label>
+                      <input type="file" class="form-control" id="form-p-images" multiple accept="image/*">
+                      <div id="form-p-image-preview" class="d-flex gap-2 mt-3 flex-wrap"></div>
+                    </div>
+
+                    <div class="col-md-4 field-group d-flex flex-column gap-3 pt-4 mt-1">
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="form-p-featured">
+                        <label class="form-check-label fw-bold" for="form-p-featured">Feature this product</label>
+                        <div class="field-hint mt-1">Featured products get extra visibility on the homepage.</div>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="form-p-membership">
+                        <label class="form-check-label fw-bold" for="form-p-membership">Is Membership</label>
+                        <div class="field-hint mt-1">Marks this as a membership plan instead of a one-off product.</div>
+                      </div>
+                      <div class="form-check form-switch mt-3">
+                        <input class="form-check-input" type="checkbox" id="form-p-navbar">
+                        <label class="form-check-label fw-bold" for="form-p-navbar">Show in Navbar</label>
+                        <div class="field-hint mt-1">Displays this product in the main navigation menu.</div>
+                      </div>
+                      <div class="form-check form-switch mt-3">
+                        <input class="form-check-input" type="checkbox" id="form-p-wwo">
+                        <label class="form-check-label fw-bold" for="form-p-wwo">Show in What We Offer</label>
+                        <div class="field-hint mt-1">Displays this product in the What We Offer section on the homepage.
+                        </div>
+                      </div>
+                      <div class="mt-3">
+                        <label class="form-label fw-bold" for="form-p-displayorder">Display Order <span
+                            class="fw-normal text-secondary">(Optional)</span></label>
+                        <input type="number" class="form-control" id="form-p-displayorder" placeholder="e.g. 1"
+                          style="max-width: 150px;">
+                        <div class="field-hint mt-1">Lower numbers appear first in menus. Leave blank to default to 0.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-7 ps-lg-4">
+
+                <div class="section-block">
+                  <div class="d-flex align-items-center justify-content-between mb-1 flex-wrap gap-2">
+                    <h6 class="section-label mb-0"><i class="ti ti-adjustments"></i> Preferred Options</h6>
+                    <button type="button" class="btn btn-sm btn-ghost-purple" id="formAttrNewBtn"><i
+                        class="ti ti-plus"></i> New Field</button>
+                  </div>
+                  <p class="section-sub">Extra options/questions customers configure when buying this product.</p>
+
+                  <div class="p-3 border rounded mb-3 d-none" id="modalNewAttrForm"
+                    style="font-size: 12.5px; background: var(--admin-surface-2);">
+                    <div class="row g-2">
+                      <div class="col-7">
+                        <input type="text" class="form-control form-control-sm" id="modalNewAttrName"
+                          placeholder="Field name (e.g. T-Shirt Size)">
+                      </div>
+                      <div class="col-5">
+                        <select class="form-select form-select-sm" id="modalNewAttrFieldType">
+                          <option value="">Loading types...</option>
+                        </select>
+                      </div>
+                      <div class="col-12 mt-1 d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-sm btn-light py-1" id="modalNewAttrCancel">Cancel</button>
+                        <button type="button" class="btn btn-sm btn-purple text-white py-1" id="modalNewAttrSave">Save
+                          Field</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="formAttrsList"
+                    style="max-height: 300px; overflow-y: auto; border: 1px solid var(--admin-border); border-radius: var(--radius-md); padding: 12px;">
+                    <div class="text-center py-3 text-secondary small">Loading field library...</div>
+                  </div>
+                </div>
+
+                <div style="border-top:1px solid var(--admin-border); margin: 1.75rem 0;"></div>
+
+                <div class="advanced-body" id="addonsBody">
+                  <div class="section-block mb-0">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <div class="d-flex gap-2 w-50">
+                        <select class="form-select form-select-sm" id="addonTemplatesSelect">
+                          <option value="">Loading templates...</option>
+                        </select>
+                        <button type="button" class="btn btn-sm btn-purple text-white" id="addFromTemplateBtn" style="white-space: nowrap;">Add from Template</button>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-ghost-purple" id="formAddonClick">
+                        <i class="ti ti-plus"></i> New Add-on
+                      </button>
+                    </div>
+                    <div id="formAddonsList">
+                      <div class="text-center py-3 text-secondary small fst-italic">No add-ons yet — this product will checkout without any extras.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-purple text-white" id="formSubmitBtn"><i
+                class="ti ti-device-floppy me-1"></i>Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/admin-sidebar.js"></script>
+  <script src="/assets/js/admin-topbar.js"></script>
+
+  <script>
+    let products = [];
+    let categories = [];
+    let attributeDefinitions = [];
+    let attributeOptions = [];
+    let attributeDependencies = [];
+    let allAddons = [];
+    let allAddonOptions = [];
+    let addonTemplates = [];
+    let activeEditProductId = null;
+    let slugManuallyEdited = false;
+    let deleteTargetId = null;
+    let existingImages = [];
+
+    let state = {
+      search: '',
+      statusFilter: '',
+      visibilityFilter: '',
+      categoryFilter: '',
+      subcategoryFilter: '',
+      sortBy: 'createdAt',
+      sortDir: 'desc',
+      products: [],
+      currentPage: 0,
+      totalPages: 1,
+      totalElements: 0
+    };
+
+    const viewModal = new bootstrap.Modal(document.getElementById('viewProductModal'));
+    const formModal = new bootstrap.Modal(document.getElementById('productFormModal'));
+
+    const descQuill = new Quill('#form-p-desc-editor', {
+      theme: 'snow',
+      placeholder: 'Full details shown on the product page…',
+      modules: {
+        toolbar: [
+          [{ header: [2, 3, false] }],
+          ['bold', 'italic', 'underline'],
+          [{ list: 'ordered' }, { list: 'bullet' }],
+          ['link'],
+          ['clean']
+        ]
+      }
+    });
+
+    async function guardSession() {
+      try {
+        await api.get(ENDPOINTS.PRODUCTS, { page: 0, size: 1 }, { silent401: true });
+      } catch (err) {
+        if (err.status === 401) window.location.href = '/index.html';
+      }
+    }
+
+    function debounce(fn, wait) {
+      let t;
+      return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
+    }
+
+    function showToast(message, type = '') {
+      const el = document.getElementById('toastMsg');
+      el.textContent = message;
+      el.className = 'toast-msg show' + (type ? ' ' + type : '');
+      setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function fmtPrice(price) {
+      if (price == null) return '—';
+      return '$' + Number(price).toFixed(2);
+    }
+
+    function initials(name) {
+      if (!name) return '?';
+      return name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+
+    function slugify(str) {
+      return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    }
+
+    function topLevelCategories() {
+      return categories.filter(c => !c.parentId);
+    }
+
+    function getSubcategoriesFor(categoryId) {
+      const cat = categories.find(c => c.id === Number(categoryId));
+      return (cat && Array.isArray(cat.subCategories)) ? cat.subCategories : [];
+    }
+
+    function findCategoryName(id) {
+      const direct = categories.find(c => c.id === id);
+      if (direct) return direct.name;
+      for (const c of categories) {
+        const sub = (c.subCategories || []).find(s => s.id === id);
+        if (sub) return sub.name;
+      }
+      return 'Uncategorized';
+    }
+
+    function findParentCategoryName(id) {
+      for (const c of categories) {
+        if ((c.subCategories || []).some(s => s.id === id)) return c.name;
+      }
+      return null;
+    }
+
+    function isSubcategoryId(id) {
+      return categories.some(c => (c.subCategories || []).some(s => s.id === id));
+    }
+
+    function findProductSlugById(id) {
+      const p = products.find(p => p.id === Number(id));
+      return p ? p.slug : null;
+    }
+
+    function getProductAddonsForEdit(productId) {
+      return allAddons
+        .filter(a => Number(a.productId) === Number(productId))
+        .map(addon => ({
+          name: addon.name,
+          type: addon.type,
+          required: addon.required,
+          options: allAddonOptions
+            .filter(o => Number(o.addonId) === Number(addon.id))
+            .map(o => ({ label: o.label, price: o.price }))
+        }));
+    }
+
+    function renderImagePreviews() {
+      const container = document.getElementById('form-p-image-preview');
+      if (!container) return;
+      container.innerHTML = existingImages.map((url, idx) => `
+        <div class="form-image-preview-item">
+          <img src="${url}" alt="Preview">
+          ${idx === 0 ? '<span class="hero-badge">Hero</span>' : ''}
+          <button type="button" class="remove-img-btn" onclick="removeExistingImage(${idx})">&times;</button>
+        </div>
+      `).join('');
+    }
+
+    window.removeExistingImage = function (idx) {
+      existingImages.splice(idx, 1);
+      renderImagePreviews();
+    };
+
+    document.getElementById('form-p-images').addEventListener('change', function () {
+      const container = document.getElementById('form-p-image-preview');
+      if (!container) return;
+      renderImagePreviews();
+      if (this.files && this.files.length > 0) {
+        const localPreviews = Array.from(this.files).map((file, i) => {
+          const url = URL.createObjectURL(file);
+          const isHero = existingImages.length === 0 && i === 0;
+          return `
+            <div class="form-image-preview-item is-new">
+              <img src="${url}" alt="New local preview">
+              <span class="hero-badge">${isHero ? 'Hero' : 'New'}</span>
+            </div>
+          `;
+        }).join('');
+        container.innerHTML += localPreviews;
+      }
+    });
+
+    function populateSubcategorySelect(categoryId, selectEl, hintEl, selectedId = '') {
+      if (!categoryId) {
+        selectEl.innerHTML = '<option value="">--- Select a category first ---</option>';
+        selectEl.disabled = true;
+        if (hintEl) hintEl.textContent = 'Choose a category above to see its subcategories.';
+        return;
+      }
+      const subs = getSubcategoriesFor(categoryId);
+      if (!subs.length) {
+        selectEl.innerHTML = '<option value="">No subcategories</option>';
+        selectEl.disabled = true;
+        if (hintEl) hintEl.textContent = 'This category has no subcategories yet — leave this blank.';
+        return;
+      }
+      selectEl.disabled = false;
+      selectEl.innerHTML = '<option value="">--- None ---</option>' +
+        subs.map(s => `<option value="${s.id}" ${String(s.id) === String(selectedId) ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+      if (hintEl) hintEl.textContent = `${subs.length} subcategor${subs.length === 1 ? 'y' : 'ies'} available.`;
+    }
+
+    document.getElementById('form-p-cat').addEventListener('change', function () {
+      populateSubcategorySelect(this.value, document.getElementById('form-p-subcat'), document.getElementById('subcatHint'));
+    });
+
+    document.getElementById('categoryFilter').addEventListener('change', function () {
+      state.categoryFilter = this.value;
+      state.subcategoryFilter = '';
+      const subFilter = document.getElementById('subcategoryFilter');
+      const subs = this.value ? getSubcategoriesFor(this.value) : [];
+      subFilter.disabled = !subs.length;
+      subFilter.innerHTML = '<option value="">All Subcategories</option>' +
+        subs.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+      fetchProducts(0);
+    });
+
+    document.getElementById('subcategoryFilter').addEventListener('change', function () {
+      state.subcategoryFilter = this.value;
+      fetchProducts(0);
+    });
+
+    async function fetchProducts(page = 0) {
+      try {
+        const tbody = document.getElementById('productsTbody');
+        tbody.innerHTML = `
+          <tr class="skeleton-row"><td colspan="6"><div class="skeleton-bar" style="width:100%;height:44px;"></div></td></tr>
+          <tr class="skeleton-row"><td colspan="6"><div class="skeleton-bar" style="width:100%;height:44px;"></div></td></tr>
+        `;
+
+        let categoryId = state.subcategoryFilter || state.categoryFilter || '';
+
+        const params = {
+          page,
+          size: 9,
+          sortBy: state.sortBy,
+          sortDir: state.sortDir
+        };
+
+        if (state.search) params.search = state.search;
+        if (state.statusFilter) params.status = state.statusFilter;
+        if (state.visibilityFilter) {
+          if (state.visibilityFilter === 'navbar') params.isNavbar = true;
+          else if (state.visibilityFilter === 'wwo') params.isWhatWeOffer = true;
+        }
+        if (categoryId) params.categoryId = categoryId;
+
+        const data = await api.get(ENDPOINTS.PRODUCTS, params);
+        const dataObj = data.data || data;
+
+        state.currentPage = dataObj.number || 0;
+        state.totalPages = dataObj.totalPages || 1;
+        state.totalElements = dataObj.totalElements || 0;
+
+        if (state.totalElements > 0 && page >= state.totalPages) {
+          fetchProducts(state.totalPages - 1);
+          return;
+        }
+
+        products = Array.isArray(dataObj.content) ? dataObj.content : [];
+        loadProducts();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const highlightId = urlParams.get('id') ? Number(urlParams.get('id')) : null;
+        if (highlightId) {
+          openViewDetails(highlightId);
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      } catch (err) {
+        showToast("Failed to fetch products: " + err.message, "error");
+        document.getElementById('productsTbody').innerHTML = `
+          <tr><td colspan="6" class="empty-state"><i class="ti ti-alert-triangle text-danger"></i>Failed to load products from server.</td></tr>
+        `;
+      }
+    }
+
+    async function loadCategories() {
+      try {
+        const res = await api.get(ENDPOINTS.CATEGORIES, { page: 0, size: 500, sortBy: 'name', sortDir: 'asc' });
+        categories = res?.content || res?.data?.content || [];
+        const topLevel = topLevelCategories();
+
+        const placeholder = '<option value="" selected disabled>--- Select a category ---</option>';
+        document.getElementById('form-p-cat').innerHTML = topLevel.length
+          ? placeholder + topLevel.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')
+          : placeholder + '<option value="" disabled>No categories yet</option>';
+
+        document.getElementById('categoryFilter').innerHTML = '<option value="">All Categories</option>' +
+          topLevel.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      } catch (err) {
+        showToast('Could not load categories: ' + err.message, 'error');
+      }
+    }
+
+    async function loadFieldTypes() {
+      try {
+        const data = await api.get(ENDPOINTS.ATTRIBUTE_DEFINITION_FIELD_TYPES);
+        const fieldTypeSelect = document.getElementById('modalNewAttrFieldType');
+        if (Array.isArray(data) && data.length) {
+          fieldTypeSelect.innerHTML = data.map(t => {
+            const val = typeof t === 'string' ? t : (t.name ?? t.value);
+            const label = val.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+            return `<option value="${val}">${escapeHtml(label)}</option>`;
+          }).join('');
+        } else {
+          fieldTypeSelect.innerHTML = '<option value="">No types available</option>';
+        }
+      } catch (err) {
+        showToast('Could not load field types: ' + err.message, 'error');
+      }
+    }
+
+    async function loadAttributeLibrary() {
+      try {
+        attributeDefinitions = await api.get(ENDPOINTS.ATTRIBUTE_DEFINITIONS) || [];
+        const allOpts = await api.get(ENDPOINTS.ATTRIBUTE_OPTIONS) || [];
+
+        const trash = allOpts.filter(o => o.label === 'New option' && Number(o.priceDelta) === 0);
+        for (const t of trash) {
+          try { await api.delete(`/api/attribute-options/${t.id}`); } catch (e) { }
+        }
+        attributeOptions = allOpts.filter(o => !(o.label === 'New option' && Number(o.priceDelta) === 0));
+        renderAttrsChecklist();
+      } catch (err) {
+        showToast('Could not load custom fields: ' + err.message, 'error');
+      }
+    }
+
+    async function loadAddonsLibrary() {
+      try {
+        allAddons = await api.get('/api/addons') || [];
+        allAddonOptions = await api.get('/api/addon-options') || [];
+        addonTemplates = await api.get('/api/addon-templates') || [];
+        const templateSelect = document.getElementById('addonTemplatesSelect');
+        if (addonTemplates.length === 0) {
+            templateSelect.innerHTML = '<option value="">No templates available</option>';
+        } else {
+            templateSelect.innerHTML = '<option value="" selected disabled>--- Select a template ---</option>' + 
+                addonTemplates.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+        }
+      } catch (err) {
+        showToast('Could not load add-ons: ' + err.message, 'error');
+      }
+    }
+
+    async function loadAttributeDependencies() {
+      try {
+        attributeDependencies = await api.get('/api/attribute-option-dependencies') || [];
+      } catch (err) {
+        showToast('Could not load field dependencies: ' + err.message, 'error');
+      }
+    }
+
+    function findDependencyForChildOption(childOptionId) {
+      return attributeDependencies.find(d => d.active !== false && Number(d.childOptionId) === Number(childOptionId));
+    }
+
+    function labelForOptionId(optionId) {
+      const o = attributeOptions.find(o => o.id === Number(optionId));
+      return o ? o.label : `#${optionId}`;
+    }
+
+    function nameForAttributeDefinitionId(defId) {
+      const d = attributeDefinitions.find(d => d.id === Number(defId));
+      return d ? d.name : `Field #${defId}`;
+    }
+
+    function renderAttrsChecklist() {
+      const container = document.getElementById('formAttrsList');
+      if (!attributeDefinitions.length) {
+        container.innerHTML = '<div class="text-center py-3 text-secondary small">No custom fields yet. Use "New Field" to create one.</div>';
+        return;
+      }
+
+      container.innerHTML = attributeDefinitions.map(def => `
+        <div class="attr-block" data-def-id="${def.id}" data-attr="${escapeHtml(def.name)}">
+          <label class="attr-toggle-row">
+            <input type="checkbox" class="attr-toggle form-check-input">
+            <span class="attr-name">${escapeHtml(def.name)}</span>
+            <span class="field-type-tag">${escapeHtml(def.fieldType || '')}</span>
+          </label>
+          <div class="opts"></div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.attr-toggle').forEach(checkbox => {
+        checkbox.addEventListener('change', function () { toggleAttr(this); });
+      });
+    }
+
+    function toggleAttr(checkbox) {
+      const block = checkbox.closest('.attr-block');
+      const opts = block.querySelector('.opts');
+      opts.classList.toggle('open', checkbox.checked);
+
+      if (checkbox.checked && !opts.dataset.rendered) {
+        const defId = Number(block.dataset.defId);
+        const def = attributeDefinitions.find(d => d.id === defId);
+
+        if (def && def.fieldType === 'DATE') {
+          let val = {};
+          if (def.validation) {
+            try { val = JSON.parse(def.validation); } catch (e) { }
+          }
+          opts.innerHTML = `
+            <div class="date-restrictions-editor p-2 mt-2" style="background: var(--admin-surface-2); border-radius: 4px; border: 1px solid var(--admin-border);">
+              <label class="form-label" style="font-size: 11.5px; font-weight: 600;">Date Restrictions</label>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label" style="font-size: 10.5px; color: #666; margin-bottom: 2px;">Min Date (e.g. today or YYYY-MM-DD)</label>
+                  <input type="text" class="form-control form-control-sm attr-min-date" placeholder="today" value="${escapeHtml(val.minDate || '')}">
+                </div>
+                <div class="col-6">
+                  <label class="form-label" style="font-size: 10.5px; color: #666; margin-bottom: 2px;">Max Date (e.g. +30d or YYYY-MM-DD)</label>
+                  <input type="text" class="form-control form-control-sm attr-max-date" placeholder="+30d" value="${escapeHtml(val.maxDate || '')}">
+                </div>
+                <div class="col-12 mt-2">
+                  <label class="form-label" style="font-size: 10.5px; color: #666; margin-bottom: 2px;">Allowed Days (leave blank for all)</label>
+                  <div class="d-flex flex-wrap gap-2 attr-days">
+                    ${['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'].map(d => `
+                      <label class="form-check form-check-inline m-0" style="font-size: 11px;">
+                        <input class="form-check-input" type="checkbox" value="${d}" ${(val.allowedWeekdays || []).includes(d) ? 'checked' : ''}> ${d.substring(0, 3)}
+                      </label>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const existing = attributeOptions.filter(o => o.attributeDefinitionId === defId);
+          if (existing.length) opts.appendChild(buildExistingOptionsChecklist(existing));
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'link-btn';
+          addBtn.textContent = '+ Add another option';
+          addBtn.addEventListener('click', () => { addOptionRow(opts, 'New option', 0, false, '', null, true); });
+          opts.appendChild(addBtn);
+        }
+        opts.dataset.rendered = '1';
+      }
+    }
+
+    function buildExistingOptionsChecklist(existingOptions) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'existing-options-checklist';
+      wrapper.style.fontSize = '12px';
+      wrapper.style.color = 'var(--admin-muted)';
+      wrapper.style.marginBottom = '12px';
+      
+      wrapper.innerHTML = `<div class="mb-2">${existingOptions.length} saved option${existingOptions.length === 1 ? '' : 's'} &mdash; check to include, uncheck to remove:</div>`;
+      
+      existingOptions.forEach(o => {
+        const lbl = document.createElement('label');
+        lbl.className = 'form-check mb-1';
+        lbl.style.cursor = 'pointer';
+        lbl.innerHTML = `
+          <input class="form-check-input existing-opt-cb" type="checkbox" value="${o.id}" data-label="${escapeHtml(o.label)}" data-price="${o.priceDelta}" data-address="${escapeHtml(o.address || '')}">
+          <span class="form-check-label text-dark">${escapeHtml(o.label)} &middot; $${Number(o.priceDelta).toFixed(2)}</span>
+        `;
+        wrapper.appendChild(lbl);
+
+        const cb = lbl.querySelector('.existing-opt-cb');
+        cb.addEventListener('change', function() {
+          const optsContainer = this.closest('.opts');
+          if (this.checked) {
+            addOptionRow(optsContainer, this.dataset.label, parseFloat(this.dataset.price) || 0, true, this.dataset.address, Number(this.value), true);
+          } else {
+            const row = optsContainer.querySelector(`.opt-row[data-option-id="${this.value}"]`);
+            if (row) row.closest('.opt-row-wrap').remove();
+          }
+        });
+      });
+      return wrapper;
+    }
+
+    function addOptionRow(container, label, price, existing = false, address = '', optionId = null, isAttributeContext = false) {
+      const wrap = document.createElement('div');
+      wrap.className = 'opt-row-wrap';
+
+      const row = document.createElement('div');
+      row.className = 'opt-row' + (existing ? ' existing' : '');
+      if (optionId) row.dataset.optionId = optionId;
+      row.innerHTML = `
+        <input type="text" class="form-control form-control-sm opt-label" value="${escapeHtml(label)}" placeholder="Option label" ${existing ? 'readonly' : ''}>
+        <input type="number" class="form-control form-control-sm opt-price" value="${price}" placeholder="$" ${existing ? 'readonly' : ''}>
+        <input type="text" class="form-control form-control-sm opt-address" value="${escapeHtml(address)}" placeholder="Address (optional)" ${existing ? 'readonly' : ''}>
+        ${isAttributeContext ? '<button type="button" class="depend-btn" title="Make this option depend on another field\'s option"><i class="ti ti-git-branch"></i></button>' : ''}
+        <button type="button" class="remove-opt-btn"><i class="ti ti-x"></i></button>
+      `;
+      row.querySelector('.remove-opt-btn').addEventListener('click', () => wrap.remove());
+
+      wrap.appendChild(row);
+
+      if (isAttributeContext) {
+        const dependBtn = row.querySelector('.depend-btn');
+        const badgeSlot = document.createElement('div');
+        wrap.appendChild(badgeSlot);
+
+        dependBtn.addEventListener('click', () => toggleDependencyPicker(wrap, row, badgeSlot, optionId));
+
+        if (optionId) renderDependencyBadge(badgeSlot, dependBtn, optionId);
+      }
+
+      const addBtn = container.querySelector('.link-btn');
+      if (addBtn) container.insertBefore(wrap, addBtn);
+      else container.appendChild(wrap);
+    }
+
+    function renderDependencyBadge(badgeSlot, dependBtn, childOptionId) {
+      const dep = findDependencyForChildOption(childOptionId);
+      if (!dep) {
+        badgeSlot.innerHTML = '';
+        dependBtn.classList.remove('has-dependency');
+        return;
+      }
+      dependBtn.classList.add('has-dependency');
+      badgeSlot.innerHTML = `
+        <div class="dependency-badge">
+          <i class="ti ti-git-branch"></i>
+          Depends on <strong>${escapeHtml(nameForAttributeDefinitionId(dep.parentAttributeDefinitionId))}</strong>:
+          ${escapeHtml(labelForOptionId(dep.parentOptionId))}
+          <button type="button" title="Remove dependency" data-dep-id="${dep.id}"><i class="ti ti-x"></i></button>
+        </div>
+      `;
+      badgeSlot.querySelector('button[data-dep-id]').addEventListener('click', async function () {
+        const depId = Number(this.dataset.depId);
+        this.disabled = true;
+        try {
+          await api.delete(`/api/attribute-option-dependencies/${depId}`);
+          attributeDependencies = attributeDependencies.filter(d => d.id !== depId);
+          renderDependencyBadge(badgeSlot, dependBtn, childOptionId);
+          showToast('Dependency removed', 'success');
+        } catch (err) {
+          showToast('Could not remove dependency: ' + err.message, 'error');
+          this.disabled = false;
+        }
+      });
+    }
+
+    function toggleDependencyPicker(wrap, row, badgeSlot, childOptionId) {
+      const existingPicker = wrap.querySelector('.dependency-picker');
+      if (existingPicker) { existingPicker.remove(); return; }
+
+      if (!childOptionId) {
+        showToast('Save this option first (it needs to exist on the server) before linking a dependency.', 'error');
+        return;
+      }
+
+      const thisBlock = row.closest('.attr-block');
+      const thisDefId = Number(thisBlock.dataset.defId);
+      const otherDefs = attributeDefinitions.filter(d => d.id !== thisDefId);
+
+      if (!otherDefs.length) {
+        showToast('Create another field first to link a dependency.', 'error');
+        return;
+      }
+
+      const picker = document.createElement('div');
+      picker.className = 'dependency-picker';
+      picker.innerHTML = `
+        <div class="fw-bold mb-2" style="font-size:11.5px;color:var(--purple);">Show this option only when…</div>
+        <select class="form-select form-select-sm dep-field-select mb-2">
+          <option value="">--- Parent field ---</option>
+          ${otherDefs.map(d => `<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('')}
+        </select>
+        <select class="form-select form-select-sm dep-option-select mb-2" disabled>
+          <option value="">--- Parent option ---</option>
+        </select>
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-sm btn-light py-1 dep-cancel">Cancel</button>
+          <button type="button" class="btn btn-sm btn-purple text-white py-1 dep-save" disabled>Save Link</button>
+        </div>
+      `;
+      wrap.appendChild(picker);
+
+      const fieldSelect = picker.querySelector('.dep-field-select');
+      const optionSelect = picker.querySelector('.dep-option-select');
+      const saveBtn = picker.querySelector('.dep-save');
+
+      fieldSelect.addEventListener('change', function () {
+        const defId = Number(this.value);
+        const opts = attributeOptions.filter(o => o.attributeDefinitionId === defId && o.active);
+        optionSelect.disabled = !opts.length;
+        optionSelect.innerHTML = '<option value="">--- Parent option ---</option>' +
+          opts.map(o => `<option value="${o.id}">${escapeHtml(o.label)}</option>`).join('');
+        saveBtn.disabled = true;
+      });
+
+      optionSelect.addEventListener('change', function () {
+        saveBtn.disabled = !this.value;
+      });
+
+      picker.querySelector('.dep-cancel').addEventListener('click', () => picker.remove());
+
+      saveBtn.addEventListener('click', async function () {
+        const parentDefId = Number(fieldSelect.value);
+        const parentOptionId = Number(optionSelect.value);
+        if (!parentDefId || !parentOptionId) return;
+
+        this.disabled = true;
+        this.textContent = 'Saving…';
+        try {
+          const created = await api.post('/api/attribute-option-dependencies', {
+            parentAttributeDefinitionId: parentDefId,
+            parentOptionId: parentOptionId,
+            childAttributeDefinitionId: thisDefId,
+            childOptionId: Number(childOptionId),
+            displayOrder: 0,
+            active: true
+          });
+          attributeDependencies.push(created);
+          picker.remove();
+          const dependBtn = row.querySelector('.depend-btn');
+          renderDependencyBadge(badgeSlot, dependBtn, childOptionId);
+          showToast('Dependency linked', 'success');
+        } catch (err) {
+          showToast('Could not save dependency: ' + err.message, 'error');
+          this.disabled = false;
+          this.textContent = 'Save Link';
+        }
+      });
+    }
+
+    document.getElementById('addFromTemplateBtn').addEventListener('click', () => {
+      const select = document.getElementById('addonTemplatesSelect');
+      const val = select.value;
+      if (!val) { showToast('Please select a template first', 'error'); return; }
+      
+      const template = addonTemplates.find(t => String(t.id) === String(val));
+      if (!template) return;
+      
+      addAddonRow(template.name, template.type, template.options || [], template.isRequired);
+      select.value = '';
+    });
+
+    document.getElementById('formAddonClick').addEventListener('click', () => addAddonRow('', 'RADIO', []));
+
+    function addAddonRow(name = '', type = 'RADIO', options = [], isRequired = false) {
+      const container = document.getElementById('formAddonsList');
+      if (container.querySelector('div.fst-italic')) container.innerHTML = '';
+
+      const block = document.createElement('div');
+      block.className = 'addon-block';
+      block.innerHTML = `
+        <div class="addon-head">
+          <input type="text" class="form-control form-control-sm addon-name" value="${escapeHtml(name)}" placeholder="Add-on name (e.g. Pizza)" required>
+          <select class="form-select form-select-sm addon-type">
+            <option value="RADIO" ${type === 'RADIO' ? 'selected' : ''}>Radio Choice</option>
+            <option value="SELECT" ${type === 'SELECT' ? 'selected' : ''}>Select Dropdown</option>
+            <option value="TEXT" ${type === 'TEXT' ? 'selected' : ''}>Free text</option>
+          </select>
+          <button type="button" class="remove-addon-btn"><i class="ti ti-trash"></i></button>
+        </div>
+        <div class="addon-required-row">
+          <label class="small"><input type="checkbox" class="addon-required-toggle" ${isRequired ? 'checked' : ''}> Required selection</label>
+        </div>
+        <div class="addon-opts-header d-flex justify-content-between align-items-center mt-3 mb-2" style="display: none !important;">
+          <label class="small fw-bold mb-0"><input type="checkbox" class="select-all-opts" checked> Select / Unselect All</label>
+          <button type="button" class="link-btn add-opt-btn" style="font-size:12px;">+ Add Option</button>
+        </div>
+        <div class="addon-opts"></div>
+      `;
+      block.querySelector('.remove-addon-btn').addEventListener('click', () => {
+        block.remove();
+        if (!container.children.length) {
+          container.innerHTML = '<div class="text-center py-3 text-secondary small fst-italic">No add-ons yet — this product will checkout without any extras.</div>';
+        }
+      });
+
+      container.appendChild(block);
+      const optsDiv = block.querySelector('.addon-opts');
+      const optsHeader = block.querySelector('.addon-opts-header');
+      const selectAllCb = block.querySelector('.select-all-opts');
+
+      selectAllCb.addEventListener('change', (e) => {
+        const cbs = optsDiv.querySelectorAll('.opt-row-enable');
+        cbs.forEach(cb => cb.checked = e.target.checked);
+      });
+      
+      block.querySelector('.add-opt-btn').addEventListener('click', () => addOptionRow(optsDiv, 'Choice Option', 0, true));
+
+      const handleTypeToggle = () => {
+        const currentType = block.querySelector('.addon-type').value;
+        if (currentType === 'TEXT') {
+            optsDiv.style.display = 'none';
+            optsHeader.style.setProperty('display', 'none', 'important');
+        } else {
+            optsDiv.style.display = 'block';
+            optsHeader.style.setProperty('display', 'flex', 'important');
+        }
+      };
+      block.querySelector('.addon-type').addEventListener('change', handleTypeToggle);
+
+      if (options.length) {
+          options.forEach(opt => addOptionRow(optsDiv, opt.label, opt.price, true));
+      } else {
+          addOptionRow(optsDiv, 'Choice Option', 0, true);
+      }
+
+      handleTypeToggle();
+    }
+
+    function addOptionRow(container, label = '', price = 0, isChecked = true) {
+      document.getElementById('noOptionsMsg')?.remove();
+      const row = document.createElement('div');
+      row.className = 'opt-row align-items-center';
+      row.innerHTML = `
+        <input type="checkbox" class="opt-row-enable me-2" ${isChecked ? 'checked' : ''}>
+        <div class="flex-grow-1">
+          <input type="text" class="form-control form-control-sm opt-label" placeholder="Option Label (e.g. Coach John)" value="${escapeHtml(label)}" required>
+        </div>
+        <div style="width: 100px;">
+          <div class="input-group input-group-sm">
+            <span class="input-group-text">$</span>
+            <input type="number" class="form-control opt-price" step="0.01" min="0" value="${price}">
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-danger ms-2" onclick="this.closest('.opt-row').remove()" style="padding: 2px 6px;"><i class="ti ti-x"></i></button>
+      `;
+      container.appendChild(row);
+    }
+
+    function readOptionRows(block, type) {
+      return type === 'TEXT' ? [] : [...block.querySelectorAll('.opt-row')]
+        .filter(row => row.querySelector('.opt-row-enable').checked)
+        .map(row => ({
+          label: row.querySelector('.opt-label').value.trim(),
+          price: parseFloat(row.querySelector('.opt-price').value) || 0
+        }))
+        .filter(opt => opt.label !== '');
+    }
+
+    document.getElementById('formAttrNewBtn').addEventListener('click', () => {
+      document.getElementById('modalNewAttrForm').classList.toggle('d-none');
+    });
+    document.getElementById('modalNewAttrCancel').addEventListener('click', () => {
+      document.getElementById('modalNewAttrForm').classList.add('d-none');
+      document.getElementById('modalNewAttrName').value = '';
+    });
+    document.getElementById('modalNewAttrSave').addEventListener('click', async function () {
+      const name = document.getElementById('modalNewAttrName').value.trim();
+      const fieldType = document.getElementById('modalNewAttrFieldType').value;
+      if (!name || !fieldType) { showToast("Please enter a name and choose a type", "error"); return; }
+      this.disabled = true;
+      try {
+        const def = await api.post(ENDPOINTS.ATTRIBUTE_DEFINITIONS, { name, fieldType, isRequired: true, enabled: true });
+        attributeDefinitions.push(def);
+        renderAttrsChecklist();
+
+        const newBlock = document.querySelector(`.attr-block[data-def-id="${def.id}"]`);
+        if (newBlock) {
+          const cb = newBlock.querySelector('.attr-toggle');
+          cb.checked = true;
+          toggleAttr(cb);
+        }
+
+        document.getElementById('modalNewAttrForm').classList.add('d-none');
+        document.getElementById('modalNewAttrName').value = '';
+        showToast(`Field "${name}" created.`, "success");
+      } catch (err) {
+        showToast("Could not create field: " + err.message, "error");
+      } finally {
+        this.disabled = false;
+      }
+    });
+
+    function animateCounter(el, target, suffix = '') {
+      if (!el) return;
+      const start = 0;
+      const startTime = performance.now();
+      const duration = 600;
+      function update(t) {
+        const p = Math.min((t - startTime) / duration, 1);
+        const eased = 1 - (1 - p) * (1 - p);
+        const val = Math.floor(start + (target - start) * eased);
+        el.textContent = val.toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(update);
+        else el.textContent = Number(target).toLocaleString() + suffix;
+      }
+      requestAnimationFrame(update);
+    }
+
+    async function loadProductStats() {
+      try {
+        const res = await api.get(ENDPOINTS.PRODUCT_STATS || '/api/products/stats');
+        const stats = res.data || res;
+        if (typeof stats.totalProducts === 'number') {
+          animateCounter(document.getElementById('statTotal'), stats.totalProducts || 0);
+          animateCounter(document.getElementById('statActive'), stats.activeCount || 0);
+          animateCounter(document.getElementById('statInactive'), stats.inactiveCount || 0);
+          animateCounter(document.getElementById('statFeatured'), stats.featuredCount || 0);
+          return;
+        }
+      } catch (e) {
+        console.warn("Direct product stats API unavailable, falling back to full catalog query", e);
+      }
+
+      try {
+        const res = await api.get(ENDPOINTS.PRODUCTS, { page: 0, size: 2000 });
+        const dataObj = res.data || res;
+        const all = Array.isArray(dataObj.content) ? dataObj.content : (Array.isArray(dataObj) ? dataObj : []);
+
+        const total = dataObj.totalElements || all.length;
+        const active = all.filter(p => p.status === 'ACTIVE').length;
+        const inactive = all.filter(p => p.status === 'INACTIVE').length;
+        const featured = all.filter(p => p.featuredProduct).length;
+
+        animateCounter(document.getElementById('statTotal'), total);
+        animateCounter(document.getElementById('statActive'), active);
+        animateCounter(document.getElementById('statInactive'), inactive);
+        animateCounter(document.getElementById('statFeatured'), featured);
+      } catch (err) {
+        console.error("Failed to load product stats:", err);
+      }
+    }
+
+    function loadProducts() {
+      state.products = products;
+      renderTable(products);
+
+      if (state.totalElements === 0) {
+        document.getElementById('pageSummary').textContent = 'No products match your filters (0 total)';
+      } else {
+        document.getElementById('pageSummary').textContent = `Showing page ${state.currentPage + 1} of ${state.totalPages} (${state.totalElements} products total)`;
+      }
+      renderPagination();
+    }
+
+    function renderPagination() {
+      const container = document.getElementById('pagination');
+      if (state.totalPages <= 1) { container.innerHTML = ''; return; }
+
+      let html = '';
+      html += `<li class="page-item ${state.currentPage === 0 ? 'disabled' : ''}"><a class="page-link" href="#" onclick="event.preventDefault(); fetchProducts(${state.currentPage - 1})">Previous</a></li>`;
+
+      for (let i = 0; i < state.totalPages; i++) {
+        if (state.totalPages > 7 && i > 1 && i < state.totalPages - 2 && Math.abs(i - state.currentPage) > 1) {
+          if (i === 2 || i === state.totalPages - 3) html += `<li class="page-item disabled"><span class="page-link">…</span></li>`;
+          continue;
+        }
+        html += `<li class="page-item ${i === state.currentPage ? 'active' : ''}"><a class="page-link" href="#" onclick="event.preventDefault(); fetchProducts(${i})">${i + 1}</a></li>`;
+      }
+
+      html += `<li class="page-item ${state.currentPage >= state.totalPages - 1 ? 'disabled' : ''}"><a class="page-link" href="#" onclick="event.preventDefault(); fetchProducts(${state.currentPage + 1})">Next</a></li>`;
+
+      container.innerHTML = html;
+    }
+
+    function renderStats(productsList) {
+      document.getElementById('statTotal').textContent = state.totalElements;
+      document.getElementById('statActive').textContent = productsList.filter(p => p.status === 'ACTIVE').length;
+      document.getElementById('statInactive').textContent = productsList.filter(p => p.status === 'INACTIVE').length;
+      document.getElementById('statFeatured').textContent = productsList.filter(p => p.featuredProduct).length;
+    }
+
+    function renderTable(productsList) {
+      const tbody = document.getElementById('productsTbody');
+      if (!productsList.length) {
+        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><i class="ti ti-package-off"></i>No products found.</div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = productsList.map(product => {
+        const isSub = isSubcategoryId(product.categoryId);
+        const topName = isSub ? findParentCategoryName(product.categoryId) : (product.categoryName || findCategoryName(product.categoryId));
+        const subName = isSub ? (product.categoryName || findCategoryName(product.categoryId)) : null;
+        const isActive = product.status === 'ACTIVE';
+        const toggleBtn = isActive
+          ? `<button class="product-action-btn danger deactivate-product-btn me-1" data-id="${product.id}" title="Deactivate product" onclick="handleToggleActive(this)"><i class="ti ti-power text-danger"></i></button>`
+          : `<button class="product-action-btn success activate-product-btn me-1" data-id="${product.id}" title="Activate product" onclick="handleToggleActive(this)"><i class="ti ti-check text-success"></i></button>`;
+
+        return `
+        <tr data-id="${product.id}">
+          <td class="ps-4">
+            <div class="d-flex align-items-center gap-3">
+              ${product.imageUrl
+            ? `<img src="${product.imageUrl}" class="product-thumb">`
+            : `<div class="product-thumb d-flex align-items-center justify-content-center fw-bold text-uppercase" style="color:var(--purple); background:var(--purple-faint);">${initials(product.name)}</div>`
+          }
+              <div>
+                <div class="product-row-name">
+                  ${escapeHtml(product.name)}
+                  ${product.isNavbar ? '<span class="badge bg-info text-dark ms-1" style="font-size:9px; padding:3px 5px;">Navbar</span>' : ''}
+                  ${product.isWhatWeOffer ? '<span class="badge bg-primary ms-1" style="font-size:9px; padding:3px 5px;">WWO</span>' : ''}
+                </div>
+                <div class="product-row-sub">/${escapeHtml(product.slug)}</div>
+              </div>
+            </div>
+          </td>
+
+          <td>
+            <div class="d-flex flex-column align-items-start">
+              <span class="cat-chip">${escapeHtml(topName)}</span>
+              ${subName ? `<span class="subcat-chip">${escapeHtml(subName)}</span>` : ''}
+            </div>
+          </td>
+          <td><span class="fw-semibold small">${fmtPrice(product.price)}</span></td>
+          <td>
+            <select class="status-select status-${product.status}" data-id="${product.id}" onchange="handleStatusChange(this)">
+              <option value="ACTIVE" ${product.status === "ACTIVE" ? "selected" : ""}>Active</option>
+              <option value="INACTIVE" ${product.status === "INACTIVE" ? "selected" : ""}>Inactive</option>
+            </select>
+          </td>
+          <td class="text-center">
+            <button class="featured-star ${product.featuredProduct ? "on" : "off"}" data-id="${product.id}" onclick="handleFeaturedToggle(this)">
+              <i class="ti ${product.featuredProduct ? "ti-star-filled" : "ti-star"}"></i>
+            </button>
+          </td>
+          <td class="text-end pe-4">
+            <button class="product-action-btn view-product-btn me-1" data-id="${product.id}" title="View Details"><i class="ti ti-eye"></i></button>
+            <button class="product-action-btn edit-product-btn me-1" data-id="${product.id}" title="Edit"><i class="ti ti-pencil"></i></button>
+            ${toggleBtn}
+          </td>
+        </tr>
+      `;
+      }).join('');
+    }
+
+    async function handleStatusChange(select) {
+      const id = Number(select.dataset.id);
+      const status = select.value;
+      select.disabled = true;
+      try {
+        await api.patch(`/api/products/${id}/status`, null, { params: { status } });
+        const product = products.find(p => p.id === id);
+        if (product) product.status = status;
+        select.className = "status-select status-" + status;
+        showToast("Status updated", "success");
+        await loadProductStats();
+        await fetchProducts(state.currentPage);
+      } catch (err) {
+        showToast("Failed to update status: " + err.message, "error");
+        const product = products.find(p => p.id === id);
+        if (product) select.value = product.status;
+      } finally {
+        select.disabled = false;
+      }
+    }
+
+    async function handleToggleActive(btn) {
+      const id = Number(btn.dataset.id);
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      const isCurrentlyActive = product.status === 'ACTIVE';
+      btn.disabled = true;
+
+      try {
+        const endpoint = isCurrentlyActive
+          ? (ENDPOINTS.PRODUCT_DEACTIVATE ? ENDPOINTS.PRODUCT_DEACTIVATE(id) : `/api/products/${id}/deactivate`)
+          : (ENDPOINTS.PRODUCT_ACTIVATE ? ENDPOINTS.PRODUCT_ACTIVATE(id) : `/api/products/${id}/activate`);
+
+        await api.patch(endpoint);
+        showToast(isCurrentlyActive ? "Product deactivated" : "Product activated", "success");
+        await loadProductStats();
+        await fetchProducts(state.currentPage);
+      } catch (err) {
+        showToast("Failed to update status: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleFeaturedToggle(btn) {
+      const id = Number(btn.dataset.id);
+      btn.disabled = true;
+      try {
+        const localProduct = products.find(p => p.id === id);
+        if (!localProduct) throw new Error("Product not found in current list");
+        const product = await api.get(`/api/products/${localProduct.slug}`);
+        const payload = {
+          name: product.name,
+          slug: product.slug,
+          price: product.price,
+          shortDescription: product.shortDescription,
+          description: product.description,
+          imageUrl: product.imageUrl,
+          galleryImages: product.galleryImages || [],
+          status: product.status,
+          featuredProduct: !product.featuredProduct,
+          isMembership: product.isMembership,
+          isNavbar: product.isNavbar,
+          isWhatWeOffer: product.isWhatWeOffer,
+          displayOrder: product.displayOrder,
+          categoryId: product.categoryId,
+          attributes: [],
+          addons: getProductAddonsForEdit(id)
+        };
+
+        await api.put(`/api/products/${id}`, payload);
+
+        const localProd = products.find(p => p.id === id);
+        if (localProd) localProd.featuredProduct = !product.featuredProduct;
+
+        showToast(!product.featuredProduct ? "Removed from Featured" : "Marked as Featured", "success");
+        loadProducts();
+      } catch (err) {
+        showToast("Failed to toggle featured: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ---------- Standalone View Details Function ----------
+    async function openViewDetails(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+
+      document.getElementById('viewProductEditBtn').onclick = () => {
+        window.location.href = `products-add.html?edit=${product.slug}&id=${id}`;
+      };
+
+      document.getElementById('viewProductName').textContent = product.name;
+      document.getElementById('viewProductSlug').textContent = '/' + product.slug;
+
+      const isSub = isSubcategoryId(product.categoryId);
+      const topName = isSub ? findParentCategoryName(product.categoryId) : (product.categoryName || findCategoryName(product.categoryId));
+      const subName = isSub ? (product.categoryName || findCategoryName(product.categoryId)) : null;
+
+      document.getElementById('viewProductCategory').textContent = topName;
+      const subEl = document.getElementById('viewProductSubcategory');
+      if (subName) {
+        subEl.textContent = subName;
+        subEl.classList.remove('d-none');
+      } else {
+        subEl.classList.add('d-none');
+      }
+
+      const featuredBadge = document.getElementById('viewProductFeaturedBadge');
+      featuredBadge.textContent = product.featuredProduct ? '★ Featured' : 'Not featured';
+      featuredBadge.className = 'badge-status ' + (product.featuredProduct ? 'badge-new' : 'badge-inactive');
+
+      document.getElementById('viewProductPrice').textContent = fmtPrice(product.price);
+      document.getElementById('viewProductShortDesc').textContent = product.shortDescription || '—';
+      document.getElementById('viewProductDesc').innerHTML = product.description
+        ? product.description
+        : '<span class="vpd-empty">No description provided.</span>';
+
+      const imgEl = document.getElementById('viewProductImage');
+      const galleryStrip = document.getElementById('viewProductGalleryStrip');
+      const gallery = (product.galleryImages && product.galleryImages.length)
+        ? product.galleryImages
+        : (product.imageUrl ? [product.imageUrl] : []);
+
+      setViewImage(imgEl, gallery.length ? gallery[0] : null);
+
+      if (gallery.length > 1) {
+        renderGalleryStrip(galleryStrip, gallery, imgEl);
+      } else {
+        galleryStrip.innerHTML = '';
+      }
+
+      const badge = document.getElementById('viewProductStatusBadge');
+      const statusLabels = { ACTIVE: 'Visible to customers', INACTIVE: 'Hidden', DRAFT: 'Draft', OUT_OF_STOCK: 'Out of stock' };
+      badge.textContent = statusLabels[product.status] || product.status;
+      badge.className = 'badge-status ' + (
+        product.status === 'ACTIVE' ? 'badge-active' :
+          product.status === 'DRAFT' ? 'badge-draft' :
+            product.status === 'OUT_OF_STOCK' ? 'badge-out-of-stock' : 'badge-inactive'
+      );
+
+      // Quick facts strip — plain-language "what is this" summary
+      document.getElementById('viewProductFacts').innerHTML = `
+        <div class="vpd-fact">
+          <div class="vpd-fact-label">Shows in menu?</div>
+          <div class="vpd-fact-value"><i class="ti ${product.isNavbar ? 'ti-circle-check' : 'ti-circle-x'}"></i>${product.isNavbar ? 'Yes' : 'No'}</div>
+        </div>
+        <div class="vpd-fact">
+          <div class="vpd-fact-label">On homepage?</div>
+          <div class="vpd-fact-value"><i class="ti ${product.isWhatWeOffer ? 'ti-circle-check' : 'ti-circle-x'}"></i>${product.isWhatWeOffer ? 'Yes' : 'No'}</div>
+        </div>
+        <div class="vpd-fact">
+          <div class="vpd-fact-label">Membership plan?</div>
+          <div class="vpd-fact-value"><i class="ti ${product.isMembership ? 'ti-circle-check' : 'ti-circle-x'}"></i>${product.isMembership ? 'Yes' : 'No'}</div>
+        </div>
+        <div class="vpd-fact">
+          <div class="vpd-fact-label">Display order</div>
+          <div class="vpd-fact-value"><i class="ti ti-sort-ascending"></i>${product.displayOrder ?? 0}</div>
+        </div>
+      `;
+
+      try {
+        const fullProd = await api.get(`/api/products/${product.slug}`);
+
+        if ((!gallery.length || gallery.length <= 1) && fullProd.galleryImages && fullProd.galleryImages.length > 1) {
+          setViewImage(imgEl, fullProd.galleryImages[0]);
+          renderGalleryStrip(galleryStrip, fullProd.galleryImages, imgEl);
+        }
+
+        // Custom fields, rendered as plain-language sentence cards
+        const attrsEl = document.getElementById('viewProductAttributes');
+        if (fullProd.attributes && fullProd.attributes.length) {
+          attrsEl.innerHTML = fullProd.attributes.map(a => {
+            const matchingOpts = attributeOptions
+              .filter(o => o.attributeDefinitionId === a.attributeDefinitionId && o.active)
+              .map(o => `<span class="vpd-opt-pill">${escapeHtml(o.label)}${o.priceDelta ? ` <span class="price">+$${o.priceDelta.toFixed(2)}</span>` : ''}${o.address ? ' · ' + escapeHtml(o.address) : ''}</span>`)
+              .join('');
+            return `
+              <div class="vpd-choice-card">
+                <div class="vpd-choice-head">
+                  <span class="vpd-choice-name"><i class="ti ti-adjustments me-1 text-purple"></i>${escapeHtml(a.attributeDefinitionName || 'Field')}</span>
+                  <span class="vpd-req-tag ${a.required ? 'required' : 'optional'}">${a.required ? 'Required' : 'Optional'}</span>
+                </div>
+                <div class="vpd-choice-options">${matchingOpts || '<span class="vpd-empty">Customer types their own answer (free text).</span>'}</div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          attrsEl.innerHTML = '<div class="vpd-empty">Customers don\'t need to choose anything extra for this product.</div>';
+        }
+
+        // Add-ons, rendered the same way
+        const addonsEl = document.getElementById('viewProductAddons');
+        const productAddons = getProductAddonsForEdit(id);
+        if (productAddons.length) {
+          const typeLabels = { TEXT: 'Customer types their own answer', SELECT: 'Customer picks one from a dropdown', RADIO: 'Customer picks one' };
+          addonsEl.innerHTML = productAddons.map(add => `
+            <div class="vpd-choice-card">
+              <div class="vpd-choice-head">
+                <span class="vpd-choice-name"><i class="ti ti-puzzle me-1 text-purple"></i>${escapeHtml(add.name)}</span>
+              </div>
+              <div class="vpd-note mb-2" style="margin:0 0 6px;">${typeLabels[add.type] || add.type}</div>
+              <div class="vpd-choice-options">
+                ${add.type === 'TEXT' || !add.options?.length
+              ? ''
+              : add.options.map(o => `<span class="vpd-opt-pill">${escapeHtml(o.label)} <span class="price">+$${Number(o.price).toFixed(2)}</span></span>`).join('')}
+              </div>
+            </div>
+          `).join('');
+        } else {
+          addonsEl.innerHTML = '<div class="vpd-empty">No extras are available for this product.</div>';
+        }
+      } catch (err) {
+        document.getElementById('viewProductAttributes').innerHTML = '<span class="text-danger">Couldn\'t load the extra details — try again.</span>';
+      }
+
+      viewModal.show();
+    }
+
+    function setViewImage(imgEl, url) {
+      if (url) {
+        imgEl.style.backgroundImage = `url('${url}')`;
+        imgEl.classList.remove('img-placeholder');
+        imgEl.innerHTML = '';
+      } else {
+        imgEl.style.backgroundImage = 'none';
+        imgEl.classList.add('img-placeholder');
+        imgEl.innerHTML = '<i class="ti ti-photo"></i><span>No image</span>';
+      }
+    }
+
+    function renderGalleryStrip(galleryStrip, gallery, imgEl) {
+      galleryStrip.innerHTML = gallery.map((url, idx) => `<img src="${url}" class="${idx === 0 ? 'active-thumb' : ''}" data-url="${url}" alt="Gallery image ${idx + 1}">`).join('');
+      galleryStrip.querySelectorAll('img').forEach(thumb => {
+        thumb.addEventListener('click', function () {
+          setViewImage(imgEl, this.dataset.url);
+          galleryStrip.querySelectorAll('img').forEach(t => t.classList.remove('active-thumb'));
+          this.classList.add('active-thumb');
+        });
+      });
+    }
+
+    document.getElementById('productsTbody').addEventListener('click', async function (e) {
+      const viewBtn = e.target.closest('.view-product-btn');
+      if (viewBtn) { openViewDetails(Number(viewBtn.dataset.id)); return; }
+
+      const editBtn = e.target.closest('.edit-product-btn');
+      if (editBtn) {
+        const id = Number(editBtn.dataset.id);
+        const localProduct = products.find(p => p.id === id);
+        if (localProduct) {
+          window.location.href = `products-add.html?edit=${localProduct.slug}&id=${id}`;
+        }
+        return;
+      }
+
+      const delBtn = e.target.closest('.delete-product-btn');
+      if (delBtn) {
+        deleteTargetId = Number(delBtn.dataset.id);
+        document.getElementById("deleteModalProductName").textContent = `"${delBtn.dataset.name}" will be permanently removed.`;
+        deleteModal.show();
+      }
+    });
+
+    function resetProductForm() {
+      activeEditProductId = null;
+      slugManuallyEdited = false;
+      existingImages = [];
+      document.getElementById('productFormTitle').innerHTML = '<i class="ti ti-box me-1"></i> Add Product';
+      document.getElementById('modalAlert').className = 'alert d-none';
+      document.getElementById('productForm').reset();
+      document.getElementById('form-p-price').value = 0;
+      document.getElementById('form-p-status').value = 'DRAFT';
+      document.getElementById('form-p-subcat').innerHTML = '<option value="">--- Select a category first ---</option>';
+      document.getElementById('form-p-subcat').disabled = true;
+      document.getElementById('subcatHint').textContent = 'Choose a category above to see its subcategories.';
+      document.getElementById('form-p-displayorder').value = '';
+      renderImagePreviews();
+      descQuill.root.innerHTML = '';
+
+      document.querySelectorAll('#formAttrsList .attr-toggle').forEach(cb => {
+        cb.checked = false;
+        const block = cb.closest('.attr-block');
+        const opts = block.querySelector('.opts');
+        opts.classList.remove('open');
+        opts.innerHTML = '';
+        delete opts.dataset.rendered;
+      });
+
+      document.getElementById('formAddonsList').innerHTML = '<div class="text-center py-3 text-secondary small fst-italic">No add-ons yet — this product will checkout without any extras.</div>';
+    }
+
+    function openAddProductModal() {
+      resetProductForm();
+      formModal.show();
+    }
+
+    async function openEditProductModal(id) {
+      resetProductForm();
+      activeEditProductId = id;
+      slugManuallyEdited = true;
+      document.getElementById('productFormTitle').innerHTML = '<i class="ti ti-pencil me-1"></i> Edit Product';
+
+      await loadAddonsLibrary();
+
+      const localProduct = products.find(p => p.id === id);
+      if (!localProduct) {
+        showToast("Failed to load product details: product not found in current list", "error");
+        return;
+      }
+
+      try {
+        const product = await api.get(`/api/products/${localProduct.slug}`);
+
+        document.getElementById('form-p-name').value = product.name || '';
+        document.getElementById('form-p-slug').value = product.slug || '';
+
+        const isSub = isSubcategoryId(product.categoryId);
+        const topCatId = isSub ? categories.find(c => (c.subCategories || []).some(s => s.id === product.categoryId))?.id : product.categoryId;
+        const subCatId = isSub ? product.categoryId : '';
+
+        document.getElementById('form-p-cat').value = topCatId || '';
+        populateSubcategorySelect(topCatId, document.getElementById('form-p-subcat'), document.getElementById('subcatHint'), subCatId);
+        if (subCatId) {
+            document.getElementById('form-p-subcat').value = String(subCatId);
+        }
+
+        document.getElementById('form-p-price').value = product.price || 0;
+        document.getElementById('form-p-status').value = product.status || 'DRAFT';
+        document.getElementById('form-p-shortdesc').value = product.shortDescription || '';
+        document.getElementById('form-p-images').value = '';
+
+        existingImages = (product.galleryImages && product.galleryImages.length)
+          ? [...product.galleryImages]
+          : (product.imageUrl ? [product.imageUrl] : []);
+        renderImagePreviews();
+        document.getElementById('form-p-featured').checked = !!product.featuredProduct;
+        document.getElementById('form-p-membership').checked = !!product.isMembership;
+        document.getElementById('form-p-navbar').checked = !!product.isNavbar;
+        document.getElementById('form-p-wwo').checked = !!product.isWhatWeOffer;
+        document.getElementById('form-p-displayorder').value = product.displayOrder || '';
+        descQuill.root.innerHTML = product.description || '';
+
+        if (product.attributes && Array.isArray(product.attributes)) {
+          product.attributes.forEach(attr => {
+            const block = document.querySelector(`#formAttrsList .attr-block[data-def-id="${attr.attributeDefinitionId}"]`);
+            if (block) {
+              const cb = block.querySelector('.attr-toggle');
+              cb.checked = true;
+              toggleAttr(cb);
+
+              const defId = Number(block.dataset.defId);
+              const def = attributeDefinitions.find(d => d.id === defId);
+              if (def && def.fieldType !== 'DATE') {
+                const opts = block.querySelector('.opts');
+                const allowed = (attr.allowedOptions || []);
+                const allowedIds = allowed.map(o => String(o.id));
+                
+                if (allowedIds.length > 0) {
+                  allowedIds.forEach(optId => {
+                    const cbOpts = opts.querySelector(`.existing-opt-cb[value="${optId}"]`);
+                    if (cbOpts) {
+                      cbOpts.checked = true;
+                      cbOpts.dispatchEvent(new Event('change'));
+                    }
+                  });
+                } else {
+                  const activeOpts = attributeOptions.filter(o => o.attributeDefinitionId === defId && o.active);
+                  activeOpts.forEach(o => {
+                     const cbOpts = opts.querySelector(`.existing-opt-cb[value="${o.id}"]`);
+                     if (cbOpts) {
+                       cbOpts.checked = true;
+                       cbOpts.dispatchEvent(new Event('change'));
+                     }
+                  });
+                }
+              }
+            }
+          });
+        }
+
+        const addonsList = document.getElementById('formAddonsList');
+        addonsList.innerHTML = '';
+        const productAddons = getProductAddonsForEdit(id);
+        if (productAddons.length) {
+          productAddons.forEach(add => addAddonRow(add.name, add.type, add.options || [], add.required));
+        } else {
+          addonsList.innerHTML = '<div class="text-center py-3 text-secondary small fst-italic">No add-ons yet — this product will checkout without any extras.</div>';
+        }
+
+        formModal.show();
+      } catch (err) {
+        showToast("Failed to load product details: " + err.message, "error");
+      }
+    }
+
+    document.getElementById('form-p-name').addEventListener('input', function () {
+      if (!slugManuallyEdited) document.getElementById('form-p-slug').value = slugify(this.value);
+    });
+    document.getElementById('form-p-slug').addEventListener('input', () => { slugManuallyEdited = true; });
+
+    document.getElementById('productForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('modalAlert');
+      alertBox.className = 'alert d-none';
+
+      const name = document.getElementById('form-p-name').value.trim();
+      const slug = document.getElementById('form-p-slug').value.trim();
+      const topCategoryId = Number(document.getElementById('form-p-cat').value);
+      const subcatVal = document.getElementById('form-p-subcat').value;
+      const finalCategoryId = subcatVal ? Number(subcatVal) : topCategoryId;
+
+      const price = parseFloat(document.getElementById('form-p-price').value) || 0;
+      const status = document.getElementById('form-p-status').value;
+      const shortDescription = document.getElementById('form-p-shortdesc').value.trim();
+      const featuredProduct = document.getElementById('form-p-featured').checked;
+      const isMembership = document.getElementById('form-p-membership').checked;
+      const isNavbar = document.getElementById('form-p-navbar').checked;
+      const isWhatWeOffer = document.getElementById('form-p-wwo').checked;
+      const displayOrderVal = document.getElementById('form-p-displayorder').value;
+      const displayOrder = displayOrderVal ? parseInt(displayOrderVal, 10) : 0;
+      const description = descQuill.getText().trim() ? descQuill.root.innerHTML : '';
+
+      if (!name || !slug || !topCategoryId) {
+        alertBox.className = 'alert alert-danger';
+        alertBox.textContent = 'Please fill out all required fields.';
+        return;
+      }
+
+      const submitBtn = document.getElementById('formSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Saving…';
+
+      let finalImages = [...existingImages];
+      const fileInput = document.getElementById('form-p-images');
+      if (fileInput.files.length > 0) {
+        const formData = new FormData();
+        for (let i = 0; i < fileInput.files.length; i++) {
+          formData.append('files', fileInput.files[i]);
+        }
+
+        try {
+          const headers = {};
+          const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+          if (token) headers['Authorization'] = 'Bearer ' + token;
+
+          const uploadResponse = await fetch(API_BASE_URL + '/api/upload/multiple', {
+            method: 'POST',
+            headers: headers,
+            body: formData
+          });
+
+          if (!uploadResponse.ok) {
+            const errData = await uploadResponse.json().catch(() => ({}));
+            throw new Error(errData.error || `Upload failed (Status ${uploadResponse.status})`);
+          }
+
+          const uploadData = await uploadResponse.json();
+          const extracted = uploadData.urls || [];
+
+          if (extracted.length === 0) {
+            throw new Error('Upload succeeded but no image URLs were returned.');
+          }
+
+          finalImages.push(...extracted);
+
+        } catch (err) {
+          showToast("Failed to upload photos: " + (err.message || 'unknown error'), "error");
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="ti ti-device-floppy me-1"></i>Save Product';
+          return;
+        }
+      }
+
+      try {
+        const selectedAttrBlocks = [...document.querySelectorAll('#formAttrsList .attr-block')]
+          .filter(b => b.querySelector('.attr-toggle').checked);
+
+        for (const block of selectedAttrBlocks) {
+          const defId = Number(block.dataset.defId);
+          const def = attributeDefinitions.find(d => d.id === defId);
+
+          if (def && def.fieldType === 'DATE') {
+            const minDate = block.querySelector('.attr-min-date')?.value.trim();
+            const maxDate = block.querySelector('.attr-max-date')?.value.trim();
+            const allowedWeekdays = Array.from(block.querySelectorAll('.attr-days input:checked')).map(cb => cb.value);
+            const valObj = {};
+            if (minDate) valObj.minDate = minDate;
+            if (maxDate) valObj.maxDate = maxDate;
+            if (allowedWeekdays.length > 0) valObj.allowedWeekdays = allowedWeekdays;
+            const newValidation = Object.keys(valObj).length > 0 ? JSON.stringify(valObj) : "";
+
+            if (newValidation !== (def.validation || "")) {
+              await api.put(`/api/attribute-definitions/${defId}`, {
+                name: def.name, fieldType: def.fieldType, isRequired: def.isRequired, enabled: def.enabled,
+                validation: newValidation
+              });
+              def.validation = newValidation;
+            }
+          }
+
+          const newOptions = readOptionRows(block.querySelector('.opts'));
+          const allowedOptionIds = [];
+          for (const opt of newOptions) {
+            if (opt.optionId) {
+              allowedOptionIds.push(opt.optionId);
+              continue;
+            }
+            const matchesCache = attributeOptions.find(c => c.attributeDefinitionId === defId && c.label.toLowerCase() === opt.label.toLowerCase() && c.priceDelta === opt.price);
+            if (!matchesCache) {
+              const created = await api.post(ENDPOINTS.ATTRIBUTE_OPTIONS, {
+                attributeDefinitionId: defId,
+                label: opt.label,
+                priceDelta: opt.price,
+                active: true,
+                address: opt.address
+              });
+              attributeOptions.push(created);
+              allowedOptionIds.push(created.id);
+            } else {
+              allowedOptionIds.push(matchesCache.id);
+            }
+          }
+        }
+
+        const addons = [...document.querySelectorAll('.addon-block')].map(block => ({
+          name: block.querySelector('.addon-name').value.trim(),
+          type: block.querySelector('.addon-type').value,
+          required: false,
+          options: readOptionRows(block.querySelector('.addon-opts')).map(o => ({ label: o.label, price: o.price }))
+        })).filter(a => a.name);
+
+        const payload = {
+          name, slug, price, shortDescription, description,
+          imageUrl: finalImages.length > 0 ? finalImages[0] : '',
+          galleryImages: finalImages,
+          status, featuredProduct, isMembership, isNavbar, isWhatWeOffer, displayOrder,
+          categoryId: finalCategoryId,
+          attributes: [],
+          addons
+        };
+
+        let savedProduct;
+        if (activeEditProductId) {
+          savedProduct = await api.put(`/api/products/${activeEditProductId}`, payload);
+
+          const original = savedProduct;
+          if (original && original.attributes && Array.isArray(original.attributes)) {
+            for (const attr of original.attributes) {
+              if (attr.id) await api.delete(`/api/product-attributes/${attr.id}`).catch(() => { });
+            }
+          }
+        } else {
+          savedProduct = await api.post(ENDPOINTS.PRODUCTS, payload);
+        }
+
+        let order = 0;
+        for (const block of selectedAttrBlocks) {
+          await api.post(ENDPOINTS.PRODUCT_ATTRIBUTES, {
+            productId: savedProduct.id,
+            attributeDefinitionId: Number(block.dataset.defId),
+            required: true,
+            displayOrder: order++,
+            allowedOptionIds: allowedOptionIds
+          });
+        }
+
+        showToast(activeEditProductId ? "Product updated successfully!" : "Product created successfully!", "success");
+        formModal.hide();
+
+        await loadAddonsLibrary();
+        await loadProductStats();
+        await fetchProducts(state.currentPage);
+      } catch (err) {
+        alertBox.className = 'alert alert-danger';
+        alertBox.textContent = 'Save failed: ' + err.message;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="ti ti-device-floppy me-1"></i>Save Product';
+      }
+    });
+
+    const searchInputEl = document.getElementById('searchInput');
+    if (searchInputEl) {
+      searchInputEl.addEventListener('input', debounce(e => {
+        state.search = e.target.value.trim();
+        fetchProducts(0);
+      }, 250));
+    }
+
+    const statusFilterEl = document.getElementById('statusFilter');
+    if (statusFilterEl) {
+      statusFilterEl.addEventListener('change', e => {
+        state.statusFilter = e.target.value;
+        fetchProducts(0);
+      });
+    }
+
+    const visibilityFilterEl = document.getElementById('visibilityFilter');
+    if (visibilityFilterEl) {
+      visibilityFilterEl.addEventListener('change', e => {
+        state.visibilityFilter = e.target.value;
+        fetchProducts(0);
+      });
+    }
+
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      const val = e.target.value;
+      if (val === 'name:asc') { state.sortBy = 'name'; state.sortDir = 'asc'; }
+      else if (val === 'price:asc') { state.sortBy = 'price'; state.sortDir = 'asc'; }
+      else if (val === 'price:desc') { state.sortBy = 'price'; state.sortDir = 'desc'; }
+      else { state.sortBy = 'createdAt'; state.sortDir = 'desc'; }
+      fetchProducts(0);
+    });
+
+    window.fetchProducts = fetchProducts;
+
+    (async function init() {
+      await guardSession();
+      await Promise.all([
+        loadCategories(),
+        loadFieldTypes(),
+        loadAttributeLibrary(),
+        loadAttributeDependencies(),
+        loadAddonsLibrary(),
+        loadProductStats()
+      ]);
+      await fetchProducts(0);
+    })();
+  </script>
+  <script src="/assets/js/admin-footer.js"></script>
+</body>
+
+</html>

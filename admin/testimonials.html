@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8" />
+    <title>Testimonials - Chess NYC Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chess NYC Admin — manage and publish testimonials.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.35.0/dist/tabler-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/admin.css">
+    <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+    <style>
+        /* ── Table wrapper ── */
+        .testi-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+ 
+        .testi-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 13.5px;
+            min-width: 680px;
+        }
+ 
+        .testi-table thead th {
+            background: var(--admin-bg, #f4f6fa);
+            color: var(--admin-muted, #6b7280);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--admin-border, #e5e7eb);
+            white-space: nowrap;
+        }
+ 
+        .testi-table tbody tr {
+            transition: background 0.15s;
+        }
+ 
+        .testi-table tbody tr:hover {
+            background: var(--admin-hover, rgba(108, 43, 217, .04));
+        }
+ 
+        .testi-table tbody td {
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--admin-border, #e5e7eb);
+            vertical-align: middle;
+            color: var(--admin-text, #1e1e2f);
+        }
+ 
+        .testi-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+ 
+        /* ── Avatar / name cell ── */
+        .testi-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple, #6c2bd9), #a78bfa);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+ 
+        .testi-name {
+            font-weight: 600;
+            color: var(--admin-text);
+            line-height: 1.25;
+        }
+ 
+        .testi-email {
+            font-size: 11.5px;
+            color: var(--admin-muted, #6b7280);
+        }
+ 
+        /* ── Stars ── */
+        .testi-stars {
+            color: #f59e0b;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+ 
+        /* ── Status badges ── */
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+ 
+        .badge-PENDING {
+            background: #fef9c3;
+            color: #854d0e;
+            border-color: #fde047;
+        }
+ 
+        .badge-ACTIVE {
+            background: rgba(34, 150, 90, .1);
+            color: #166534;
+            border-color: #86efac;
+        }
+ 
+        .badge-INACTIVE {
+            background: rgba(220, 53, 69, .1);
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+ 
+        /* ── Action buttons ── */
+        .testi-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+ 
+        .btn-icon-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 1px solid;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+            background: transparent;
+        }
+ 
+        .btn-icon-action.view {
+            color: var(--purple, #6c2bd9);
+            border-color: var(--purple, #6c2bd9);
+        }
+ 
+        .btn-icon-action.view:hover {
+            background: var(--purple, #6c2bd9);
+            color: #fff;
+        }
+ 
+        .btn-icon-action.edit {
+            color: #0284c7;
+            border-color: #0284c7;
+        }
+ 
+        .btn-icon-action.edit:hover {
+            background: #0284c7;
+            color: #fff;
+        }
+ 
+        .btn-icon-action.approve {
+            color: #16a34a;
+            border-color: #86efac;
+        }
+ 
+        .btn-icon-action.approve:hover {
+            background: #16a34a;
+            color: #fff;
+        }
+ 
+        .btn-icon-action.disable {
+            color: #dc2626;
+            border-color: #fca5a5;
+        }
+ 
+        .btn-icon-action.disable:hover {
+            background: #dc2626;
+            color: #fff;
+        }
+ 
+        .btn-icon-action.enable {
+            color: #16a34a;
+            border-color: #86efac;
+        }
+ 
+        .btn-icon-action.enable:hover {
+            background: #16a34a;
+            color: #fff;
+        }
+ 
+        /* ── Quote preview ── */
+        .testi-quote-preview {
+            max-width: 220px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--admin-muted, #6b7280);
+            font-style: italic;
+            font-size: 12.5px;
+        }
+ 
+        /* ── Modal tweaks ── */
+        .view-field-label {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            font-weight: 700;
+            color: var(--admin-muted, #6b7280);
+            margin-bottom: 3px;
+        }
+ 
+        .view-field-value {
+            font-size: 14px;
+            color: var(--admin-text, #1e1e2f);
+        }
+ 
+        .view-quote-box {
+            background: var(--admin-bg, #f4f6fa);
+            border-left: 3px solid var(--purple, #6c2bd9);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--admin-text, #1e1e2f);
+        }
+ 
+        /* ── Star rating picker ── */
+        .star-picker {
+            display: flex;
+            gap: 4px;
+        }
+ 
+        .star-picker i {
+            font-size: 22px;
+            color: #d1d5db;
+            cursor: pointer;
+            transition: color .15s;
+        }
+ 
+        .star-picker i.active,
+        .star-picker i:hover,
+        .star-picker i.hover {
+            color: #f59e0b;
+        }
+    </style>
+</head>
+ 
+<body>
+    <div id="overlay" class="overlay"></div>
+    <admin-topbar></admin-topbar>
+    <admin-sidebar active="testimonials"></admin-sidebar>
+ 
+    <main id="content" class="content py-10">
+        <div class="container-fluid">
+ 
+            <!-- Page Header -->
+            <div class="row anim-item anim-delay-1">
+                <div class="col-12">
+                    <div class="mb-5 d-flex flex-wrap align-items-end justify-content-between gap-3">
+                        <div>
+                            <span class="page-heading-eyebrow"><i class="ti ti-message-star"></i> Content</span>
+                            <h1 class="fs-3 mb-1">Testimonials</h1>
+                            <p class="text-secondary mb-0">Manage and publish customer testimonials for the website.</p>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn-add-new" data-bs-toggle="modal" data-bs-target="#addTestimonialModal">
+                                <i class="ti ti-plus"></i> Add Testimonial
+                            </button>
+                            <button class="btn btn-purple" onclick="fetchTestimonials(currentPage)">
+                                <i class="ti ti-refresh me-1"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Filters -->
+            <div class="card mb-3 anim-item anim-delay-2">
+                <div class="card-body p-3">
+                    <div class="row gx-2 gy-2 align-items-end">
+                        <div class="col-12 col-sm-5 col-md-4 col-lg-3">
+                            <label class="form-label small fw-semibold mb-1">Status</label>
+                            <select class="form-select form-select-sm" id="filterStatus">
+                                <option value="ALL">All Statuses</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="ACTIVE">Active</option>
+                                <option value="INACTIVE">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-4 col-md-3 col-lg-2">
+                            <label class="form-label small fw-semibold mb-1">Per Page</label>
+                            <select class="form-select form-select-sm" id="filterSize">
+                                <option value="10">10</option>
+                                <option value="20" selected>20</option>
+                                <option value="50">50</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Filters -->
+            <!-- <div class="card mb-3 anim-item anim-delay-2">
+                <div class="card-body p-3">
+                    <div class="admin-toolbar">
+                        <div style="flex:1;"></div>
+                        <select class="filter-select" id="filterStatus">
+                            <option value="ALL">All Statuses</option>
+                            <option value="PENDING">Pending</option>
+                            <option value="ACTIVE">Active</option>
+                            <option value="INACTIVE">Inactive</option>
+                        </select>
+                        <select class="filter-select" id="filterSize">
+                            <option value="10">10 per page</option>
+                            <option value="20" selected>20 per page</option>
+                            <option value="50">50 per page</option>
+                        </select>
+                    </div>
+                </div>
+            </div> -->
+ 
+            <!-- Table Card -->
+            <div id="tableView" class="anim-item anim-delay-3">
+                <div class="table-responsive-card" id="testimonialsContainer">
+                    <div class="text-center py-5 text-muted">
+                        <div class="spinner-border spinner-border-sm me-2" style="color:var(--purple)" role="status">
+                        </div>
+                        Loading testimonials…
+                    </div>
+                </div>
+ 
+                <!-- Pagination footer -->
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 px-4 py-3 border-top bg-white border-start border-end border-bottom" style="border-radius: 0 0 var(--radius-md) var(--radius-md);">
+                    <span class="small text-secondary" id="pageCountInfo"></span>
+                    <div id="paginationControls" class="admin-pagination"></div>
+                </div>
+            </div>
+ 
+            <admin-footer></admin-footer>
+        </div>
+    </main>
+ 
+    <!-- ═══ VIEW MODAL ═══ -->
+    <div class="modal fade" id="viewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="ti ti-eye me-2" style="color:var(--purple)"></i>View Testimonial
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="view-field-label">ID</div>
+                            <div class="view-field-value" id="v-id">—</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="view-field-label">Status</div>
+                            <div id="v-status">—</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="view-field-label">Name</div>
+                            <div class="view-field-value fw-semibold" id="v-name">—</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="view-field-label">Email</div>
+                            <div class="view-field-value" id="v-email">—</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="view-field-label">Rating</div>
+                            <div class="testi-stars fs-5" id="v-stars">—</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="view-field-label">Submitted On</div>
+                            <div class="view-field-value" id="v-date">—</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="view-field-label mb-2">Testimonial Content</div>
+                            <div class="view-quote-box" id="v-content">—</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer gap-2">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-sm" id="v-approve-btn"
+                        style="background:var(--purple);color:#fff;" onclick="viewModalAction('ACTIVE')">
+                        <i class="ti ti-check me-1"></i> Active
+                    </button>
+                    <button type="button" class="btn btn-sm btn-danger" id="v-reject-btn"
+                        onclick="viewModalAction('INACTIVE')">
+                        <i class="ti ti-x me-1"></i> Inactive
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- ═══ EDIT MODAL ═══ -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="editTestimonialForm" novalidate>
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="ti ti-pencil me-2" style="color:#0284c7"></i>Edit Testimonial
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="editError" class="alert alert-danger d-none py-2 px-3 mb-3"></div>
+                        <input type="hidden" id="e-id">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Name</label>
+                            <input type="text" class="form-control" id="e-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="e-email" required placeholder="e.g. john@example.com">
+                            <div class="invalid-feedback">Please enter a email address.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Rating</label>
+                            <div class="star-picker" id="editStarPicker">
+                                <i class="ti ti-star-filled" data-val="1"></i>
+                                <i class="ti ti-star-filled" data-val="2"></i>
+                                <i class="ti ti-star-filled" data-val="3"></i>
+                                <i class="ti ti-star-filled" data-val="4"></i>
+                                <i class="ti ti-star-filled" data-val="5"></i>
+                            </div>
+                            <input type="hidden" id="e-rating" value="5">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Testimonial Content</label>
+                            <textarea class="form-control" id="e-content" rows="5" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-sm btn-purple" id="eSaveBtn">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- ═══ ADD MODAL ═══ -->
+    <div class="modal fade" id="addTestimonialModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="addTestimonialForm" novalidate>
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="ti ti-plus me-2" style="color:var(--purple)"></i>Add
+                            Testimonial</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="addError" class="alert alert-danger d-none py-2 px-3 mb-3"></div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Name</label>
+                            <input type="text" class="form-control" id="tName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="tEmail" required placeholder="e.g. john@example.com">
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Rating</label>
+                            <div class="star-picker" id="addStarPicker">
+                                <i class="ti ti-star-filled" data-val="1"></i>
+                                <i class="ti ti-star-filled" data-val="2"></i>
+                                <i class="ti ti-star-filled" data-val="3"></i>
+                                <i class="ti ti-star-filled" data-val="4"></i>
+                                <i class="ti ti-star-filled" data-val="5"></i>
+                            </div>
+                            <input type="hidden" id="tRating" value="5">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Testimonial Content</label>
+                            <textarea class="form-control" id="tContent" rows="4" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-sm btn-purple" id="tSubmitBtn">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/admin-sidebar.js"></script>
+    <script src="/assets/js/admin-topbar.js"></script>
+    <script>
+        (function () {
+            'use strict';
+ 
+            /* ── State ── */
+            let currentPage = 0;
+            let totalPages = 1;
+            let totalItems = 0;
+            let viewingId = null;
+ 
+            /* ── Helpers ── */
+            function esc(s) {
+                return s == null ? '' : String(s).replace(/[&<>"']/g, m => (
+                    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
+                ));
+            }
+            function starsHtml(n, size) {
+                n = Math.max(0, Math.min(5, n || 0));
+                return Array.from({ length: 5 }).map((_, i) =>
+                    `<i class="ti ti-star${i < n ? '-filled' : ''}" ${size ? `style="font-size:${size}"` : ''}></i>`
+                ).join('');
+            }
+            function fmtDate(s) {
+                if (!s) return '—';
+                try { return new Date(s).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
+                catch { return s; }
+            }
+            function initials(name) {
+                if (!name) return '?';
+                const parts = name.trim().split(' ');
+                return (parts[0][0] + (parts[1]?.[0] || '')).toUpperCase();
+            }
+            function refreshSidebar() {
+                const sb = document.querySelector('admin-sidebar');
+                if (sb && sb.loadPendingCounts) sb.loadPendingCounts();
+            }
+ 
+            /* ── Star Pickers ── */
+            function initStarPicker(pickerId, hiddenId) {
+                const picker = document.getElementById(pickerId);
+                const hidden = document.getElementById(hiddenId);
+                const stars = picker.querySelectorAll('i');
+ 
+                function setVal(val) {
+                    hidden.value = val;
+                    stars.forEach((s, i) => s.classList.toggle('active', i < val));
+                }
+                stars.forEach(s => {
+                    s.addEventListener('click', () => setVal(+s.dataset.val));
+                    s.addEventListener('mouseenter', () => {
+                        stars.forEach((x, i) => x.classList.toggle('hover', i < +s.dataset.val));
+                    });
+                    s.addEventListener('mouseleave', () => {
+                        stars.forEach(x => x.classList.remove('hover'));
+                    });
+                });
+                setVal(+hidden.value || 5);
+            }
+            initStarPicker('addStarPicker', 'tRating');
+            initStarPicker('editStarPicker', 'e-rating');
+ 
+            /* ── Fetch & Render ── */
+            async function fetchTestimonials(page = 0) {
+                currentPage = page;
+                const container = document.getElementById('testimonialsContainer');
+                container.innerHTML = `
+                <div class="text-center py-5 text-muted">
+                    <div class="spinner-border spinner-border-sm me-2" style="color:var(--purple)" role="status"></div>
+                    Loading…
+                </div>`;
+ 
+                const status = document.getElementById('filterStatus').value;
+                const size = parseInt(document.getElementById('filterSize').value) || 20;
+                const params = { page, size };
+                if (status !== 'ALL') params.status = status;
+ 
+                try {
+                    const res = await window.api.get(window.ENDPOINTS.ADMIN_TESTIMONIALS, params);
+                    const data = res.data || res;
+                    const list = data.content || [];
+                    currentPage = data.number || 0;
+                    totalPages = data.totalPages || 1;
+                    totalItems = data.totalElements || list.length;
+ 
+ 
+ 
+                    if (!list.length) {
+                        container.innerHTML = `
+                        <div class="text-center py-5 text-muted">
+                            <i class="ti ti-message-off" style="font-size:2.5rem;opacity:.3"></i>
+                            <p class="mt-2 mb-0">No testimonials found.</p>
+                        </div>`;
+                        document.getElementById('pageCountInfo').textContent = '';
+                        document.getElementById('paginationControls').innerHTML = '';
+                        return;
+                    }
+ 
+                    /* Build table */
+                    let rows = list.map((t, idx) => {
+                        const st = t.status || 'INACTIVE';
+                        const rowNo = currentPage * size + idx + 1;
+                        const toggleBtn = st === 'ACTIVE'
+                            ? `<button class="btn-icon-action disable" onclick="toggleStatus(${t.id},'INACTIVE')"><i class="ti ti-ban"></i> Disable</button>`
+                            : `<button class="btn-icon-action enable"  onclick="toggleStatus(${t.id},'ACTIVE')"><i class="ti ti-check"></i> Activate</button>`;
+ 
+                        return `
+                    <tr>
+                       
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="badge bg-purple-subtle text-purple d-flex align-items-center justify-content-center"
+                                    style="width:36px; height:36px; border-radius:50%; font-weight:bold;">
+                                    ${esc(initials(t.name))}
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark">${esc(t.name)}</div>
+                                    <div class="small text-muted" style="font-size: 12.5px;">${esc(t.email || '—')}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><div class="testi-stars">${starsHtml(t.rating)}</div></td>
+                        <td><div class="testi-quote-preview" title="${esc(t.content)}">${esc(t.content)}</div></td>
+                        <td><span class="badge-pill badge-${st}">${st}</span></td>
+                        <td style="font-size:12px;color:var(--admin-muted)">${fmtDate(t.createdAt)}</td>
+                        <td class="text-end pe-4">
+                            <div class="testi-actions justify-content-end">
+                                <button class="btn-icon-action view" onclick="openView(${t.id})"><i class="ti ti-eye"></i> View</button>
+                                <button class="btn-icon-action edit" onclick="openEdit(${t.id})"><i class="ti ti-pencil"></i> Edit</button>
+                                ${toggleBtn}
+                            </div>
+                        </td>
+                    </tr>`;
+                    }).join('');
+ 
+                    container.innerHTML = `
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                   
+                                    <th>Customer</th>
+                                    <th>Rating</th>
+                                    <th>Preview</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th class="text-end pe-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                    </div>`;
+ 
+                    /* Page count info */
+                    const from = currentPage * size + 1;
+                    const to = Math.min(from + size - 1, totalItems);
+                    document.getElementById('pageCountInfo').textContent =
+                        `Showing ${from}–${to} of ${totalItems}`;
+ 
+                    buildPagination();
+ 
+                } catch (err) {
+                    console.error(err);
+                    container.innerHTML = `
+                    <div class="text-center py-5 text-danger">
+                        <i class="ti ti-alert-circle" style="font-size:2rem"></i>
+                        <p class="mt-2 mb-0">Failed to load testimonials.</p>
+                    </div>`;
+                }
+            }
+            window.fetchTestimonials = fetchTestimonials;
+            window.currentPage = currentPage;
+ 
+            /* ── Pagination ── */
+            function buildPagination() {
+                const wrap = document.getElementById('paginationControls');
+                if (totalPages <= 1) { wrap.innerHTML = ''; return; }
+                let html = '';
+                html += `<button class="page-btn" onclick="fetchTestimonials(${currentPage - 1})" ${currentPage === 0 ? 'disabled' : ''}><i class="ti ti-chevron-left"></i></button>`;
+                const range = pagRange(currentPage, totalPages);
+                range.forEach(p => {
+                    if (p === '…') {
+                        html += `<span class="page-btn" style="cursor:default;border:none">…</span>`;
+                    } else {
+                        html += `<button class="page-btn ${p === currentPage ? 'active' : ''}" onclick="fetchTestimonials(${p})">${p + 1}</button>`;
+                    }
+                });
+                html += `<button class="page-btn" onclick="fetchTestimonials(${currentPage + 1})" ${currentPage >= totalPages - 1 ? 'disabled' : ''}><i class="ti ti-chevron-right"></i></button>`;
+                wrap.innerHTML = html;
+            }
+            function pagRange(cur, total) {
+                if (total <= 7) return Array.from({ length: total }, (_, i) => i);
+                if (cur < 4) return [0, 1, 2, 3, 4, '…', total - 1];
+                if (cur > total - 5) return [0, '…', total - 5, total - 4, total - 3, total - 2, total - 1];
+                return [0, '…', cur - 1, cur, cur + 1, '…', total - 1];
+            }
+ 
+            /* ── Status Toggle ── */
+            window.toggleStatus = async function (id, status) {
+                try {
+                    await window.api.put(`${window.ENDPOINTS.ADMIN_TESTIMONIALS}/${id}/status`, { status });
+                    fetchTestimonials(currentPage);
+                    refreshSidebar();
+                } catch (err) {
+                    alert('Failed to update status: ' + (err.message || 'Error'));
+                }
+            };
+ 
+            /* ── View Modal ── */
+            let _allData = {};  // cache loaded testimonials by id
+ 
+            window.openView = async function (id) {
+                viewingId = id;
+                const modal = new bootstrap.Modal(document.getElementById('viewModal'));
+ 
+                // Populate from cached data if available
+                const populate = (t) => {
+                    document.getElementById('v-id').textContent = t.id;
+                    document.getElementById('v-name').textContent = t.name;
+                    document.getElementById('v-email').textContent = t.email || '—';
+                    document.getElementById('v-stars').innerHTML = starsHtml(t.rating, '20px');
+                    document.getElementById('v-date').textContent = fmtDate(t.createdAt);
+                    document.getElementById('v-content').textContent = t.content;
+                    const st = t.status || 'PENDING';
+                    document.getElementById('v-status').innerHTML = `<span class="badge-pill badge-${st}">${st}</span>`;
+                    // show/hide action buttons
+                    document.getElementById('v-approve-btn').style.display = st === 'ACTIVE' ? 'none' : '';
+                    document.getElementById('v-reject-btn').style.display = st === 'INACTIVE' ? 'none' : '';
+                };
+ 
+                // Try to find from the table data; if not, fetch
+                const row = document.querySelector(`button[onclick="openView(${id})"]`)?.closest('tr');
+                if (row) {
+                    // use cached api call
+                    try {
+                        const res = await window.api.get(`${window.ENDPOINTS.ADMIN_TESTIMONIALS}/${id}`);
+                        const t = res.data || res;
+                        _allData[id] = t;
+                        populate(t);
+                    } catch {
+                        // fallback: just show what we have from row
+                    }
+                }
+                modal.show();
+            };
+ 
+            window.viewModalAction = async function (status) {
+                if (!viewingId) return;
+                try {
+                    await window.api.put(`${window.ENDPOINTS.ADMIN_TESTIMONIALS}/${viewingId}/status`, { status });
+                    bootstrap.Modal.getInstance(document.getElementById('viewModal')).hide();
+                    fetchTestimonials(currentPage);
+                    refreshSidebar();
+                } catch (err) {
+                    alert('Failed: ' + (err.message || 'Error'));
+                }
+            };
+ 
+            /* ── Edit Modal ── */
+            window.openEdit = async function (id) {
+                try {
+                    const res = await window.api.get(`${window.ENDPOINTS.ADMIN_TESTIMONIALS}/${id}`);
+                    const t = res.data || res;
+                    document.getElementById('e-id').value = t.id;
+                    document.getElementById('e-name').value = t.name || '';
+                    document.getElementById('e-email').value = t.email || '';
+                    document.getElementById('e-content').value = t.content || '';
+                    document.getElementById('e-rating').value = t.rating || 5;
+                    // update star picker
+                    const stars = document.querySelectorAll('#editStarPicker i');
+                    const val = t.rating || 5;
+                    stars.forEach((s, i) => s.classList.toggle('active', i < val));
+                    document.getElementById('editError').classList.add('d-none');
+                    new bootstrap.Modal(document.getElementById('editModal')).show();
+                } catch (err) {
+                    alert('Could not load testimonial: ' + (err.message || 'Error'));
+                }
+            };
+ 
+            document.getElementById('editTestimonialForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const form = e.currentTarget;
+                const btn = document.getElementById('eSaveBtn');
+                const err = document.getElementById('editError');
+                const id = document.getElementById('e-id').value;
+ 
+                // Bootstrap validation
+                form.classList.add('was-validated');
+                if (!form.checkValidity()) {
+                    btn.disabled = false;
+                    return;
+                }
+ 
+                btn.disabled = true;
+                btn.textContent = 'Saving…';
+                err.classList.add('d-none');
+ 
+                const payload = {
+                    name: document.getElementById('e-name').value.trim(),
+                    email: document.getElementById('e-email').value.trim(),
+                    rating: parseInt(document.getElementById('e-rating').value) || 5,
+                    content: document.getElementById('e-content').value.trim()
+                };
+ 
+                try {
+                    await window.api.put(`${window.ENDPOINTS.ADMIN_TESTIMONIALS}/${id}`, payload);
+                    bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+                    // Reset validation state for next open
+                    form.classList.remove('was-validated');
+                    fetchTestimonials(currentPage);
+                } catch (e2) {
+                    err.textContent = e2.message || 'Save failed.';
+                    err.classList.remove('d-none');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Save Changes';
+                }
+            });
+ 
+            /* ── Add Form ── */
+            document.getElementById('addTestimonialForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const form = e.currentTarget;
+                const btn = document.getElementById('tSubmitBtn');
+                const err = document.getElementById('addError');
+ 
+                // Bootstrap validation
+                form.classList.add('was-validated');
+                if (!form.checkValidity()) {
+                    return;
+                }
+ 
+                btn.disabled = true;
+                btn.textContent = 'Submitting…';
+                err.classList.add('d-none');
+ 
+                const payload = {
+                    name: document.getElementById('tName').value.trim(),
+                    email: document.getElementById('tEmail').value.trim(),
+                    rating: parseInt(document.getElementById('tRating').value) || 5,
+                    content: document.getElementById('tContent').value.trim()
+                };
+ 
+                try {
+                    await window.api.post(window.ENDPOINTS.TESTIMONIALS, payload);
+                    e.target.reset();
+                    // Reset validation state and star pickers
+                    form.classList.remove('was-validated');
+                    document.querySelectorAll('#addStarPicker i').forEach((s, i) => s.classList.toggle('active', i < 5));
+                    document.getElementById('tRating').value = 5;
+                    bootstrap.Modal.getInstance(document.getElementById('addTestimonialModal')).hide();
+                    fetchTestimonials(0);
+                    refreshSidebar();
+                } catch (e2) {
+                    err.textContent = e2.message || 'Submission failed.';
+                    err.classList.remove('d-none');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Submit';
+                }
+            });
+ 
+            /* ── Filter change listeners ── */
+            document.getElementById('filterStatus').addEventListener('change', () => fetchTestimonials(0));
+            document.getElementById('filterSize').addEventListener('change', () => fetchTestimonials(0));
+ 
+            /* ── Init ── */
+            document.addEventListener('DOMContentLoaded', () => fetchTestimonials(0));
+        })();
+    </script>
+    <script src="/assets/js/admin-footer.js"></script>
+</body>
+ 
+</html>
+ 

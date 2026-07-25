@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard - Chess NYC Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Chess NYC Admin Dashboard — overview of revenue, students, orders, products, and activity.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.35.0/dist/tabler-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/admin.css">
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
+ 
+<body>
+  <div id="overlay" class="overlay"></div>
+ 
+  <admin-topbar></admin-topbar>
+  <admin-sidebar active="dashboard"></admin-sidebar>
+ 
+  <!-- MAIN CONTENT -->
+  <main id="content" class="content py-10">
+    <div class="container-fluid">
+ 
+      <!-- Welcome Header -->
+      <div class="row mb-4 anim-item anim-delay-1">
+        <div class="col-12">
+          <div class="welcome-header d-flex align-items-center justify-content-between">
+            <div class="welcome-greeting"><span class="wave">👋</span> <span id="greetingText">Good morning</span>,
+              Admin!</div>
+            <div class="welcome-date">
+              <span class="live-dot"></span>
+              <span id="currentDate">Loading…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- KPI Cards — Row 1 (Revenue) -->
+      <div class="row g-3 mb-3">
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-2">
+          <div class="stat-card stat-card-accent accent-purple" style="cursor: pointer;"
+            onclick="window.location.href='sales-report.html'">
+            <div class="stat-icon stat-icon--purple"><i class="ti ti-cash"></i></div>
+            <div>
+              <div class="stat-label">Total Revenue</div>
+              <div class="stat-value" id="kpiTotalRevenue" data-target="0">—</div>
+              <div class="stat-sub up"><i class="ti ti-trending-up"></i> All-time earnings</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-3">
+          <div class="stat-card stat-card-accent accent-gold" style="cursor: pointer;"
+            onclick="window.location.href='sales-report.html'">
+            <div class="stat-icon stat-icon--gold"><i class="ti ti-calendar-dollar"></i></div>
+            <div>
+              <div class="stat-label">This Month Revenue</div>
+              <div class="stat-value" id="kpiMonthRevenue" data-target="0">—</div>
+              <div class="stat-sub" id="kpiMonthLabel">This month</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-4">
+          <div class="stat-card stat-card-accent accent-green" style="cursor: pointer;"
+            onclick="window.location.href='evaluations.html'">
+            <div class="stat-icon stat-icon--green"><i class="ti ti-clipboard-check"></i></div>
+            <div>
+              <div class="stat-label">Evaluation Revenue</div>
+              <div class="stat-value" id="kpiEvaluationRevenue" data-target="0">—</div>
+              <div class="stat-sub">Skill evaluations</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-5">
+          <div class="stat-card stat-card-accent accent-blue" style="cursor: pointer;"
+            onclick="window.location.href='products-manage.html'">
+            <div class="stat-icon stat-icon--blue"><i class="ti ti-star"></i></div>
+            <div>
+              <div class="stat-label">Most Sold Service</div>
+              <div class="stat-value" id="kpiMostSoldName" style="font-size:1.05rem; line-height:1.3;">—</div>
+              <div class="stat-sub" id="kpiMostSoldSub">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- KPI Cards — Row 2 (Counts) -->
+      <div class="row g-3 mb-3">
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-3">
+          <div class="stat-card stat-card-accent accent-green" style="cursor: pointer;"
+            onclick="window.location.href='students.html'">
+            <div class="stat-icon stat-icon--green"><i class="ti ti-users"></i></div>
+            <div>
+              <div class="stat-label">Total Students</div>
+              <div class="stat-value" id="kpiTotalStudents">—</div>
+              <div class="stat-sub">Enrolled across all programs</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-4">
+          <div class="stat-card stat-card-accent accent-purple" style="cursor: pointer;"
+            onclick="window.location.href='events.html'">
+            <div class="stat-icon stat-icon--purple"><i class="ti ti-calendar-event"></i></div>
+            <div>
+              <div class="stat-label">Total Events</div>
+              <div class="stat-value" id="kpiTotalEvents">—</div>
+              <div class="stat-sub">Upcoming & past</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-5">
+          <div class="stat-card stat-card-accent accent-gold" style="cursor: pointer;"
+            onclick="window.location.href='products-manage.html'">
+            <div class="stat-icon stat-icon--gold"><i class="ti ti-package"></i></div>
+            <div>
+              <div class="stat-label">Total Products</div>
+              <div class="stat-value" id="kpiTotalProducts">—</div>
+              <div class="stat-sub" id="kpiTotalProductsSub">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-6">
+          <div class="stat-card stat-card-accent accent-blue" style="cursor: pointer;"
+            onclick="window.location.href='transactions.html'">
+            <div class="stat-icon stat-icon--blue"><i class="ti ti-shopping-cart"></i></div>
+            <div>
+              <div class="stat-label">Total Orders</div>
+              <div class="stat-value" id="kpiTotalOrders">—</div>
+              <div class="stat-sub">All-time placed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- KPI Cards — Row 3 (More Models) -->
+      <div class="row g-3 mb-4">
+        <!-- <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-4">
+          <div class="stat-card stat-card-accent accent-blue">
+            <div class="stat-icon stat-icon--blue"><i class="ti ti-building"></i></div>
+            <div>
+              <div class="stat-label">Total Schools</div>
+              <div class="stat-value" id="kpiTotalSchools">—</div>
+              <div class="stat-sub">Partner locations</div>
+            </div>
+          </div>
+        </div> -->
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-5">
+          <div class="stat-card stat-card-accent accent-red" style="cursor: pointer;"
+            onclick="window.location.href='coupons.html'">
+            <div class="stat-icon stat-icon--red"><i class="ti ti-discount-2"></i></div>
+            <div>
+              <div class="stat-label">Ongoing Coupons</div>
+              <div class="stat-value" id="kpiOngoingCoupons">—</div>
+              <div class="stat-sub">Active right now</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-6">
+          <div class="stat-card" style="cursor: pointer;" onclick="window.location.href='coaches-corner.html'">
+            <div class="stat-icon stat-icon--gray"><i class="ti ti-user-star"></i></div>
+            <div>
+              <div class="stat-label">Total Coaches</div>
+              <div class="stat-value" id="kpiTotalCoaches">—</div>
+              <div class="stat-sub">Across all locations</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-7">
+          <div class="stat-card stat-card-accent accent-pink" style="cursor: pointer;"
+            onclick="window.location.href='transactions.html'">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #be185d, #ec4899);"><i
+                class="ti ti-bookmark"></i></div>
+            <div>
+              <div class="stat-label">Total Bookings</div>
+              <div class="stat-value" id="kpiTotalBookings">—</div>
+              <div class="stat-sub">All reservations</div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Enquiries Summary Row -->
+      <div class="row g-3 mb-4">
+        <div class="col-xl-4 col-md-6 col-12 anim-item anim-delay-5">
+          <div class="stat-card" style="cursor: pointer;" onclick="window.location.href='enquiries.html'">
+            <div class="stat-icon stat-icon--gold"><i class="ti ti-mail-opened"></i></div>
+            <div>
+              <div class="stat-label">New Inquiries</div>
+              <div class="stat-value" id="kpiNewEnquiries">—</div>
+              <div class="stat-sub">Needs attention</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-md-6 col-12 anim-item anim-delay-6">
+          <div class="stat-card" style="cursor: pointer;" onclick="window.location.href='enquiries.html'">
+            <div class="stat-icon stat-icon--blue"><i class="ti ti-clock"></i></div>
+            <div>
+              <div class="stat-label">In Progress Inquiries</div>
+              <div class="stat-value" id="kpiInProgressEnquiries">—</div>
+              <div class="stat-sub">Currently handling</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-md-6 col-12 anim-item anim-delay-7">
+          <div class="stat-card" style="cursor: pointer;" onclick="window.location.href='enquiries.html'">
+            <div class="stat-icon stat-icon--green"><i class="ti ti-check"></i></div>
+            <div>
+              <div class="stat-label">Resolved Inquiries</div>
+              <div class="stat-value" id="kpiResolvedEnquiries">—</div>
+              <div class="stat-sub">Successfully closed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Quick Actions Panel -->
+      <div class="row mb-4 anim-item anim-delay-5">
+        <div class="col-12">
+          <div class="quick-actions-panel">
+            <div class="quick-actions-title"><i class="ti ti-bolt"></i> Quick Actions</div>
+            <div class="quick-actions-grid">
+              <a class="quick-action-card" href="products-manage.html">
+                <div class="quick-action-icon"
+                  style="background: linear-gradient(135deg, var(--purple-deep), var(--purple));"><i
+                    class="ti ti-package"></i></div>
+                Products
+              </a>
+              <a class="quick-action-card" href="students.html">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #0a8c50, #16c26c);"><i
+                    class="ti ti-users"></i></div>
+                Students
+              </a>
+              <a class="quick-action-card" href="events.html">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #0b7fae, #14a6df);"><i
+                    class="ti ti-calendar-event"></i></div>
+                Events
+              </a>
+              <a class="quick-action-card" href="coupons.html">
+                <div class="quick-action-icon"
+                  style="background: linear-gradient(135deg, var(--gold-dark), var(--gold));"><i
+                    class="ti ti-discount-2"></i></div>
+                Coupons
+              </a>
+ 
+              <a class="quick-action-card" href="enquiries.html">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #b8860b, #d4a017);"><i
+                    class="ti ti-mail"></i></div>
+                Enquiries
+              </a>
+              <a class="quick-action-card" href="special-events.html">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #7c3aed, #8b5cf6);"><i
+                    class="ti ti-sparkles"></i></div>
+                Special Events
+              </a>
+              <a class="quick-action-card" href="sales-report.html">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #b5192a, #ef4444);"><i
+                    class="ti ti-chart-bar"></i></div>
+                Sales Report
+              </a>
+              <a class="quick-action-card" href="transactions.html">
+                <div class="quick-action-icon" style="background: linear-gradient(135deg, #0e9f5f, #16c26c);"><i
+                    class="ti ti-receipt"></i></div>
+                Transactions
+              </a>
+ 
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Charts Row -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-6 anim-item anim-delay-6">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center bg-transparent px-4 py-3">
+              <h3 class="h5 mb-0"><i class="ti ti-chart-donut me-2" style="color:var(--purple);"></i>Orders by Status
+              </h3>
+            </div>
+            <div class="card-body p-4">
+              <div id="ordersStatusChart"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6 anim-item anim-delay-7">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center bg-transparent px-4 py-3">
+              <h3 class="h5 mb-0"><i class="ti ti-chart-bar me-2" style="color:var(--gold);"></i>Products by Category
+              </h3>
+            </div>
+            <div class="card-body p-4">
+              <div id="productTypeChart"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Revenue Trend Chart -->
+      <div class="row g-3 mb-4 anim-item anim-delay-7">
+        <div class="col-12">
+          <div class="revenue-chart-card">
+            <div class="revenue-chart-header">
+              <h4><i class="ti ti-trending-up"></i> Revenue Trend</h4>
+              <span class="badge badge-active" id="revenueTrendLabel">Monthly</span>
+            </div>
+            <div class="card-body p-4">
+              <div id="revenueTrendChart"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Recent Orders & Recent Products -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-6 anim-item anim-delay-7">
+          <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center px-4 py-3">
+              <h4 class="mb-0 h5"><i class="ti ti-receipt me-2" style="color:var(--purple);"></i>Recent Orders</h4>
+              <a href="sales-report.html" class="small text-decoration-underline" style="color: var(--purple);">View
+                All</a>
+            </div>
+            <ul class="list-group list-group-flush" id="recentOrdersList">
+              <li class="list-group-item px-4 py-3 text-secondary">Loading...</li>
+            </ul>
+          </div>
+        </div>
+ 
+        <div class="col-lg-6 anim-item anim-delay-8">
+          <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center px-4 py-3">
+              <h4 class="mb-0 h5"><i class="ti ti-chess-knight me-2" style="color:var(--gold);"></i>Recent Products</h4>
+              <a href="products-manage.html" class="small text-decoration-underline" style="color: var(--purple);">View
+                All</a>
+            </div>
+            <ul class="list-group list-group-flush" id="recentProductsList">
+              <li class="list-group-item px-4 py-3 text-secondary">Loading...</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Testimonials Widget & Transactions -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-6 anim-item anim-delay-8">
+          <div class="widget-card h-100">
+            <div class="widget-header">
+              <h4><i class="ti ti-message-star"></i> Testimonials</h4>
+              <span class="widget-count" id="testimonialCount">0</span>
+            </div>
+            <div class="widget-body" id="testimonialWidget">
+              <div class="widget-empty"><i class="ti ti-message-star"></i> Loading testimonials…</div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="col-lg-6 anim-item anim-delay-9">
+          <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center px-4 py-3">
+              <h4 class="mb-0 h5"><i class="ti ti-arrows-exchange me-2" style="color:var(--green);"></i>Recent
+                Transactions</h4>
+              <a href="transactions.html" class="small text-decoration-underline" style="color: var(--purple);">View
+                All</a>
+            </div>
+            <div class="card-body px-4 py-2" id="recentTransactionsList">
+              <p class="text-secondary py-3 mb-0">Loading...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Coach Registrations & Special Events Widgets -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-6 anim-item anim-delay-9">
+          <div class="widget-card h-100">
+            <div class="widget-header">
+              <h4><i class="ti ti-user-check"></i> Coach Registrations</h4>
+              <span class="widget-count" id="coachRegCount">0</span>
+            </div>
+            <div class="widget-body" id="coachRegWidget">
+              <div class="widget-empty"><i class="ti ti-user-check"></i> Loading registrations…</div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="col-lg-6 anim-item anim-delay-10">
+          <div class="widget-card h-100">
+            <div class="widget-header">
+              <h4><i class="ti ti-sparkles"></i> Special Event Inquiries</h4>
+              <span class="widget-count" id="specialEventCount">0</span>
+            </div>
+            <div class="widget-body" id="specialEventWidget">
+              <div class="widget-empty"><i class="ti ti-sparkles"></i> Loading inquiries…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Bookings & Activity Feed -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-6 anim-item anim-delay-9">
+          <div class="widget-card h-100">
+            <div class="widget-header">
+              <h4><i class="ti ti-bookmark"></i> Recent Bookings</h4>
+              <span class="widget-count" id="bookingCount">0</span>
+            </div>
+            <div class="widget-body" id="bookingWidget">
+              <div class="widget-empty"><i class="ti ti-bookmark"></i> Loading bookings…</div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="col-lg-6 anim-item anim-delay-10">
+          <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center px-4 py-3">
+              <h4 class="mb-0 h5"><i class="ti ti-activity me-2" style="color:var(--purple);"></i>Activity Feed</h4>
+              <span class="badge badge-active" id="activityFeedLabel">Latest</span>
+            </div>
+            <div class="card-body px-4 py-2">
+              <div class="activity-feed" id="activityFeed">
+                <p class="text-secondary py-3 mb-0">Loading activity…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <admin-footer></admin-footer>
+    </div>
+  </main>
+ 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/admin-sidebar.js"></script>
+  <script src="/assets/js/admin-topbar.js"></script>
+  <script src="./assets/js/chart.js"></script>
+  <script src="/assets/js/admin-footer.js"></script>
+</body>
+ 
+</html>

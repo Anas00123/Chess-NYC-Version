@@ -1,305 +1,794 @@
 <!DOCTYPE html>
 <html lang="en">
+ 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Donate Now | Chess NYC</title>
-
-<link rel="icon" type="image/png" href="/assets/images/shared/favicon.png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
-<link rel="stylesheet" href="/assets/css/style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+    <title>Donate Now | Chess NYC</title>
+ 
+    <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+ 
 </head>
-
+ 
 <body>
-
-<script src="/components/site-header.js" defer></script>
-<script src="/components/site-footer.js" defer></script>
-
-<site-header></site-header>
-
-<!-- HERO -->
-<section class="donate-hero header-transparent">
-    <div class="container d-flex align-items-center justify-content-center">
-        <div class="donate-hero-content text-center ">
-           
-
-            <h1>Donate Now</h1>
-
-            <p class="text-center">
-                Help provide life-changing chess education to students
-                who otherwise would not have access to our programs.
-            </p>
-
-            
+  <script src="/components/page-loader.js"></script>
+  <page-loader></page-loader>
+ 
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/api.js"></script>
+    <script src="/components/site-header.js" defer></script>
+    <script src="/components/site-footer.js" defer></script>
+ 
+    <site-header></site-header>
+ 
+    <!-- HERO -->
+    <section class="donate-hero header-transparent">
+        <div class="container d-flex align-items-center justify-content-center">
+            <div class="donate-hero-content text-center ">
+ 
+ 
+                <h1>Donate Now</h1>
+ 
+                <p class="text-center">
+                    Help provide life-changing chess education to students
+                    who otherwise would not have access to our programs.
+                </p>
+ 
+ 
+            </div>
         </div>
-    </div>
-</section>
-
-<!-- INTRO -->
-<section class="donate-intro py-5">
-    <div class="container">
-        <div class="row align-items-center g-3">
-
-            <div class="col-lg-6">
-                <div class="intro-content">
-                    <span class="section-badge">
-                        Our Mission
-                    </span>
-
-                    <h2>
-                        Inclusion Through Chess Education
-                    </h2>
-
-                    <p>
-                        New York City Chess Services Inc. works to ensure
-                        every student can access the educational and life
-                        benefits of chess regardless of financial circumstances.
-                    </p>
-
-                    <p>
-                        Every donation helps provide scholarships,
-                        educational programs, tournaments, and training
-                        opportunities to deserving students.
-                    </p>
-
-                    <a href="donation.html" class="btn-purple">
-                        Donate Now
+    </section>
+ 
+    <!-- INTRO -->
+    <section class="donate-intro py-5">
+        <div class="container">
+            <div class="row align-items-center g-3">
+ 
+                <div class="col-lg-6">
+                    <div class="intro-content">
+                        <span class="section-badge">
+                            Our Mission
+                        </span>
+ 
+                        <h2>
+                            Inclusion Through Chess Education
+                        </h2>
+ 
+                        <p>
+                            New York City Chess Services Inc. works to ensure
+                            every student can access the educational and life
+                            benefits of chess regardless of financial circumstances.
+                        </p>
+ 
+                        <p>
+                            Every donation helps provide scholarships,
+                            educational programs, tournaments, and training
+                            opportunities to deserving students.
+                        </p>
+ 
+                        <button type="button" class="btn btn-purple border-0" data-bs-toggle="modal"
+                            data-bs-target="#donationModal">
+                            Donate Now
+                        </button>
+                    </div>
+                </div>
+ 
+                <div class="col-lg-6">
+                    <div class="image-card">
+                        <img src="/assets/images/about/donate-chess-group.jpg" alt="" class="img-fluid">
+                    </div>
+                </div>
+ 
+            </div>
+        </div>
+    </section>
+ 
+    <!-- ABOUT -->
+    <section class="about-nonprofit py-5">
+        <div class="container">
+ 
+            <div class="section-heading">
+                <span class="section-badge">About Our Non-Profit</span>
+ 
+                <h2>100% Dedicated To Student Enrichment</h2>
+ 
+                <p>
+                    Every contribution directly supports students and families
+                    needing assistance accessing Chess NYC programs.
+                </p>
+            </div>
+ 
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+ 
+                    <div class="about-card">
+ 
+                        <img src="/assets/images/about/donate-light.jpg" class="img-fluid rounded-4 mb-4" alt="">
+ 
+                        <p>
+                            New York City Chess Services Inc. is a registered
+                            nonprofit organization dedicated to supporting
+                            educational chess opportunities for students of
+                            all ages and backgrounds.
+                        </p>
+ 
+                        <p>
+                            Through grants, fundraising, and donations,
+                            we help ensure that no child is denied access
+                            to our programs due to financial hardship.
+                        </p>
+ 
+                    </div>
+ 
+                </div>
+            </div>
+ 
+        </div>
+    </section>
+    <!-- ===================== MISSION SECTION ===================== -->
+ 
+    <section class="mission-section py-5">
+ 
+        <div class="container">
+ 
+            <div class="row align-items-center g-3">
+ 
+                <div class="col-lg-6">
+ 
+                    <div class="mission-content">
+ 
+                        <span class="section-badge">
+                            Our Purpose
+                        </span>
+ 
+                        <h2>
+                            Our Mission
+                        </h2>
+ 
+                        <p>
+                            New York City Chess Services Inc.'s mission is one
+                            of inclusion. Our goal is to raise and provide funds
+                            to students and families who would otherwise not be
+                            able to afford the educational advantages of chess
+                            programs.
+                        </p>
+ 
+                        <p>
+                            We are dedicated to creating an engaging, fun,
+                            educational, sporting, and positive chess
+                            environment where students of every economic
+                            background can develop critical thinking,
+                            confidence, discipline, and life skills through
+                            the game of chess.
+                        </p>
+ 
+                        <div class="mission-stats">
+ 
+                            <div class="stat-box">
+                                <h3>100%</h3>
+                                <span>Student Focused</span>
+                            </div>
+ 
+                            <div class="stat-box">
+                                <h3>501(c)(3)</h3>
+                                <span>Registered Charity</span>
+                            </div>
+ 
+                        </div>
+ 
+                    </div>
+ 
+                </div>
+ 
+                <div class="col-lg-6">
+ 
+                    <div class="mission-image">
+ 
+                        <img src="/assets/images/about/about-us-hero.jpg" alt="Chess NYC Mission" class="img-fluid">
+ 
+                    </div>
+ 
+                </div>
+ 
+            </div>
+ 
+        </div>
+ 
+    </section>
+    <!-- DONATION OPTIONS -->
+    <section id="donation-options" class="donation-options py-5">
+ 
+        <div class="container">
+ 
+            <div class="section-heading">
+ 
+                <span class="section-badge">
+                    Make An Impact
+                </span>
+ 
+                <h2>Choose A Donation Amount</h2>
+ 
+                <p>
+                    Every contribution helps us reach more students.
+                </p>
+ 
+            </div>
+ 
+            <div class="row g-3 px-4">
+ 
+                <div class="col-6 col-md-4 col-lg-2 ">
+                    <a href="#" class="donation-card" data-amount="1000">
+                        <img src="/assets/images/about/donate-1000.jpg" alt="">
                     </a>
                 </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="image-card">
-                    <img src="/assets/images/about/donate-chess-group.jpg"
-                         alt=""
-                         class="img-fluid">
+ 
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="#" class="donation-card" data-amount="500">
+                        <img src="/assets/images/about/donate-500.jpg" alt="">
+                    </a>
                 </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about-nonprofit py-5">
-    <div class="container">
-
-        <div class="section-heading">
-            <span class="section-badge">About Our Non-Profit</span>
-
-            <h2>100% Dedicated To Student Enrichment</h2>
-
-            <p>
-                Every contribution directly supports students and families
-                needing assistance accessing Chess NYC programs.
-            </p>
-        </div>
-
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
-
-                <div class="about-card">
-
-                    <img src="/assets/images/about/donate-light.jpg"
-                         class="img-fluid rounded-4 mb-4"
-                         alt="">
-
-                    <p>
-                        New York City Chess Services Inc. is a registered
-                        nonprofit organization dedicated to supporting
-                        educational chess opportunities for students of
-                        all ages and backgrounds.
-                    </p>
-
-                    <p>
-                        Through grants, fundraising, and donations,
-                        we help ensure that no child is denied access
-                        to our programs due to financial hardship.
-                    </p>
-
+ 
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="#" class="donation-card" data-amount="250">
+                        <img src="/assets/images/about/donate-250.jpg" alt="">
+                    </a>
                 </div>
-
+ 
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="#" class="donation-card" data-amount="100">
+                        <img src="/assets/images/about/donate-100.jpg" alt="">
+                    </a>
+                </div>
+ 
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="#" class="donation-card" data-amount="50">
+                        <img src="/assets/images/about/donate-50.jpg" alt="">
+                    </a>
+                </div>
+ 
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="#" class="donation-card" data-amount="">
+                        <img src="/assets/images/about/donate-any-amount.jpg" alt="">
+                    </a>
+                </div>
+ 
             </div>
+ 
+            <div class="text-center mt-5">
+                <button type="button" class="btn text-decoration-none rounded-5 px-5 py-3 btn-register border-0"
+                    data-bs-toggle="modal" data-bs-target="#donationModal">
+                    Donate Securely Now
+                </button>
+            </div>
+ 
         </div>
-
-    </div>
-</section>
-<!-- ===================== MISSION SECTION ===================== -->
-
-<section class="mission-section py-5">
-
-    <div class="container">
-
-        <div class="row align-items-center g-3">
-
-            <div class="col-lg-6">
-
-                <div class="mission-content">
-
-                    <span class="section-badge">
-                        Our Purpose
-                    </span>
-
-                    <h2>
-                        Our Mission
-                    </h2>
-
-                    <p>
-                        New York City Chess Services Inc.'s mission is one
-                        of inclusion. Our goal is to raise and provide funds
-                        to students and families who would otherwise not be
-                        able to afford the educational advantages of chess
-                        programs.
-                    </p>
-
-                    <p>
-                        We are dedicated to creating an engaging, fun,
-                        educational, sporting, and positive chess
-                        environment where students of every economic
-                        background can develop critical thinking,
-                        confidence, discipline, and life skills through
-                        the game of chess.
-                    </p>
-
-                    <div class="mission-stats">
-
-                        <div class="stat-box">
-                            <h3>100%</h3>
-                            <span>Student Focused</span>
-                        </div>
-
-                        <div class="stat-box">
-                            <h3>501(c)(3)</h3>
-                            <span>Registered Charity</span>
-                        </div>
-
+    </section>
+ 
+    <!-- ADDRESS -->
+    <section class="mail-section py-5">
+ 
+        <div class="container">
+ 
+            <div class="mail-card">
+ 
+                <i class="fa-solid fa-envelope-open-text"></i>
+ 
+                <h3>Mail A Donation</h3>
+ 
+                <p>
+                    New York City Chess Services Inc.<br>
+                    1562 First Avenue #189<br>
+                    New York, NY 10028
+                </p>
+ 
+                <blockquote>
+                    “We Can't Help Everyone, But Everyone Can Help Someone.”
+                </blockquote>
+ 
+            </div>
+ 
+        </div>
+ 
+    </section>
+ 
+ 
+    <script src="/components/scroll-to-top.js" defer></script>
+    <site-footer></site-footer>
+    <script src="/assets/bootstrap/bootstrap.js"></script>
+ 
+    <!-- DONATION MODAL -->
+    <div class="modal fade" id="donationModal" tabindex="-1" aria-labelledby="donationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered dm-dialog">
+            <div class="modal-content dm-modal-content">
+ 
+                <!-- Banner -->
+                <div class="dm-banner">
+                    <button type="button" class="dm-close" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div class="dm-banner-icon">
+                        <i class="fa-solid fa-heart"></i>
                     </div>
-
+                    <div class="dm-banner-eyebrow">New York City Chess Services Inc.</div>
+                    <div class="dm-banner-title">Make a Donation</div>
+                    <div class="dm-banner-sub">Your generosity brings chess to students who need it most.</div>
                 </div>
-
-            </div>
-
-            <div class="col-lg-6">
-
-                <div class="mission-image">
-
-                    <img src="/assets/images/about/about-us-hero.jpg"
-                         alt="Chess NYC Mission"
-                         class="img-fluid">
-
+ 
+                <!-- Body -->
+                <div class="dm-body">
+ 
+                    <!-- Quick amount presets -->
+                    <div class="dm-preset-label">Quick Amounts</div>
+                    <div class="dm-presets">
+                        <button type="button" class="dm-preset" data-amount="50">$50</button>
+                        <button type="button" class="dm-preset" data-amount="100">$100</button>
+                        <button type="button" class="dm-preset" data-amount="250">$250</button>
+                        <button type="button" class="dm-preset" data-amount="500">$500</button>
+                        <button type="button" class="dm-preset" data-amount="1000">$1,000</button>
+                        <button type="button" class="dm-preset dm-preset-custom" data-amount="">Custom</button>
+                    </div>
+ 
+                    <form id="donationForm" novalidate>
+ 
+                        <div class="dm-row">
+                            <div class="dm-field">
+                                <label class="dm-label">
+                                    <i class="fa-solid fa-user"></i> First Name <span class="dm-req">*</span>
+                                </label>
+                                <input type="text" class="dm-input" id="firstName" placeholder="John" required>
+                            </div>
+                            <div class="dm-field">
+                                <label class="dm-label">
+                                    <i class="fa-solid fa-user"></i> Last Name <span class="dm-req">*</span>
+                                </label>
+                                <input type="text" class="dm-input" id="lastName" placeholder="Doe" required>
+                            </div>
+                        </div>
+ 
+                        <div class="dm-field">
+                            <label class="dm-label">
+                                <i class="fa-solid fa-envelope"></i> Email Address <span class="dm-req">*</span>
+                            </label>
+                            <input type="email" class="dm-input" id="email" placeholder="john.doe@example.com" required>
+                        </div>
+ 
+                        <div class="dm-field">
+                            <label class="dm-label">
+                                <i class="fa-solid fa-phone"></i> Phone Number <span class="dm-req">*</span>
+                            </label>
+                            <input type="tel" class="dm-input" id="phone" placeholder="+1 (000) 000-0000" required>
+                        </div>
+ 
+                        <div class="dm-field">
+                            <label class="dm-label">
+                                <i class="fa-solid fa-dollar-sign"></i> Donation Amount <span class="dm-req">*</span>
+                            </label>
+                            <div class="dm-amount-wrap">
+                                <span class="dm-amount-prefix">$</span>
+                                <input type="number" class="dm-input dm-amount-input" id="amount" min="1" placeholder="Enter amount" required>
+                            </div>
+                        </div>
+ 
+                        <div id="donationError" class="dm-error" style="display:none;">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span id="donationErrorText"></span>
+                        </div>
+ 
+                        <button type="submit" class="dm-submit-btn" id="submitDonationBtn">
+                            <i class="fa-solid fa-heart"></i>
+                            <span id="submitDonationText">Donate Securely Now</span>
+                        </button>
+ 
+                        <p class="dm-security-note">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            256-bit SSL encryption &nbsp;·&nbsp; Powered by Stripe &nbsp;·&nbsp; 501(c)(3) Nonprofit
+                        </p>
+ 
+                    </form>
                 </div>
-
+ 
             </div>
-
         </div>
-
     </div>
-
-</section>
-<!-- DONATION OPTIONS -->
-<section id="donation-options" class="donation-options py-5">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <span class="section-badge">
-                Make An Impact
-            </span>
-
-            <h2>Choose A Donation Amount</h2>
-
-            <p>
-                Every contribution helps us reach more students.
-            </p>
-
-        </div>
-
-        <div class="row g-3 px-4">
-
-            <div class="col-6 col-md-4 col-lg-2 ">
-                <a href="donation.html" class="donation-card">
-                    <img src="/assets/images/about/donate-1000.jpg" alt="">
-                </a>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <a href="donation.html" class="donation-card">
-                    <img src="/assets/images/about/donate-500.jpg" alt="">
-                </a>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <a href="donation.html" class="donation-card">
-                    <img src="/assets/images/about/donate-250.jpg" alt="">
-                </a>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <a href="donation.html" class="donation-card">
-                    <img src="/assets/images/about/donate-100.jpg" alt="">
-                </a>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <a href="donation.html" class="donation-card">
-                    <img src="/assets/images/about/donate-50.jpg" alt="">
-                </a>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <a href="donation.html" class="donation-card">
-                    <img src="/assets/images/about/donate-any-amount.jpg" alt="">
-                </a>
-            </div>
-
-        </div>
-
-        <div class="text-center mt-5">
-            <a href="/about/donation.html"
-               class=" text-decoration-none rounded-5 px-5 py-3 btn-register">
-                Donate Securely Now
-               
-            </a>
-        </div>
-
-    </div>
-</section>
-
-<!-- ADDRESS -->
-<section class="mail-section py-5">
-
-    <div class="container">
-
-        <div class="mail-card">
-
-            <i class="fa-solid fa-envelope-open-text"></i>
-
-            <h3>Mail A Donation</h3>
-
-            <p>
-                New York City Chess Services Inc.<br>
-                1562 First Avenue #189<br>
-                New York, NY 10028
-            </p>
-
-            <blockquote>
-                “We Can't Help Everyone, But Everyone Can Help Someone.”
-            </blockquote>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<script src="/components/scroll-to-top.js" defer></script>
-<site-footer></site-footer>
-<script src="/assets/bootstrap/bootstrap.js"></script>
-
+ 
+    <!-- Donation Modal Styles -->
+    <style>
+        .dm-dialog { max-width: 500px; }
+ 
+        .dm-modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            font-family: "Montserrat", "Inter", sans-serif;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        }
+ 
+        /* ── Banner ── */
+        .dm-banner {
+            position: relative;
+            background: linear-gradient(135deg, var(--purple-deep, #3d0e8a) 0%, var(--purple, #7040bc) 60%, #9d6be0 100%);
+            padding: 2.25rem 1.5rem 1.75rem;
+            text-align: center;
+            overflow: hidden;
+        }
+        .dm-banner::before {
+            content: "♟ ♞ ♝ ♜";
+            position: absolute;
+            bottom: -1rem; right: -0.5rem;
+            font-size: 9rem;
+            color: rgba(255, 255, 255, 0.04);
+            line-height: 1;
+            pointer-events: none;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+        }
+        .dm-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 55%);
+            pointer-events: none;
+        }
+        .dm-close {
+            position: absolute;
+            top: 12px; right: 14px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2;
+            backdrop-filter: blur(4px);
+        }
+        .dm-close:hover { background: rgba(255, 255, 255, 0.28); }
+ 
+        .dm-banner-icon {
+            width: 68px; height: 68px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 0.85rem;
+            font-size: 1.75rem;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.12);
+            animation: dm-pulse 2.5s ease-in-out infinite;
+        }
+        @keyframes dm-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.25); }
+            50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+        }
+        .dm-banner-eyebrow {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 0.3rem;
+            position: relative; z-index: 1;
+        }
+        .dm-banner-title {
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 0.45rem;
+            position: relative; z-index: 1;
+        }
+        .dm-banner-sub {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            line-height: 1.5;
+            position: relative; z-index: 1;
+        }
+ 
+        /* ── Body ── */
+        .dm-body {
+            padding: 1.5rem 1.75rem 1.75rem;
+            background: #fff;
+        }
+ 
+        /* Quick presets */
+        .dm-preset-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+        .dm-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.25rem;
+        }
+        .dm-preset {
+            border: 1.5px solid #e0d8f5;
+            background: #faf7ff;
+            color: var(--purple, #7040bc);
+            font-size: 0.78rem;
+            font-weight: 800;
+            font-family: "Montserrat", sans-serif;
+            padding: 0.38rem 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .dm-preset:hover,
+        .dm-preset.active {
+            background: var(--purple, #7040bc);
+            border-color: var(--purple, #7040bc);
+            color: #fff;
+        }
+        .dm-preset-custom {
+            border-color: #ddd;
+            background: #f8f8f8;
+            color: #666;
+        }
+        .dm-preset-custom:hover,
+        .dm-preset-custom.active {
+            background: #555;
+            border-color: #555;
+            color: #fff;
+        }
+ 
+        /* Form */
+        .dm-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .dm-field {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0.75rem;
+        }
+        .dm-field:last-of-type { margin-bottom: 0; }
+        .dm-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--purple, #7040bc);
+            margin-bottom: 0.4rem;
+        }
+        .dm-label i { color: rgba(0,0,0,0.3); font-size: 0.62rem; margin-right: 4px; }
+        .dm-req { color: #ef4444; }
+        .dm-opt { color: #aaa; font-weight: 600; text-transform: none; letter-spacing: 0; }
+        .dm-input {
+            border: 1.5px solid #e5e0f5;
+            border-radius: 10px;
+            padding: 0.65rem 1rem;
+            font-size: 0.88rem;
+            font-family: "Montserrat", "Inter", sans-serif;
+            color: #1a1a1a;
+            outline: none;
+            background: #faf8ff;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            width: 100%;
+        }
+        .dm-input::placeholder { color: #bbb; }
+        .dm-input:focus {
+            border-color: var(--purple, #7040bc);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(112, 64, 188, 0.1);
+        }
+        .dm-input:hover:not(:focus) { border-color: #c5b8e8; background: #fff; }
+ 
+        /* Amount wrap */
+        .dm-amount-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .dm-amount-prefix {
+            position: absolute;
+            left: 13px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--purple, #7040bc);
+            pointer-events: none;
+        }
+        .dm-amount-input { padding-left: 1.8rem !important; }
+ 
+        /* Error */
+        .dm-error {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.6rem 0.9rem;
+            border-radius: 8px;
+            margin: 0.75rem 0;
+        }
+        .dm-error i { margin-top: 1px; flex-shrink: 0; }
+ 
+        /* Submit button */
+        .dm-submit-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--purple-deep, #3d0e8a), var(--purple, #7040bc));
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 1.75rem;
+            font-size: 0.92rem;
+            font-weight: 800;
+            font-family: "Montserrat", "Inter", sans-serif;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            margin-top: 1.25rem;
+            transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+            box-shadow: 0 6px 20px rgba(112, 64, 188, 0.35);
+        }
+        .dm-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(112, 64, 188, 0.5);
+            filter: brightness(1.08);
+        }
+        .dm-submit-btn:active { transform: translateY(0); }
+        .dm-submit-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+ 
+        /* Security note */
+        .dm-security-note {
+            text-align: center;
+            color: #aaa;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            margin-top: 0.9rem;
+            margin-bottom: 0;
+        }
+        .dm-security-note i { color: #22c55e; margin-right: 3px; }
+ 
+        @media (max-width: 480px) {
+            .dm-row { grid-template-columns: 1fr; }
+            .dm-banner { padding: 1.75rem 1.25rem 1.5rem; }
+            .dm-body { padding: 1.25rem 1.25rem 1.5rem; }
+        }
+    </style>
+ 
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const amountInput = document.getElementById('amount');
+            const donationForm = document.getElementById('donationForm');
+            const submitBtn = document.getElementById('submitDonationBtn');
+            const submitText = document.getElementById('submitDonationText');
+            const errorDiv = document.getElementById('donationError');
+            const errorText = document.getElementById('donationErrorText');
+ 
+            function showError(msg) {
+                errorText.textContent = msg;
+                errorDiv.style.display = 'flex';
+            }
+            function hideError() {
+                errorDiv.style.display = 'none';
+            }
+ 
+            // ── Quick-amount preset chips ──
+            document.querySelectorAll('.dm-preset').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const amount = this.getAttribute('data-amount');
+                    document.querySelectorAll('.dm-preset').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    if (amount) {
+                        amountInput.value = amount;
+                        amountInput.readOnly = true;
+                    } else {
+                        amountInput.value = '';
+                        amountInput.readOnly = false;
+                        amountInput.focus();
+                    }
+                    hideError();
+                });
+            });
+ 
+            // ── Donation cards on page ──
+            document.querySelectorAll('.donation-card').forEach(card => {
+                card.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const amount = this.getAttribute('data-amount');
+                    if (amount) {
+                        amountInput.value = amount;
+                        amountInput.readOnly = true;
+                        // Highlight matching preset chip
+                        document.querySelectorAll('.dm-preset').forEach(b => {
+                            b.classList.toggle('active', b.getAttribute('data-amount') === amount);
+                        });
+                    } else {
+                        amountInput.value = '';
+                        amountInput.readOnly = false;
+                        document.querySelectorAll('.dm-preset').forEach(b => b.classList.remove('active'));
+                    }
+                    hideError();
+                    const donationModal = new bootstrap.Modal(document.getElementById('donationModal'));
+                    donationModal.show();
+                });
+            });
+ 
+            // ── Generic "Donate Now" / "Donate Securely" buttons ──
+            document.querySelectorAll('[data-bs-target="#donationModal"]').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    amountInput.value = '';
+                    amountInput.readOnly = false;
+                    document.querySelectorAll('.dm-preset').forEach(b => b.classList.remove('active'));
+                    hideError();
+                });
+            });
+ 
+            // ── Form submit ──
+            donationForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                hideError();
+ 
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const amount = parseFloat(document.getElementById('amount').value);
+ 
+                if (!firstName || !lastName) { showError('Please enter your full name.'); return; }
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('Please enter a valid email address.'); return; }
+                if (!document.getElementById('phone').value.trim()) { showError('Please enter your phone number.'); return; }
+                if (!amount || amount < 1) { showError('Please enter a donation amount of at least $1.'); return; }
+ 
+                submitBtn.disabled = true;
+                submitText.textContent = 'Processing…';
+                submitBtn.querySelector('i').className = 'fa-solid fa-spinner fa-spin';
+ 
+                const payload = {
+                    firstName,
+                    lastName,
+                    email,
+                    phone: document.getElementById('phone').value.trim(),
+                    amount
+                };
+ 
+                try {
+                    const data = await api.post('/api/donations/checkout', payload);
+                    if (data && data.checkoutUrl) {
+                        submitText.textContent = 'Redirecting to Stripe…';
+                        submitBtn.querySelector('i').className = 'fa-solid fa-check';
+                        window.location.href = data.checkoutUrl;
+                    } else {
+                        throw new Error('No checkout URL returned. Please try again.');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    showError(err.message || 'An error occurred. Please check your connection and try again.');
+                    submitBtn.disabled = false;
+                    submitText.textContent = 'Donate Securely Now';
+                    submitBtn.querySelector('i').className = 'fa-solid fa-heart';
+                }
+            });
+        });
+    </script>
+ 
 </body>
+ 
 </html>
+ 

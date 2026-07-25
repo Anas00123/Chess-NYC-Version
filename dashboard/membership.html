@@ -1,75 +1,181 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Membership | Chess NYC</title>
-    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
-  </head>
-  <body class="ds-body">
-    <script src="/components/dashboard-shell.js" defer></script>
-    <dashboard-shell active="membership" page-title="My Membership" username="bowive1490"></dashboard-shell>
 
-    <main class="py-4 px-3 px-md-4">
-      <div class="container-fluid">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Memberships | Chess NYC</title>
+  <meta name="description" content="View your Chess NYC and USCF memberships.">
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
 
-        <div class="row g-4">
+<body class="ds-body">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/components/dashboard-shell.js" defer></script>
+  <dashboard-shell active="membership" page-title="My Memberships"></dashboard-shell>
 
-          <div class="col-lg-8">
-            <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
-              <h2 class="h4 fw-bold ds-section-title" style="color:var(--purple);">My Membership</h2>
+  <main class="py-4 px-3 px-md-4">
+    <div class="container-fluid">
 
-              <div class="d-flex align-items-center gap-3 p-3 rounded-3 mb-4" style="background:linear-gradient(135deg,var(--purple-deep),var(--purple));">
-                <div class="d-flex align-items-center justify-content-center rounded-circle" style="width:48px;height:48px;background:rgba(212,160,23,.2);border:1px solid rgba(212,160,23,.45);">
-                  <i class="fas fa-chess-king" style="color:var(--gold);font-size:1.2rem;"></i>
-                </div>
-                <div class="flex-grow-1">
-                  <p class="text-white fw-bold mb-0">Play N&rsquo; Go Select &ndash; Scholastic</p>
-                  <p class="small mb-0" style="color:rgba(255,255,255,.7);">Active &bull; Renews August 14, 2026</p>
-                </div>
-                <span class="ds-badge-pill ds-badge-pill--paid">Active</span>
-              </div>
-
-              <h3 class="h6 fw-bold mb-3">What&rsquo;s Included</h3>
-              <ul class="list-unstyled d-flex flex-column gap-2 mb-4">
-                <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1" style="color:var(--gold-dark);"></i> Access to all online tournament events</li>
-                <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1" style="color:var(--gold-dark);"></i> Exclusive member deals &amp; discount vouchers</li>
-                <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1" style="color:var(--gold-dark);"></i> Priority coach scheduling</li>
-                <li class="d-flex gap-2"><i class="fas fa-check-circle mt-1" style="color:var(--gold-dark);"></i> Monthly ratings &amp; progress report</li>
-              </ul>
-
-              <a href="/dashboard/account-details.html" class="btn fw-bold" style="background:var(--purple);color:#fff;">Manage Membership</a>
-            </div>
+      <div class="ds-card ds-animate" style="padding: 2rem 2.25rem;">
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+          <div>
+            <h2 class="ds-section-title mb-1">My Memberships</h2>
+            <p class="text-muted mb-0" style="font-size:0.875rem;">A record of all your active and past memberships.</p>
           </div>
-
-          <div class="col-lg-4">
-            <div class="bg-white border rounded-3 shadow-sm p-4">
-              <h3 class="h6 fw-bold mb-3" style="color:var(--purple);">Membership History</h3>
-              <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small">
-                <li class="d-flex justify-content-between border-bottom pb-2">
-                  <span class="text-muted">Play N&rsquo; Go Select</span>
-                  <span class="fw-bold">2025&ndash;26</span>
-                </li>
-                <li class="d-flex justify-content-between border-bottom pb-2">
-                  <span class="text-muted">USCF Access</span>
-                  <span class="fw-bold">2024&ndash;25</span>
-                </li>
-                <li class="d-flex justify-content-between">
-                  <span class="text-muted">Chess Buddy Club</span>
-                  <span class="fw-bold">2023&ndash;24</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
+          <a href="/product/product-detail.html?slug=%25membership25%" class="btn-ds-ghost">
+            <i class="fas fa-plus"></i> Buy Membership
+          </a>
         </div>
 
-      </div>
-    </main>
+        <!-- Table -->
+        <div class="table-responsive" id="membershipsTableWrap">
+          <table class="ds-table" id="membershipsTable">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Membership Type</th>
+                <th>USCF ID</th>
+                <th>Valid Dates</th>
+                <th style="text-align:right;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="membershipsTableBody">
+              <tr>
+                <td colspan="5" class="text-center py-5">
+                  <div class="spinner-border spinner-border-sm me-2" style="color:#7c3aed;" role="status"></div>
+                  <span class="text-muted" style="font-size:0.875rem;">Loading memberships…</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="d-flex align-items-center justify-content-between py-3">
+            <span class="small text-muted" id="memPaginationInfo"></span>
+            <div id="memPaginationControls" class="d-flex gap-2 ms-auto"></div>
+          </div>
+        </div>
 
-    <script src="/assets/bootstrap/bootstrap.js"></script>
-  </body>
+        <!-- Empty state -->
+        <div class="ds-empty-state d-none" id="membershipsEmpty">
+          <i class="fas fa-chess-king"></i>
+          <p class="fw-bold mb-1" style="color:#374151;">No memberships found</p>
+          <p class="text-muted small mb-3">You don't have any active memberships yet.</p>
+          <a href="/product/product-detail.html?slug=%25membership25%" class="btn-ds-primary">
+            <i class="fas fa-plus"></i> Get Membership
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script>
+    (function () {
+      const BADGE = {
+        ACTIVE: { cls: 'ds-badge-pill--paid', icon: 'fa-circle-check', label: 'Active' },
+        PENDING: { cls: 'ds-badge-pill--pending', icon: 'fa-clock', label: 'Pending' },
+        EXPIRED: { cls: 'ds-badge-pill--cancelled', icon: 'fa-circle-xmark', label: 'Expired' }
+      };
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+      }
+      function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+
+      let currentPage = 0;
+      let totalPages = 1;
+
+      async function loadMemberships(page = 0) {
+        const tbody = document.getElementById('membershipsTableBody');
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5">
+            <div class="spinner-border spinner-border-sm me-2" style="color:#7c3aed;" role="status"></div>
+            <span class="text-muted" style="font-size:0.875rem;">Loading memberships…</span>
+          </td></tr>`;
+
+        try {
+          const res = await window.api.get('/api/memberships/my-memberships', { page, size: 9, sortBy: 'startDate', sortDir: 'desc' });
+          const dataObj = res.data || res;
+          const memberships = dataObj.content || [];
+          const list = Array.isArray(memberships) ? memberships : [];
+
+          currentPage = dataObj.number || 0;
+          totalPages = dataObj.totalPages || 1;
+          const totalElements = dataObj.totalElements || 0;
+
+          if (!list.length && totalElements === 0) {
+            tbody.innerHTML = '';
+            document.getElementById('membershipsEmpty').classList.remove('d-none');
+            document.getElementById('membershipsTableWrap').classList.add('d-none');
+            return;
+          }
+
+          document.getElementById('membershipsEmpty').classList.add('d-none');
+          document.getElementById('membershipsTableWrap').classList.remove('d-none');
+
+          tbody.innerHTML = list.map((m, i) => {
+            const badge = BADGE[m.status] || BADGE.PENDING;
+            return `<tr style="animation: ds-fadein 0.4s ${i * 0.04}s both;">
+            <td>
+              <span class="fw-bold" style="color:#1e0a3c;">${esc(m.studentName)}</span>
+            </td>
+            <td style="color:#6b7280;">${esc(m.membershipType)}</td>
+            <td>
+              <span style="color:#7c3aed; font-family: monospace; font-weight: bold;">
+                ${esc(m.uscfMemberId || 'Pending...')}
+              </span>
+            </td>
+            <td class="text-muted" style="font-size:0.875rem;">
+              ${fmtDate(m.startDate)} – ${fmtDate(m.expiryDate)}
+            </td>
+            <td style="text-align:right;">
+              <span class="ds-badge-pill ${badge.cls}">
+                <i class="fas ${badge.icon}"></i> ${badge.label}
+              </span>
+            </td>
+          </tr>`;
+          }).join('');
+          
+          document.getElementById('memPaginationInfo').textContent = `Showing page ${currentPage + 1} of ${totalPages}`;
+          renderPagination();
+
+        } catch (err) {
+          tbody.innerHTML = err.status === 401
+            ? `<tr><td colspan="5" class="text-center py-5">Please <a href="/my-account.html" style="color:#7c3aed;">log in</a> to view your memberships.</td></tr>`
+            : `<tr><td colspan="5" class="text-center py-5 text-danger">Failed to load memberships: ${esc(err.message)}</td></tr>`;
+        }
+      }
+
+      function renderPagination() {
+        const container = document.getElementById('memPaginationControls');
+        if (totalPages <= 1) { container.innerHTML = ''; return; }
+        
+        let html = '';
+        html += `<button class="btn btn-sm btn-outline-secondary" onclick="loadMemberships(${currentPage - 1})" ${currentPage === 0 ? 'disabled' : ''}>Previous</button>`;
+        html += `<span class="d-flex align-items-center px-2 small">Page ${currentPage + 1} of ${totalPages}</span>`;
+        html += `<button class="btn btn-sm btn-outline-secondary" onclick="loadMemberships(${currentPage + 1})" ${currentPage >= totalPages - 1 ? 'disabled' : ''}>Next</button>`;
+        
+        container.innerHTML = html;
+      }
+      
+      window.loadMemberships = loadMemberships;
+
+      document.addEventListener('DOMContentLoaded', () => loadMemberships(0));
+    })();
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a[href*="%25membership25%"]').forEach(a => {
+        a.href = window.API_BASE_URL + window.ENDPOINTS.MEMBERSHIP_REDIRECT;
+      });
+    });
+  </script>
+</body>
+
 </html>

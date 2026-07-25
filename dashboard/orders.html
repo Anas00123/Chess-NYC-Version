@@ -1,74 +1,178 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Orders | Chess NYC</title>
-    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
-  </head>
-  <body class="ds-body">
-    <script src="/components/dashboard-shell.js" defer></script>
-    <dashboard-shell active="orders" page-title="Orders" username="bowive1490"></dashboard-shell>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders | Chess NYC</title>
+  <meta name="description" content="View your Chess NYC order history and program registrations.">
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
+<body class="ds-body">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/components/dashboard-shell.js" defer></script>
+  <dashboard-shell active="orders" page-title="My Orders"></dashboard-shell>
 
-    <main class="py-4 px-3 px-md-4">
-      <div class="container-fluid">
+  <main class="py-4 px-3 px-md-4">
+    <div class="container-fluid">
 
-        <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
-          <h2 class="h4 fw-bold ds-section-title" style="color:var(--purple);">Order History</h2>
-          <p class="text-muted mb-4">A record of every program, lesson, and product you&rsquo;ve registered for.</p>
-
-          <div class="table-responsive">
-            <table class="table align-middle">
-              <thead>
-                <tr class="text-muted small text-uppercase">
-                  <th>Order</th>
-                  <th>Date</th>
-                  <th>Status</th>
-                  <th>Total</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="fw-bold" style="color:var(--purple);">#10482</td>
-                  <td class="text-muted">June 12, 2026</td>
-                  <td><span class="ds-badge-pill ds-badge-pill--paid"><i class="fas fa-circle-check"></i> Paid</span></td>
-                  <td class="fw-bold">$690.00</td>
-                  <td class="text-end"><a href="#" class="btn btn-sm btn-outline-secondary">View</a></td>
-                </tr>
-                <tr>
-                  <td class="fw-bold" style="color:var(--purple);">#10417</td>
-                  <td class="text-muted">May 28, 2026</td>
-                  <td><span class="ds-badge-pill ds-badge-pill--paid"><i class="fas fa-circle-check"></i> Paid</span></td>
-                  <td class="fw-bold">$72.54</td>
-                  <td class="text-end"><a href="#" class="btn btn-sm btn-outline-secondary">View</a></td>
-                </tr>
-                <tr>
-                  <td class="fw-bold" style="color:var(--purple);">#10390</td>
-                  <td class="text-muted">May 9, 2026</td>
-                  <td><span class="ds-badge-pill ds-badge-pill--pending"><i class="fas fa-clock"></i> Pending</span></td>
-                  <td class="fw-bold">$136.00</td>
-                  <td class="text-end"><a href="#" class="btn btn-sm btn-outline-secondary">View</a></td>
-                </tr>
-                <tr>
-                  <td class="fw-bold" style="color:var(--purple);">#10311</td>
-                  <td class="text-muted">April 22, 2026</td>
-                  <td><span class="ds-badge-pill ds-badge-pill--cancelled"><i class="fas fa-circle-xmark"></i> Cancelled</span></td>
-                  <td class="fw-bold text-decoration-line-through text-muted">$36.00</td>
-                  <td class="text-end"><a href="#" class="btn btn-sm btn-outline-secondary">View</a></td>
-                </tr>
-              </tbody>
-            </table>
+      <div class="ds-card ds-animate" style="padding: 2rem 2.25rem;">
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+          <div>
+            <h2 class="ds-section-title mb-1">Order History</h2>
+            <p class="text-muted mb-0" style="font-size:0.875rem;">A record of every program and product you've registered for.</p>
           </div>
-
+          <a href="/product/shop.html" class="btn-ds-ghost">
+            <i class="fas fa-chess-knight"></i> Browse Programs
+          </a>
         </div>
 
-      </div>
-    </main>
+        <!-- Table -->
+        <div class="table-responsive" id="ordersTableWrap">
+          <table class="ds-table" id="ordersTable">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Items</th>
+                <th style="text-align:right;">Total</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr>
+                <td colspan="5" class="text-center py-5">
+                  <div class="spinner-border spinner-border-sm me-2" style="color:#7c3aed;" role="status"></div>
+                  <span class="text-muted" style="font-size:0.875rem;">Loading orders…</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-    <script src="/assets/bootstrap/bootstrap.js"></script>
-  </body>
+        <!-- Empty state -->
+        <div class="ds-empty-state d-none" id="ordersEmpty">
+          <i class="fas fa-box-open"></i>
+          <p class="fw-bold mb-1" style="color:#374151;">No orders yet</p>
+          <p class="text-muted small mb-3">Once you register for a program, your orders will appear here.</p>
+          <a href="/product/shop.html" class="btn-ds-primary">
+            <i class="fas fa-chess-knight"></i> Browse Programs
+          </a>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div id="ordersPagination" class="d-flex justify-content-end gap-2 mt-3"></div>
+
+
+    </div>
+  </main>
+
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script>
+  (function() {
+    const BADGE = {
+      PENDING:   { cls: 'ds-badge-pill--pending',   icon: 'fa-clock',        label: 'Pending' },
+      PAID:      { cls: 'ds-badge-pill--paid',       icon: 'fa-circle-check', label: 'Paid' },
+      COMPLETED: { cls: 'ds-badge-pill--paid',       icon: 'fa-circle-check', label: 'Completed' },
+      CANCELLED: { cls: 'ds-badge-pill--cancelled',  icon: 'fa-circle-xmark', label: 'Cancelled' },
+      REFUNDED:  { cls: 'ds-badge-pill--cancelled',  icon: 'fa-rotate-left',  label: 'Refunded' }
+    };
+
+    function fmt(n) { return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+    function esc(s) { return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    let currentPage = 0;
+    let totalPages = 1;
+    let totalElements = 0;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchOrders(0);
+    });
+
+    function renderPagination() {
+      const controls = document.getElementById('ordersPagination');
+      if (!controls) return;
+      
+      if (totalPages <= 1) {
+        controls.innerHTML = '';
+        return;
+      }
+      
+      let html = '';
+      html += `<button class="btn btn-sm btn-outline-secondary" onclick="fetchOrders(${currentPage - 1})" ${currentPage === 0 ? 'disabled' : ''}>Previous</button>`;
+      html += `<span class="d-flex align-items-center px-2 small">Page ${currentPage + 1} of ${totalPages}</span>`;
+      html += `<button class="btn btn-sm btn-outline-secondary" onclick="fetchOrders(${currentPage + 1})" ${currentPage >= totalPages - 1 ? 'disabled' : ''}>Next</button>`;
+      
+      controls.innerHTML = html;
+    }
+
+    async function fetchOrders(page = 0) {
+      const tbody = document.getElementById('ordersTableBody');
+      tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5">
+        <div class="spinner-border spinner-border-sm me-2" style="color:#7c3aed;" role="status"></div>
+        <span class="text-muted" style="font-size:0.875rem;">Loading orders…</span>
+      </td></tr>`;
+      
+      try {
+        const res = await api.get(ENDPOINTS.ORDERS, { page, size: 9, sortBy: 'createdAt', sortDir: 'desc' });
+        const dataObj = res.data || res;
+        const orders = dataObj.content || dataObj || [];
+        
+        currentPage = dataObj.number || 0;
+        totalPages = dataObj.totalPages || 1;
+        totalElements = dataObj.totalElements || 0;
+        const list = (Array.isArray(orders) ? orders : [])
+          .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+        if (!list.length) {
+          tbody.innerHTML = '';
+          document.getElementById('ordersEmpty').classList.remove('d-none');
+          return;
+        }
+
+        tbody.innerHTML = list.map((o, i) => {
+          const badge      = BADGE[o.status] || BADGE.PENDING;
+          const isCancelled = o.status === 'CANCELLED' || o.status === 'REFUNDED';
+          const itemNames  = (o.items || []).map(i => esc(i.productName || 'Item')).join(', ');
+          return `<tr style="animation: ds-fadein 0.4s ${i * 0.04}s both;">
+            <td>
+              <span class="fw-bold" style="color:#7c3aed;">#${esc(o.id)}</span>
+            </td>
+            <td style="color:#6b7280;">${fmtDate(o.createdAt)}</td>
+            <td>
+              <span class="ds-badge-pill ${badge.cls}">
+                <i class="fas ${badge.icon}"></i> ${badge.label}
+              </span>
+            </td>
+            <td class="text-muted" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.82rem;">
+              ${itemNames || '—'}
+            </td>
+            <td style="text-align:right;">
+              <span class="fw-bold ${isCancelled ? 'text-decoration-line-through text-muted' : ''}" style="${!isCancelled ? 'color:#1e0a3c;' : ''}">
+                ${fmt(o.totalAmount)}
+              </span>
+            </td>
+          </tr>`;
+        }).join('');
+        
+        renderPagination();
+
+      } catch (err) {
+        tbody.innerHTML = err.status === 401
+          ? `<tr><td colspan="5" class="text-center py-5">Please <a href="/my-account.html" style="color:#7c3aed;">log in</a> to view orders.</td></tr>`
+          : `<tr><td colspan="5" class="text-center py-5 text-danger">Failed to load orders: ${esc(err.message)}</td></tr>`;
+      }
+    }
+    window.fetchOrders = fetchOrders;
+  })();
+  </script>
+</body>
 </html>

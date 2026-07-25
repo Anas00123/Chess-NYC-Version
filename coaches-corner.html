@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png">
+ 
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
     <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
     <!-- Font Awesome -->
     <link
@@ -16,8 +16,10 @@
     <link rel="stylesheet" href="/assets/css/style.css" />
   </head>
   <body>
+    <script src="/components/page-loader.js"></script>
+    <page-loader></page-loader>
     <site-header></site-header>
-
+ 
     <section class="coaches-corner">
       <div class="container">
         <h2 class="cc-heading purple">Coaches Corner</h2>
@@ -30,16 +32,16 @@
         <form action="">
           <!-- Coach Info Row -->
           <div class="row g-3 mt-3">
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-3">
               <label class="cc-label"
                 >Coach Name <span class="cc-required">(Required)</span></label
               >
               <div class="cc-input-wrap">
                 <i class="fa-solid fa-user cc-input-icon"></i>
-                <input type="text" class="cc-input" placeholder="Full name" required/>
+                <input type="text" id="coachName" class="cc-input" placeholder="Full name" required/>
               </div>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-3">
               <label class="cc-label"
                 >Coach's Email ID
                 <span class="cc-required">(Required)</span></label
@@ -48,13 +50,14 @@
                 <i class="fa-solid fa-envelope cc-input-icon"></i>
                 <input
                   type="email"
+                  id="coachEmail"
                   class="cc-input"
                   placeholder="email@example.com"
                   required
                 />
               </div>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-3">
               <label class="cc-label"
                 >Coach's Phone No.
                 <span class="cc-required">(Required)</span></label
@@ -63,17 +66,33 @@
                 <i class="fa-solid fa-phone cc-input-icon"></i>
                 <input
                   type="tel"
+                  id="coachPhone"
                   class="cc-input"
                   placeholder="+1 (000) 000-0000"
                   required
                 />
               </div>
             </div>
+            <div class="col-12 col-md-3">
+              <label class="cc-label"
+                >Date of Play
+                <span class="cc-required">(Required)</span></label
+              >
+              <div class="cc-input-wrap">
+                <i class="fa-solid fa-calendar cc-input-icon"></i>
+                <input
+                  type="date"
+                  id="dateOfPlay"
+                  class="cc-input"
+                  required
+                />
+              </div>
+            </div>
           </div>
-
+ 
           <!-- Divider -->
           <div class="cc-divider"></div>
-
+ 
           <!-- Students Info -->
           <div class="mt-2">
             <div class="cc-students-header">
@@ -85,22 +104,23 @@
                 <i class="fa-solid fa-circle-plus"></i> Add Student
               </button>
             </div>
-
+ 
             <div id="students-list"></div>
           </div>
-
+ 
           <!-- Submit -->
           <div class="mt-4">
-            <button type="submit" class="btn-register">
+            <button type="submit" class="btn-register" id="submitBtn">
               <i class="fa-solid fa-paper-plane"></i> Submit
             </button>
+            <div id="submitMessage" class="mt-3"></div>
           </div>
         </form>
       </div>
     </section>
-
+ 
     <site-footer></site-footer>
-    
+   
 <script src="/components/scroll-to-top.js" defer></script>
     <script src="/components/site-header.js"></script>
     <script src="/components/site-footer.js"></script>
@@ -109,7 +129,10 @@
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
-
-    <script src="assets/js/coaches-corner.js"></script>
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/coaches-corner.js"></script>
   </body>
 </html>
+ 
+ 

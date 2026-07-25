@@ -63,6 +63,8 @@
     </style>
   </head>
   <body>
+    <script src="/components/page-loader.js"></script>
+    <page-loader></page-loader>
     <script src="/components/site-header.js" defer></script>
     <script src="/components/site-footer.js" defer></script>
 
@@ -294,7 +296,16 @@
             </div>
 
             <div class="px-lg-5">
-              <form action="" method="post">
+              <!-- Success Message (Hidden by default) -->
+              <div id="formSuccessMessage" class="alert alert-success d-none mb-4" role="alert">
+                <i class="fa-solid fa-check-circle me-2"></i> Your inquiry has been sent successfully! We will contact you soon.
+              </div>
+              <!-- Error Message (Hidden by default) -->
+              <div id="formErrorMessage" class="alert alert-danger d-none mb-4" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i> <span id="formErrorText">Something went wrong. Please try again.</span>
+              </div>
+
+              <form id="specialEventForm">
                 <div class="row g-3">
                   <div class="col-12 col-sm-6">
                     <label class="git-form-label"
@@ -303,6 +314,7 @@
                     <div class="git-input-wrap">
                       <input
                         type="text"
+                        id="fullName"
                         class="git-input"
                         placeholder="Your full name"
                         required
@@ -318,6 +330,7 @@
                     <div class="git-input-wrap">
                       <input
                         type="email"
+                        id="email"
                         class="git-input"
                         placeholder="your@email.com"
                         required
@@ -333,6 +346,7 @@
                     <div class="git-input-wrap">
                       <input
                         type="tel"
+                        id="phoneNumber"
                         class="git-input"
                         placeholder="Phone number"
                         required
@@ -348,6 +362,7 @@
                     <div class="git-input-wrap">
                       <input
                         type="number"
+                        id="participantCount"
                         class="git-input"
                         placeholder="Number of Participants"
                         required
@@ -363,7 +378,7 @@
                     <div class="git-input-wrap">
                       <input
                         type="date"
-                        id="event-date-input"
+                        id="eventDate"
                         class="git-input"
                         placeholder="Choose date"
                         required
@@ -379,6 +394,7 @@
                     <div class="git-input-wrap">
                       <input
                         type="text"
+                        id="locationInput"
                         class="git-input"
                         placeholder="Your Location"
                         required
@@ -391,6 +407,7 @@
                     <label class="git-form-label">Notes</label>
                     <div class="git-input-wrap textarea-wrap">
                       <textarea
+                        id="notes"
                         class="git-input git-textarea"
                         placeholder="Write your message here..."
                       ></textarea>
@@ -399,8 +416,8 @@
                   </div>
 
                   <div class="col-12 mt-1">
-                    <button type="submit" class="git-btn">
-                      <i class="fa-solid fa-paper-plane"></i> SEND MESSAGE
+                    <button type="submit" id="submitBtn" class="git-btn">
+                      <i class="fa-solid fa-paper-plane"></i> <span>SEND MESSAGE</span>
                     </button>
                   </div>
                 </div>
@@ -425,6 +442,8 @@
     <script src="/components/scroll-to-top.js" defer></script>
     <site-footer></site-footer>
 
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/api.js"></script>
     <script src="/assets/bootstrap/bootstrap.js"></script>
 
     <!-- Shared read-more toggle (works for any .rm-btn on the page) -->
@@ -503,6 +522,61 @@
         );
         nums.forEach(function (el) { io.observe(el); });
       })();
+    </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('specialEventForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = submitBtn ? submitBtn.querySelector('span') : null;
+        const successMsg = document.getElementById('formSuccessMessage');
+        const errorMsg = document.getElementById('formErrorMessage');
+        const errorText = document.getElementById('formErrorText');
+
+        if (!form) return;
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          if (successMsg) successMsg.classList.add('d-none');
+          if (errorMsg) errorMsg.classList.add('d-none');
+
+          const payload = {
+            fullName: document.getElementById('fullName').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phoneNumber: document.getElementById('phoneNumber').value.trim(),
+            participantCount: parseInt(document.getElementById('participantCount').value) || 0,
+            eventDate: document.getElementById('eventDate').value,
+            location: document.getElementById('locationInput').value.trim(),
+            notes: document.getElementById('notes').value.trim()
+          };
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            if (btnText) btnText.textContent = 'SENDING...';
+          }
+
+          try {
+            await api.post(ENDPOINTS.SPECIAL_EVENTS, payload);
+            
+            form.reset();
+            if (successMsg) successMsg.classList.remove('d-none');
+            // scroll to message
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } catch (err) {
+            console.error('Submission failed', err);
+            if (errorMsg) {
+              errorText.textContent = err.message || 'Something went wrong. Please try again.';
+              errorMsg.classList.remove('d-none');
+              errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              if (btnText) btnText.textContent = 'SEND MESSAGE';
+            }
+          }
+        });
+      });
     </script>
   </body>
 </html>

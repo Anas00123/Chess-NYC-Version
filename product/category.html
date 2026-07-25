@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category — Chess NYC</title>
+
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       Chess NYC — Category Page (ctg-)
+       Mirrors the pgx- design system from shop.html for a seamless
+       on-brand experience. Prefix: ctg- (zero collisions).
+       Pulls color from existing CSS custom properties.
+    ════════════════════════════════════════════════════════════════ */
+
+    .ctg-page {
+      --ctg-ink: #1b1230;
+      --ctg-muted: #786f8c;
+      --ctg-surface: #ffffff;
+      --ctg-surface-soft: #faf8fd;
+      --ctg-border: rgba(var(--purple-rgb), 0.12);
+      background: var(--ctg-surface-soft);
+      font-family: "Montserrat", Arial, sans-serif;
+    }
+
+    /* ══ 1. HERO ═══════════════════════════════════════════════════ */
+    .ctg-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(var(--gold-rgb), 0.18), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.08), transparent 50%),
+        linear-gradient(125deg, var(--purple-deep) 0%, var(--purple) 55%, #6d13ac 100%);
+      padding: 6rem 1.5rem 4.5rem;
+    }
+
+    .ctg-hero::before {
+      content: "♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2rem;
+      font-size: 8rem;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.035);
+      white-space: nowrap;
+      text-align: center;
+      pointer-events: none;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .ctg-hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-dark) 50%, var(--gold) 80%, transparent);
+    }
+
+    .ctg-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .ctg-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(var(--gold-rgb), 0.16);
+      border: 1px solid rgba(var(--gold-rgb), 0.45);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.35rem;
+    }
+
+    .ctg-hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.9rem;
+    }
+
+    .ctg-hero h1 .ctg-gold {
+      color: var(--gold);
+    }
+
+    .ctg-hero p {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.75;
+      max-width: 560px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Stat pills in hero */
+    .ctg-hero-stats {
+      display: inline-flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ctg-stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 0.7rem 1.25rem;
+      backdrop-filter: blur(6px);
+      min-width: 120px;
+    }
+
+    .ctg-stat-icon {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--purple-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .ctg-stat-num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .ctg-stat-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 2px;
+    }
+
+    /* ══ 2. BREADCRUMBS ════════════════════════════════════════════ */
+    .ctg-breadcrumbs {
+      padding: 1.15rem 0;
+      background: var(--ctg-surface);
+      border-bottom: 1px solid var(--ctg-border);
+    }
+
+    .ctg-breadcrumbs-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ctg-muted);
+      flex-wrap: wrap;
+    }
+
+    .ctg-breadcrumbs-inner a {
+      color: var(--purple);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .ctg-breadcrumbs-inner a:hover {
+      color: var(--gold-dark);
+    }
+
+    .ctg-breadcrumbs-inner .ctg-sep {
+      color: var(--ctg-border);
+      font-size: 0.7rem;
+    }
+
+    .ctg-breadcrumbs-inner .ctg-current {
+      color: var(--ctg-ink);
+      font-weight: 800;
+    }
+
+    /* ══ 3. SECTION HEADER ════════════════════════════════════════ */
+    .ctg-section {
+      padding: 2.75rem 0 4rem;
+    }
+
+    .ctg-section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .ctg-section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .ctg-section-eyebrow i {
+      font-size: 0.72rem;
+    }
+
+    .ctg-section-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 900;
+      color: var(--ctg-ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .ctg-section-sub {
+      font-size: 0.88rem;
+      color: var(--ctg-muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ══ 4. PRODUCT CARD ══════════════════════════════════════════ */
+    .ctg-card {
+      position: relative;
+      background: var(--ctg-surface);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--ctg-border);
+      box-shadow: 0 6px 24px rgba(var(--purple-rgb), 0.07);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .ctg-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(var(--purple-rgb), 0.18);
+      border-color: rgba(var(--gold-rgb), 0.4);
+    }
+
+    .ctg-card:focus-visible {
+      outline: 2px solid var(--purple);
+      outline-offset: 2px;
+    }
+
+    .ctg-card-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f3ecff, #ece0fb);
+    }
+
+    .ctg-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .ctg-card:hover .ctg-card-img {
+      transform: scale(1.08);
+    }
+
+    .ctg-card-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(var(--purple-deep-rgb), 0.55) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .ctg-card:hover .ctg-card-img-wrap::after {
+      opacity: 1;
+    }
+
+    .ctg-card-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f3ecff, #ece0fb);
+    }
+
+    .ctg-card-img-placeholder i {
+      font-size: 3rem;
+      color: var(--purple);
+      opacity: 0.25;
+    }
+
+    /* Badge */
+    .ctg-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 50px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    }
+
+    /* Price badge */
+    .ctg-price-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 50px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--purple-deep), var(--purple));
+      box-shadow: 0 4px 12px rgba(var(--purple-rgb), 0.35);
+    }
+
+    /* Card body */
+    .ctg-card-body {
+      padding: 1.35rem 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .ctg-card-cat {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .ctg-card-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--ctg-ink);
+      line-height: 1.32;
+      margin-bottom: 0.5rem;
+    }
+
+    .ctg-card-desc {
+      font-size: 0.8rem;
+      color: var(--ctg-muted);
+      line-height: 1.6;
+      margin-bottom: 1.1rem;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ctg-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .ctg-card-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ctg-muted);
+    }
+
+    .ctg-card-meta-item i {
+      color: var(--gold-dark);
+      font-size: 0.7rem;
+    }
+
+    .ctg-card-btn {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--purple), #9b2fbd);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.72rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 6px 18px rgba(var(--purple-rgb), 0.25);
+    }
+
+    .ctg-card-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(var(--purple-rgb), 0.35);
+      opacity: 0.95;
+      color: #fff;
+    }
+
+    .ctg-card-btn i {
+      font-size: 0.72rem;
+      transition: transform 0.2s;
+    }
+
+    .ctg-card-btn:hover i {
+      transform: translateX(3px);
+    }
+
+    /* ══ 5. SKELETON LOADING ══════════════════════════════════════ */
+    .ctg-skel-card {
+      background: var(--ctg-surface);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--ctg-border);
+      height: 100%;
+    }
+
+    .ctg-skel-img {
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(90deg, #f3ecff 25%, #ece0fb 37%, #f3ecff 63%);
+      background-size: 400% 100%;
+      animation: ctg-shimmer 1.4s ease infinite;
+    }
+
+    .ctg-skel-line {
+      height: 11px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #f3ecff 25%, #ece0fb 37%, #f3ecff 63%);
+      background-size: 400% 100%;
+      animation: ctg-shimmer 1.4s ease infinite;
+      margin: 12px 1.4rem;
+    }
+
+    .ctg-skel-line.wide {
+      width: 85%;
+    }
+
+    .ctg-skel-line.medium {
+      width: 60%;
+    }
+
+    .ctg-skel-line.narrow {
+      width: 40%;
+    }
+
+    .ctg-skel-btn {
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #f3ecff 25%, #ece0fb 37%, #f3ecff 63%);
+      background-size: 400% 100%;
+      animation: ctg-shimmer 1.4s ease infinite;
+      margin: 16px 1.4rem 1.4rem;
+    }
+
+    @keyframes ctg-shimmer {
+      0% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0 50%;
+      }
+    }
+
+    /* ══ 6. EMPTY / ERROR STATE ═══════════════════════════════════ */
+    .ctg-empty {
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+
+    .ctg-empty-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: rgba(var(--gold-rgb), 0.12);
+      border: 1px solid rgba(var(--gold-rgb), 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--gold-dark);
+    }
+
+    .ctg-empty h5 {
+      font-weight: 900;
+      color: var(--ctg-ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .ctg-empty p {
+      color: var(--ctg-muted);
+      font-size: 0.85rem;
+    }
+
+    .ctg-empty .ctg-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1.25rem;
+      padding: 0.65rem 1.5rem;
+      background: linear-gradient(90deg, var(--purple), #9b2fbd);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 18px rgba(var(--purple-rgb), 0.25);
+    }
+
+    .ctg-empty .ctg-back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(var(--purple-rgb), 0.35);
+      color: #fff;
+    }
+
+    /* ══ 7. SUBCATEGORY CHIPS ═════════════════════════════════════ */
+    .ctg-subcats {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .ctg-subcat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      background: var(--ctg-surface);
+      border: 1.5px solid var(--ctg-border);
+      color: var(--ctg-muted);
+      border-radius: 50px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .ctg-subcat-chip:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+      transform: translateY(-1px);
+    }
+
+    .ctg-subcat-chip.ctg-active {
+      background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+      border-color: var(--purple);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(var(--purple-rgb), 0.3);
+    }
+
+    .ctg-subcat-chip i {
+      font-size: 0.72rem;
+    }
+
+    /* ══ 8. REVEAL ANIMATION ═════════════════════════════════════ */
+    .ctg-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .ctg-reveal.ctg-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Staggered delays for cards */
+    .ctg-delay-1 { transition-delay: 0.05s; }
+    .ctg-delay-2 { transition-delay: 0.1s; }
+    .ctg-delay-3 { transition-delay: 0.15s; }
+    .ctg-delay-4 { transition-delay: 0.2s; }
+    .ctg-delay-5 { transition-delay: 0.25s; }
+    .ctg-delay-6 { transition-delay: 0.3s; }
+    .ctg-delay-7 { transition-delay: 0.35s; }
+    .ctg-delay-8 { transition-delay: 0.4s; }
+    .ctg-delay-9 { transition-delay: 0.45s; }
+
+    /* ══ 9. RESPONSIVE ═══════════════════════════════════════════ */
+    @media (max-width: 767px) {
+      .ctg-hero {
+        padding: 5rem 1rem 3.5rem;
+      }
+
+      .ctg-stat-pill {
+        padding: 0.55rem 1rem;
+        min-width: 100px;
+      }
+
+      .ctg-stat-num {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="ctg-page">
+  <script src="/components/page-loader.js"></script>
+  <page-loader></page-loader>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+  <site-header></site-header>
+
+  <!-- ══ HERO ══ -->
+  <section class="ctg-hero header-transparent">
+    <div class="ctg-hero-inner">
+      <span class="ctg-hero-eyebrow" id="ctgEyebrow">
+        <i class="fas fa-chess-knight"></i> Loading…
+      </span>
+      <h1 id="ctgTitle">Loading<span class="ctg-gold">…</span></h1>
+      <p id="ctgDesc">Discover and enroll in our level-matched chess programs.</p>
+
+    </div>
+  </section>
+
+  <!-- ══ BREADCRUMBS ══ -->
+  <nav class="ctg-breadcrumbs">
+    <div class="container">
+      <div class="ctg-breadcrumbs-inner" id="ctgBreadcrumbs">
+        <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+        <span class="ctg-sep"><i class="fas fa-chevron-right"></i></span>
+        <a href="/product/shop.html">All Programs</a>
+        <span class="ctg-sep"><i class="fas fa-chevron-right"></i></span>
+        <span class="ctg-current" id="ctgBreadcrumbCurrent">Category</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ PRODUCTS GRID SECTION ══ -->
+  <section class="ctg-section">
+    <div class="container">
+      <!-- Section header -->
+      <div class="ctg-section-header ctg-reveal" id="ctgSectionHeader">
+        <span class="ctg-section-eyebrow"><i class="fas fa-list-check"></i> Available Options</span>
+        <h2 class="ctg-section-title" id="ctgSectionTitle">Select Your Program</h2>
+        <p class="ctg-section-sub" id="ctgSectionSub">Choose a program to view details and proceed with enrollment.</p>
+      </div>
+
+      <!-- Subcategory filter chips -->
+      <div class="ctg-subcats ctg-reveal" id="ctgSubcats" style="display:none;"></div>
+
+      <!-- Product cards grid -->
+      <div class="row g-4" id="ctgGrid">
+        <!-- Skeleton loaders -->
+        <div class="col-md-6 col-lg-4">
+          <div class="ctg-skel-card">
+            <div class="ctg-skel-img"></div>
+            <div class="ctg-skel-line wide"></div>
+            <div class="ctg-skel-line medium"></div>
+            <div class="ctg-skel-line narrow"></div>
+            <div class="ctg-skel-btn"></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="ctg-skel-card">
+            <div class="ctg-skel-img"></div>
+            <div class="ctg-skel-line wide"></div>
+            <div class="ctg-skel-line medium"></div>
+            <div class="ctg-skel-line narrow"></div>
+            <div class="ctg-skel-btn"></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="ctg-skel-card">
+            <div class="ctg-skel-img"></div>
+            <div class="ctg-skel-line wide"></div>
+            <div class="ctg-skel-line medium"></div>
+            <div class="ctg-skel-line narrow"></div>
+            <div class="ctg-skel-btn"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <site-footer></site-footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const catId = urlParams.get('categoryId') || urlParams.get('catId');
+
+      // DOM refs
+      const grid = document.getElementById('ctgGrid');
+      const titleEl = document.getElementById('ctgTitle');
+      const descEl = document.getElementById('ctgDesc');
+      const eyebrowEl = document.getElementById('ctgEyebrow');
+
+      const breadcrumbCurrent = document.getElementById('ctgBreadcrumbCurrent');
+      const sectionTitle = document.getElementById('ctgSectionTitle');
+      const sectionSub = document.getElementById('ctgSectionSub');
+      const subcatsContainer = document.getElementById('ctgSubcats');
+
+      // --- Scroll reveal observer ---
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('ctg-visible');
+            revealObserver.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      function observeReveals() {
+        document.querySelectorAll('.ctg-reveal:not(.ctg-visible)').forEach(el => {
+          revealObserver.observe(el);
+        });
+      }
+
+      // --- Escape HTML ---
+      function esc(str) {
+        const d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
+      }
+
+      // --- Format price ---
+      function fmtPrice(p) {
+        if (p == null) return null;
+        return '$' + Number(p).toFixed(2).replace(/\.00$/, '');
+      }
+
+      // --- No category ID ---
+      if (!catId) {
+        titleEl.innerHTML = 'No Category <span class="ctg-gold">Selected</span>';
+        descEl.textContent = 'Please choose a category from the menu to browse programs.';
+
+        grid.innerHTML = `
+          <div class="col-12">
+            <div class="ctg-empty">
+              <div class="ctg-empty-icon"><i class="fas fa-folder-open"></i></div>
+              <h5>No Category Specified</h5>
+              <p>Select a category from the navigation or browse all programs.</p>
+              <a href="/product/shop.html" class="ctg-back-btn">
+                <i class="fas fa-th-large"></i> Browse All Programs
+              </a>
+            </div>
+          </div>`;
+        observeReveals();
+        return;
+      }
+
+      try {
+        // Fetch categories tree
+        let categories = [];
+        try {
+          const res = await api.get(ENDPOINTS.CATEGORIES_TREE);
+          categories = Array.isArray(res) ? res : (res.data || res.content || []);
+        } catch (e) {
+          console.warn('Could not fetch categories tree', e);
+        }
+
+        let catName = 'Category';
+        let catDesc = '';
+        let parentName = '';
+        let mainCatId = catId;
+        let subCategories = [];
+
+        // Find the category (could be top-level or sub)
+        let topCat = categories.find(c => String(c.id) === String(catId));
+        if (topCat) {
+          catName = topCat.name;
+          catDesc = topCat.description || `Explore ${topCat.name} at Chess NYC`;
+          mainCatId = topCat.id;
+          subCategories = topCat.subCategories || [];
+        } else {
+          // Check subcategories
+          let foundParent = null;
+          let foundSub = null;
+          categories.forEach(parent => {
+            if (parent.subCategories) {
+              const match = parent.subCategories.find(sub => String(sub.id) === String(catId));
+              if (match) {
+                foundSub = match;
+                foundParent = parent;
+              }
+            }
+          });
+          if (foundSub && foundParent) {
+            catName = foundSub.name;
+            catDesc = foundSub.description || `Explore ${foundSub.name} at Chess NYC`;
+            parentName = foundParent.name;
+            mainCatId = foundSub.id;
+          }
+        }
+
+        // Fallback if not found in tree
+        if (catName === 'Category') {
+          try {
+            const singleCat = await api.get(ENDPOINTS.CATEGORY_BY_ID(catId));
+            if (singleCat && singleCat.name) {
+              catName = singleCat.name;
+              catDesc = singleCat.description || `Explore ${singleCat.name} at Chess NYC`;
+              if (singleCat.parentId) {
+                // If it has a parentId, it's a subcategory, but we don't know parent name without another fetch
+                parentName = 'Programs';
+              }
+            }
+          } catch(e) {
+            console.warn('Fallback category fetch failed', e);
+          }
+        }
+
+        // Update hero
+        titleEl.innerHTML = esc(catName);
+        descEl.textContent = catDesc;
+        document.title = `${catName} — Chess NYC`;
+
+        // Update eyebrow
+        const mainCategoryName = parentName || catName;
+        eyebrowEl.innerHTML = `<i class="fas fa-chess-knight"></i> Chess NYC ${esc(mainCategoryName)}`;
+
+        // Update breadcrumb
+        breadcrumbCurrent.textContent = catName;
+
+        // Update section header
+        sectionTitle.textContent = catName;
+        sectionSub.textContent = `Choose from the available ${catName} options below.`;
+
+        // Render subcategory chips if applicable
+        if (subCategories.length > 0) {
+          subcatsContainer.style.display = 'flex';
+          let chipsHtml = `<a href="?categoryId=${mainCatId}" class="ctg-subcat-chip ctg-active"><i class="fas fa-th-large"></i> All</a>`;
+          subCategories.forEach(sub => {
+            chipsHtml += `<a href="?categoryId=${sub.id}" class="ctg-subcat-chip"><i class="fas fa-tag"></i> ${esc(sub.name)}</a>`;
+          });
+          subcatsContainer.innerHTML = chipsHtml;
+        }
+
+        // Fetch all products and filter by category
+        const allProductsPage = await api.get(ENDPOINTS.PRODUCTS, { status: 'ACTIVE', page: 0, size: 500 }).catch(() => null);
+        const allProducts = allProductsPage?.content || [];
+        const products = allProducts.filter(p => String(p.categoryId) === String(mainCatId));
+
+
+
+        // Render empty state
+        if (products.length === 0) {
+          grid.innerHTML = `
+            <div class="col-12">
+              <div class="ctg-empty ctg-reveal">
+                <div class="ctg-empty-icon"><i class="fas fa-chess-board"></i></div>
+                <h5>No Programs Found</h5>
+                <p>There are no programs under this category yet. Check back soon or browse all programs.</p>
+                <a href="/product/shop.html" class="ctg-back-btn">
+                  <i class="fas fa-th-large"></i> Browse All Programs
+                </a>
+              </div>
+            </div>`;
+          observeReveals();
+          return;
+        }
+
+        // Render product cards
+        grid.innerHTML = products.map((prod, i) => {
+          const price = fmtPrice(prod.basePrice || prod.price);
+          const delayClass = `ctg-delay-${(i % 9) + 1}`;
+
+          const imgHtml = prod.imageUrl
+            ? `<img src="${prod.imageUrl}" alt="${esc(prod.name)}" class="ctg-card-img" loading="lazy">`
+            : `<div class="ctg-card-img-placeholder"><i class="fas fa-chess-knight"></i></div>`;
+
+          const badgeHtml = prod.featured
+            ? `<span class="ctg-badge"><i class="fas fa-star"></i> Featured</span>`
+            : '';
+
+          const priceHtml = price
+            ? `<span class="ctg-price-badge">${price}</span>`
+            : '';
+
+          const detailUrl = `/product/product-detail.html?${prod.slug ? 'slug=' + encodeURIComponent(prod.slug) : 'id=' + prod.id}`;
+
+          return `
+            <div class="col-md-6 col-lg-4 ctg-reveal ${delayClass}">
+              <div class="ctg-card" onclick="window.location.href='${detailUrl}'" tabindex="0"
+                   role="link" aria-label="View ${esc(prod.name)}">
+                <div class="ctg-card-img-wrap">
+                  ${imgHtml}
+                  ${badgeHtml}
+                  ${priceHtml}
+                </div>
+                <div class="ctg-card-body">
+                  <div class="ctg-card-cat">${esc(catName)}</div>
+                  <div class="ctg-card-title">${esc(prod.name)}</div>
+                  <div class="ctg-card-desc">${prod.shortDescription || prod.description || 'Experience premium level-matched chess instruction.'}</div>
+                  <div class="ctg-card-meta">
+                    ${prod.location ? `<span class="ctg-card-meta-item"><i class="fas fa-map-marker-alt"></i> ${esc(prod.location)}</span>` : ''}
+                    ${prod.duration ? `<span class="ctg-card-meta-item"><i class="fas fa-clock"></i> ${esc(prod.duration)}</span>` : ''}
+                    ${prod.ageRange ? `<span class="ctg-card-meta-item"><i class="fas fa-users"></i> ${esc(prod.ageRange)}</span>` : ''}
+                  </div>
+                  <a href="${detailUrl}" class="ctg-card-btn" onclick="event.stopPropagation()">
+                    View Details <i class="fas fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+
+        observeReveals();
+
+        // Keyboard accessibility for cards
+        document.querySelectorAll('.ctg-card[role="link"]').forEach(card => {
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              card.click();
+            }
+          });
+        });
+
+      } catch (err) {
+        console.error(err);
+        grid.innerHTML = `
+          <div class="col-12">
+            <div class="ctg-empty ctg-reveal">
+              <div class="ctg-empty-icon" style="background:rgba(var(--red-rgb),0.12); border-color:rgba(var(--red-rgb),0.35);">
+                <i class="fas fa-exclamation-triangle" style="color:var(--red);"></i>
+              </div>
+              <h5>Something Went Wrong</h5>
+              <p>We couldn't load the programs for this category. Please try refreshing the page.</p>
+              <button class="ctg-back-btn" onclick="location.reload()">
+                <i class="fas fa-redo"></i> Retry
+              </button>
+            </div>
+          </div>`;
+        observeReveals();
+      }
+    });
+  </script>
+</body>
+
+</html>

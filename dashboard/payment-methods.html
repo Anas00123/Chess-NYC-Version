@@ -1,387 +1,303 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Payment Methods | Chess NYC</title>
-    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
-  </head>
-  <body class="ds-body">
-    <script src="/components/dashboard-shell.js" defer></script>
-    <dashboard-shell
-      active="payment-methods"
-      page-title="Payment Methods"
-      username="bowive1490"
-    ></dashboard-shell>
-
-    <main class="py-4 px-3 px-md-4">
-      <div class="container-fluid">
-        <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
-          <h2 class="h4 fw-bold mb-1" style="color: var(--purple)">
-            Payment Methods
-          </h2>
-          <p class="text-muted mb-4" style="font-size: 0.875rem">
-            Saved cards used for quick checkout on future registrations.
+ 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Methods | Chess NYC</title>
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
+ 
+<body class="ds-body">
+  <script src="/components/dashboard-shell.js" defer></script>
+  <dashboard-shell active="payment-methods" page-title="Payment Methods" username="bowive1490"></dashboard-shell>
+ 
+  <main class="py-4 px-3 px-md-4">
+    <div class="container-fluid">
+      <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
+        <h2 class="h4 fw-bold mb-1" style="color: var(--purple)">
+          Payment Methods
+        </h2>
+        <p class="text-muted mb-4" style="font-size: 0.875rem">
+          Saved cards used for quick checkout on future registrations.
+        </p>
+ 
+        <div class="row g-3 mb-4" id="cardList">
+          <!-- Dynamic cards will be injected here -->
+ 
+          <!-- Add tile -->
+          <div class="col-sm-6" id="add-tile">
+            <div class="pm-add rounded-3 p-3 h-100 d-flex align-items-center gap-3" data-bs-toggle="modal"
+              data-bs-target="#addCardModal">
+              <div class="pm-add-icon"><i class="fas fa-plus"></i></div>
+              <span class="small fw-semibold text-muted">Add a credit card</span>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="d-flex align-items-center gap-2 rounded-3 p-2 px-3 bg-light border small text-muted">
+          <i class="fas fa-lock" style="color: var(--gold-dark)"></i>
+ 
+          Payments are processed securely. Chess NYC never stores your full
+          card number.
+        </div>
+      </div>
+    </div>
+  </main>
+ 
+  <!-- Add Card Modal -->
+  <div class="modal fade" id="addCardModal" tabindex="-1" aria-labelledby="addCardLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 460px">
+      <div class="modal-content">
+        <div class="modal-header px-4 py-3">
+          <h5 class="modal-title fw-bold" id="addCardLabel" style="font-size: 1rem">
+            <i class="fas fa-credit-card me-2" style="opacity: 0.85"></i>Add
+            Credit Card
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+ 
+        <div class="modal-body px-4 pt-4 pb-2">
+          <form id="payment-form">
+            <div id="payment-element" class="mb-3">
+              <div class="d-flex justify-content-center py-4">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            </div>
+            <div id="error-message" class="text-danger small mt-2 d-none"></div>
+          </form>
+        </div>
+ 
+        <div class="modal-footer px-4 pb-4 justify-content-between align-items-center">
+          <p class="small text-muted mb-0 d-flex align-items-center gap-1">
+            <i class="fas fa-lock" style="color: var(--gold-dark); font-size: 0.75rem"></i>
+            Secured & encrypted
           </p>
-
-          <div class="row g-3 mb-4" id="cardList">
-            <!-- Saved card -->
-            <div class="col-sm-6" id="default-card">
-              <div
-                class="pm-card is-default rounded-3 p-3 d-flex align-items-center gap-3"
-              >
-                <div class="pm-network-icon">
-                  <i class="fab fa-cc-visa"></i>
-                </div>
-                <div class="flex-grow-1">
-                  <p class="fw-bold mb-0 small">
-                    Visa &nbsp;&bull;&bull;&bull;&bull;&nbsp; 4242
-                  </p>
-                  <p class="small text-muted mb-0">Expires 08 / 27</p>
-                </div>
-                <span
-                  class="badge rounded-pill"
-                  style="
-                    background: var(--purple-light, #f3e8ff);
-                    color: var(--purple);
-                    font-size: 0.65rem;
-                  "
-                  >Default</span
-                >
-                <button
-                  class="btn btn-sm btn-outline-danger border-0 delete-card"
-                  title="Remove"
-                >
-                  <i class="fas fa-trash-can"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Add tile -->
-            <div class="col-sm-6" id="add-tile">
-              <div
-                class="pm-add rounded-3 p-3 h-100 d-flex align-items-center gap-3"
-                data-bs-toggle="modal"
-                data-bs-target="#addCardModal"
-              >
-                <div class="pm-add-icon"><i class="fas fa-plus"></i></div>
-                <span class="small fw-semibold text-muted"
-                  >Add a credit card</span
-                >
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="d-flex align-items-center gap-2 rounded-3 p-2 px-3 bg-light border small text-muted"
-          >
-            <i class="fas fa-lock" style="color: var(--gold-dark)"></i>
-
-            Payments are processed securely. Chess NYC never stores your full
-            card number.
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <!-- Add Card Modal -->
-    <div
-      class="modal fade"
-      id="addCardModal"
-      tabindex="-1"
-      aria-labelledby="addCardLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered" style="max-width: 460px">
-        <div class="modal-content">
-          <div class="modal-header px-4 py-3">
-            <h5
-              class="modal-title fw-bold"
-              id="addCardLabel"
-              style="font-size: 1rem"
-            >
-              <i class="fas fa-credit-card me-2" style="opacity: 0.85"></i>Add
-              Credit Card
-            </h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
-          </div>
-
-          <div class="modal-body px-4 pt-4 pb-2">
-            <!-- Live preview -->
-            <div class="card-preview mb-4">
-              <div class="cp-chip mb-3"></div>
-              <div class="cp-number mb-3" id="cp-number">
-                &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull;
-                &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull;
-              </div>
-              <div class="d-flex justify-content-between align-items-end">
-                <div>
-                  <div class="cp-label">Card holder</div>
-                  <div class="cp-value" id="cp-name">Full Name</div>
-                </div>
-                <div>
-                  <div class="cp-label">Expires</div>
-                  <div class="cp-value" id="cp-exp">MM / YY</div>
-                </div>
-                <div style="font-size: 1.8rem; opacity: 0.85" id="cp-network">
-                  <i class="fab fa-cc-visa"></i>
-                </div>
-              </div>
-            </div>
-
-            <div class="row g-3">
-              <div class="col-12">
-                <label class="form-label fw-semibold small"
-                  >Cardholder name
-                  <span style="color: var(--purple)">*</span></label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="f-name"
-                  placeholder="Name as on card"
-                  maxlength="26"
-                />
-              </div>
-              <div class="col-12">
-                <label class="form-label fw-semibold small"
-                  >Card number
-                  <span style="color: var(--purple)">*</span></label
-                >
-                <div class="card-input-wrap">
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="f-number"
-                    placeholder="0000 0000 0000 0000"
-                    maxlength="19"
-                    inputmode="numeric"
-                  />
-                  <span class="card-network-badge" id="networkIcon"
-                    ><i class="far fa-credit-card"></i
-                  ></span>
-                </div>
-              </div>
-              <div class="col-6">
-                <label class="form-label fw-semibold small"
-                  >Expiry <span style="color: var(--purple)">*</span></label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="f-exp"
-                  placeholder="MM / YY"
-                  maxlength="7"
-                  inputmode="numeric"
-                />
-              </div>
-              <div class="col-6">
-                <label class="form-label fw-semibold small"
-                  >CVV <span style="color: var(--purple)">*</span></label
-                >
-                <input
-                  type="password"
-                  class="form-control"
-                  id="f-cvv"
-                  placeholder="&bull;&bull;&bull;"
-                  maxlength="4"
-                  inputmode="numeric"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="modal-footer px-4 pb-4 justify-content-between align-items-center"
-          >
-            <p class="small text-muted mb-0 d-flex align-items-center gap-1">
-              <i
-                class="fas fa-lock"
-                style="color: var(--gold-dark); font-size: 0.75rem"
-              ></i>
-              Secured & encrypted
-            </p>
-            <div class="d-flex gap-2">
-              <button
-                type="button"
-                class="btn btn-outline-secondary btn-sm px-3 fw-semibold"
-                data-bs-dismiss="modal"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                class="btn btn-sm px-3 fw-semibold text-white"
-                style="background: var(--purple)"
-                id="saveCardBtn"
-              >
-                <i class="fas fa-check me-1"></i> Save card
-              </button>
-            </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-secondary btn-sm px-3 fw-semibold" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button type="button" class="btn btn-sm px-3 fw-semibold text-white" style="background: var(--purple)"
+              id="saveCardBtn">
+              <i class="fas fa-check me-1"></i> Save card
+            </button>
           </div>
         </div>
       </div>
     </div>
-
-    <div class="toast-success" id="successToast">
-      <i class="fas fa-circle-check"></i> Card added successfully.
-    </div>
-
-    <script src="/assets/bootstrap/bootstrap.js"></script>
-    <script>
-      const networkMap = {
-        4: { icon: "fab fa-cc-visa", label: "Visa" },
-
-        5: { icon: "fab fa-cc-mastercard", label: "Mastercard" },
-
-        3: { icon: "fab fa-cc-amex", label: "Amex" },
-
-        6: { icon: "fab fa-cc-discover", label: "Discover" },
-      };
-
-      const fName = document.getElementById("f-name");
-
-      const fNumber = document.getElementById("f-number");
-
-      const fExp = document.getElementById("f-exp");
-
-      const fCvv = document.getElementById("f-cvv");
-
-      fName.addEventListener("input", () => {
-        document.getElementById("cp-name").textContent =
-          fName.value.trim() || "Full Name";
-      });
-
-      fNumber.addEventListener("input", () => {
-        let v = fNumber.value.replace(/\D/g, "").slice(0, 16);
-
-        fNumber.value = v.replace(/(.{4})/g, "$1 ").trim();
-
-        const groups = v.padEnd(16, "•").match(/.{1,4}/g);
-
-        document.getElementById("cp-number").textContent = groups.join(" ");
-
-        const net = networkMap[v[0]] || null;
-
-        document.getElementById("cp-network").innerHTML =
-          `<i class="${net ? net.icon : "far fa-credit-card"}"></i>`;
-
-        document.getElementById("networkIcon").innerHTML =
-          `<i class="${net ? net.icon : "far fa-credit-card"}" style="color:${net ? "var(--purple)" : "#9ca3af"};"></i>`;
-      });
-
-      fExp.addEventListener("input", () => {
-        let v = fExp.value.replace(/\D/g, "").slice(0, 4);
-
-        if (v.length >= 3) v = v.slice(0, 2) + " / " + v.slice(2);
-
-        fExp.value = v;
-
-        document.getElementById("cp-exp").textContent = fExp.value || "MM / YY";
-      });
-
-      /* ── Delete (event delegation — works for both existing & newly added cards) ── */
-
-      document.getElementById("cardList").addEventListener("click", (e) => {
-        const btn = e.target.closest(".delete-card");
-
-        if (!btn) return;
-
-        const col = btn.closest('[class^="col"]');
-
-        if (col && col.id !== "add-tile") col.remove();
-      });
-
-      /* ── Save card ── */
-
-      const bsModal = bootstrap.Modal.getOrCreateInstance(
-        document.getElementById("addCardModal"),
-      );
-
-      document.getElementById("saveCardBtn").addEventListener("click", () => {
-        const fields = [fName, fNumber, fExp, fCvv];
-
-        let valid = true;
-
-        fields.forEach((el) => {
-          el.classList.toggle("is-invalid", !el.value.trim());
-
-          if (!el.value.trim()) valid = false;
+  </div>
+ 
+ 
+ 
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    // Stripe public key (using a placeholder test key for demo, replace with yours)
+    const stripe = Stripe('pk_test_51TsF1lFjMGLOa994zcyszmthD8j3BErEtuzUlrKsXHsiBPveuEpc5ONMFrichmog4aV1yQzzYhHU5V9bpjrDUtb000OOen1CWj');
+    let elements;
+ 
+    const bsModal = bootstrap.Modal.getOrCreateInstance(
+      document.getElementById("addCardModal"),
+    );
+ 
+    document.getElementById('addCardModal').addEventListener('show.bs.modal', async () => {
+      document.getElementById("payment-element").innerHTML = `
+        <div class="d-flex justify-content-center py-4">
+          <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>`;
+      document.getElementById("error-message").classList.add("d-none");
+      document.getElementById("saveCardBtn").disabled = true;
+ 
+      try {
+        const { clientSecret } = await api.post('/api/payments/create-setup-intent');
+ 
+        elements = stripe.elements({ clientSecret });
+        const paymentElement = elements.create('payment');
+ 
+        document.getElementById("payment-element").innerHTML = ''; // clear spinner
+        paymentElement.mount('#payment-element');
+ 
+        paymentElement.on('ready', () => {
+          document.getElementById("saveCardBtn").disabled = false;
         });
-
-        if (!valid) return;
-
-        const raw = fNumber.value.replace(/\s/g, "");
-
-        const last4 = raw.slice(-4);
-
-        const net = networkMap[raw[0]] || {
-          icon: "far fa-credit-card",
-          label: "Card",
-        };
-
-        const [mm, yy] = fExp.value.replace(/\s/g, "").split("/");
-
-        const expDisplay = `${mm?.padStart(2, "0")} / ${yy}`;
-
-        const col = document.createElement("div");
-
-        col.className = "col-sm-6";
-
-        col.innerHTML = `
-<div class="pm-card rounded-3 p-3 d-flex align-items-center gap-3">
-<div class="pm-network-icon"><i class="${net.icon}"></i></div>
-<div class="flex-grow-1">
-<p class="fw-bold mb-0 small">${net.label} &nbsp;&bull;&bull;&bull;&bull;&nbsp; ${last4}</p>
-<p class="small text-muted mb-0">Expires ${expDisplay}</p>
-</div>
-<button class="btn btn-sm btn-outline-danger border-0 delete-card" title="Remove"><i class="fas fa-trash-can"></i></button>
-</div>`;
-
-        document
-          .getElementById("cardList")
-          .insertBefore(col, document.getElementById("add-tile"));
-
-        fields.forEach((el) => (el.value = ""));
-
-        document.getElementById("cp-name").textContent = "Full Name";
-
-        document.getElementById("cp-number").textContent =
-          "•••• •••• •••• ••••";
-
-        document.getElementById("cp-exp").textContent = "MM / YY";
-
-        document.getElementById("cp-network").innerHTML =
-          '<i class="far fa-credit-card"></i>';
-
-        document.getElementById("networkIcon").innerHTML =
-          '<i class="far fa-credit-card"></i>';
-
-        bsModal.hide();
-
-        const toast = document.getElementById("successToast");
-
-        toast.classList.add("show");
-
-        setTimeout(() => toast.classList.remove("show"), 3500);
+ 
+      } catch (error) {
+        console.error("Error creating SetupIntent:", error);
+        document.getElementById("payment-element").innerHTML = '<p class="text-danger text-center py-3">Failed to initialize payment form.</p>';
+      }
+    });
+ 
+    document.getElementById("saveCardBtn").addEventListener("click", async (e) => {
+      e.preventDefault();
+ 
+      const saveBtn = document.getElementById("saveCardBtn");
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Saving...';
+      const errorMsg = document.getElementById("error-message");
+      errorMsg.classList.add("d-none");
+ 
+      const { setupIntent, error } = await stripe.confirmSetup({
+        elements,
+        confirmParams: {
+          return_url: window.location.href, // Required by Stripe, though we prevent redirect below
+        },
+        redirect: 'if_required' // Prevents redirecting if not strictly required
       });
-
-      document
-        .querySelectorAll(".form-control")
-        .forEach((el) =>
-          el.addEventListener("input", () => el.classList.remove("is-invalid")),
-        );
-    </script>
-  </body>
+ 
+      if (error) {
+        errorMsg.textContent = error.message;
+        errorMsg.classList.remove("d-none");
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = '<i class="fas fa-check me-1"></i> Save card';
+      } else if (setupIntent && setupIntent.status === 'succeeded') {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = '<i class="fas fa-check me-1"></i> Save card';
+        bsModal.hide();
+ 
+        // Ensure success toast is defined in HTML, showing it
+        const toast = document.getElementById("successToast");
+        if (toast) {
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 3500);
+        }
+ 
+        fetchSavedPaymentMethods();
+      }
+    });
+ 
+    /* ── Delete (event delegation — works for both existing & newly added cards) ── */
+    document.getElementById("cardList").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".delete-card");
+      if (!btn) return;
+     
+      const paymentMethodId = btn.getAttribute("data-id");
+      if (!paymentMethodId) return;
+ 
+      if (!confirm("Are you sure you want to remove this payment method?")) return;
+ 
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+ 
+      try {
+        await api.delete('/api/payments/payment-methods/' + paymentMethodId);
+        const col = btn.closest('[class^="col"]');
+        if (col && col.id !== "add-tile") col.remove();
+       
+        // Show success toast (using the existing one but changing the message temporarily)
+        const toast = document.getElementById("successToast");
+        if (toast) {
+          const originalText = toast.innerHTML;
+          toast.innerHTML = '<i class="fas fa-circle-check"></i> Card removed successfully.';
+          toast.classList.add("show");
+          setTimeout(() => {
+            toast.classList.remove("show");
+            toast.innerHTML = originalText;
+          }, 3500);
+        }
+      } catch (error) {
+        console.error("Error deleting card:", error);
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        alert("Failed to delete card. Please try again.");
+      }
+    });
+ 
+    /* ── Fetch Saved Cards ── */
+    async function fetchSavedPaymentMethods() {
+      try {
+        const cards = await api.get('/api/payments/my-methods');
+        renderPaymentMethods(cards);
+      } catch (error) {
+        console.error('Error fetching cards:', error);
+        const container = document.getElementById('cardList');
+        const addTile = document.getElementById('add-tile');
+ 
+        // Clear current cards
+        Array.from(container.children).forEach(child => {
+          if (child.id !== 'add-tile') {
+            child.remove();
+          }
+        });
+ 
+        const errorMsg = document.createElement('div');
+        errorMsg.className = 'col-12 text-danger small mb-2';
+        errorMsg.innerHTML = '<p>Failed to load payment methods. Please try again later.</p>';
+        container.insertBefore(errorMsg, addTile);
+      }
+    }
+ 
+    function renderPaymentMethods(cards) {
+      const container = document.getElementById('cardList');
+      const addTile = document.getElementById('add-tile');
+ 
+      // Remove all children except the add-tile
+      Array.from(container.children).forEach(child => {
+        if (child.id !== 'add-tile') {
+          child.remove();
+        }
+      });
+ 
+      if (!cards || cards.length === 0) {
+        const emptyMsg = document.createElement('div');
+        emptyMsg.className = 'col-12 text-muted small mb-2';
+        emptyMsg.innerHTML = '<p>You have no saved payment methods. Add a card during your next checkout.</p>';
+        container.insertBefore(emptyMsg, addTile);
+        return;
+      }
+ 
+      cards.forEach(card => {
+        const formattedMonth = card.expMonth.toString().padStart(2, '0');
+        const formattedYear = card.expYear.toString().slice(-2);
+ 
+        // Match network icon based on brand
+        let iconClass = 'far fa-credit-card';
+        let brandLabel = 'Card';
+        if (card.brand) {
+          const b = card.brand.toLowerCase();
+          if (b.includes('visa')) { iconClass = 'fab fa-cc-visa'; brandLabel = 'Visa'; }
+          else if (b.includes('master')) { iconClass = 'fab fa-cc-mastercard'; brandLabel = 'Mastercard'; }
+          else if (b.includes('amex')) { iconClass = 'fab fa-cc-amex'; brandLabel = 'Amex'; }
+          else if (b.includes('discover')) { iconClass = 'fab fa-cc-discover'; brandLabel = 'Discover'; }
+          else { brandLabel = card.brand.charAt(0).toUpperCase() + card.brand.slice(1); }
+        }
+ 
+        const col = document.createElement("div");
+        col.className = "col-sm-6";
+ 
+        // Premium styling applied directly to match user request
+        col.innerHTML = `
+            <div class="pm-card rounded-3 p-3 d-flex align-items-center gap-3 shadow-sm border-0" style="background: linear-gradient(135deg, #2b2b2b 0%, #1a1a1a 100%); color: white; min-height: 110px;">
+              <div class="pm-network-icon" style="background: rgba(255,255,255,0.1); color: white; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+                <i class="${iconClass}"></i>
+              </div>
+              <div class="flex-grow-1">
+                <p class="fw-bold mb-1" style="letter-spacing: 1.5px; font-size: 0.95rem;">
+                  ${brandLabel.toUpperCase()} &nbsp;&bull;&bull;&bull;&bull;&nbsp; ${card.last4}
+                </p>
+                <p class="mb-0" style="font-size: 0.8rem; color: #a1a1aa; font-family: monospace;">Expires: ${formattedMonth}/${formattedYear}</p>
+              </div>
+              <button class="btn btn-sm border-0 delete-card" data-id="${card.id}" title="Remove" style="color: #ef4444; background: rgba(239, 68, 68, 0.15); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                <i class="fas fa-trash-can"></i>
+              </button>
+            </div>
+          `;
+        container.insertBefore(col, addTile);
+      });
+    }
+ 
+    // Initialize fetch on page load
+    document.addEventListener("DOMContentLoaded", fetchSavedPaymentMethods);
+  </script>
+</body>
+ 
 </html>
+ 

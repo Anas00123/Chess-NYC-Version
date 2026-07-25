@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment Transactions - Chess NYC Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chess NYC Admin — view, inspect and track all client transaction logs.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.35.0/dist/tabler-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/admin.css">
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
+<body>
+  <div id="overlay" class="overlay"></div>
+
+  <admin-topbar></admin-topbar>
+  <admin-sidebar active="transactions"></admin-sidebar>
+
+  <!-- MAIN CONTENT -->
+  <main id="content" class="content py-10">
+    <div class="container-fluid">
+
+      <!-- Page Header -->
+      <div class="row anim-item anim-delay-1">
+        <div class="col-12">
+          <div class="mb-5 d-flex flex-wrap align-items-end justify-content-between gap-3">
+            <div>
+              <span class="page-heading-eyebrow"><i class="ti ti-credit-card"></i> Billing</span>
+              <h1 class="fs-3 mb-1">Payment Transactions</h1>
+              <p class="text-secondary mb-0">All Stripe payments and order transactions.</p>
+            </div>
+            <button class="btn-export" id="exportTxnBtn">
+              <i class="ti ti-download"></i> Export CSV
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-2">
+          <div class="stat-card stat-card-accent accent-purple">
+            <div class="stat-icon stat-icon--purple"><i class="ti ti-receipt"></i></div>
+            <div>
+              <div class="stat-label">Total Transactions</div>
+              <div class="stat-value" id="txnStatTotal">—</div>
+              <div class="stat-sub">All-time payment records</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-3">
+          <div class="stat-card stat-card-accent accent-green">
+            <div class="stat-icon stat-icon--green"><i class="ti ti-cash"></i></div>
+            <div>
+              <div class="stat-label">Revenue (Paid)</div>
+              <div class="stat-value" id="txnStatRevenue">—</div>
+              <div class="stat-sub up"><i class="ti ti-trending-up"></i> Paid orders</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-4">
+          <div class="stat-card stat-card-accent accent-gold">
+            <div class="stat-icon stat-icon--gold"><i class="ti ti-clock-hour-4"></i></div>
+            <div>
+              <div class="stat-label">Pending</div>
+              <div class="stat-value" id="txnStatPending">—</div>
+              <div class="stat-sub">Awaiting confirmation</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-5">
+          <div class="stat-card stat-card-accent accent-red">
+            <div class="stat-icon stat-icon--red"><i class="ti ti-receipt-refund"></i></div>
+            <div>
+              <div class="stat-label">Refunded / Cancelled</div>
+              <div class="stat-value" id="txnStatRefunded">—</div>
+              <div class="stat-sub down" id="txnStatRefundedSub">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="card mb-3 anim-item anim-delay-5">
+        <div class="card-body p-3">
+          <div class="txn-toolbar">
+            <div class="txn-search-wrap">
+              <i class="ti ti-search"></i>
+              <input type="text" id="txnSearch" placeholder="Search by customer, email, or transaction ID...">
+            </div>
+            <select class="txn-filter-select" id="txnStatusFilter">
+              <option value="">All Status</option>
+              <option value="PENDING">Pending</option>
+              <option value="PAID">Paid</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="CANCELLED">Cancelled</option>
+              <option value="REFUNDED">Refunded</option>
+            </select>
+            <select class="txn-filter-select" id="txnDateFilter">
+              <option value="all">All Time</option>
+              <option value="today">Today</option>
+              <option value="7days">Last 7 Days</option>
+              <option value="30days">Last 30 Days</option>
+            </select>
+            <select class="txn-filter-select" id="txnSortFilter">
+              <option value="recent">Sort: Most Recent</option>
+              <option value="high">Sort: Amount (High–Low)</option>
+              <option value="low">Sort: Amount (Low–High)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transactions table -->
+      <div class="table-responsive-card anim-item anim-delay-6">
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="ps-4">Transaction</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th class="text-end pe-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txnTableBody">
+              <tr><td colspan="8" class="text-center py-4"><div class="spinner-border spinner-border-sm" style="color:var(--purple)" role="status"></div> Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between px-4 py-3 border-top">
+          <span class="small text-secondary" id="txnPaginationInfo">Loading…</span>
+          <div class="admin-pagination" id="txnPaginationControls"></div>
+        </div>
+      </div>
+
+      <admin-footer></admin-footer>
+    </div>
+  </main>
+
+  <!-- View Modal -->
+  <div class="modal fade" id="viewTxnModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="ti ti-receipt me-1"></i> Transaction Detail</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="viewTxnBody">
+          <!-- Dynamically loaded details -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/admin-sidebar.js"></script>
+  <script src="/assets/js/admin-topbar.js"></script>
+  <script>
+  (function() {
+    const ITEMS_PER_PAGE = 15;
+    let currentPage = 0;
+    let totalPages = 1;
+    let totalElements = 0;
+    let allTxns = [];
+
+    const BADGE = { PENDING:'badge-pending', PAID:'badge-paid', COMPLETED:'badge-completed', CANCELLED:'badge-cancelled', REFUNDED:'badge-refunded' };
+    const ICONS = { PENDING:'ti-clock-hour-4', PAID:'ti-circle-check', COMPLETED:'ti-flag-check', CANCELLED:'ti-x', REFUNDED:'ti-receipt-refund' };
+    
+    function fmt(n){ return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function fmtDate(iso){ if(!iso) return '—'; const d=new Date(iso); return d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}); }
+    function fmtTime(iso){ if(!iso) return ''; return new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+    function esc(s){ return s==null?'':String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    const viewModal = new bootstrap.Modal(document.getElementById('viewTxnModal'));
+
+    async function loadTransactions(page = 0) {
+      try {
+        const res = await api.get(ENDPOINTS.ORDERS, { page, size: 9, sortBy: 'createdAt', sortDir: 'desc' });
+        const dataObj = res.data || res;
+        allTxns = dataObj.content || [];
+        allTxns = Array.isArray(allTxns) ? allTxns : [];
+        
+        currentPage = dataObj.number || 0;
+        totalPages = dataObj.totalPages || 1;
+        totalElements = dataObj.totalElements || 0;
+        
+        // Compute and animate statistics (refunds only, others from KPI)
+        const refunded = allTxns.filter(o=>o.status==='REFUNDED'||o.status==='CANCELLED');
+        const refundAmt = refunded.reduce((s,o)=>s+(o.totalAmount||0),0);
+
+        document.getElementById('txnStatRefunded').textContent = refunded.length;
+        document.getElementById('txnStatRefundedSub').textContent = fmt(refundAmt)+' refunded';
+
+        render();
+      } catch(err) {
+        console.error(err);
+        document.getElementById('txnTableBody').innerHTML = '<tr><td colspan="8" class="text-center py-4 text-danger">Failed to load: '+esc(err.message)+'</td></tr>';
+      }
+    }
+
+    function getFilteredSorted() {
+      const q = document.getElementById('txnSearch').value.trim().toLowerCase();
+      const status = document.getElementById('txnStatusFilter').value;
+      const datePreset = document.getElementById('txnDateFilter').value;
+      const sort = document.getElementById('txnSortFilter').value;
+
+      let list = allTxns.filter(t => {
+        const matchesQ = !q || String(t.id).includes(q) || String(t.userId).includes(q) || (t.couponCode || '').toLowerCase().includes(q);
+        const matchesStatus = !status || t.status === status;
+        
+        let matchesDate = true;
+        if (datePreset !== 'all') {
+          const tDate = new Date(t.createdAt).getTime();
+          const now = Date.now();
+          if (datePreset === 'today') matchesDate = (now - tDate) <= 86400000;
+          else if (datePreset === '7days') matchesDate = (now - tDate) <= 7 * 86400000;
+          else if (datePreset === '30days') matchesDate = (now - tDate) <= 30 * 86400000;
+        }
+
+        return matchesQ && matchesStatus && matchesDate;
+      });
+
+      if (sort === 'high') list.sort((a,b) => (b.totalAmount || 0) - (a.totalAmount || 0));
+      else if (sort === 'low') list.sort((a,b) => (a.totalAmount || 0) - (b.totalAmount || 0));
+      else list.sort((a,b) => new Date(b.createdAt||0) - new Date(a.createdAt||0));
+
+      return list;
+    }
+
+    function render() {
+      const filtered = getFilteredSorted();
+      
+      const tbody = document.getElementById('txnTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-secondary">No transactions found.</td></tr>';
+        document.getElementById('txnPaginationInfo').textContent = 'Showing 0 transactions';
+        document.getElementById('txnPaginationControls').innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(o => {
+        const itemCount = (o.items||[]).length;
+        return `<tr>
+          <td class="ps-4"><span class="txn-id-chip"><i class="ti ti-hash"></i>ORD-${esc(o.id)}</span></td>
+          <td><div class="txn-customer-name">User #${esc(o.userId)}</div></td>
+          <td><span class="txn-items-summary"><span class="item-count">${itemCount}</span> item${itemCount!==1?'s':''}</span></td>
+          <td>
+            <div class="txn-amount-cell">${fmt(o.totalAmount)}</div>
+            ${o.couponCode?`<div class="txn-discount-tag"><i class="ti ti-discount-2"></i> ${esc(o.couponCode)}</div>`:''}
+          </td>
+          <td><span class="method-pill"><i class="ti ti-brand-stripe"></i> Stripe</span></td>
+          <td><div class="txn-date-cell"><div class="date-main">${fmtDate(o.createdAt)}</div><div class="date-sub">${fmtTime(o.createdAt)}</div></div></td>
+          <td><span class="badge ${BADGE[o.status]||'badge-pending'} rounded-pill px-3 py-2"><i class="ti ${ICONS[o.status]||'ti-clock-hour-4'} me-1"></i>${esc(o.status)}</span></td>
+          <td class="text-end pe-4"><button class="txn-notes-btn view-btn" data-id="${o.id}" title="View"><i class="ti ti-eye"></i></button></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('txnPaginationInfo').textContent = `Showing page ${currentPage + 1} of ${totalPages}`;
+      renderPagination();
+    }
+
+    function renderPagination() {
+      const container = document.getElementById('txnPaginationControls');
+      if (totalPages <= 1) { container.innerHTML = ''; return; }
+
+      let html = '';
+      html += `<button class="page-btn" ${currentPage === 0 ? 'disabled' : ''} onclick="loadTransactions(${currentPage - 1})"><i class="ti ti-chevron-left"></i></button>`;
+      html += `<span class="d-flex align-items-center px-2 small">Page ${currentPage + 1} of ${totalPages}</span>`;
+      html += `<button class="page-btn" ${currentPage >= totalPages - 1 ? 'disabled' : ''} onclick="loadTransactions(${currentPage + 1})"><i class="ti ti-chevron-right"></i></button>`;
+      
+      container.innerHTML = html;
+    }
+
+    // Modal view order details
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.view-btn');
+      if (!btn) return;
+      const orderId = btn.dataset.id;
+      const order = allTxns.find(o => String(o.id) === String(orderId));
+      if (!order) return;
+
+      const body = document.getElementById('viewTxnBody');
+      body.innerHTML = `
+        <div class="row g-3">
+          <div class="col-md-6 border-end">
+            <h6 class="fw-bold mb-3 text-secondary text-uppercase" style="font-size:0.75rem;">Billing Information</h6>
+            <table class="table table-sm table-borderless small">
+              <tr><td class="text-muted" style="width:120px;">Order ID:</td><td><strong>ORD-${esc(order.id)}</strong></td></tr>
+              <tr><td class="text-muted">User ID:</td><td><strong>#${esc(order.userId)}</strong></td></tr>
+              <tr><td class="text-muted">Created At:</td><td><strong>${fmtDate(order.createdAt)} ${fmtTime(order.createdAt)}</strong></td></tr>
+              <tr><td class="text-muted">Status:</td><td><span class="badge ${BADGE[order.status] || 'badge-pending'}">${esc(order.status)}</span></td></tr>
+            </table>
+          </div>
+          <div class="col-md-6">
+            <h6 class="fw-bold mb-3 text-secondary text-uppercase" style="font-size:0.75rem;">Financials</h6>
+            <table class="table table-sm table-borderless small">
+              <tr><td class="text-muted" style="width:120px;">Amount:</td><td><strong class="text-purple">${fmt(order.totalAmount)}</strong></td></tr>
+              <tr><td class="text-muted">Discount Coupon:</td><td><strong>${esc(order.couponCode || 'None')}</strong></td></tr>
+              <tr><td class="text-muted">Payment Method:</td><td><strong>Stripe (Credit Card)</strong></td></tr>
+            </table>
+          </div>
+          <div class="col-12"><hr class="my-2"></div>
+          <div class="col-12">
+            <h6 class="fw-bold mb-2 text-secondary text-uppercase" style="font-size:0.75rem;">Items (${(order.items||[]).length})</h6>
+            <div class="table-responsive">
+              <table class="table table-sm table-bordered small mb-0">
+                <thead>
+                  <tr class="bg-light">
+                    <th>Product Name</th>
+                    <th>Qty</th>
+                    <th class="text-end">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${(order.items || []).map(i => `
+                    <tr>
+                      <td>${esc(i.productName)}</td>
+                      <td>${esc(i.quantity)}</td>
+                      <td class="text-end">${fmt(i.price)}</td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="3" class="text-center text-muted">No items in order</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+      viewModal.show();
+    });
+
+    // CSV Export
+    document.getElementById('exportTxnBtn').addEventListener('click', () => {
+      const filtered = getFilteredSorted();
+      if (!filtered.length) return alert('No data to export.');
+      const headers = ['Order ID', 'User ID', 'Items Count', 'Amount', 'Coupon Code', 'Date', 'Status'];
+      const csv = [headers.join(',')];
+      filtered.forEach(o => {
+        csv.push([
+          `ORD-${o.id}`,
+          o.userId,
+          (o.items||[]).length,
+          o.totalAmount || 0,
+          `"${(o.couponCode || '').replace(/"/g, '""')}"`,
+          o.createdAt || '',
+          o.status || ''
+        ].join(','));
+      });
+      const blob = new Blob([csv.join('\n')], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'chess-nyc-transactions.csv';
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Toolbar Listeners
+    document.getElementById('txnSearch').addEventListener('input', () => { loadTransactions(0); });
+    document.getElementById('txnStatusFilter').addEventListener('change', () => { loadTransactions(0); });
+    document.getElementById('txnDateFilter').addEventListener('change', () => { loadTransactions(0); });
+    document.getElementById('txnSortFilter').addEventListener('change', () => { loadTransactions(0); });
+
+    window.loadTransactions = loadTransactions;
+    async function loadKpis() {
+      try {
+        const res = await api.get('/api/admin/kpis/transactions');
+        const kpi = res.data || res;
+        document.getElementById('txnStatTotal').textContent = kpi.totalRecords || 0;
+        document.getElementById('txnStatRevenue').textContent = fmt(kpi.totalRevenue || 0);
+        document.getElementById('txnStatPending').textContent = kpi.pendingPayments || 0;
+      } catch (err) {
+        console.error('Failed to load KPIs:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadKpis();
+      loadTransactions(0);
+    });
+  })();
+  </script>
+  <script src="/assets/js/admin-footer.js"></script>
+</body>
+</html>

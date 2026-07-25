@@ -5,152 +5,471 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login – Chess NYC</title>
-  
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png">
+
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <!-- Custom (only what Bootstrap can't do) -->
   <link rel="stylesheet" href="/assets/css/style.css" />
+
+  <style>
+    /* ============================================================
+       OTP LOGIN — scoped additions only.
+       Reuses --purple / --purple-deep / --gold / --gold-dark tokens
+       already defined in style.css. Nothing here redeclares them.
+       ============================================================ */
+
+    .otp-page {
+      background: #faf9fc;
+    }
+
+    .otp-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, .06);
+      border-radius: 18px;
+      box-shadow: 0 20px 45px -20px rgba(76, 29, 149, .18);
+      overflow: hidden;
+    }
+
+    .otp-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+      color: #fff;
+      font-size: 1.4rem;
+      box-shadow: 0 8px 18px -6px rgba(76, 29, 149, .5);
+    }
+
+    .otp-eyebrow {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .otp-steps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .otp-steps .seg {
+      height: 4px;
+      border-radius: 999px;
+      background: #ece7f6;
+      flex: 1;
+      transition: background .3s ease;
+    }
+
+    .otp-steps .seg.active {
+      background: var(--purple);
+    }
+
+    .otp-input-wrap {
+      position: relative;
+    }
+
+    .otp-input-wrap .field-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9a91b3;
+      font-size: .9rem;
+    }
+
+    .otp-input-wrap .form-control {
+      padding-left: 40px;
+      height: 50px;
+      border-radius: 12px;
+      border: 1.5px solid #e6e1f0;
+      font-size: .95rem;
+    }
+
+    .otp-input-wrap .form-control:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(76, 29, 149, .1);
+    }
+
+    /* password field needs right padding too, for the eye-toggle button */
+    .otp-input-wrap .form-control.has-toggle {
+      padding-right: 42px;
+    }
+
+    .otp-input-wrap .field-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: #9a91b3;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .otp-input-wrap .field-toggle-btn:hover {
+      color: var(--purple);
+    }
+
+    /* 6-digit code entry */
+    .code-boxes {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .code-boxes input {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--purple-deep);
+      border: 1.5px solid #e6e1f0;
+      border-radius: 12px;
+      background: #fbfaff;
+    }
+
+    .code-boxes input:focus {
+      outline: none;
+      border-color: var(--purple);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(76, 29, 149, .1);
+    }
+
+    .btn-otp-primary {
+      background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      height: 50px;
+      font-weight: 700;
+      letter-spacing: .01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .btn-otp-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -8px rgba(76, 29, 149, .5);
+      color: #fff;
+    }
+
+    .btn-otp-primary:disabled {
+      opacity: .55;
+      transform: none;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-otp-primary .spinner-border {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .otp-resend {
+      font-size: .82rem;
+      color: #7a7290;
+      text-align: center;
+    }
+
+    .otp-resend a {
+      color: var(--purple);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .otp-resend a.disabled {
+      pointer-events: none;
+      color: #b3aac6;
+    }
+
+    .otp-change-email {
+      font-size: .82rem;
+      color: var(--purple);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .otp-alert {
+      font-size: .82rem;
+      border-radius: 10px;
+      padding: .6rem .85rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .otp-alert.err {
+      background: #fdecec;
+      color: #b42318;
+    }
+
+    .otp-alert.ok {
+      background: #eefaf1;
+      color: #0f7a3d;
+    }
+
+    .fade-swap {
+      animation: otpFadeIn .28s ease;
+    }
+
+    @keyframes otpFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .otp-success-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #eefaf1;
+      color: #0f7a3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto;
+    }
+
+    .session-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #e6e1f0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: #fbfaff;
+    }
+
+    .session-chip .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+    }
+
+    /* Toggle links between OTP / password modes */
+    .auth-mode-toggle {
+      font-size: .82rem;
+      color: #7a7290;
+      text-align: center;
+    }
+
+    .auth-mode-toggle a {
+      color: var(--purple);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .auth-mode-toggle a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 
 <body>
   <site-header></site-header>
 
-  <main class="login-page d-flex align-items-center py-5">
+  <main class="otp-page d-flex align-items-center py-5">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
-          <!-- Flip Wrapper -->
-          <div class="flip-wrapper">
-            <div class="flip-inner" id="flipInner">
-              <!-- FRONT: Login -->
-              <div class="card login-card border rounded-3 flip-front">
-                <div class="card-body p-4">
-                  <div class="text-center mb-3">
-                    <div class="login-logo mx-auto mb-3">
-                      <i class="fa-solid fa-chess-king"></i>
-                    </div>
-                    <h1 class="fw-800 mb-1" style="
-                          font-size: clamp(1.5rem, 4vw, 2rem);
-                          color: var(--purple);
-                        ">
-                      Login
-                    </h1>
-                    <p class="text-muted small mb-0">
-                      Welcome back! Sign in to your account.
-                    </p>
-                  </div>
-                  <div class="card-divider my-3"></div>
-                  <form id="loginForm" action="/dashboard/Dashboard.html" novalidate>
-                    <div class="mb-3">
-                      <label for="loginEmail" class="form-label fw-semibold small text-uppercase"
-                        style="letter-spacing: 0.04em">
-                        Username Or Email Address
-                        <span class="text-danger">*</span>
-                      </label>
-                      <div class="input-icon-wrap">
-                        <i class="fa-solid fa-user field-icon"></i>
-                        <input type="text" id="loginEmail" class="form-control" placeholder="Enter username or email"
-                          autocomplete="username" required />
-                      </div>
-                    </div>
-                    <div class="mb-3">
-                      <label for="loginPassword" class="form-label fw-semibold small text-uppercase"
-                        style="letter-spacing: 0.04em">
-                        Password <span class="text-danger">*</span>
-                      </label>
-                      <div class="input-icon-wrap">
-                        <i class="fa-solid fa-lock field-icon"></i>
-                        <input type="password" id="loginPassword" class="form-control has-eye"
-                          placeholder="Enter your password" autocomplete="current-password" required />
-                        <button type="button" class="eye-btn" id="togglePwd" aria-label="Toggle password">
-                          <i class="fa-solid fa-eye" id="eyeIcon"></i>
-                        </button>
-                      </div>
-                    </div>
-                    <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
-                      <button type="submit"
-                        class=" btn-register px-4 py-2 rounded-2 d-inline-flex align-items-center gap-2">
-                        Log In
-                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
-                      </button>
-                      <div class="form-check mb-0">
-                        <input class="form-check-input" type="checkbox" id="rememberMe" style="cursor: pointer" />
-                        <label class="form-check-label small" for="rememberMe" style="cursor: pointer">Remember
-                          Me</label>
-                      </div>
-                    </div>
-                    <a href="#" class="link-purple text-decoration-none small" id="forgotLink">Lost Your Password?</a>
-                  </form>
-                </div>
-              </div>
 
-              <!-- BACK: Reset Password -->
-              <div class="card login-card border rounded-3 shadow-sm flip-back">
-                <div class="card-body p-4">
-                  <div class="text-center mb-3">
-                    <div class="login-logo mx-auto mb-3" style="
-                          background: linear-gradient(
-                            135deg,
-                            var(--purple),
-                            #c026d3
-                          );
-                        ">
-                      <i class="fa-solid fa-key"></i>
-                    </div>
-                    <h1 class="fw-800 mb-1" style="
-                          font-size: clamp(1.5rem, 4vw, 2rem);
-                          color: var(--purple);
-                        ">
-                      Reset Password
-                    </h1>
-                    <p class="text-muted small mb-0">
-                      We'll send a reset link to your email.
-                    </p>
-                  </div>
-                  <div class="card-divider my-3"></div>
-                  <form action="" method="" id="resetForm">
-                    <p class="small text-dark mb-3" style="line-height: 1.75">
-                      Lost Your Password? Please Enter Your Username Or Email
-                      Address. You Will Receive A Link To Create A New
-                      Password Via Email.
-                    </p>
-                    <div class="mb-3">
-                      <label for="resetEmail" class="form-label fw-semibold small text-uppercase"
-                        style="letter-spacing: 0.04em">
-                        Username Or Email
-                      </label>
-                      <div class="input-icon-wrap">
-                        <i class="fa-solid fa-envelope field-icon"></i>
-                        <input type="text" id="resetEmail" class="form-control" placeholder="Enter username or email"
-                          required />
-                      </div>
-                    </div>
-                    <div class="d-flex align-items-center gap-3 flex-wrap mb-3">
-                      <button type="submit"
-                        class=" btn-register px-4 py-2 rounded-2 d-inline-flex align-items-center gap-2">
-                        Reset Password <i class="fa-solid fa-key"></i>
-                      </button>
-                    </div>
-                    <a href="#" class="link-purple text-decoration-none small d-inline-flex align-items-center gap-2"
-                      id="backToLogin">
-                      <i class="fa-solid fa-arrow-left"></i> Back To Login
-                    </a>
-                  </form>
-                </div>
+          <div class="otp-card p-4 p-md-5">
+
+            <!-- Header -->
+            <div class="text-center mb-4">
+              <div class="otp-logo mx-auto mb-3">
+                <i class="fa-solid fa-chess-king"></i>
               </div>
+              <div class="otp-eyebrow mb-1">Chess NYC</div>
+              <h1 class="fw-800 mb-1" style="font-size: clamp(1.4rem, 4vw, 1.9rem); color: var(--purple);"
+                id="otpTitle">
+                Sign in to continue
+              </h1>
+              <p class="text-muted small mb-0" id="otpSubtitle">
+                No password needed — we'll email you a one-time code.
+              </p>
             </div>
-            <!-- /flip-inner -->
-          </div>
-          <!-- /flip-wrapper -->
 
-          <!-- Signup CTA -->
-          <p class="text-center mt-3 small text-muted">
+            <!-- Step progress (2 states: email -> code). Only relevant to OTP mode. -->
+            <div class="otp-steps mb-4" id="otpSteps">
+              <div class="seg active" data-step="1"></div>
+              <div class="seg" data-step="2"></div>
+            </div>
+
+            <!-- Already-logged-in state -->
+            <div id="sessionState" class="d-none fade-swap">
+              <div class="session-chip mb-4">
+                <div class="avatar">JS</div>
+                <div class="flex-grow-1">
+                  <div class="fw-semibold small">You're signed in</div>
+                  <div class="text-muted" style="font-size:.75rem;">Continue below</div>
+                </div>
+              </div>
+              <button type="button" class="btn-otp-primary" id="continueToProducts">
+                Continue to Programs <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- STEP 1: Email (OTP mode) -->
+            <form id="emailForm" class="fade-swap">
+              <div class="mb-3">
+                <label for="otpEmail" class="form-label fw-semibold small text-uppercase" style="letter-spacing:.04em;">
+                  Email Address <span class="text-danger">*</span>
+                </label>
+                <div class="otp-input-wrap">
+                  <i class="fa-solid fa-envelope field-icon"></i>
+                  <input type="email" id="otpEmail" class="form-control" placeholder="you@example.com"
+                    autocomplete="email" required />
+                </div>
+              </div>
+
+              <div id="emailError" class="otp-alert err d-none mb-3">
+                <i class="fa-solid fa-circle-exclamation mt-1"></i>
+                <span>Enter a valid email address to continue.</span>
+              </div>
+
+              <button type="submit" class="btn-otp-primary" id="sendCodeBtn">
+                <span id="sendCodeLabel">Send Code</span>
+              </button>
+
+
+              <p class="auth-mode-toggle mt-3 mb-0">
+                <a href="#" id="togglePasswordLogin">Sign in with password instead</a>
+              </p>
+            </form>
+
+            <!-- PASSWORD LOGIN MODE -->
+            <form id="passwordForm" class="d-none">
+              <div class="mb-3">
+                <label for="pwEmail" class="form-label fw-semibold small text-uppercase" style="letter-spacing:.04em;">
+                  Email Address <span class="text-danger">*</span>
+                </label>
+                <div class="otp-input-wrap">
+                  <i class="fa-solid fa-envelope field-icon"></i>
+                  <input type="email" id="pwEmail" class="form-control" placeholder="you@example.com"
+                    autocomplete="email" required />
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center justify-content-between">
+                  <label for="pwPassword" class="form-label fw-semibold small text-uppercase mb-0"
+                    style="letter-spacing:.04em;">
+                    Password <span class="text-danger">*</span>
+                  </label>
+                </div>
+                <div class="otp-input-wrap mt-1">
+                  <i class="fa-solid fa-lock field-icon"></i>
+                  <input type="password" id="pwPassword" class="form-control has-toggle" placeholder="••••••••"
+                    autocomplete="current-password" required />
+                  <button type="button" id="pwToggleVisibility" class="field-toggle-btn" aria-label="Show password">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div id="passwordError" class="otp-alert err d-none mb-3">
+                <i class="fa-solid fa-circle-exclamation mt-1"></i>
+                <span>Invalid email or password.</span>
+              </div>
+
+              <button type="submit" class="btn-otp-primary" id="pwSubmitBtn">
+                <span id="pwSubmitLabel">Sign In</span>
+              </button>
+
+              <p class="auth-mode-toggle mt-3 mb-0">
+                <a href="#" id="toggleOtpLogin">Sign in with a one-time code instead</a>
+              </p>
+            </form>
+
+            <!-- STEP 2: OTP code -->
+            <form id="codeForm" class="d-none">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <label class="form-label fw-semibold small text-uppercase mb-0" style="letter-spacing:.04em;">
+                  Enter Code
+                </label>
+                <a href="#" id="changeEmail" class="otp-change-email">
+                  <span id="maskedEmail">j***@example.com</span> · Change
+                </a>
+              </div>
+
+              <div class="code-boxes mb-3" id="codeBoxes">
+                <input inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 1" />
+                <input inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 2" />
+                <input inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 3" />
+                <input inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 4" />
+                <input inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 5" />
+                <input inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 6" />
+              </div>
+
+              <div id="codeError" class="otp-alert err d-none mb-3">
+                <i class="fa-solid fa-circle-exclamation mt-1"></i>
+                <span>That code didn't match. Check your inbox and try again.</span>
+              </div>
+
+              <button type="submit" class="btn-otp-primary mb-3" id="verifyBtn">
+                <span id="verifyLabel">Verify &amp; Sign In</span>
+              </button>
+
+              <p class="otp-resend mb-0">
+                Didn't get it? <a href="#" id="resendLink">Resend code</a>
+                <span id="resendTimer" class="d-none">Resend in <span id="resendCount">30</span>s</span>
+              </p>
+            </form>
+
+            <!-- SUCCESS state -->
+            <div id="successState" class="d-none text-center fade-swap py-2">
+              <div class="otp-success-badge mb-3">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <h2 class="fw-800 mb-1" style="font-size:1.25rem; color: var(--purple);">You're signed in</h2>
+              <p class="text-muted small mb-4">Taking you to programs &amp; membership options.</p>
+              <button type="button" class="btn-otp-primary" id="proceedBtn">
+                Continue <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+          </div>
+
+          <p class="text-center mt-3 small text-muted mb-0">
+            By continuing you agree to Chess NYC's
+            <a href="#" class="link-purple text-decoration-underline">Terms</a> &amp;
+            <a href="#" class="link-purple text-decoration-underline">Privacy Policy</a>.
+          </p>
+
+          <p class="text-center mt-2 small text-muted mb-0">
             Don't Have Account?
             <a href="/membership-signup.html" class="link-purple fw-bold text-decoration-underline">Signup Here For Free
               Membership</a>
           </p>
+
         </div>
       </div>
     </div>
@@ -159,11 +478,13 @@
   <site-footer></site-footer>
   <script src="/components/site-header.js"></script>
   <script src="/components/site-footer.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script src="assets/js/my-account.js"></script>
+  <!-- Order matters: config.js defines API_BASE_URL/ENDPOINTS,
+       api.js defines window.api using them, otp-login.js uses both. -->
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/otp-login.js"></script>
 </body>
 
 </html>

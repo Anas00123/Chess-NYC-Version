@@ -1,23 +1,210 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cart page</title>
-    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
-   
-  </head>
-  <body class="ds-body">
-    <script src="/components/dashboard-shell.js" defer></script>
-    <dashboard-shell active="cart" page-title="card" username="bowive1490"></dashboard-shell>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart | Chess NYC</title>
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
+<body class="ds-body">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/components/dashboard-shell.js" defer></script>
+  <dashboard-shell active="cart" page-title="Shopping Cart"></dashboard-shell>
 
-   <div class="d-flex mt-5 justify-content-center">
-         <h1 class="fw-bold">Empty</h1>
-   </div>
+  <main class="py-4 px-3 px-md-4">
+    <div class="container-fluid">
+      <div class="row g-4">
 
-    <script src="/assets/bootstrap/bootstrap.js"></script>
-  </body>
+        <!-- Cart items -->
+        <div class="col-lg-8">
+          <div class="ds-card p-4 ds-animate">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <div class="ds-quick-icon" style="width:40px;height:40px;min-width:40px;font-size:1rem;">
+                <i class="fas fa-shopping-cart"></i>
+              </div>
+              <div>
+                <h2 class="ds-section-title mb-0" style="padding-bottom:0;">Your Cart</h2>
+              </div>
+            </div>
+            <p class="text-muted mb-3" id="cartSubtitle" style="font-size:0.875rem;">Loading your cart…</p>
+            <div id="cartItemsList">
+              <div class="text-center py-5">
+                <div class="spinner-border spinner-border-sm" style="color:#7c3aed;" role="status"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="col-lg-4">
+          <div class="ds-cart-summary ds-animate ds-delay-1" id="cartSummary">
+            <h3 style="font-size:1rem;font-weight:800;color:#1e0a3c;margin-bottom:1.25rem;">
+              <i class="fas fa-receipt me-2" style="color:#7c3aed;"></i>Order Summary
+            </h3>
+            <div class="ds-summary-row total">
+              <span>Total</span>
+              <span id="summaryTotal">$0.00</span>
+            </div>
+            <a href="/dashboard/checkout.html" class="btn-checkout-full" id="checkoutBtn" disabled>
+              <i class="fas fa-lock"></i> Proceed to Checkout
+            </a>
+            <p class="text-center text-muted mt-2 mb-0" style="font-size:0.72rem;">
+              <i class="fas fa-shield-halved me-1"></i>Payments secured by Stripe
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    let currentCart = null;
+
+    function fmtPrice(n) { return '$' + Number(n||0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function escHtml(s) { return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    document.addEventListener('DOMContentLoaded', loadCart);
+
+    async function loadCart() {
+      try {
+        const cart = await api.get(ENDPOINTS.CART);
+        if (!cart || !cart.cartItems || cart.cartItems.length === 0) { showEmpty(); return; }
+        currentCart = cart;
+        renderItems(cart);
+        renderSummary(cart);
+      } catch (err) {
+        if (err.status === 401) {
+          document.getElementById('cartItemsList').innerHTML = `
+            <div class="ds-cart-empty">
+              <i class="fas fa-user-lock"></i>
+              <p class="fw-bold mb-1" style="color:#374151;">Please sign in</p>
+              <p class="text-muted small mb-3">You need to be signed in to view your cart.</p>
+              <a href="/my-account.html" class="btn-ds-primary">Sign In</a>
+            </div>`;
+        } else {
+          document.getElementById('cartItemsList').innerHTML = `
+            <div class="ds-cart-empty">
+              <i class="fas fa-triangle-exclamation"></i>
+              <p class="fw-bold mb-1">Could not load cart</p>
+              <p class="text-muted small">${escHtml(err.message)}</p>
+            </div>`;
+        }
+      }
+    }
+
+    function showEmpty() {
+      document.getElementById('cartSubtitle').textContent = 'Your cart is empty';
+      document.getElementById('cartItemsList').innerHTML = `
+        <div class="ds-cart-empty">
+          <i class="fas fa-shopping-cart"></i>
+          <p class="fw-bold mb-1" style="color:#374151;">Your cart is empty</p>
+          <p class="text-muted small mb-3">Browse our programs and add items to get started.</p>
+          <a href="/product/shop.html" class="btn-ds-primary">
+            <i class="fas fa-chess-knight"></i> Browse Programs
+          </a>
+        </div>`;
+      document.getElementById('checkoutBtn').disabled = true;
+    }
+
+    function renderItems(cart) {
+      const items = cart.cartItems || [];
+      document.getElementById('cartSubtitle').textContent = `${items.length} item${items.length !== 1 ? 's' : ''} in your cart`;
+
+      document.getElementById('cartItemsList').innerHTML = items.map(item => {
+        const addonsHtml = (item.addons || []).map(a =>
+          `<span class="ds-cart-chip">${escHtml(a.addonName)} ×${a.quantity}</span>`
+        ).join('');
+
+        const selections = item.selections || item.dynamicFields || [];
+        const fieldsHtml = selections.map(f => {
+          const name = f.attributeName || f.attributeDefinitionName || f.name || 'Option';
+          const val  = f.selectedValue || f.value || '';
+          return `<div style="font-size:0.78rem;color:#6b7280;">${escHtml(name)}: <strong>${escHtml(val)}</strong></div>`;
+        }).join('');
+
+        return `
+          <div class="ds-cart-item" data-item-id="${item.id}">
+            <div class="ds-cart-thumb">
+              <i class="fas fa-chess-knight"></i>
+            </div>
+            <div class="flex-grow-1 min-width-0">
+              <div class="ds-cart-name">${escHtml(item.productName || 'Product #' + item.productId)}</div>
+              ${item.studentName ? `<div class="ds-cart-meta">Student: ${escHtml(item.studentName)}</div>` : ''}
+              ${fieldsHtml ? `<div class="mt-1">${fieldsHtml}</div>` : ''}
+              ${addonsHtml ? `<div class="mt-1">${addonsHtml}</div>` : ''}
+              <div class="ds-qty mt-2">
+                <button class="qty-btn-minus" data-item-id="${item.id}" data-current="${item.quantity}">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <span>${item.quantity || 1}</span>
+                <button class="qty-btn-plus" data-item-id="${item.id}" data-current="${item.quantity}">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+            <div class="d-flex flex-column align-items-end gap-1">
+              <div class="ds-cart-price">${fmtPrice(item.totalPrice)}</div>
+              <button class="ds-cart-remove" data-item-id="${item.id}" title="Remove item">
+                <i class="fas fa-trash-can"></i>
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Bind events
+      document.querySelectorAll('.ds-cart-remove').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = parseInt(btn.dataset.itemId);
+          btn.disabled = true;
+          try {
+            await api.delete(ENDPOINTS.CART_ITEMS + '/' + id);
+            loadCart();
+          } catch (err) { console.error(err); btn.disabled = false; }
+        });
+      });
+
+      document.querySelectorAll('.qty-btn-minus').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id  = parseInt(btn.dataset.itemId);
+          const qty = parseInt(btn.dataset.current);
+          if (qty <= 1) return;
+          btn.disabled = true;
+          updateQuantity(id, qty - 1);
+        });
+      });
+
+      document.querySelectorAll('.qty-btn-plus').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id  = parseInt(btn.dataset.itemId);
+          const qty = parseInt(btn.dataset.current);
+          btn.disabled = true;
+          updateQuantity(id, qty + 1);
+        });
+      });
+    }
+
+    async function updateQuantity(itemId, newQty) {
+      try {
+        await api.put(ENDPOINTS.CART_ITEMS + '/' + itemId + '?quantity=' + newQty);
+        loadCart();
+      } catch (err) { console.error(err); alert('Failed to update quantity'); loadCart(); }
+    }
+
+    function renderSummary(cart) {
+      document.getElementById('summaryTotal').textContent = fmtPrice(cart.cartTotal || 0);
+      const btn = document.getElementById('checkoutBtn');
+      if (btn) btn.removeAttribute('disabled');
+    }
+  })();
+  </script>
+</body>
 </html>

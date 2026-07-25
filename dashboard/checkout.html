@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Chess NYC</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --purple: #57058b;
+      --purple-dark: #3c0662;
+      --purple-light: #f3e9fb;
+      --gold: #d4a017;
+      --gold-light: #fdf6e3;
+      --bg: #faf8fc;
+      --card-bg: #ffffff;
+      --border: #e8dff1;
+      --text-main: #1f1626;
+      --text-muted: #7a6f85;
+      --danger: #ef4444;
+      --success: #0f7a3d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .checkout-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .checkout-container { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .checkout-header {
+      padding: 1.5rem 0;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .checkout-header img { height: 50px; }
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .back-link:hover { color: var(--purple); }
+
+    .glass-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(87,5,139,0.05), 0 2px 4px -2px rgba(87,5,139,0.06);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--purple), var(--gold));
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--purple);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    h2 i { color: var(--gold); font-size: 1.05rem; }
+
+    .input-group { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .input-field {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+    .input-field:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(87, 5, 139, 0.1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-secondary {
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid #e3cdf5;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #ecdbf9; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: white;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 14px rgba(87, 5, 139, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(87, 5, 139, 0.35);
+    }
+    .btn-primary:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+    .item-list::-webkit-scrollbar { width: 4px; }
+    .item-list::-webkit-scrollbar-thumb { background: #d9c5ea; border-radius: 4px; }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-title { font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem; font-size: 0.95rem; }
+    .item-meta { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .item-price { font-weight: 700; color: var(--text-main); }
+
+    .addon-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background: var(--purple-light);
+      color: var(--purple);
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-top: 0.25rem;
+      margin-right: 4px;
+    }
+
+    .coupon-eligible-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--success);
+      background: #e9f9ef;
+      border: 1px solid #b9ecc9;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
+    .coupon-ineligible-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f4f1f7;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
+
+    .cost-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .cost-row { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.95rem; }
+    .cost-row.discount { color: var(--success); font-weight: 600; }
+    .cost-row.total {
+      color: var(--purple);
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-top: 0.5rem;
+      padding-top: 0.9rem;
+      border-top: 2px solid var(--gold);
+      align-items: center;
+    }
+
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+      display: none;
+      align-items: flex-start;
+      gap: 0.5rem;
+      animation: slideIn 0.3s ease-out;
+      flex-direction: column;
+    }
+    .alert.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; display: flex; }
+    .alert.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; display: flex; }
+    .alert-main-line { display: flex; align-items: center; gap: 0.5rem; }
+    .alert-products-line {
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0.9;
+      padding-left: 1.5rem;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .spinner {
+      display: none;
+      width: 20px; height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+      margin-right: 0.5rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn.loading .spinner { display: inline-block; }
+    .btn.loading .btn-text { display: none; }
+
+    .skeleton {
+      background: linear-gradient(90deg, #f3ecf9 25%, #e8d9f2 50%, #f3ecf9 75%);
+      background-size: 200% 100%;
+      animation: skeletonLoading 1.5s infinite;
+      border-radius: 4px;
+    }
+    @keyframes skeletonLoading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .skeleton-text { height: 16px; width: 100%; margin-bottom: 8px; }
+    .skeleton-title { height: 20px; width: 60%; margin-bottom: 12px; }
+
+    .textarea-field {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      resize: vertical;
+      min-height: 100px;
+      margin-top: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .textarea-field:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(87, 5, 139, 0.1);
+    }
+
+    .stripe-note {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .stripe-note i { font-size: 1.7rem; color: #635bff; vertical-align: middle; }
+    .stripe-note span { vertical-align: middle; margin-left: 0.5rem; }
+
+    /* Amazon-style saved line under the grand total */
+    .saved-row {
+      display: none;
+      justify-content: flex-end;
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: -0.4rem;
+    }
+    .saved-row i { margin-right: 4px; }
+  </style>
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
+<body>
+
+  <div class="checkout-container">
+
+    <!-- Left Column: Actions -->
+    <div>
+      <div class="checkout-header">
+        <a href="/index.html"><img src="/assets/images/shared/header-logo.png" alt="Chess NYC"></a>
+        <a href="/dashboard/cart.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Cart</a>
+      </div>
+
+      <div class="glass-card" style="margin-bottom: 2rem;">
+        <h2><i class="fa-solid fa-lock"></i> Payment Details</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Review your order and securely proceed to Stripe for payment.</p>
+
+        <div style="margin-bottom: 2rem;">
+          <label style="display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main);">Promo / Coupon Code</label>
+          <div class="input-group">
+            <input type="text" id="couponInput" class="input-field" placeholder="Enter code (e.g. SUMMER10)">
+            <button id="applyCouponBtn" class="btn btn-secondary">Apply</button>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem;">
+            <i class="fa-solid fa-circle-info"></i> Coupons apply to product prices only — add-on costs aren't discounted.
+          </div>
+          <div id="couponAlert" class="alert"></div>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <label style="display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main);">Order Notes (Optional)</label>
+          <textarea id="orderNotes" class="textarea-field" placeholder="Any special instructions for this order?"></textarea>
+        </div>
+
+        <button id="placeOrderBtn" class="btn btn-primary" disabled>
+          <span class="spinner"></span>
+          <span class="btn-text">Proceed to Payment <i class="fa-solid fa-lock" style="margin-left: 0.5rem;"></i></span>
+        </button>
+        <div class="stripe-note">
+          <i class="fa-brands fa-stripe"></i>
+          <span>Payments are secure and encrypted.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Order Summary -->
+    <div style="margin-top: 1.5rem;">
+      <div class="glass-card" style="position: sticky; top: 2rem;">
+        <h2><i class="fa-solid fa-receipt"></i> Order Summary</h2>
+
+        <div id="itemsContainer" class="item-list">
+          <div class="summary-item">
+            <div style="flex:1;">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+            </div>
+          </div>
+          <div class="summary-item">
+            <div style="flex:1;">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cost-breakdown">
+          <div class="cost-row">
+            <span>Subtotal</span>
+            <span id="uiSubtotal" class="skeleton" style="width: 60px; height: 20px; display:inline-block;"></span>
+          </div>
+          <div class="cost-row discount" id="discountRow" style="display: none;">
+            <span>Coupon Discount</span>
+            <span id="uiDiscount">-$0.00</span>
+          </div>
+          <div class="cost-row" id="addonsRow" style="display: none;">
+            <span>Addons Total</span>
+            <span id="uiAddons">$0.00</span>
+          </div>
+          <div class="cost-row" id="taxRow" style="display: none;">
+            <span>Tax</span>
+            <span id="uiTax">$0.00</span>
+          </div>
+          <div class="cost-row total">
+            <span>Grand Total</span>
+            <span>
+              <span id="uiGrandTotalOriginal" style="display:none; text-decoration:line-through; color:#a89bb0; font-size:0.65em; font-weight:600; margin-right:8px;"></span>
+              <span id="uiGrandTotal" class="skeleton" style="width: 80px; height: 28px; display:inline-block;"></span>
+            </span>
+          </div>
+          <div class="saved-row" id="savedRow">
+            <span id="uiSaved"><i class="fa-solid fa-tag"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/dashboard/assets/js/checkout.js"></script>
+</body>
+</html>

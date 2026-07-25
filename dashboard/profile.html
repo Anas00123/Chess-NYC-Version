@@ -1,485 +1,933 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profile | Chess NYC</title>
-    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
-  </head>
-  <body class="ds-body">
-    <script src="/components/dashboard-shell.js" defer></script>
-    <dashboard-shell
-      active="profile"
-      page-title="Profile | Chess NYC"
-      username="bowive1490"
-    ></dashboard-shell>
 
-    <main class="py-4 px-lg-3 px-md-4">
-      <div class="container-fluid">
-        <div
-          class="bg-white border rounded-3 shadow-sm p-lg-4 p-md-5"
-          style="max-width: 820px"
-        >
-          <form action="" method="post" novalidate>
-            <span class="section-label m-2">My Profile</span>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Students | Chess NYC</title>
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  <style>
+    .student-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      background: #fff;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
 
-            <div id="students-container"></div>
+    .student-item:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-color: rgba(87, 5, 139, 0.2);
+    }
 
-            <button
-              class="cc-add-btn mt-2"
-              type="button"
-              onclick="addStudent()"
-            >
-              <i class="fa-solid fa-plus"></i> Add Another Student
-            </button>
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
 
-            <div class="section-divider my-4"></div>
+    .student-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(87, 5, 139, 0.08);
+      color: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
 
-            <div class="text-center pt-2">
-              <button class="btn-register" type="submit">
-                <i class="fa-solid fa-user-check me-2"></i> Register
-              </button>
+    .student-name-text {
+      font-weight: 600;
+      color: #1f2937;
+      font-size: 0.95rem;
+    }
+
+    .student-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .action-btn-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      color: #4b5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn-circle:hover {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+
+    .action-btn-circle.btn-delete:hover {
+      background: #ef4444;
+      color: #fff;
+      border-color: #ef4444;
+    }
+
+    .profile-empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border: 2px dashed #e5e7eb;
+      border-radius: 12px;
+      background: #fff;
+      color: #6b7280;
+    }
+
+    .view-detail-row {
+      padding: 0.65rem 0.25rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .view-detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .view-detail-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #9ca3af;
+      margin-bottom: 2px;
+    }
+
+    .view-detail-val {
+      font-weight: 600;
+      color: #1f2937;
+      font-size: 0.95rem;
+    }
+
+    /* ══════════════════════════════════════════════
+         Icon-input pattern — previously referenced
+         (.input-icon-wrap / .field-icon / .ol-select-wrap /
+         .ol-select-icon) but never defined anywhere. That
+         was the root cause of the broken modal UI: every
+         icon rendered unstyled and overlapped the text.
+         ══════════════════════════════════════════════ */
+    .input-icon-wrap {
+      position: relative;
+    }
+
+    .input-icon-wrap .field-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      font-size: 0.85rem;
+      pointer-events: none;
+      transition: color 0.18s;
+      z-index: 2;
+    }
+
+    .input-icon-wrap .form-control {
+      padding-left: 2.5rem;
+    }
+
+    .input-icon-wrap:focus-within .field-icon {
+      color: var(--purple);
+    }
+
+    .ol-select-wrap {
+      position: relative;
+    }
+
+    .ol-select-wrap .ol-select-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      font-size: 0.85rem;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .ol-select-wrap .form-select {
+      padding-left: 2.5rem;
+    }
+
+    .ol-select-wrap:focus-within .ol-select-icon {
+      color: var(--purple);
+    }
+
+    /* ── Modal shell polish ── */
+    #studentFormModal .modal-dialog,
+    #viewStudentModal .modal-dialog {
+      max-width: 740px;
+    }
+
+    #studentFormModal .modal-content,
+    #viewStudentModal .modal-content {
+      border-radius: 16px;
+      border: none;
+      box-shadow: 0 20px 60px rgba(87, 5, 139, 0.18);
+      overflow: hidden;
+    }
+
+    #studentFormModal .modal-header,
+    #viewStudentModal .modal-header {
+      background: var(--purple);
+      padding: 1.15rem 1.5rem;
+      border-bottom: none;
+    }
+
+    #studentFormModal .modal-header .modal-title,
+    #viewStudentModal .modal-header .modal-title {
+      color: #fff !important;
+      font-size: 1.05rem;
+    }
+
+    #studentFormModal .modal-header .btn-close,
+    #viewStudentModal .modal-header .btn-close {
+      filter: invert(1) brightness(2);
+      opacity: 0.85;
+    }
+
+    #studentFormModal .modal-body {
+      padding: 1.5rem;
+      max-height: calc(100vh - 210px);
+      overflow-y: auto;
+    }
+
+    #studentFormModal .modal-footer,
+    #viewStudentModal .modal-footer {
+      border-top: 1px solid #f0edf5;
+      padding: 1rem 1.5rem;
+    }
+
+    /* ── Edit modal: section grouping ── */
+    .sf-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .sf-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .sf-section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--purple);
+      margin-bottom: 0.85rem;
+    }
+
+    .sf-section-label i {
+      font-size: 0.78rem;
+      color: var(--gold-dark, #b8860b);
+    }
+
+    .sf-section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #ece5f5;
+    }
+
+    .sf-field-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .sf-field-label .req {
+      color: var(--purple);
+      margin-left: 2px;
+    }
+
+    /* ── View modal: grouped layout ── */
+    #viewStudentModal .view-group-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--purple);
+      margin: 1.1rem 0 0.5rem;
+    }
+
+    #viewStudentModal .view-group-label:first-child {
+      margin-top: 0;
+    }
+
+    #viewStudentModal .view-group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #ece5f5;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
+
+<body class="ds-body">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/components/dashboard-shell.js" defer></script>
+  <dashboard-shell active="profile" page-title="My Students"></dashboard-shell>
+
+  <main class="py-4 px-3 px-md-4">
+    <div class="container-fluid">
+      <div class="ds-card p-4 ds-animate" style="max-width: 860px; margin: 0 auto;">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="ds-quick-icon" style="width:44px;height:44px;min-width:44px;font-size:1rem;">
+              <i class="fas fa-user-graduate"></i>
             </div>
-          </form>
+            <div>
+              <h2 class="ds-section-title mb-0" style="padding-bottom:0;">My Students</h2>
+              <p class="text-muted mb-0" style="font-size:0.82rem;">Manage students linked to your account.</p>
+            </div>
+          </div>
+          <button class="btn-ds-primary" id="addStudentBtn" style="padding:0.55rem 1.25rem;font-size:0.875rem;">
+            <i class="fas fa-plus"></i> Add Student
+          </button>
+        </div>
+
+        <div id="studentsLoading">
+          <div class="text-center py-5">
+            <div class="spinner-border spinner-border-sm mb-2" style="color:#7c3aed;" role="status"></div>
+            <div class="text-muted" style="font-size:0.875rem;">Loading students…</div>
+          </div>
+        </div>
+
+        <div id="studentsList" style="display:none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- View Student Modal -->
+  <div class="modal fade" id="viewStudentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-user me-1"></i> Student Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="view-group-label"><i class="fa-solid fa-id-badge"></i> Basic Information</div>
+          <div class="row g-2">
+            <div class="col-md-6 view-detail-row">
+              <div class="view-detail-label">Student Name</div>
+              <div class="view-detail-val" id="viewStudentName">—</div>
+            </div>
+            <div class="col-md-6 view-detail-row">
+              <div class="view-detail-label">Date of Birth</div>
+              <div class="view-detail-val" id="viewStudentDOB">—</div>
+            </div>
+            <div class="col-md-6 view-detail-row">
+              <div class="view-detail-label">School</div>
+              <div class="view-detail-val" id="viewStudentSchool">—</div>
+            </div>
+            <div class="col-md-6 view-detail-row">
+              <div class="view-detail-label">Grade</div>
+              <div class="view-detail-val" id="viewStudentGrade">—</div>
+            </div>
+            <div class="col-md-6 view-detail-row">
+              <div class="view-detail-label">Class Room</div>
+              <div class="view-detail-val" id="viewStudentClassRoom">—</div>
+            </div>
+          </div>
+
+          <div class="view-group-label"><i class="fa-solid fa-chess-king"></i> USCF Rating</div>
+          <div class="row g-2">
+            <div class="col-md-4 view-detail-row">
+              <div class="view-detail-label">USCF ID</div>
+              <div class="view-detail-val" id="viewStudentUSCFID">—</div>
+            </div>
+            <div class="col-md-4 view-detail-row">
+              <div class="view-detail-label">USCF Rating</div>
+              <div class="view-detail-val" id="viewStudentUSCFRating">—</div>
+            </div>
+            <div class="col-md-4 view-detail-row">
+              <div class="view-detail-label">Non-USCF Rating Details</div>
+              <div class="view-detail-val" id="viewStudentIntlRating">—</div>
+            </div>
+          </div>
+
+          <div class="view-group-label"><i class="fa-solid fa-face-smile"></i> Personality &amp; Preferences</div>
+          <div class="row g-2">
+            <div class="col-md-3 view-detail-row">
+              <div class="view-detail-label">Competitiveness</div>
+              <div class="view-detail-val" id="viewStudentCompetitive">—</div>
+            </div>
+            <div class="col-md-3 view-detail-row">
+              <div class="view-detail-label">Focus Level</div>
+              <div class="view-detail-val" id="viewStudentFocus">—</div>
+            </div>
+            <div class="col-md-3 view-detail-row">
+              <div class="view-detail-label">Academics Interest</div>
+              <div class="view-detail-val" id="viewStudentAcademics">—</div>
+            </div>
+            <div class="col-md-3 view-detail-row">
+              <div class="view-detail-label">Personality Type</div>
+              <div class="view-detail-val" id="viewStudentPersonality">—</div>
+            </div>
+            <div class="col-md-3 view-detail-row">
+              <div class="view-detail-label">Sports Interest</div>
+              <div class="view-detail-val" id="viewStudentSports">—</div>
+            </div>
+            <div class="col-md-3 view-detail-row">
+              <div class="view-detail-label">Chess Skill Level</div>
+              <div class="view-detail-val" id="viewStudentChessSkill">—</div>
+            </div>
+            <div class="col-md-3 view-detail-row">
+              <div class="view-detail-label">Confidence Level</div>
+              <div class="view-detail-val" id="viewStudentConfidence">—</div>
+            </div>
+            <div class="col-md-3 view-detail-row">
+              <div class="view-detail-label">Math Interest</div>
+              <div class="view-detail-val" id="viewStudentMath">—</div>
+            </div>
+          </div>
+
+          <div class="view-group-label"><i class="fa-solid fa-comment-dots"></i> Notes</div>
+          <div class="view-detail-row">
+            <div class="view-detail-val" id="viewStudentNotes">—</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
-    </main>
-
-    <script src="/assets/bootstrap/bootstrap.js"></script>
-    <script>
-      /* ---------- Field Helpers ---------- */
-      function selectField(
-        name,
-        label,
-        options,
-        required = false,
-        icon = "",
-        id = name,
-      ) {
-        return `
-    <div class="col-sm-6">
-      <label class="field-label" for="${id}">
-        ${label}
-        ${required ? '<span class="req">*</span>' : ""}
-      </label>
-
-      <div class="ol-select-wrap">
-        ${icon ? `<i class="ol-select-icon fa-solid fa-${icon}"></i>` : ""}
-
-        <select
-          class="form-select"
-          id="${id}"
-          name="${name}"
-          ${required ? "required" : ""}
-        >
-          <option value="">Choose an option</option>
-
-          ${options
-            .map(
-              (o) => `
-                <option value="${o.value ?? o}">
-                  ${o.label ?? o}
-                </option>
-              `,
-            )
-            .join("")}
-        </select>
-      </div>
     </div>
-  `;
-      }
+  </div>
 
-      function inputField(
-        name,
-        label,
-        type = "text",
-        placeholder = "",
-        required = false,
-        colClass = "col-sm-6",
-        icon = "",
-        id = name,
-        extraAttrs = "",
-      ) {
-        const input = `
-    <input
-      type="${type}"
-      class="form-control"
-      id="${id}"
-      name="${name}"
-      placeholder="${placeholder}"
-      ${required ? "required" : ""}
-      ${extraAttrs}
-    />
-  `;
-
-        return `
-    <div class="${colClass}">
-      <label class="field-label" for="${id}">
-        ${label}
-        ${required ? '<span class="req">*</span>' : ""}
-      </label>
-
-      ${
-        icon
-          ? `
-          <div class="input-icon-wrap">
-            <i class="field-icon fa-solid fa-${icon}"></i>
-            ${input}
+  <!-- Edit Student Modal -->
+  <div class="modal fade" id="studentFormModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <form id="studentForm" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold" id="studentFormTitle"><i class="fa-solid fa-user-pen me-1"></i> Add Student
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
-        `
-          : input
-      }
-    </div>
-  `;
-      }
+          <div class="modal-body">
+            <div id="modalAlert" class="alert d-none mb-3 py-2 px-3 small"
+              style="border-radius:8px; background:#fdecec; color:#b42318; border:1px solid #fecdca;"></div>
 
-      /* ---------- Options ---------- */
-      const competitiveOpts = [
-        "Very Competitive",
-        "Competitive",
-        "Somewhat Competitive",
-        "Not Competitive",
-      ];
+            <input type="hidden" id="form-student-id">
 
-      const focusOpts = ["Excellent", "Good", "Average", "Needs Improvement"];
+            <!-- Basic Info -->
+            <div class="sf-section">
+              <div class="sf-section-label"><i class="fa-solid fa-id-badge"></i> Basic Information</div>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="sf-field-label" for="form-p-name">Student Name <span class="req">*</span></label>
+                  <div class="input-icon-wrap">
+                    <i class="field-icon fa-solid fa-user"></i>
+                    <input type="text" class="form-control" id="form-p-name" placeholder="Full name" required />
+                  </div>
+                </div>
 
-      const academicsOpts = ["Loves it", "Likes it", "Neutral", "Dislikes it"];
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-dob">Date of Birth <span class="req">*</span></label>
+                  <div class="input-icon-wrap">
+                    <i class="field-icon fa-solid fa-cake-candles"></i>
+                    <input type="date" class="form-control" id="form-p-dob" required />
+                  </div>
+                </div>
 
-      const personalityOpts = [
-        "Very Outgoing",
-        "Outgoing",
-        "Introverted",
-        "Very Introverted",
-      ];
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-school">School (if applicable)</label>
+                  <div class="input-icon-wrap">
+                    <i class="field-icon fa-solid fa-school"></i>
+                    <input type="text" class="form-control" id="form-p-school" placeholder="School name" />
+                  </div>
+                </div>
 
-      const sportsOpts = [
-        "Loves Sports",
-        "Likes Sports",
-        "Neutral",
-        "Dislikes Sports",
-      ];
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-grade">Grade (optional)</label>
+                  <div class="ol-select-wrap">
+                    <i class="ol-select-icon fa-solid fa-graduation-cap"></i>
+                    <select class="form-select" id="form-p-grade">
+                      <option value="">Choose an option</option>
+                    </select>
+                  </div>
+                </div>
 
-      const skillOpts = [
-        "Beginner",
-        "Novice",
-        "Intermediate",
-        "Advanced",
-        "Expert",
-      ];
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-classroom">Class Room <span class="req">*</span></label>
+                  <div class="input-icon-wrap">
+                    <i class="field-icon fa-solid fa-door-open"></i>
+                    <input type="text" class="form-control" id="form-p-classroom" placeholder="e.g. 2-210" required />
+                  </div>
+                </div>
+              </div>
+            </div>
 
-      const confidenceOpts = [
-        "Very Confident",
-        "Confident",
-        "Somewhat Confident",
-        "Not Confident",
-      ];
+            <!-- USCF -->
+            <div class="sf-section">
+              <div class="sf-section-label"><i class="fa-solid fa-chess-king"></i> USCF Rating</div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-uscf-id">USCF Identification Number</label>
+                  <div class="input-icon-wrap">
+                    <i class="field-icon fa-solid fa-id-card"></i>
+                    <input type="text" class="form-control" id="form-p-uscf-id" placeholder="Leave blank if none" />
+                  </div>
+                </div>
 
-      const mathOpts = ["Loves Math", "Likes Math", "Neutral", "Dislikes Math"];
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-uscf-rating">USCF Current Rating</label>
+                  <div class="input-icon-wrap">
+                    <i class="field-icon fa-solid fa-ranking-star"></i>
+                    <input type="text" class="form-control" id="form-p-uscf-rating" placeholder="e.g. 1200" />
+                  </div>
+                </div>
 
-      const gradeOpts = [
-        "K",
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9",
-        "10",
-        "11",
-        "12",
-      ];
+                <div class="col-12">
+                  <label class="sf-field-label" for="form-p-intl-rating">Non-USCF rating details</label>
+                  <div class="input-icon-wrap">
+                    <i class="field-icon fa-solid fa-earth-americas"></i>
+                    <input type="text" class="form-control" id="form-p-intl-rating"
+                      placeholder="Provide details if applicable" />
+                  </div>
+                </div>
+              </div>
+            </div>
 
-      /* ---------- Student Counter ---------- */
-      let studentUID = 0;
+            <!-- Personality & Options -->
+            <div class="sf-section">
+              <div class="sf-section-label"><i class="fa-solid fa-face-smile"></i> Personality &amp; Preferences</div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-competitive">How Competitive? <span
+                      class="req">*</span></label>
+                  <div class="ol-select-wrap">
+                    <i class="ol-select-icon fa-solid fa-trophy"></i>
+                    <select class="form-select" id="form-p-competitive" required></select>
+                  </div>
+                </div>
 
-      /* ---------- Add Student ---------- */
-      function addStudent() {
-        const container = document.getElementById("students-container");
-        if (!container) return;
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-focus">How's Their Focus? <span class="req">*</span></label>
+                  <div class="ol-select-wrap">
+                    <i class="ol-select-icon fa-solid fa-eye"></i>
+                    <select class="form-select" id="form-p-focus" required></select>
+                  </div>
+                </div>
 
-        studentUID++;
-        const uid = studentUID;
-        const displayNum = container.children.length + 1;
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-academics">Enjoy Academics? <span
+                      class="req">*</span></label>
+                  <div class="ol-select-wrap">
+                    <i class="ol-select-icon fa-solid fa-book"></i>
+                    <select class="form-select" id="form-p-academics" required></select>
+                  </div>
+                </div>
 
-        const block = document.createElement("div");
-        block.className = "student-block";
-        block.dataset.uid = uid;
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-personality">Outgoing or Introverted? <span
+                      class="req">*</span></label>
+                  <div class="ol-select-wrap">
+                    <i class="ol-select-icon fa-solid fa-comments"></i>
+                    <select class="form-select" id="form-p-personality" required></select>
+                  </div>
+                </div>
 
-        block.innerHTML = `
-    <div class="student-header mb-3">
-      <div class="student-title">
-        <span class="student-num">${displayNum}</span>
-        Student ${displayNum}
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-sports">Enjoy Sports? <span class="req">*</span></label>
+                  <div class="ol-select-wrap">
+                    <i class="ol-select-icon fa-solid fa-futbol"></i>
+                    <select class="form-select" id="form-p-sports" required></select>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-chess-skill">Chess Skill Level <span
+                      class="req">*</span></label>
+                  <div class="ol-select-wrap">
+                    <i class="ol-select-icon fa-solid fa-chess-knight"></i>
+                    <select class="form-select" id="form-p-chess-skill" required></select>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-confidence">Confidence Level? <span
+                      class="req">*</span></label>
+                  <div class="ol-select-wrap">
+                    <i class="ol-select-icon fa-solid fa-bolt"></i>
+                    <select class="form-select" id="form-p-confidence" required></select>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="sf-field-label" for="form-p-math">Like Math? <span class="req">*</span></label>
+                  <div class="ol-select-wrap">
+                    <i class="ol-select-icon fa-solid fa-calculator"></i>
+                    <select class="form-select" id="form-p-math" required></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="sf-section">
+              <div class="sf-section-label"><i class="fa-solid fa-comment-dots"></i> Notes</div>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="sf-field-label" for="form-p-notes">Please Provide Details Here</label>
+                  <div class="input-icon-wrap">
+                    <i class="field-icon fa-solid fa-comment-dots"></i>
+                    <input type="text" class="form-control" id="form-p-notes" placeholder="Any additional info" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn text-white px-3" id="formSubmitBtn" style="background:var(--purple);">
+              <i class="fa-solid fa-save me-1"></i>Save Student
+            </button>
+          </div>
+        </form>
       </div>
-
-      <button
-        type="button"
-        class="sr-remove"
-        aria-label="Remove student"
-      >
-        <i class="fa-solid fa-trash"></i>
-      </button>
     </div>
+  </div>
 
-    <div class="row g-3">
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script>
+    (function () {
+      'use strict';
 
-      ${inputField(
-        `student_name_${uid}`,
-        "Student Name",
-        "text",
-        "Full name",
-        true,
-        "col-12",
-        "user",
-        `student_name_${uid}`,
-      )}
+      let students = [];
 
-      ${selectField(
-        `competitive_${uid}`,
-        "How Competitive?",
-        competitiveOpts,
-        true,
-        "trophy",
-        `competitive_${uid}`,
-      )}
+      // Modals
+      const viewModal = new bootstrap.Modal(document.getElementById('viewStudentModal'));
+      const formModal = new bootstrap.Modal(document.getElementById('studentFormModal'));
 
-      ${selectField(
-        `focus_${uid}`,
-        "How's Their Focus?",
-        focusOpts,
-        true,
-        "eye",
-        `focus_${uid}`,
-      )}
+      // Form Fields
+      const studentForm = document.getElementById('studentForm');
+      const modalAlert = document.getElementById('modalAlert');
+      const formStudentId = document.getElementById('form-student-id');
+      const formName = document.getElementById('form-p-name');
+      const formDob = document.getElementById('form-p-dob');
+      const formSchool = document.getElementById('form-p-school');
+      const formGrade = document.getElementById('form-p-grade');
+      const formClassroom = document.getElementById('form-p-classroom');
+      const formUscfId = document.getElementById('form-p-uscf-id');
+      const formUscfRating = document.getElementById('form-p-uscf-rating');
+      const formIntlRating = document.getElementById('form-p-intl-rating');
+      const formCompetitive = document.getElementById('form-p-competitive');
+      const formFocus = document.getElementById('form-p-focus');
+      const formAcademics = document.getElementById('form-p-academics');
+      const formPersonality = document.getElementById('form-p-personality');
+      const formSports = document.getElementById('form-p-sports');
+      const formChessSkill = document.getElementById('form-p-chess-skill');
+      const formConfidence = document.getElementById('form-p-confidence');
+      const formMath = document.getElementById('form-p-math');
+      const formNotes = document.getElementById('form-p-notes');
 
-      ${selectField(
-        `academics_${uid}`,
-        "Enjoy Academics?",
-        academicsOpts,
-        true,
-        "book",
-        `academics_${uid}`,
-      )}
+      // Dropdown Options
+      const competitiveOpts = ["Very Competitive", "Competitive", "Somewhat Competitive", "Not Competitive"];
+      const focusOpts = ["Excellent", "Good", "Average", "Needs Improvement"];
+      const academicsOpts = ["Loves it", "Likes it", "Neutral", "Dislikes it"];
+      const personalityOpts = ["Very Outgoing", "Outgoing", "Introverted", "Very Introverted"];
+      const sportsOpts = ["Loves Sports", "Likes Sports", "Neutral", "Dislikes Sports"];
+      const skillOpts = ["Beginner", "Novice", "Intermediate", "Advanced", "Expert"];
+      const confidenceOpts = ["Very Confident", "Confident", "Somewhat Confident", "Not Confident"];
+      const mathOpts = ["Loves Math", "Likes Math", "Neutral", "Dislikes Math"];
+      const gradeOpts = ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
 
-      ${selectField(
-        `personality_${uid}`,
-        "Outgoing or Introverted?",
-        personalityOpts,
-        true,
-        "comments",
-        `personality_${uid}`,
-      )}
-
-      ${selectField(
-        `sports_${uid}`,
-        "Enjoy Sports?",
-        sportsOpts,
-        true,
-        "futbol",
-        `sports_${uid}`,
-      )}
-
-      ${selectField(
-        `skill_${uid}`,
-        "Chess Skill Level",
-        skillOpts,
-        true,
-        "chess-knight",
-        `skill_${uid}`,
-      )}
-
-      ${selectField(
-        `confidence_${uid}`,
-        "Confidence Level?",
-        confidenceOpts,
-        true,
-        "bolt",
-        `confidence_${uid}`,
-      )}
-
-      ${selectField(
-        `math_${uid}`,
-        "Like Math?",
-        mathOpts,
-        true,
-        "calculator",
-        `math_${uid}`,
-      )}
-
-      ${inputField(
-        `school_${uid}`,
-        "School (if applicable)",
-        "text",
-        "School name",
-        false,
-        "col-sm-6",
-        "school",
-        `school_${uid}`,
-      )}
-
-      ${selectField(
-        `grade_${uid}`,
-        "Grade (optional)",
-        gradeOpts,
-        false,
-        "graduation-cap",
-        `grade_${uid}`,
-      )}
-
-      ${inputField(
-        `classroom_${uid}`,
-        "Class Room",
-        "text",
-        "e.g. 2-210 — enter N/A for non-school programs",
-        true,
-        "col-12",
-        "door-open",
-        `classroom_${uid}`,
-      )}
-
-      ${inputField(
-        `dob_${uid}`,
-        "Date of Birth",
-        "date",
-        "",
-        true,
-        "col-sm-6",
-        "cake-candles",
-        `dob_${uid}`,
-      )}
-
-      ${inputField(
-        `uscf_id_${uid}`,
-        "USCF Identification Number",
-        "text",
-        "Leave blank if none",
-        false,
-        "col-sm-6",
-        "id-card",
-        `uscf_id_${uid}`,
-      )}
-
-      ${inputField(
-        `non_uscf_${uid}`,
-        "For International Chess Competitors: Non-USCF rating? Please provide details here",
-        "text",
-        "Provide details if applicable",
-        false,
-        "col-12",
-        "earth-americas",
-        `non_uscf_${uid}`,
-      )}
-
-      ${inputField(
-        `uscf_rating_${uid}`,
-        "USCF Current Rating",
-        "text",
-        "e.g. 1200",
-        false,
-        "col-sm-6",
-        "chess-king",
-        `uscf_rating_${uid}`,
-      )}
-
-      ${inputField(
-        `extra_details_${uid}`,
-        "Please Provide Details Here",
-        "text",
-        "Any additional info",
-        false,
-        "col-12",
-        "comment-dots",
-        `extra_details_${uid}`,
-      )}
-
-    </div>
-  `;
-
-        container.appendChild(block);
-
-        block.querySelector(".sr-remove").addEventListener("click", () => {
-          block.remove();
-          updateStudents();
-        });
-
-        updateStudents();
-
-        const firstInput = block.querySelector("input[type='text']");
-        if (firstInput) firstInput.focus();
+      function populateSelect(selectEl, opts) {
+        selectEl.innerHTML = '<option value="" disabled selected>Choose an option</option>' +
+          opts.map(o => `<option value="${o}">${o}</option>`).join('');
       }
 
-      /* ---------- Update Student Numbers ---------- */
-      function updateStudents() {
-        const blocks = document.querySelectorAll(".student-block");
+      function initSelects() {
+        populateSelect(formCompetitive, competitiveOpts);
+        populateSelect(formFocus, focusOpts);
+        populateSelect(formAcademics, academicsOpts);
+        populateSelect(formPersonality, personalityOpts);
+        populateSelect(formSports, sportsOpts);
+        populateSelect(formChessSkill, skillOpts);
+        populateSelect(formConfidence, confidenceOpts);
+        populateSelect(formMath, mathOpts);
+        populateSelect(formGrade, gradeOpts);
+      }
 
-        blocks.forEach((block, index) => {
-          const num = index + 1;
+      function esc(str) {
+        if (str == null) return '';
+        return String(str).replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
 
-          block.querySelector(".student-num").textContent = num;
-          block.querySelector(".student-title").innerHTML = `
-      <span class="student-num">${num}</span>
-      Student ${num}
-    `;
-        });
+      async function fetchStudents() {
+        try {
+          document.getElementById('studentsLoading').style.display = 'block';
+          document.getElementById('studentsList').style.display = 'none';
 
-        const counter = document.getElementById("student-count");
+          students = await api.get(ENDPOINTS.STUDENTS, null, { silent401: true });
+          document.getElementById('studentsLoading').style.display = 'none';
+          document.getElementById('studentsList').style.display = 'block';
 
-        if (counter) {
-          counter.textContent = `${blocks.length} Student${
-            blocks.length === 1 ? "" : "s"
-          }`;
+          renderStudents();
+        } catch (err) {
+          if (err.status === 401) {
+            window.location.href = '/my-account.html';
+          } else {
+            document.getElementById('studentsLoading').innerHTML = `
+                <div class="text-center py-5 text-danger">
+                  <i class="fa-solid fa-triangle-exclamation fs-3 mb-2"></i>
+                  <div>Failed to load students: ${esc(err.message)}</div>
+                </div>
+              `;
+          }
         }
       }
 
-      /* ---------- Password Validation ---------- */
-      function checkPasswordsMatch() {
-        const pw = document.getElementById("pw");
-        const confirm = document.getElementById("pw-confirm");
-        const feedback = document.getElementById("pw-match-feedback");
-
-        if (!pw || !confirm || !feedback) return true;
-
-        if (confirm.value && pw.value !== confirm.value) {
-          confirm.classList.add("is-invalid");
-          feedback.classList.remove("d-none");
-          return false;
+      function renderStudents() {
+        const listContainer = document.getElementById('studentsList');
+        if (students.length === 0) {
+        listContainer.innerHTML = `
+              <div class="ds-empty-state">
+                <i class="fas fa-chess-pawn"></i>
+                <p class="fw-bold mb-1" style="color:#374151;">No Students Added</p>
+                <p class="text-muted small mb-0">Add students below to link them to your bookings and chess classes.</p>
+              </div>
+            `;
+          return;
         }
 
-        confirm.classList.remove("is-invalid");
-        feedback.classList.add("d-none");
-        return true;
+        const AVATAR_COLORS = [
+          'linear-gradient(135deg,#7c3aed,#a855f7)',
+          'linear-gradient(135deg,#0ea5e9,#38bdf8)',
+          'linear-gradient(135deg,#10b981,#34d399)',
+          'linear-gradient(135deg,#f59e0b,#fbbf24)',
+          'linear-gradient(135deg,#ec4899,#f472b6)',
+        ];
+        listContainer.innerHTML = students.map((s, idx) => {
+          const initials = (s.name || '?').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+          const color = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+          const school = s.school ? ` · ${esc(s.school)}` : '';
+          const isActive = s.active !== false;
+          const statusBadge = isActive
+            ? '<span class="badge bg-success-subtle text-success small ms-2"><i class="fas fa-check-circle me-1"></i>Active</span>'
+            : '<span class="badge bg-secondary-subtle text-secondary small ms-2"><i class="fas fa-power-off me-1"></i>Inactive</span>';
+
+          const actionBtn = isActive
+            ? `<button class="ds-action-btn deactivate-btn" data-id="${s.id}" data-name="${esc(s.name)}" title="Deactivate"><i class="fas fa-power-off text-danger"></i></button>`
+            : `<button class="ds-action-btn activate-btn" data-id="${s.id}" data-name="${esc(s.name)}" title="Activate"><i class="fas fa-check text-success"></i></button>`;
+
+          return `
+            <div class="ds-student-card ds-animate" style="animation-delay:${idx * 0.07}s; ${!isActive ? 'opacity: 0.7;' : ''}">
+              <div class="ds-student-avatar" style="background:${color};">${initials}</div>
+              <div class="flex-grow-1 min-width-0">
+                <div class="ds-student-name">${esc(s.name)} ${statusBadge}</div>
+                <div class="ds-student-meta">Student #${idx + 1}${school}</div>
+              </div>
+              <div class="ds-student-actions">
+                <button class="ds-action-btn view-btn" data-id="${s.id}" title="View Details">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="ds-action-btn edit-btn" data-id="${s.id}" title="Edit">
+                  <i class="fas fa-pencil"></i>
+                </button>
+                ${actionBtn}
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
-      /* ---------- Initialize ---------- */
-      document.addEventListener("DOMContentLoaded", () => {
-        addStudent();
+      // Actions Routing
+      document.getElementById('studentsList').addEventListener('click', e => {
+        const viewBtn = e.target.closest('.view-btn');
+        const editBtn = e.target.closest('.edit-btn');
+        const deactivateBtn = e.target.closest('.deactivate-btn');
+        const activateBtn = e.target.closest('.activate-btn');
 
-        const pwConfirm = document.getElementById("pw-confirm");
-
-        if (pwConfirm) {
-          pwConfirm.addEventListener("input", checkPasswordsMatch);
-        }
-
-        const form = document.getElementById("signup-form");
-
-        if (form) {
-          form.addEventListener("submit", (e) => {
-            if (!checkPasswordsMatch()) {
-              e.preventDefault();
-              pwConfirm.focus();
-            }
-          });
+        if (viewBtn) {
+          openViewModal(Number(viewBtn.dataset.id));
+        } else if (editBtn) {
+          openEditModal(Number(editBtn.dataset.id));
+        } else if (deactivateBtn) {
+          deactivateStudent(Number(deactivateBtn.dataset.id), deactivateBtn.dataset.name);
+        } else if (activateBtn) {
+          activateStudent(Number(activateBtn.dataset.id), activateBtn.dataset.name);
         }
       });
-    </script>
-  </body>
+
+      function openViewModal(id) {
+        const s = students.find(item => item.id === id);
+        if (!s) return;
+
+        document.getElementById('viewStudentName').textContent = s.name || '—';
+        document.getElementById('viewStudentDOB').textContent = s.dob ? s.dob.split('T')[0] : '—';
+        document.getElementById('viewStudentSchool').textContent = s.school || '—';
+        document.getElementById('viewStudentGrade').textContent = s.grade || '—';
+        document.getElementById('viewStudentClassRoom').textContent = s.classRoom || '—';
+        document.getElementById('viewStudentUSCFID').textContent = s.uscfId || '—';
+        document.getElementById('viewStudentUSCFRating').textContent = s.uscfCurrentRating || '—';
+        document.getElementById('viewStudentIntlRating').textContent = s.internationalRatingDetails || '—';
+
+        document.getElementById('viewStudentCompetitive').textContent = s.competitiveLevel || '—';
+        document.getElementById('viewStudentFocus').textContent = s.focusLevel || '—';
+        document.getElementById('viewStudentAcademics').textContent = s.academicsLevel || '—';
+        document.getElementById('viewStudentPersonality').textContent = s.personalityType || '—';
+        document.getElementById('viewStudentSports').textContent = s.sportsInterestLevel || '—';
+        document.getElementById('viewStudentConfidence').textContent = s.confidenceLevel || '—';
+        document.getElementById('viewStudentChessSkill').textContent = s.chessSkillLevel || '—';
+        document.getElementById('viewStudentMath').textContent = s.mathInterestLevel || '—';
+        document.getElementById('viewStudentNotes').textContent = s.additionalNotes || '—';
+
+        viewModal.show();
+      }
+
+      function openEditModal(id = null) {
+        modalAlert.className = 'alert d-none';
+        studentForm.reset();
+
+        if (id) {
+          const s = students.find(item => item.id === id);
+          if (!s) return;
+
+          document.getElementById('studentFormTitle').innerHTML = '<i class="fa-solid fa-user-pen me-1"></i> Edit Student';
+          formStudentId.value = s.id;
+          formName.value = s.name || '';
+          formDob.value = s.dob ? s.dob.split('T')[0] : '';
+          formSchool.value = s.school || '';
+          formGrade.value = s.grade || '';
+          formClassroom.value = s.classRoom || '';
+          formUscfId.value = s.uscfId || '';
+          formUscfRating.value = s.uscfCurrentRating || '';
+          formIntlRating.value = s.internationalRatingDetails || '';
+
+          formCompetitive.value = s.competitiveLevel || '';
+          formFocus.value = s.focusLevel || '';
+          formAcademics.value = s.academicsLevel || '';
+          formPersonality.value = s.personalityType || '';
+          formSports.value = s.sportsInterestLevel || '';
+          formChessSkill.value = s.chessSkillLevel || '';
+          formConfidence.value = s.confidenceLevel || '';
+          formMath.value = s.mathInterestLevel || '';
+          formNotes.value = s.additionalNotes || '';
+        } else {
+          document.getElementById('studentFormTitle').innerHTML = '<i class="fa-solid fa-user-plus me-1"></i> Add Student';
+          formStudentId.value = '';
+        }
+
+        formModal.show();
+      }
+
+      async function deactivateStudent(id, name) {
+        if (!confirm(`Are you sure you want to deactivate student "${name}"?`)) return;
+
+        try {
+          await api.patch(`${ENDPOINTS.STUDENTS}/${id}/deactivate`);
+          await fetchStudents();
+        } catch (err) {
+          alert('Failed to deactivate student: ' + err.message);
+        }
+      }
+
+      async function activateStudent(id, name) {
+        try {
+          await api.patch(`${ENDPOINTS.STUDENTS}/${id}/activate`);
+          await fetchStudents();
+        } catch (err) {
+          alert('Failed to activate student: ' + err.message);
+        }
+      }
+
+      document.getElementById('addStudentBtn').addEventListener('click', () => openEditModal());
+
+      studentForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        modalAlert.className = 'alert d-none';
+
+        if (!studentForm.checkValidity()) {
+          studentForm.reportValidity();
+          return;
+        }
+
+        const id = formStudentId.value;
+        const payload = {
+          name: formName.value.trim(),
+          dob: formDob.value ? new Date(formDob.value).toISOString() : null,
+          school: formSchool.value.trim(),
+          grade: formGrade.value,
+          classRoom: formClassroom.value.trim(),
+          uscfId: formUscfId.value.trim(),
+          uscfCurrentRating: formUscfRating.value.trim(),
+          internationalRatingDetails: formIntlRating.value.trim(),
+          competitiveLevel: formCompetitive.value,
+          focusLevel: formFocus.value,
+          academicsLevel: formAcademics.value,
+          personalityType: formPersonality.value,
+          sportsInterestLevel: formSports.value,
+          chessSkillLevel: formChessSkill.value,
+          confidenceLevel: formConfidence.value,
+          mathInterestLevel: formMath.value,
+          additionalNotes: formNotes.value.trim()
+        };
+
+        const submitBtn = document.getElementById('formSubmitBtn');
+        const origHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Saving…';
+
+        try {
+          if (id) {
+            const updated = await api.put(ENDPOINTS.STUDENTS + '/' + id, payload);
+            const idx = students.findIndex(s => s.id === Number(id));
+            if (idx !== -1) students[idx] = updated;
+          } else {
+            const created = await api.post(ENDPOINTS.STUDENTS, payload);
+            students.push(created);
+          }
+
+          formModal.hide();
+          renderStudents();
+        } catch (err) {
+          modalAlert.className = 'alert alert-danger d-block';
+          modalAlert.textContent = 'Save failed: ' + err.message;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origHtml;
+        }
+      });
+
+      // Initialize
+      document.addEventListener('DOMContentLoaded', () => {
+        initSelects();
+        fetchStudents();
+      });
+    })();
+  </script>
+</body>
+
 </html>

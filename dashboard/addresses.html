@@ -1,374 +1,571 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Addresses | Chess NYC</title>
-    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
-  </head>
-  <body class="ds-body">
-    <script src="/components/dashboard-shell.js" defer></script>
-    <dashboard-shell
-      active="addresses"
-      page-title="Addresses"
-      username="bowive1490"
-    ></dashboard-shell>
 
-    <main class="py-4 px-3 px-md-4">
-      <div class="container-fluid">
-        <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
-          <h2 class="h4 fw-bold" style="color: var(--purple)">Addresses</h2>
-          <p class="text-muted mb-4">
-            The following addresses are used on your account for billing.
-          </p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Addresses | Chess NYC</title>
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
 
-          <div class="row g-3">
-            <!-- Billing Address Card -->
-            <div class="col-sm-6">
-              <div class="address-card">
-                <p class="card-type">Billing Address</p>
-                <p class="mb-1 fw-bold" id="display-name">Bo Wive</p>
-                <p class="mb-1 small text-muted" id="display-street">
-                  108 Wooster Street, Suite C2
-                </p>
-                <p class="mb-3 small text-muted" id="display-city">
-                  New York, NY 10012
-                </p>
-                <button
-                  class="btn-edit-addr"
-                  data-bs-toggle="modal"
-                  data-bs-target="#billingModal"
-                >
-                  <i
-                    class="fas fa-pen-to-square me-1"
-                    style="font-size: 0.75rem"
-                  ></i>
+<body class="ds-body">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/components/dashboard-shell.js" defer></script>
+  <dashboard-shell active="addresses" page-title="Addresses"></dashboard-shell>
 
-                  Edit
-                </button>
-              </div>
+  <main class="py-4 px-3 px-md-4">
+    <div class="container-fluid">
+      <div class="ds-card p-4 ds-animate" style="max-width:860px;">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="ds-quick-icon" style="width:44px;height:44px;min-width:44px;font-size:1rem;">
+            <i class="fas fa-location-dot"></i>
+          </div>
+          <div>
+            <h2 class="ds-section-title mb-0" style="padding-bottom:0;">Addresses</h2>
+            <p class="text-muted mb-0" style="font-size:0.82rem;">The following addresses are used on your account for billing.</p>
+          </div>
+        </div>
+
+        <div class="row g-3" id="addressesContainer">
+          <!-- Loading state -->
+          <div class="col-12 text-center py-4" id="addressLoader">
+            <div class="spinner-border spinner-border-sm" style="color:#57058b;" role="status">
+              <span class="visually-hidden">Loading...</span>
             </div>
+          </div>
 
-            <!-- Shipping placeholder -->
-            <!-- <div class="col-sm-6">
-<div class="border rounded-3 p-3 h-100 d-flex flex-column align-items-center justify-content-center text-center" style="border-style:dashed;">
-<i class="fas fa-plus mb-2" style="color:#bbb;"></i>
-<p class="small text-muted mb-2">No shipping address on file</p>
-<button class="btn btn-sm" style="background:var(--purple);color:#fff;">Add Address</button>
-</div>
-</div> -->
+          <!-- Empty state -->
+          <div class="col-sm-6" id="emptyAddressState" style="display: none;">
+            <div class="border rounded-3 p-4 h-100 d-flex flex-column align-items-center justify-content-center text-center"
+              style="border-style:dashed;border-color:rgba(87,5,139,0.2);background:#faf9ff;">
+              <i class="fas fa-plus mb-3" style="color:#c4b5fd;font-size:1.5rem;"></i>
+              <p class="small text-muted mb-3">No billing address on file</p>
+              <button class="btn-ds-primary" style="padding:0.45rem 1.1rem;font-size:0.82rem;"
+                data-bs-toggle="modal" data-bs-target="#billingModal" id="btnAddAddress">
+                <i class="fas fa-plus"></i> Add Address
+              </button>
+            </div>
+          </div>
+
+          <!-- Billing Address Card -->
+          <div class="col-sm-6" id="billingAddressCard" style="display: none;">
+            <div class="p-4 rounded-3" style="background:linear-gradient(135deg,#faf9ff 0%,#f3ecfb 100%);border:1px solid rgba(87,5,139,0.12);">
+              <div class="mb-3">
+                <span class="ds-badge-pill" style="background:rgba(87,5,139,0.1);color:#57058b;">
+                  <i class="fas fa-house"></i> Billing Address
+                </span>
+              </div>
+              <p class="mb-1 fw-bold" id="display-name" style="color:#1a0033;font-family:'Outfit',sans-serif;"></p>
+              <p class="mb-1 small text-muted" id="display-street"></p>
+              <p class="mb-1 small text-muted" id="display-apt" style="display:none;"></p>
+              <p class="mb-3 small text-muted" id="display-city"></p>
+              <p class="mb-1 small text-muted"><i class="fas fa-phone me-1" style="color:#57058b;"></i> <span id="display-phone"></span></p>
+              <p class="mb-3 small text-muted"><i class="fas fa-envelope me-1" style="color:#57058b;"></i> <span id="display-email"></span></p>
+              <button class="btn-ds-ghost" style="font-size:0.82rem;" data-bs-toggle="modal" data-bs-target="#billingModal" id="btnEditAddress">
+                <i class="fas fa-pen-to-square"></i> Edit
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </main>
+    </div>
+  </main>
 
-    <!-- ═══════════════════════════════════════════
+
+  <!-- ═══════════════════════════════════════════
 
      BILLING ADDRESS MODAL
 
 ══════════════════════════════════════════════ -->
-    <div
-      class="modal fade"
-      id="billingModal"
-      tabindex="-1"
-      aria-labelledby="billingModalLabel"
-      aria-hidden="true"
-    >
-      <div
-        class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered"
-      >
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="billingModalLabel">
-              <i class="fas fa-map-pin me-2" style="opacity: 0.85"></i>Edit
-              Billing Address
-            </h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
+  <div class="modal fade" id="billingModal" tabindex="-1" aria-labelledby="billingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="billingModalLabel">
+            <i class="fas fa-map-pin me-2" style="opacity: 0.85"></i>Edit
+            Billing Address
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <span class="field-section-label">Personal Info</span>
+
+          <div class="row g-3 mb-2">
+            <div class="col-sm-6">
+              <label class="form-label">First name <span class="req">*</span></label>
+              <input type="text" class="form-control" id="f-first" placeholder="First name" required />
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Last name <span class="req">*</span></label>
+              <input type="text" class="form-control" id="f-last" placeholder="Last name" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Company name
+                <span class="text-muted fw-normal">(optional)</span></label>
+              <input type="text" class="form-control" id="f-company" placeholder="Company name" />
+            </div>
           </div>
 
-          <div class="modal-body">
-            <span class="field-section-label">Personal Info</span>
+          <hr class="form-divider" />
+          <span class="field-section-label">Location</span>
 
-            <div class="row g-3 mb-2">
-              <div class="col-sm-6">
-                <label class="form-label"
-                  >First name <span class="req">*</span></label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="f-first"
-                  placeholder="First name"
-                  value="Bo"
-                  required
-                />
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label"
-                  >Last name <span class="req">*</span></label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="f-last"
-                  placeholder="Last name"
-                  value="Wive"
-                  required
-                />
-              </div>
-              <div class="col-12">
-                <label class="form-label"
-                  >Company name
-                  <span class="text-muted fw-normal">(optional)</span></label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="f-company"
-                  placeholder="Company name"
-                />
-              </div>
+          <div class="row g-3 mb-2">
+            <div class="col-12">
+              <label class="form-label">Country / Region <span class="req">*</span></label>
+              <select class="form-select" id="f-country" required>
+                <option value="">Loading countries…</option>
+              </select>
             </div>
 
-            <hr class="form-divider" />
-            <span class="field-section-label">Location</span>
-
-            <div class="row g-3 mb-2">
-              <div class="col-12">
-                <label class="form-label"
-                  >Country / Region <span class="req">*</span></label
-                >
-                <select class="form-select" id="f-country" required>
-                  <option value="">Select a country / region…</option>
-                  <option value="AF">Afghanistan</option>
-                  <option value="AX">Åland Islands</option>
-                  <option value="AL">Albania</option>
-                  <option value="ZM">Zambia</option>
-                  <option value="ZW">Zimbabwe</option>
-                </select>
-              </div>
-
-              <div class="col-12">
-                <label class="form-label"
-                  >Street address <span class="req">*</span></label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="f-street"
-                  placeholder="House number and street name"
-                  value="108 Wooster Street"
-                  required
-                />
-              </div>
-              <div class="col-12">
-                <label class="form-label"
-                  >Apartment, suite, unit, etc.
-                  <span class="text-muted fw-normal">(optional)</span></label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="f-apt"
-                  placeholder="Apartment, suite, unit, etc."
-                  value="Suite C2"
-                />
-              </div>
-
-              <div class="col-sm-6">
-                <label class="form-label"
-                  >Town / City <span class="req">*</span></label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="f-city"
-                  placeholder="Town / City"
-                  value="New York"
-                  required
-                />
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label"
-                  >State / County <span class="req">*</span></label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="f-state"
-                  placeholder="State / County"
-                  value="NY"
-                  required
-                />
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label"
-                  >Postcode / ZIP <span class="req">*</span></label
-                >
-                <input
-                  type="text"
-                  class="form-control"
-                  id="f-zip"
-                  placeholder="Postcode / ZIP"
-                  value="10012"
-                  required
-                />
-              </div>
+            <div class="col-12">
+              <label class="form-label">Street address <span class="req">*</span></label>
+              <input type="text" class="form-control" id="f-street" placeholder="House number and street name"
+                required />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Apartment, suite, unit, etc.
+                <span class="text-muted fw-normal">(optional)</span></label>
+              <input type="text" class="form-control" id="f-apt" placeholder="Apartment, suite, unit, etc." />
             </div>
 
-            <hr class="form-divider" />
-            <span class="field-section-label">Contact</span>
-
-            <div class="row g-3">
-              <div class="col-sm-6">
-                <label class="form-label"
-                  >Phone <span class="req">*</span></label
-                >
-                <input
-                  type="tel"
-                  class="form-control"
-                  id="f-phone"
-                  placeholder="+1 (555) 000-0000"
-                  required
-                />
+            <div class="col-sm-4">
+              <label class="form-label">State / County <span class="req">*</span></label>
+              <select class="form-select" id="f-state" required disabled>
+                <option value="">Select country first…</option>
+              </select>
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label">Town / City <span class="req">*</span></label>
+              <select class="form-select" id="f-city" required disabled>
+                <option value="">Select state first…</option>
+              </select>
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label">Postcode / ZIP <span class="req">*</span></label>
+              <input type="text" class="form-control" id="f-zip" placeholder="Postcode / ZIP" required />
+              <div class="invalid-feedback" id="zipFeedback">
+                Invalid postcode for selected country.
               </div>
-              <div class="col-sm-6">
-                <label class="form-label"
-                  >Email address <span class="req">*</span></label
-                >
-                <input
-                  type="email"
-                  class="form-control"
-                  id="f-email"
-                  placeholder="you@example.com"
-                  required
-                />
+              <div class="form-text text-success d-none" id="zipValid">
+                <i class="fas fa-check-circle"></i> Verified
               </div>
             </div>
           </div>
-          <!-- /modal-body -->
 
-          <div class="modal-footer justify-content-between align-items-center">
-            <p class="small text-muted mb-0">
-              <span style="color: var(--purple)">*</span> Required fields
-            </p>
-            <div class="d-flex gap-2">
-              <button type="button" class="btn-cancel" data-bs-dismiss="modal">
-                Cancel
-              </button>
-              <button type="button" class="btn-register" id="saveBtn">
-                <i class="fas fa-check me-1"></i> Save address
-              </button>
+          <hr class="form-divider" />
+          <span class="field-section-label">Contact</span>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label">Phone <span class="req">*</span></label>
+              <input type="tel" class="form-control" id="f-phone" placeholder="+1 (555) 000-0000" required />
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Email address <span class="req">*</span></label>
+              <input type="email" class="form-control" id="f-email" placeholder="you@example.com" required />
             </div>
           </div>
         </div>
-        <!-- /modal-content -->
+        <!-- /modal-body -->
+
+        <div class="modal-footer justify-content-between align-items-center">
+          <p class="small text-muted mb-0">
+            <span style="color: var(--purple)">*</span> Required fields
+          </p>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-cancel" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button type="button" class="btn-register" id="saveBtn">
+              <i class="fas fa-check me-1"></i> Save address
+            </button>
+          </div>
+        </div>
       </div>
+      <!-- /modal-content -->
     </div>
+  </div>
 
-    <!-- Success toast -->
-    <div class="toast-success" id="successToast">
-      <i class="fas fa-circle-check"></i> Billing address updated successfully.
-    </div>
+  <!-- Success toast -->
+  <div id="successToast" style="
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, #3c0e66, #57058b);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    box-shadow: 0 8px 32px rgba(87,5,139,0.4);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+    white-space: nowrap;
+    pointer-events: none;
+  ">
+    <i class="fas fa-circle-check" style="color:#d4a017;font-size:1.05rem;"></i>
+    Billing address updated successfully.
+  </div>
+  <style>
+    #successToast.show {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: translateX(-50%) translateY(0) !important;
+    }
+  </style>
 
-    <script src="/assets/bootstrap/bootstrap.js"></script>
-    <script>
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script>
+    (function () {
+      // ── country/state/city cache ──
+      let countries = [];      // [{name, iso2}]
+      let statesCache = {};    // { countryName: [stateNames] }
+      let citiesCache = {};    // { `${country}|${state}`: [cityNames] }
+
+      let currentAddressId = null;
+      let currentAddress = null;
+
       const modal = document.getElementById("billingModal");
-
       const bsModal = bootstrap.Modal.getOrCreateInstance(modal);
+      const saveBtn = document.getElementById("saveBtn");
 
-      document.getElementById("saveBtn").addEventListener("click", () => {
-        /* --- Basic required-field validation --- */
+      const loader = document.getElementById("addressLoader");
+      const emptyState = document.getElementById("emptyAddressState");
+      const addressCard = document.getElementById("billingAddressCard");
 
-        const required = [
-          "f-first",
+      const dName = document.getElementById("display-name");
+      const dStreet = document.getElementById("display-street");
+      const dApt = document.getElementById("display-apt");
+      const dCity = document.getElementById("display-city");
+      const dPhone = document.getElementById("display-phone");
+      const dEmail = document.getElementById("display-email");
 
-          "f-last",
+      const fFirst = document.getElementById("f-first");
+      const fLast = document.getElementById("f-last");
+      const fCompany = document.getElementById("f-company");
+      const fCountry = document.getElementById("f-country");
+      const fStreet = document.getElementById("f-street");
+      const fApt = document.getElementById("f-apt");
+      const fCity = document.getElementById("f-city");
+      const fState = document.getElementById("f-state");
+      const fZip = document.getElementById("f-zip");
+      const fPhone = document.getElementById("f-phone");
+      const fEmail = document.getElementById("f-email");
+      const zipValidLabel = document.getElementById("zipValid");
 
-          "f-country",
+      const CN_BASE = "https://countriesnow.space/api/v0.1/countries";
 
-          "f-street",
+      // ── load countries once ──
+      async function loadCountries() {
+        try {
+          const res = await fetch(`${CN_BASE}/positions`);
+          const json = await res.json();
+          countries = (json.data || [])
+            .map(c => ({ name: c.name, iso2: c.iso2 }))
+            .sort((a, b) => a.name.localeCompare(b.name));
 
-          "f-city",
+          fCountry.innerHTML = '<option value="">Select a country / region…</option>' +
+            countries.map(c => `<option value="${c.name}" data-iso2="${c.iso2}">${c.name}</option>`).join("");
+        } catch (e) {
+          console.error("Failed to load countries", e);
+          fCountry.innerHTML = '<option value="">Failed to load countries</option>';
+        }
+      }
 
-          "f-state",
+      // ── load states for a country ──
+      async function loadStates(countryName) {
+        fState.disabled = true;
+        fCity.disabled = true;
+        fState.innerHTML = '<option value="">Loading states…</option>';
+        fCity.innerHTML = '<option value="">Select state first…</option>';
 
-          "f-zip",
+        if (!countryName) {
+          fState.innerHTML = '<option value="">Select country first…</option>';
+          return;
+        }
 
-          "f-phone",
+        if (statesCache[countryName]) {
+          populateStates(statesCache[countryName]);
+          return;
+        }
 
-          "f-email",
-        ];
+        try {
+          const res = await fetch(`${CN_BASE}/states`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ country: countryName })
+          });
+          const json = await res.json();
+          const states = (json.data?.states || []).map(s => s.name);
+          statesCache[countryName] = states;
+          populateStates(states);
+        } catch (e) {
+          console.error("Failed to load states", e);
+          fState.innerHTML = '<option value="">Could not load states</option>';
+        }
+      }
 
+      function populateStates(states) {
+        if (!states.length) {
+          // Some countries (e.g. Singapore) have no states — skip straight to cities
+          fState.innerHTML = '<option value="">N/A</option>';
+          fState.disabled = true;
+          loadCities(fCountry.value, "");
+          return;
+        }
+        fState.innerHTML = '<option value="">Select a state…</option>' +
+          states.map(s => `<option value="${s}">${s}</option>`).join("");
+        fState.disabled = false;
+      }
+
+      // ── load cities for a country+state ──
+      async function loadCities(countryName, stateName) {
+        fCity.disabled = true;
+        fCity.innerHTML = '<option value="">Loading cities…</option>';
+
+        const key = `${countryName}|${stateName}`;
+        if (citiesCache[key]) {
+          populateCities(citiesCache[key]);
+          return;
+        }
+
+        try {
+          const res = await fetch(`${CN_BASE}/state/cities`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ country: countryName, state: stateName })
+          });
+          const json = await res.json();
+          const cities = json.data || [];
+          citiesCache[key] = cities;
+          populateCities(cities);
+        } catch (e) {
+          console.error("Failed to load cities", e);
+          fCity.innerHTML = '<option value="">Could not load cities</option>';
+        }
+      }
+
+      function populateCities(cities) {
+        if (!cities.length) {
+          fCity.innerHTML = '<option value="">No cities found</option>';
+          fCity.disabled = true;
+          return;
+        }
+        fCity.innerHTML = '<option value="">Select a city…</option>' +
+          cities.map(c => `<option value="${c}">${c}</option>`).join("");
+        fCity.disabled = false;
+      }
+
+      fCountry.addEventListener("change", () => loadStates(fCountry.value));
+      fState.addEventListener("change", () => loadCities(fCountry.value, fState.value));
+
+      // ── zip/postal validation via zippopotam.us ──
+      let zipDebounce = null;
+      fZip.addEventListener("input", () => {
+        zipValidLabel.classList.add("d-none");
+        fZip.classList.remove("is-valid", "is-invalid");
+        clearTimeout(zipDebounce);
+        zipDebounce = setTimeout(validateZip, 500);
+      });
+
+      async function validateZip() {
+        const zip = fZip.value.trim();
+        const opt = fCountry.selectedOptions[0];
+        const iso2 = opt?.dataset?.iso2;
+
+        if (!zip || !iso2) return;
+
+        try {
+          const res = await fetch(`https://api.zippopotam.us/${iso2.toLowerCase()}/${encodeURIComponent(zip)}`);
+          if (res.ok) {
+            fZip.classList.remove("is-invalid");
+            fZip.classList.add("is-valid");
+            zipValidLabel.classList.remove("d-none");
+          } else {
+            fZip.classList.add("is-invalid");
+            fZip.classList.remove("is-valid");
+            zipValidLabel.classList.add("d-none");
+          }
+        } catch (e) {
+          // zippopotam has limited country coverage / can fail — don't block saving
+          console.warn("Zip validation unavailable:", e.message);
+        }
+      }
+
+      // ── load existing addresses ──
+      const loadAddresses = async () => {
+        try {
+          loader.style.display = "block";
+          emptyState.style.display = "none";
+          addressCard.style.display = "none";
+
+          const addresses = await api.get(ENDPOINTS.BILLING_ADDRESSES, null, { silent401: true });
+          loader.style.display = "none";
+
+          if (addresses && addresses.length > 0) {
+            const addr = addresses[0];
+            currentAddress = addr;
+            currentAddressId = addr.id;
+
+            dName.textContent = `${addr.billingFirstName || ""} ${addr.billingLastName || ""}`.trim();
+            dStreet.textContent = addr.street || "";
+            dApt.style.display = "none";
+            dCity.textContent = `${addr.billingCity || ""}, ${addr.billingState || ""} ${addr.billingZipCode || ""}`.trim();
+            dPhone.textContent = addr.billingPhone || "";
+            dEmail.textContent = addr.billingEmail || "";
+
+            addressCard.style.display = "block";
+          } else {
+            currentAddress = null;
+            currentAddressId = null;
+            emptyState.style.display = "block";
+          }
+        } catch (e) {
+          loader.style.display = "none";
+          emptyState.style.display = "block";
+          console.error("Failed to load addresses", e);
+        }
+      };
+
+      // ── populate modal on open ──
+      modal.addEventListener("show.bs.modal", async () => {
+        modal.querySelectorAll(".is-invalid, .is-valid").forEach(el => el.classList.remove("is-invalid", "is-valid"));
+        zipValidLabel.classList.add("d-none");
+
+        if (!countries.length) await loadCountries();
+
+        if (currentAddress) {
+          fFirst.value = currentAddress.billingFirstName || "";
+          fLast.value = currentAddress.billingLastName || "";
+          fCompany.value = currentAddress.billingCompanyName || "";
+          fStreet.value = currentAddress.street || "";
+          fApt.value = "";
+          fZip.value = currentAddress.billingZipCode || "";
+          fPhone.value = currentAddress.billingPhone || "";
+          fEmail.value = currentAddress.billingEmail || "";
+
+          fCountry.value = currentAddress.billingCountry || "";
+          if (fCountry.value) {
+            await loadStates(fCountry.value);
+            fState.value = currentAddress.billingState || "";
+            if (fState.value) {
+              await loadCities(fCountry.value, fState.value);
+              fCity.value = currentAddress.billingCity || "";
+            }
+          }
+        } else {
+          fFirst.value = "";
+          fLast.value = "";
+          fCompany.value = "";
+          fStreet.value = "";
+          fApt.value = "";
+          fZip.value = "";
+          fPhone.value = "";
+
+          let defaultEmail = "";
+          const token = (typeof getCookie === 'function' ? getCookie("accessToken") || getCookie("jwt") : null) || localStorage.getItem("accessToken");
+          if (token) {
+            try {
+              const parts = token.split('.');
+              if (parts.length === 3) {
+                const base64Url = parts[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+                    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+                }).join(''));
+                const payload = JSON.parse(jsonPayload);
+                defaultEmail = payload.email || (typeof payload.sub === 'string' && payload.sub.includes('@') ? payload.sub : "");
+              }
+            } catch (e) {
+              console.warn("Failed to decode JWT for email", e);
+            }
+          }
+          fEmail.value = defaultEmail;
+
+          fCountry.value = "";
+          fState.innerHTML = '<option value="">Select country first…</option>';
+          fState.disabled = true;
+          fCity.innerHTML = '<option value="">Select state first…</option>';
+          fCity.disabled = true;
+        }
+      });
+
+      // ── save ──
+      saveBtn.addEventListener("click", async () => {
+        const required = ["f-first", "f-last", "f-country", "f-street", "f-city", "f-state", "f-zip", "f-phone", "f-email"];
         let valid = true;
-
-        required.forEach((id) => {
+        required.forEach(id => {
           const el = document.getElementById(id);
-
-          if (!el.value.trim()) {
+          if (!el.value || !el.value.trim()) {
             el.classList.add("is-invalid");
-
             valid = false;
           } else {
             el.classList.remove("is-invalid");
           }
         });
-
         if (!valid) return;
 
-        /* --- Update display card --- */
+        const payload = {
+          billingFirstName: fFirst.value.trim(),
+          billingLastName: fLast.value.trim(),
+          billingCompanyName: fCompany.value.trim() || undefined,
+          billingCountry: fCountry.value.trim(),
+          street: fStreet.value.trim() + (fApt.value.trim() ? `, ${fApt.value.trim()}` : ""),
+          billingCity: fCity.value.trim(),
+          billingState: fState.value.trim(),
+          billingZipCode: fZip.value.trim(),
+          billingEmail: fEmail.value.trim(),
+          billingPhone: fPhone.value.trim(),
+          isDefault: true
+        };
 
-        const first = document.getElementById("f-first").value.trim();
+        try {
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Saving...';
 
-        const last = document.getElementById("f-last").value.trim();
+          if (currentAddressId) {
+            await api.put(ENDPOINTS.BILLING_ADDRESS_BY_ID(currentAddressId), payload);
+          } else {
+            await api.post(ENDPOINTS.BILLING_ADDRESSES, payload);
+          }
 
-        const street = document.getElementById("f-street").value.trim();
+          bsModal.hide();
+          const toast = document.getElementById("successToast");
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 3500);
 
-        const apt = document.getElementById("f-apt").value.trim();
-
-        const city = document.getElementById("f-city").value.trim();
-
-        const state = document.getElementById("f-state").value.trim();
-
-        const zip = document.getElementById("f-zip").value.trim();
-
-        document.getElementById("display-name").textContent =
-          `${first} ${last}`;
-
-        document.getElementById("display-street").textContent = apt
-          ? `${street}, ${apt}`
-          : street;
-
-        document.getElementById("display-city").textContent =
-          `${city}, ${state} ${zip}`;
-
-        /* --- Close modal → show toast --- */
-
-        bsModal.hide();
-
-        const toast = document.getElementById("successToast");
-
-        toast.classList.add("show");
-
-        setTimeout(() => toast.classList.remove("show"), 3500);
+          await loadAddresses();
+        } catch (e) {
+          console.error("Failed to save address", e);
+          alert("Failed to save address. Please try again.");
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = '<i class="fas fa-check me-1"></i> Save address';
+        }
       });
 
       /* Clear validation styles on input */
-
-      modal.querySelectorAll(".form-control, .form-select").forEach((el) => {
+      modal.querySelectorAll(".form-control").forEach((el) => {
         el.addEventListener("input", () => el.classList.remove("is-invalid"));
       });
-    </script>
-  </body>
+
+      // Load on start
+      document.addEventListener("DOMContentLoaded", loadAddresses);
+    })();
+  </script>
+</body>
+
 </html>

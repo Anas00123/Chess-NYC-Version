@@ -1,651 +1,1056 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shop — Chess NYC</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>All Programs & Products — Chess NYC</title>
 
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+<link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+
+<style>
+    /* ════════════════════════════════════════════════════════════════
+   Chess NYC — Products / Programs Page (full redesign)
+   Prefix: pgx-  (Programs Grid eXperience) — zero collisions with
+   anything in style.css. Pulls all color from the site's existing
+   CSS custom properties (--purple, --purple-deep, --gold, --gold-dark,
+   --red and their -rgb variants) so it stays on-brand automatically
+   if those tokens ever change.
+   Bootstrap handles grid/spacing/flex where useful; everything else
+   (gradients, motion, card treatments) lives here.
+════════════════════════════════════════════════════════════════ */
+
+.pgx-page {
+  --pgx-ink: #1b1230;
+  --pgx-muted: #786f8c;
+  --pgx-surface: #ffffff;
+  --pgx-surface-soft: #faf8fd;
+  --pgx-border: rgba(var(--purple-rgb), 0.12);
+  background: var(--pgx-surface-soft);
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+/* ══ 1. HERO ═══════════════════════════════════════════════════ */
+.pgx-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(var(--gold-rgb), 0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.08), transparent 50%),
+    linear-gradient(125deg, var(--purple-deep) 0%, var(--purple) 55%, #6d13ac 100%);
+  padding: 5.5rem 1.5rem 5rem;
+}
+
+.pgx-hero::before {
+  content: "♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜ ♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2rem;
+  font-size: 8rem;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.035);
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+  line-height: 1;
+  user-select: none;
+}
+
+.pgx-hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-dark) 50%, var(--gold) 80%, transparent);
+}
+
+.pgx-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pgx-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(var(--gold-rgb), 0.16);
+  border: 1px solid rgba(var(--gold-rgb), 0.45);
+  border-radius: 50px;
+  padding: 6px 18px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.35rem;
+}
+
+.pgx-hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.9rem;
+}
+
+.pgx-hero h1 .pgx-gold {
+  color: var(--gold);
+}
+
+.pgx-hero p {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.75;
+  max-width: 560px;
+  margin: 0 auto 2rem;
+}
+
+.pgx-hero-stats {
+  display: inline-flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pgx-stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 0.7rem 1.25rem;
+  backdrop-filter: blur(6px);
+  min-width: 120px;
+}
+
+.pgx-stat-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--purple-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.pgx-stat-num {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+}
+
+.pgx-stat-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 2px;
+}
+
+/* ══ 2. TOOLBAR (sticky) ══════════════════════════════════════ */
+.pgx-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--pgx-border);
+  padding: 1rem 0;
+  box-shadow: 0 4px 20px rgba(var(--purple-rgb), 0.05);
+}
+
+.pgx-toolbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Search */
+.pgx-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.pgx-search-wrap i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pgx-muted);
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+
+.pgx-search-input {
+  width: 100%;
+  border: 1.5px solid var(--pgx-border);
+  background: var(--pgx-surface-soft);
+  border-radius: 50px;
+  padding: 0.65rem 1rem 0.65rem 2.5rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: var(--pgx-ink);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.pgx-search-input:focus {
+  border-color: var(--purple);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(var(--purple-rgb), 0.1);
+}
+
+/* Category chips */
+.pgx-chip-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  padding: 2px 16px;
+}
+
+.pgx-chip-row::-webkit-scrollbar { display: none; }
+
+.pgx-chip {
+  flex-shrink: 0;
+  background: var(--pgx-surface-soft);
+  border: 1.5px solid var(--pgx-border);
+  color: var(--pgx-muted);
+  border-radius: 50px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.pgx-chip:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+  transform: translateY(-1px);
+}
+
+.pgx-chip.pgx-active {
+  background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+  border-color: var(--purple);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(var(--purple-rgb), 0.3);
+}
+
+/* Sort + count */
+.pgx-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.pgx-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--pgx-muted);
+  white-space: nowrap;
+}
+
+.pgx-count strong {
+  color: var(--purple);
+}
+
+.pgx-sort-select {
+  border: 1.5px solid var(--pgx-border);
+  border-radius: 10px;
+  padding: 0.55rem 2.1rem 0.55rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--pgx-ink);
+  background: var(--pgx-surface-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2357058b' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.pgx-sort-select:focus {
+  border-color: var(--purple);
+}
+
+@media (max-width: 767px) {
+  .pgx-toolbar-inner { gap: 0.6rem; }
+  .pgx-search-wrap { max-width: none; flex-basis: 100%; order: 1; }
+  .pgx-chip-row { order: 2; margin: 0 -1rem; padding: 2px 1rem; }
+  .pgx-toolbar-right { order: 3; width: 100%; justify-content: space-between; margin-left: 0; }
+}
+
+/* ══ 3. GRID SECTION ═══════════════════════════════════════════ */
+.pgx-section {
+  padding: 2.75rem 0 4rem;
+}
+
+/* ══ 4. CARD (whole card is a click target → opens Quick View) ══ */
+.pgx-card {
+  position: relative;
+  background: var(--pgx-surface);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--pgx-border);
+  box-shadow: 0 6px 24px rgba(var(--purple-rgb), 0.07);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pgx-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px rgba(var(--purple-rgb), 0.18);
+  border-color: rgba(var(--gold-rgb), 0.4);
+}
+
+.pgx-card:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.pgx-card-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f3ecff, #ece0fb);
+}
+
+.pgx-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.pgx-card:hover .pgx-card-img {
+  transform: scale(1.08);
+}
+
+.pgx-card-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(var(--purple-deep-rgb), 0.55) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pgx-card:hover .pgx-card-img-wrap::after {
+  opacity: 1;
+}
+
+/* Badge */
+.pgx-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 50px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.pgx-badge-featured { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); }
+.pgx-badge-membership { background: linear-gradient(135deg, var(--purple-deep), var(--purple)); }
+.pgx-badge-soldout { background: #6b6b6b; }
+
+/* Card body */
+.pgx-card-body {
+  padding: 1.35rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pgx-card-cat {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 0.4rem;
+}
+
+.pgx-card-title {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--pgx-ink);
+  line-height: 1.32;
+  margin-bottom: 0.5rem;
+}
+
+.pgx-card-desc {
+  font-size: 0.8rem;
+  color: var(--pgx-muted);
+  line-height: 1.6;
+  margin-bottom: 1.1rem;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* "View Program" — still a normal link to the detail page; it sits
+   above the card's own click layer and stops propagation in JS so it
+   never also triggers Quick View. */
+.pgx-card-btn {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--purple), #9b2fbd);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.72rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 6px 18px rgba(var(--purple-rgb), 0.25);
+}
+
+.pgx-card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(var(--purple-rgb), 0.35);
+  opacity: 0.95;
+  color: #fff;
+}
+
+.pgx-card-btn i {
+  font-size: 0.72rem;
+  transition: transform 0.2s;
+}
+
+.pgx-card-btn:hover i {
+  transform: translateX(3px);
+}
+
+/* ══ 5. SKELETON LOADING STATE ═════════════════════════════════ */
+.pgx-skel-card {
+  background: var(--pgx-surface);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--pgx-border);
+  height: 100%;
+}
+
+.pgx-skel-img {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(90deg, #f3ecff 25%, #ece0fb 37%, #f3ecff 63%);
+  background-size: 400% 100%;
+  animation: pgx-shimmer 1.4s ease infinite;
+}
+
+.pgx-skel-line {
+  height: 11px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #f3ecff 25%, #ece0fb 37%, #f3ecff 63%);
+  background-size: 400% 100%;
+  animation: pgx-shimmer 1.4s ease infinite;
+  margin: 12px 1.4rem;
+}
+
+@keyframes pgx-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ══ 6. EMPTY / ERROR STATE ════════════════════════════════════ */
+.pgx-empty {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.pgx-empty-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: rgba(var(--gold-rgb), 0.12);
+  border: 1px solid rgba(var(--gold-rgb), 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: var(--gold-dark);
+}
+
+.pgx-empty h5 {
+  font-weight: 900;
+  color: var(--pgx-ink);
+  margin-bottom: 0.4rem;
+}
+
+.pgx-empty p {
+  color: var(--pgx-muted);
+  font-size: 0.85rem;
+}
+
+/* ══ 7. PAGINATION ═════════════════════════════════════════════ */
+.pgx-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 2.75rem;
+}
+
+.pgx-page-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.6rem;
+  border: 1.5px solid var(--pgx-border);
+  background: var(--pgx-surface);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--pgx-ink);
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.pgx-page-btn:hover:not(:disabled) {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.pgx-page-btn.pgx-active {
+  background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+  border-color: var(--purple);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(var(--purple-rgb), 0.3);
+}
+
+.pgx-page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ══ 8. QUICK VIEW MODAL (bottom-sheet on mobile, centered card on
+   desktop). No image header anymore — opens straight into the
+   options / add-ons / student purchase form. ══ */
+.pgx-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(20, 8, 35, 0.62);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.pgx-modal-overlay.pgx-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pgx-modal {
+  width: 100%;
+  max-width: 460px;
+  max-height: 88vh;
+  background: var(--pgx-surface);
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.pgx-modal-overlay.pgx-open .pgx-modal {
+  transform: translateY(0);
+}
+
+.pgx-modal::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.18);
+  z-index: 5;
+}
+
+.pgx-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--pgx-border);
+  background: var(--pgx-surface-soft);
+  color: var(--pgx-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.pgx-modal-close:hover {
+  background: var(--red);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.pgx-modal-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--purple-rgb), 0.3) transparent;
+  padding-top: 2.5rem; /* clears the close button + drag handle since there's no image header */
+}
+
+.pgx-modal-scroll::-webkit-scrollbar { width: 5px; }
+.pgx-modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(var(--purple-rgb), 0.3);
+  border-radius: 10px;
+}
+
+.pgx-modal-body {
+  padding: 0 1.35rem 1.3rem;
+}
+
+.pgx-modal-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gold-dark);
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pgx-modal-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--pgx-ink);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.pgx-modal-desc {
+  font-size: 0.83rem;
+  color: var(--pgx-muted);
+  line-height: 1.65;
+  margin-bottom: 1.1rem;
+}
+
+.pgx-modal-price-box {
+  background: var(--pgx-surface-soft);
+  border: 1px dashed rgba(var(--purple-rgb), 0.28);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.pgx-modal-price-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--pgx-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pgx-modal-price-val {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--purple-deep);
+}
+
+.pgx-modal-footer {
+  padding: 1rem 1.35rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1.5px dashed rgba(var(--purple-rgb), 0.18);
+  flex-shrink: 0;
+}
+
+.pgx-modal-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: linear-gradient(135deg, var(--purple-deep), var(--purple));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px rgba(var(--purple-rgb), 0.32);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  cursor: pointer;
+}
+
+.pgx-modal-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(var(--purple-rgb), 0.4);
+  opacity: 0.94;
+  color: #fff;
+}
+
+.pgx-modal-cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* "View Full Program Details" — secondary action under the CTA */
+.pgx-modal-detail-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  background: transparent;
+  border: 1.5px solid var(--pgx-border);
+  color: var(--purple);
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+  margin-top: 0.6rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.pgx-modal-detail-link:hover {
+  background: rgba(var(--purple-rgb), 0.06);
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.pgx-modal-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  color: var(--pgx-muted);
+  margin-top: 0.7rem;
+}
+
+.pgx-modal-secure i {
+  color: var(--gold-dark);
+}
+
+.pgx-modal-loading {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--purple);
+  font-size: 1.6rem;
+}
+
+/* Quick View option / add-on / student form fields — same visual
+   language as the detail page's pdp-field-group, pgx- prefixed */
+.pgx-field-group {
+  background: #faf8ff;
+  border: 1.5px solid #ede8f8;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.9rem;
+}
+
+.pgx-field-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.pgx-field-label .req {
+  color: #ef4444;
+  font-weight: 400;
+}
+
+.pgx-field-group .form-select,
+.pgx-field-group .form-control {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 13.5px;
+  background: #fff;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  padding: 0.6rem 0.85rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pgx-field-group .form-select:focus,
+.pgx-field-group .form-control:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(var(--purple-rgb), 0.1);
+  outline: none;
+}
+
+.pgx-field-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.14), rgba(var(--purple-rgb), 0.06));
+  border: 1.5px solid rgba(var(--gold-rgb), 0.45);
+  border-radius: 8px;
+  padding: 0.65rem 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+.pgx-field-note i {
+  color: var(--gold-dark);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.pgx-field-note strong {
+  font-weight: 800;
+  color: var(--purple-deep);
+  font-size: 0.92rem;
+}
+
+.pgx-addons-group {
+  background: #fff;
+  border: 1.5px dashed #ddd3f5;
+  border-radius: 10px;
+  padding: 1rem 1.1rem 0.15rem;
+  margin-bottom: 0.9rem;
+}
+
+.pgx-addons-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 0.9rem;
+}
+
+.pgx-addons-label i {
+  color: var(--gold-dark);
+}
+
+.pgx-student-group {
+  background: #f3ecff;
+  border: 1.5px solid var(--purple);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin: 1.25rem 0;
+}
+
+.pgx-student-group .pgx-field-label {
+  color: var(--purple-deep);
+}
+
+body.pgx-modal-lock {
+  overflow: hidden;
+}
+
+/* Desktop: centered card instead of a bottom sheet */
+@media (min-width: 576px) {
+  .pgx-modal-overlay {
+    align-items: center;
+  }
+
+  .pgx-modal-overlay .pgx-modal {
+    transform: scale(0.94) translateY(12px);
+    border-radius: 20px;
+    box-shadow: 0 30px 70px rgba(var(--purple-deep-rgb), 0.35);
+  }
+
+  .pgx-modal-overlay.pgx-open .pgx-modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .pgx-modal::before {
+    display: none;
+  }
+}
+
+/* ══ 9. REDUCED MOTION ═════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .pgx-card,
+  .pgx-card-img,
+  .pgx-card-img-wrap::after,
+  .pgx-card-btn,
+  .pgx-card-btn i,
+  .pgx-page-btn,
+  .pgx-modal-overlay,
+  .pgx-modal,
+  .pgx-modal-cta,
+  .pgx-modal-close {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
 </head>
 
-<body>
-  <script src="/components/site-header.js" defer></script>
-  
-  <site-header></site-header>
+<body class="pgx-page">
+<script src="/components/page-loader.js"></script>
+<page-loader></page-loader>
 
-  <!-- ═══════════════════════ PROMO STRIP ═══════════════════════ -->
-  <div class="promo-strip">
-    <i class="fa-solid fa-bolt me-1"></i>
-    Summer 2026 camps are open! &nbsp;·&nbsp;
-    <a href="/product/discount-deals-vouchers-for-all-programs.html">View Discount Deals <i class="fa-solid fa-arrow-right"></i></a>
-  </div>
+<script src="/components/site-header.js" defer></script>
+<script src="/components/site-footer.js" defer></script>
 
-  <!-- ═══════════════════════ SHOP HERO ═══════════════════════ -->
-  <section class="shop-hero">
-    <div class="container">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-7">
-          <div class="shop-hero-eyebrow">
-            <i class="fa-solid fa-chess-king fa-xs"></i>
-            Chess NYC Programs &amp; Enrollment
-          </div>
-          <h1>Every move starts<br><span>with the right program.</span></h1>
-          <p class="mt-3">From beginner after-school classes to GM-level camps and private lessons — find your perfect
-            fit and enroll in seconds.</p>
-          <div class="shop-hero-stats">
-            <div class="shop-stat">
-              <div class="shop-stat-num">12+</div>
-              <div class="shop-stat-label">Programs</div>
-            </div>
-            <div class="shop-stat">
-              <div class="shop-stat-num">26</div>
-              <div class="shop-stat-label">Coaches</div>
-            </div>
-            <div class="shop-stat">
-              <div class="shop-stat-num">5</div>
-              <div class="shop-stat-label">Locations</div>
-            </div>
-            <div class="shop-stat">
-              <div class="shop-stat-num">3K+</div>
-              <div class="shop-stat-label">Students</div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-5 d-none d-lg-flex justify-content-end align-items-center">
-          <div style="font-size:9rem;opacity:0.25;color:#fff;user-select:none;letter-spacing:.1em;">♜♞♝♛♚</div>
+<site-header></site-header>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="pgx-hero">
+  <div class="pgx-hero-inner">
+    <span class="pgx-hero-eyebrow"><i class="fa-solid fa-chess-knight"></i> All Programs</span>
+    <h1>Find Your Next <span class="pgx-gold">Chess Program</span></h1>
+    <p>Camps, private lessons, memberships, and events — all in one place. Search, filter, and preview before you dive into the details.</p>
+    <div class="pgx-hero-stats">
+      <div class="pgx-stat-pill">
+        <div class="pgx-stat-icon"><i class="fa-solid fa-chess-board"></i></div>
+        <div>
+          <div class="pgx-stat-num" id="pgxStatTotal">—</div>
+          <div class="pgx-stat-label">Programs</div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════ TOOLBAR ═══════════════════════ -->
-  <div class="shop-toolbar">
-    <div class="container">
-      <div class="shop-toolbar-inner">
-        <div class="filter-tabs">
-          <button class="filter-tab active" data-filter="all">All Programs</button>
-          <button class="filter-tab" data-filter="after-school">After School</button>
-          <button class="filter-tab" data-filter="camps">Camps</button>
-          <button class="filter-tab" data-filter="online">Online</button>
-          <button class="filter-tab" data-filter="private">Private Lessons</button>
-          <button class="filter-tab" data-filter="deals">Deals</button>
-        </div>
-        <div class="d-flex align-items-center gap-3">
-          <span class="results-count d-none d-sm-block"><span id="resultCount">12</span> products</span>
-          <select class="sort-select" aria-label="Sort by">
-            <option>Default Order</option>
-            <option>Name A–Z</option>
-            <option>Price: Low to High</option>
-            <option>Price: High to Low</option>
-            <option>Newest</option>
-          </select>
+      <div class="pgx-stat-pill">
+        <div class="pgx-stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div>
+          <div class="pgx-stat-num" id="pgxStatCats">—</div>
+          <div class="pgx-stat-label">Categories</div>
         </div>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- ═══════════════════════ SHOP GRID ═══════════════════════ -->
-  <section class="shop-section">
-    <div class="container">
-
-      <!-- ── FEATURED: Discount Deals ── -->
-      <div class="featured-card mb-5 reveal" data-cat="deals">
-        <div class="row g-4 align-items-center">
-          <div class="col-lg-7">
-            <div class="featured-card-eyebrow">
-              <i class="fa-solid fa-tag fa-xs"></i>
-              Best Value — Limited Time
-            </div>
-            <h3>Discount Deals &amp; Vouchers<br><span>For All Programs</span></h3>
-            <p>Buy in bulk and save big. Pack deals on Play N' Go™, camps, private lessons, and our legendary Lifetime
-              Membership. Vouchers never expire.</p>
-            <div class="featured-prices">
-              <div class="feat-price-pill">
-                <div class="fpp-amount">$450</div>
-                <div class="fpp-label">10-Day Pack</div>
-              </div>
-              <div class="feat-price-pill">
-                <div class="fpp-amount">$690</div>
-                <div class="fpp-label">Season Deal</div>
-              </div>
-              <div class="feat-price-pill">
-                <div class="fpp-amount">$2,991</div>
-                <div class="fpp-label">Unlimited Summer</div>
-              </div>
-              <div class="feat-price-pill">
-                <div class="fpp-amount">$7,200</div>
-                <div class="fpp-label">Lifetime</div>
-              </div>
-            </div>
-            <a href="/product/discount-deals-vouchers-for-all-programs.html" class="btn-enroll-gold">
-              <i class="fa-solid fa-bolt fa-xs"></i>
-              View All Deals
-            </a>
-          </div>
-          <div class="col-lg-5 featured-img-col">
-            <img src="/assets/images/product/chess-deals-hero.jpg" alt="Chess Deals" loading="lazy" />
-          </div>
-        </div>
+<!-- ═══════ TOOLBAR ═══════ -->
+<div class="pgx-toolbar">
+  <div class="container">
+    <div class="pgx-toolbar-inner">
+      <div class="pgx-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="pgx-search-input" id="pgxSearch" placeholder="Search programs…" autocomplete="off">
       </div>
 
-      <!-- ── AFTER SCHOOL PROGRAMS ── -->
-      <div class="cat-label reveal">
-        <span class="cat-label-badge"><i class="fa-solid fa-school me-1"></i>After School</span>
-        <div class="cat-label-line"></div>
-        <span class="cat-label-count">2 programs</span>
+      <div class="pgx-chip-row" id="pgxChipRow">
+        <button class="pgx-chip pgx-active" data-cat="all" type="button">All</button>
+        <!-- category chips injected here -->
       </div>
 
-      <div class="row g-4 mb-2">
-
-        <!-- Card: Advancing in Chess -->
-        <div class="col-sm-6 col-lg-3 d-flex reveal" data-cat="after-school">
-          <div class="prod-card w-100">
-            <div class="prod-img-wrap">
-              <span class="prod-badge prod-badge-hot">Popular</span>
-              <img class="prod-img" loading="lazy"
-                src="/assets/images/product/advancing-in-chess.png"
-                alt="Advancing in Chess" />
-              <a href="/product/advancing-in-chess.html">
-                <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
-              </a>
-            </div>
-            <div class="prod-body">
-              <div class="prod-category">After School · 3:00–5:00 PM</div>
-              <div class="prod-title">Advancing in Chess™</div>
-              <div class="prod-description">Structured curriculum for intermediate players. Covers tactics, openings,
-                and endgame fundamentals.</div>
-
-              <div class="prod-field-label">Choose a Duration <span style="color:var(--red)">*</span></div>
-              <select class="prod-select">
-                <option>Choose A Duration</option>
-                <option>Full Semester — $596.18</option>
-                <option>Single Day — $90</option>
-                <option>2-Hour Camp Session — $99</option>
-              </select>
-
-              <div class="prod-field-label">Select a Coach</div>
-              <select class="prod-select">
-                <option>Select a Coach</option>
-                <option>Alan P</option>
-                <option>Christian R</option>
-                <option>Daniel D</option>
-                <option>Gabe G</option>
-                <option>Gene P</option>
-                <option>Grant O</option>
-              </select>
-
-              <div class="prod-totals">
-                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
-                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
-              </div>
-              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Enroll Now</button>
-              <a href="/product/advancing-in-chess.html" class="btn-details">View Details →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card: GM Inspired TAG Training -->
-        <div class="col-sm-6 col-lg-3 d-flex reveal" data-cat="after-school">
-          <div class="prod-card w-100">
-            <div class="prod-img-wrap">
-              <span class="prod-badge prod-badge-sale">Advanced</span>
-              <img class="prod-img" loading="lazy"
-                src="/assets/images/product/gm-inspired-training.png"
-                alt="GM Inspired TAG Training" />
-              <a href="gm-inspired-tag-training.html">
-                <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
-              </a>
-            </div>
-            <div class="prod-body">
-              <div class="prod-category">After School · 3:00–5:00 PM</div>
-              <div class="prod-title">GM Inspired TAG Training™</div>
-              <div class="prod-description">Elite-level tactics and attack training modeled after Grandmaster
-                strategies. For competitive players.</div>
-
-              <div class="prod-field-label">Duration <span style="color:var(--red)">*</span></div>
-              <select class="prod-select">
-                <option>Choose A Duration</option>
-                <option>Full Semester — $596.18</option>
-                <option>Single Day — $90</option>
-                <option>2-Hour Camp Session — $99</option>
-              </select>
-
-              <div class="prod-field-label">Select a Date</div>
-              <input type="date" class="prod-select" placeholder="MM/DD/YYYY" />
-
-              <div class="prod-field-label">Select a Coach</div>
-              <select class="prod-select">
-                <option>Select a Coach</option>
-                <option>Alan P</option>
-                <option>Gabe G</option>
-                <option>Gene P</option>
-              </select>
-
-              <div class="prod-totals">
-                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
-                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
-              </div>
-              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Enroll Now</button>
-              <a href="gm-inspired-tag-training.html" class="btn-details">View Details →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card: Chess NYC Home Team -->
-        <div class="col-sm-6 col-lg-3 d-flex reveal" data-cat="after-school">
-          <div class="prod-card w-100">
-            <div class="prod-img-wrap">
-              <span class="prod-badge prod-badge-new">New</span>
-              <img class="prod-img" loading="lazy"
-                src="/assets/images/product/home-team-hero.jpg"
-                alt="Chess NYC Home Team" />
-              <a href="/programs/chess-nyc-home-team.html">
-                <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
-              </a>
-            </div>
-            <div class="prod-body">
-              <div class="prod-category">After School · Wed 4:30–6:30 PM</div>
-              <div class="prod-title">Chess NYC Home Team</div>
-              <div class="prod-description">Wednesday evening club for dedicated students. Build rating, compete, and
-                train with teammates.</div>
-
-              <div class="prod-field-label">Select a Duration <span style="color:var(--red)">*</span></div>
-              <select class="prod-select">
-                <option>Select a Duration</option>
-                <option>Single Session (4:30–6:30 PM) — $72</option>
-                <option>Whole Semester (10 sessions) — $500</option>
-              </select>
-
-              <div class="prod-totals">
-                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
-                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
-              </div>
-              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Enroll Now</button>
-              <a href="/programs/chess-nyc-home-team.html" class="btn-details">View Details →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card: Online Camps -->
-        <div class="col-sm-6 col-lg-3 d-flex reveal" data-cat="online camps">
-          <div class="prod-card w-100">
-            <div class="prod-img-wrap">
-              <span class="prod-badge prod-badge-new">Online</span>
-              <img class="prod-img" loading="lazy"
-                src="/assets/images/product/directors-choice.png"
-                alt="Online Camps" />
-              <a href="/camps/online-camps.html">
-                <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
-              </a>
-            </div>
-            <div class="prod-body">
-              <div class="prod-category">Online · Worldwide</div>
-              <div class="prod-title">Online Camps</div>
-              <div class="prod-description">Join live online sessions from anywhere. Head Start, Advancing, GM TAG I
-                &amp; II — pick your level.</div>
-
-              <div class="prod-field-label">Online Camp</div>
-              <select class="prod-select">
-                <option>Head Start Chess</option>
-                <option>Advancing In Chess</option>
-                <option>GM Inspired TAG I</option>
-                <option>GM Inspired TAG II — Diabolical Chess</option>
-              </select>
-
-              <div class="prod-field-label">Duration <span style="color:var(--red)">*</span></div>
-              <select class="prod-select">
-                <option>2-Hour Camp Session — $54</option>
-                <option>Unlimited Day + 5:15 Rated Play — $90</option>
-                <option>Unlimited Full Semester + Rated Play — $596.18</option>
-              </select>
-
-              <div class="prod-totals">
-                <div class="total-line"><span>Options amount</span><span>$54.00</span></div>
-                <div class="total-line final-total"><span>Final total</span><span>$54.00</span></div>
-              </div>
-              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Enroll Now</button>
-              <a href="/camps/online-camps.html" class="btn-details">View Details →</a>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /row -->
-
-
-      <!-- ── IN-PERSON CAMPS ── -->
-      <div class="cat-label reveal" style="margin-top:3rem">
-        <span class="cat-label-badge"><i class="fa-solid fa-sun me-1"></i>In-Person Camps</span>
-        <div class="cat-label-line"></div>
-        <span class="cat-label-count">2 programs</span>
+      <div class="pgx-toolbar-right">
+        <span class="pgx-count"><strong id="pgxResultsCount">0</strong> results</span>
+        <select class="pgx-sort-select" id="pgxSort">
+          <option value="createdAt-desc">Newest</option>
+          <option value="name-asc">Name A–Z</option>
+          <option value="name-desc">Name Z–A</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
       </div>
-
-      <div class="row g-4 mb-2">
-
-        <!-- FUN & TRAINING CAMPS -->
-        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="camps">
-          <div class="prod-card w-100">
-            <div class="prod-img-wrap">
-              <span class="prod-badge prod-badge-hot">Summer 2026</span>
-              <img class="prod-img" loading="lazy"
-                src="/assets/images/camps/fun-training-children.jpg"
-                alt="Fun & Training Camps" />
-              <a href="/camps/fun-training-camps.html">
-                <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
-              </a>
-            </div>
-            <div class="prod-body">
-              <div class="prod-category">Camps · In-Person · Summer</div>
-              <div class="prod-title">FUN &amp; TRAINING CAMPS™</div>
-              <div class="prod-description">Full-day and half-day chess camp experiences with pizza, ice cream, and
-                rated play. PS 183 &amp; Village Chess @SoHo.</div>
-
-              <div class="prod-field-label">Location <span style="color:var(--red)">*</span></div>
-              <select class="prod-select">
-                <option>Select a location</option>
-                <option>PS 183 — E. 67th Street</option>
-                <option>Village Chess @SoHo</option>
-              </select>
-
-              <div class="prod-field-label">Choose Regular Camps <span style="color:var(--red)">*</span></div>
-              <select class="prod-select">
-                <option>Single Day — $154</option>
-                <option>Full Week — $690</option>
-                <option>Full Week Half Days AM — $490</option>
-                <option>Full Week Half Days PM — $490</option>
-                <option>Half Day AM — $118</option>
-                <option>Half Day PM — $118</option>
-                <option>Unlimited Summer Pass — $2,990.90</option>
-              </select>
-
-              <div class="prod-totals">
-                <div class="total-line"><span>Options amount</span><span>$154.00</span></div>
-                <div class="total-line final-total"><span>Final total</span><span>$154.00</span></div>
-              </div>
-              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Register</button>
-              <a href="/camps/fun-training-camps.html" class="btn-details">View Details →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Chess NYC One-Time Evaluation -->
-        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="camps private">
-          <div class="prod-card w-100">
-            <div class="prod-img-wrap">
-              <span class="prod-badge prod-badge-free">Free Online</span>
-              <img class="prod-img" loading="lazy"
-                src="/assets/images/product/evaluation-main.jpg"
-                alt="Personal Evaluation" />
-              <a href="/product/one-time-personal-evaluation.html">
-                <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
-              </a>
-            </div>
-            <div class="prod-body">
-              <div class="prod-category">Evaluation · One-Time</div>
-              <div class="prod-title">Chess NYC One-Time Personal Evaluation</div>
-              <div class="prod-description">Get a personalized assessment from a Chess NYC coach. Free online or
-                in-person at Village Chess @SoHo.</div>
-
-              <div class="prod-field-label">Please Choose</div>
-              <select class="prod-select">
-                <option>Select an Option</option>
-                <option>In-Person Evaluation — $36</option>
-                <option>Online — Free $0</option>
-              </select>
-
-              <div class="prod-totals">
-                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
-                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
-              </div>
-              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Book Evaluation</button>
-              <a href="/product/one-time-personal-evaluation.html" class="btn-details">View Details →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Donation -->
-        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="donation">
-          <div class="prod-card w-100">
-            <div class="prod-img-wrap">
-              <img class="prod-img" loading="lazy"
-                src="/assets/images/about/banner-hero.jpg"
-                alt="Donate" />
-              <a href="/about/donate.html">
-                <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
-              </a>
-            </div>
-            <div class="prod-body">
-              <div class="prod-category">Community · Give Back</div>
-              <div class="prod-title">Donation to Chess NYC™</div>
-              <div class="prod-description">Support free and subsidized chess education in NYC schools and community
-                centers. Every dollar matters.</div>
-              <div class="prod-price-range">$50 – $1,000</div>
-              <a href="/about/donation.html" class="text-decoration-none">
-                <button class="btn-enroll" style="background:linear-gradient(90deg,#e91e8c,#6b2d8e)">
-                  <i class="fa-solid fa-heart fa-xs"></i> Donate Now
-                </button>
-              </a>
-              <a href="/about/donate.html" class="btn-details">View Details →</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-
-      <!-- ── PRIVATE LESSONS ── -->
-      <div class="cat-label reveal" style="margin-top:3rem">
-        <span class="cat-label-badge"><i class="fa-solid fa-user-tie me-1"></i>Private Lessons</span>
-        <div class="cat-label-line"></div>
-        <span class="cat-label-count">3 programs</span>
-      </div>
-
-      <div class="row g-4 mb-2">
-
-        <!-- Face-to-Face Club -->
-        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="private">
-          <div class="prod-card w-100">
-            <div class="prod-img-wrap">
-              <img class="prod-img" loading="lazy"
-                src="/assets/images/product/face-to-face-club-hero.jpg"
-                alt="Face-to-Face Club" />
-              <a href="face-to-face-club.html">
-                <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
-              </a>
-            </div>
-            <div class="prod-body">
-              <div class="prod-category">Private · Club Location</div>
-              <div class="prod-title">Face-to-Face Lessons (Club Location)</div>
-              <div class="prod-description">Private lessons at PS 183, PS 267, or Village Chess @SoHo with peak &amp;
-                off-peak pricing options.</div>
-
-              <div class="prod-field-label">Location</div>
-              <select class="prod-select">
-                <option>Please Choose An Option</option>
-                <option>PS 183 Sunday Only</option>
-                <option>PS 267 Saturday Only</option>
-                <option>Village Chess @SoHo</option>
-              </select>
-
-              <div class="prod-field-label">Time</div>
-              <select class="prod-select">
-                <option>Please Choose An Option</option>
-                <option>(OFF PEAK) M-F 7AM–1:45, 6–10PM &amp; Weekends</option>
-                <option>(PEAK) 2:00–6:00 PM M–F</option>
-              </select>
-
-              <div class="prod-totals">
-                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
-                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
-              </div>
-              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Book Lesson</button>
-              <a href="face-to-face-club.html" class="btn-details">View Details →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Face-to-Face In-Home -->
-        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="private">
-          <div class="prod-card w-100">
-            <div class="prod-img-wrap">
-              <span class="prod-badge prod-badge-sale">In-Home</span>
-              <img class="prod-img" loading="lazy"
-                src="/assets/images/product/evaluation-main.jpg"
-                alt="In-Home Lessons" />
-              <a href="/product/face-to-face-lessons.html">
-                <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
-              </a>
-            </div>
-            <div class="prod-body">
-              <div class="prod-category">Private · In-Home</div>
-              <div class="prod-title">Face-to-Face Lessons (Private In-Home)</div>
-              <div class="prod-description">A Chess NYC coach comes to you. On-peak and off-peak rates for Director's
-                Choice or Chess Buddy sessions.</div>
-
-              <div class="prod-field-label">Time (In-Home)</div>
-              <select class="prod-select">
-                <option>Please Choose An Option</option>
-                <option>On Peak: Mon–Fri 2PM–6PM</option>
-                <option>Off Peak: Mon–Fri 7AM–1PM</option>
-                <option>Off Peak: Everyday 6PM–10PM</option>
-                <option>Off Peak: Weekends All Day</option>
-              </select>
-
-              <div class="prod-field-label">Coach Referral</div>
-              <select class="prod-select">
-                <option>Select a Coach</option>
-                <option>Alan P</option>
-                <option>Christian R</option>
-                <option>Gabe G</option>
-                <option>Lisa C</option>
-                <option>Shabazz R</option>
-              </select>
-
-              <div class="prod-totals">
-                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
-                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
-              </div>
-              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Book Lesson</button>
-              <a href="/product/face-to-face-lessons.html" class="btn-details">View Details →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Chess Buddy Club -->
-        <div class="col-sm-6 col-lg-4 d-flex reveal" data-cat="private">
-          <div class="prod-card w-100">
-            <div class="prod-img-wrap">
-              <img class="prod-img" loading="lazy"
-                src="/assets/images/product/chess-deals-hero.jpg"
-                alt="Chess Buddy" style="object-position:center top" />
-              <a href="/product/chess-buddy-club.html">
-                <button class="prod-quickview">Quick View <i class="fa-solid fa-eye ms-1 fa-xs"></i></button>
-              </a>
-            </div>
-            <div class="prod-body">
-              <div class="prod-category">Private · Club or In-Home</div>
-              <div class="prod-title">Chess Buddy Lessons (Club Location)</div>
-              <div class="prod-description">Shared private-lesson format — you and a buddy split cost with a dedicated
-                coach. Best value for regular sessions.</div>
-
-              <div class="prod-field-label">Location</div>
-              <select class="prod-select">
-                <option>Chess NYC Location (Club)</option>
-                <option>In-Home</option>
-              </select>
-
-              <div class="prod-field-label">Preferred First Date <span style="color:var(--red)">*</span></div>
-              <input type="date" class="prod-select" placeholder="MM/DD/YYYY" />
-
-              <div class="prod-totals">
-                <div class="total-line"><span>Options amount</span><span>$0.00</span></div>
-                <div class="total-line final-total"><span>Final total</span><span>$0.00</span></div>
-              </div>
-              <button class="btn-enroll"><i class="fa-solid fa-cart-plus fa-xs"></i> Book Now</button>
-              <a href="/product/chess-buddy-club.html" class="btn-details">View Details →</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- ═══════════════════════ DEALS CTA ═══════════════════════ -->
-  <section class="deals-cta">
-    <div class="container" style="position:relative;z-index:1">
-      <h2>Save More with Bulk Deals</h2>
-      <p>Pack deals on camps, lessons, and Play N' Go™ — including a one-time Lifetime Membership that pays for itself
-        in one semester.</p>
-      <a href="/product/discount-deals-vouchers-for-all-programs.html" class="btn-deals-cta">
-        <i class="fa-solid fa-bolt fa-xs"></i>
-        Explore Discount Deals
-      </a>
+<!-- ═══════ PRODUCT GRID ═══════ -->
+<section class="pgx-section">
+  <div class="container">
+    <div class="row g-4" id="pgxGrid">
+      <!-- skeleton / cards / empty-state injected here -->
     </div>
-  </section>
 
-  <book-now-bar></book-now-bar>
-  <site-footer></site-footer>
+    <div class="pgx-pagination" id="pgxPagination"></div>
+  </div>
+</section>
 
-  <script src="/components/book-now-bar.js" ></script>
-  <script src="/components/scroll-to-top.js" defer></script>
-  <script src="/components/site-footer.js" defer></script>
-  <script src="/assets/bootstrap/bootstrap.js"></script>
-  <script>
-    /* ── Scroll reveal ── */
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(el => {
-        if (el.isIntersecting) {
-          el.target.classList.add('visible');
-          observer.unobserve(el.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    revealEls.forEach(el => observer.observe(el));
+<!-- ═══════ QUICK VIEW MODAL ═══════ -->
+<div class="pgx-modal-overlay" id="pgxModalOverlay">
+  <div class="pgx-modal" id="pgxModal">
+    <!-- injected per-product -->
+  </div>
+</div>
 
-    /* ── Filter tabs ── */
-    const tabs = document.querySelectorAll('.filter-tab');
-    const cards = document.querySelectorAll('[data-cat]');
-    const countEl = document.getElementById('resultCount');
+<site-footer></site-footer>
 
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const filter = tab.dataset.filter;
-        let visible = 0;
-        cards.forEach(card => {
-          const col = card.closest('[class*="col-"]') || card;
-          const cats = card.dataset.cat || '';
-          if (filter === 'all' || cats.includes(filter)) {
-            col.style.display = '';
-            visible++;
-          } else {
-            col.style.display = 'none';
-          }
-        });
-        if (countEl) countEl.textContent = visible;
-      });
-    });
+<script src="/components/scroll-to-top.js" defer></script>
+<script src="/assets/bootstrap/bootstrap.js"></script>
 
-    /* ── Live totals update ── */
-    document.querySelectorAll('.prod-select').forEach(sel => {
-      sel.addEventListener('change', () => {
-        const card = sel.closest('.prod-card');
-        if (!card) return;
-        const totalFinal = card.querySelector('.final-total span:last-child');
-        const totalOpts  = card.querySelector('.total-line:first-child span:last-child');
-        const match = sel.value.match(/\$(\d[\d,.]*)/);
-        const amount = match ? match[1] : '0.00';
-        if (totalFinal) totalFinal.textContent = '$' + (parseFloat(amount.replace(',', '')) || 0).toFixed(2);
-        if (totalOpts)  totalOpts.textContent  = '$' + (parseFloat(amount.replace(',', '')) || 0).toFixed(2);
-      });
-    });
-  </script>
+<!-- Config + centralized API client (must load before products.js) -->
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/shop.js"></script>
+
 </body>
 </html>

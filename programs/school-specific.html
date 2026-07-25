@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>School-Specific Afterschool Programs™ | Chess NYC</title>
 
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png">
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
   <!-- Bootstrap 5 -->
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
   <!-- Font Awesome -->
@@ -13,10 +14,12 @@
   <!-- Custom Chess NYC CSS -->
   <link rel="stylesheet" href="/assets/css/style.css">
   <!-- School-Specific Programs page styles (ssp- prefix, no collisions) -->
- 
+
 </head>
 
 <body>
+  <script src="/components/page-loader.js"></script>
+  <page-loader></page-loader>
 
   <!-- Web Components: Header & Footer -->
   <script src="/components/site-header.js" defer></script>
@@ -28,22 +31,19 @@
        Cartoon image loads on top when available;
        the purple background is intentional either way.
        ═══════════════════════════════════════ -->
-  <section class="ssp-hero">
+  <!-- <section class="ssp-hero">
     <div class="container position-relative d-flex flex-column align-items-center" style="z-index:1;">
       <div class="ssp-hero-eyebrow">
         <i class="fa-solid fa-chess-pawn"></i>
         ChessNYC™ Programs
       </div>
-      <!-- Cartoon illustration — graceful fallback if 404 -->
-      <img
-        src="/assets/images/programs/deep-thoughts-banner.png"
-        alt="Chess NYC — School-Specific Afterschool Programs"
+      
+      <img src="/assets/images/programs/deep-thoughts-banner.png" alt="Chess NYC — School-Specific Afterschool Programs"
         class="ssp-hero-img"
-        onerror="this.style.display='none'; document.getElementById('ssp-fallback').style.display='block';"
-      >
+        onerror="this.style.display='none'; document.getElementById('ssp-fallback').style.display='block';">
       <div id="ssp-fallback" class="ssp-hero-fallback" style="display:none;">♟ ♞ ♝ ♜</div>
     </div>
-  </section>
+  </section> -->
 
   <!-- ═══════════════════════════════════════
        INTRO — Title, note, semester schedule, CTA
@@ -119,13 +119,8 @@
       <div class="ssp-toolbar ssp-reveal">
         <div class="ssp-search-wrap">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <input
-            type="search"
-            class="ssp-search-input"
-            id="ssp-search"
-            placeholder="Search schools…"
-            aria-label="Search schools"
-          >
+          <input type="search" class="ssp-search-input" id="ssp-search" placeholder="Search schools…"
+            aria-label="Search schools">
         </div>
         <div class="ssp-filter-tabs" role="group" aria-label="Filter by borough">
           <button class="ssp-filter-tab active" data-borough="all">All Boroughs</button>
@@ -156,7 +151,8 @@
         <div class="row g-3">
 
           <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="ps 183m">
-            <a href="https://imogenfoundation.org/afterschool/ps183/" target="_blank" rel="noopener" class="ssp-school-card">
+            <a href="https://imogenfoundation.org/afterschool/ps183/" target="_blank" rel="noopener"
+              class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
                 <div class="ssp-school-name">PS 183M</div>
@@ -167,7 +163,8 @@
           </div>
 
           <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="ps 267m">
-            <a href="https://imogenfoundation.org/afterschool/ps-267/" target="_blank" rel="noopener" class="ssp-school-card">
+            <a href="https://imogenfoundation.org/afterschool/ps-267/" target="_blank" rel="noopener"
+              class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
                 <div class="ssp-school-name">PS 267M</div>
@@ -189,7 +186,8 @@
           </div>
 
           <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="columbia secondary school">
-            <a href="https://www.columbiasecondary.org/school-life/sonyc-after-school" target="_blank" rel="noopener" class="ssp-school-card">
+            <a href="https://www.columbiasecondary.org/school-life/sonyc-after-school" target="_blank" rel="noopener"
+              class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-knight"></i></div>
               <div class="ssp-school-info">
                 <div class="ssp-school-name">Columbia Secondary School</div>
@@ -210,7 +208,8 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="manhattan high school for girls">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan"
+            data-name="manhattan high school for girls">
             <a href="https://www.manhattan-hs.org/" target="_blank" rel="noopener" class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-queen"></i></div>
               <div class="ssp-school-info">
@@ -221,8 +220,10 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="st josephs school yorkville st joes">
-            <a href="https://www.sjyorkville.org/apps/pages/index.jsp?uREC_ID=1604947&type=d&pREC_ID=1733820" target="_blank" rel="noopener" class="ssp-school-card">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan"
+            data-name="st josephs school yorkville st joes">
+            <a href="https://www.sjyorkville.org/apps/pages/index.jsp?uREC_ID=1604947&type=d&pREC_ID=1733820"
+              target="_blank" rel="noopener" class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
                 <div class="ssp-school-name">St. Joseph's School, Yorkville</div>
@@ -232,7 +233,8 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan" data-name="st joes st josephs yorkville">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="manhattan"
+            data-name="st joes st josephs yorkville">
             <a href="https://www.sjyorkville.org/" target="_blank" rel="noopener" class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
@@ -267,7 +269,8 @@
         <div class="row g-3">
 
           <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="ps 8k ps 8">
-            <a href="https://ps8brooklyn.org/parents/kids-cre8-after-school-clubs/" target="_blank" rel="noopener" class="ssp-school-card">
+            <a href="https://ps8brooklyn.org/parents/kids-cre8-after-school-clubs/" target="_blank" rel="noopener"
+              class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
                 <div class="ssp-school-name">PS 8K</div>
@@ -277,7 +280,8 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="is 318k is 318 intermediate school">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn"
+            data-name="is 318k is 318 intermediate school">
             <a href="https://318chess.com/roster.php" target="_blank" rel="noopener" class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-bishop"></i></div>
               <div class="ssp-school-info">
@@ -311,7 +315,8 @@
           </div>
 
           <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="ucc uncommon collegiate">
-            <a href="https://nyc.uncommonschools.org/uncommon-collegiate-hs/" target="_blank" rel="noopener" class="ssp-school-card">
+            <a href="https://nyc.uncommonschools.org/uncommon-collegiate-hs/" target="_blank" rel="noopener"
+              class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-knight"></i></div>
               <div class="ssp-school-info">
                 <div class="ssp-school-name">UCC</div>
@@ -322,7 +327,8 @@
           </div>
 
           <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="upc uncommon prep">
-            <a href="https://nyc.uncommonschools.org/uncommon-prep-hs/" target="_blank" rel="noopener" class="ssp-school-card">
+            <a href="https://nyc.uncommonschools.org/uncommon-prep-hs/" target="_blank" rel="noopener"
+              class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-knight"></i></div>
               <div class="ssp-school-info">
                 <div class="ssp-school-name">UPC</div>
@@ -332,8 +338,10 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn" data-name="community partnership charter school cpcs">
-            <a href="https://cpcsschool.org/elementary/programs/enrichments/" target="_blank" rel="noopener" class="ssp-school-card">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="brooklyn"
+            data-name="community partnership charter school cpcs">
+            <a href="https://cpcsschool.org/elementary/programs/enrichments/" target="_blank" rel="noopener"
+              class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
                 <div class="ssp-school-name">Community Partnership Charter School</div>
@@ -411,7 +419,8 @@
           </div>
 
           <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="queens" data-name="kew forest school">
-            <a href="https://www.kewforest.org/k-f-life/afterschool-and-mini-courses" target="_blank" rel="noopener" class="ssp-school-card">
+            <a href="https://www.kewforest.org/k-f-life/afterschool-and-mini-courses" target="_blank" rel="noopener"
+              class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
                 <div class="ssp-school-name">Kew Forest School</div>
@@ -466,7 +475,8 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="bronx" data-name="storefront academy harlem bronx">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="bronx"
+            data-name="storefront academy harlem bronx">
             <a href="https://www.storefrontacademycs.org/" class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
@@ -544,7 +554,8 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="hva east elementary harlem village academies">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org"
+            data-name="hva east elementary harlem village academies">
             <a href="https://harlemvillageacademies.org/schools/" class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
@@ -555,7 +566,8 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="hva west elementary harlem village academies">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org"
+            data-name="hva west elementary harlem village academies">
             <a href="https://harlemvillageacademies.org/schools/" class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
@@ -566,7 +578,8 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="hva west middle harlem village academies">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org"
+            data-name="hva west middle harlem village academies">
             <a href="https://harlemvillageacademies.org/schools/" class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
@@ -577,7 +590,8 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="hva east middle harlem village academies">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org"
+            data-name="hva east middle harlem village academies">
             <a href="https://harlemvillageacademies.org/" class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
@@ -610,7 +624,8 @@
             </a>
           </div>
 
-          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org" data-name="robert f wagner middle school rfk">
+          <div class="col-sm-6 col-lg-4 ssp-school-col" data-borough="org"
+            data-name="robert f wagner middle school rfk">
             <a href="http://www.wagner167.org/" target="_blank" rel="noopener" class="ssp-school-card">
               <div class="ssp-school-icon"><i class="fa-solid fa-chess-pawn"></i></div>
               <div class="ssp-school-info">
@@ -657,7 +672,7 @@
         </div>
       </div><!-- /org -->
 
-      
+
 
     </div>
   </section>
@@ -665,7 +680,7 @@
   <!-- Footer -->
   <site-footer></site-footer>
 
-<script src="/components/scroll-to-top.js" defer></script>
+  <script src="/components/scroll-to-top.js" defer></script>
   <!-- Bootstrap JS -->
   <script src="/assets/bootstrap/bootstrap.js"></script>
 
@@ -676,80 +691,81 @@
        - Scroll-reveal
        ═══════════════════════════════════════ -->
   <script>
-  (function () {
-    'use strict';
+    (function () {
+      'use strict';
 
-    // ── Filter & Search ──────────────────────────────────────
-    const searchInput  = document.getElementById('ssp-search');
-    const filterTabs   = document.querySelectorAll('.ssp-filter-tab');
-    const allCols      = document.querySelectorAll('.ssp-school-col');
-    const allGroups    = document.querySelectorAll('.ssp-borough-group');
-    const countEl      = document.getElementById('ssp-count-num');
-    const noResults    = document.getElementById('ssp-no-results');
+      // ── Filter & Search ──────────────────────────────────────
+      const searchInput = document.getElementById('ssp-search');
+      const filterTabs = document.querySelectorAll('.ssp-filter-tab');
+      const allCols = document.querySelectorAll('.ssp-school-col');
+      const allGroups = document.querySelectorAll('.ssp-borough-group');
+      const countEl = document.getElementById('ssp-count-num');
+      const noResults = document.getElementById('ssp-no-results');
 
-    let activeBorough = 'all';
-    let searchTerm    = '';
+      let activeBorough = 'all';
+      let searchTerm = '';
 
-    function applyFilters() {
-      let visible = 0;
+      function applyFilters() {
+        let visible = 0;
 
-      allCols.forEach(col => {
-        const borough = col.dataset.borough;
-        const name    = col.dataset.name || '';
+        allCols.forEach(col => {
+          const borough = col.dataset.borough;
+          const name = col.dataset.name || '';
 
-        const boroughMatch = activeBorough === 'all' || borough === activeBorough;
-        const searchMatch  = !searchTerm   || name.includes(searchTerm);
+          const boroughMatch = activeBorough === 'all' || borough === activeBorough;
+          const searchMatch = !searchTerm || name.includes(searchTerm);
 
-        if (boroughMatch && searchMatch) {
-          col.classList.remove('hidden');
-          visible++;
-        } else {
-          col.classList.add('hidden');
-        }
-      });
-
-      // Hide empty borough groups
-      allGroups.forEach(group => {
-        const hasVisible = group.querySelectorAll('.ssp-school-col:not(.hidden)').length > 0;
-        group.classList.toggle('hidden', !hasVisible);
-      });
-
-      countEl.textContent = visible;
-      noResults.classList.toggle('visible', visible === 0);
-    }
-
-    filterTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        filterTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        activeBorough = tab.dataset.borough;
-        applyFilters();
-      });
-    });
-
-    searchInput.addEventListener('input', () => {
-      searchTerm = searchInput.value.toLowerCase().trim();
-      applyFilters();
-    });
-
-    // ── Scroll reveal ────────────────────────────────────────
-    const revealEls = document.querySelectorAll('.ssp-reveal');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            io.unobserve(e.target);
+          if (boroughMatch && searchMatch) {
+            col.classList.remove('hidden');
+            visible++;
+          } else {
+            col.classList.add('hidden');
           }
         });
-      }, { threshold: 0.1 });
-      revealEls.forEach(el => io.observe(el));
-    } else {
-      revealEls.forEach(el => el.classList.add('visible'));
-    }
 
-  })();
+        // Hide empty borough groups
+        allGroups.forEach(group => {
+          const hasVisible = group.querySelectorAll('.ssp-school-col:not(.hidden)').length > 0;
+          group.classList.toggle('hidden', !hasVisible);
+        });
+
+        countEl.textContent = visible;
+        noResults.classList.toggle('visible', visible === 0);
+      }
+
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeBorough = tab.dataset.borough;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        searchTerm = searchInput.value.toLowerCase().trim();
+        applyFilters();
+      });
+
+      // ── Scroll reveal ────────────────────────────────────────
+      const revealEls = document.querySelectorAll('.ssp-reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+
+    })();
   </script>
 
 </body>
+
 </html>

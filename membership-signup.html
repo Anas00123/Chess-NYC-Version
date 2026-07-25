@@ -1,337 +1,205 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Membership Signup – Chess NYC</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up – Chess NYC</title>
 
-<link
-  rel="icon"
-  type="image/png"
-  href="/assets/images/shared/favicon.png"
-/>
-<link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-<!-- Font Awesome -->
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-/>
-<!-- Custom (only what Bootstrap can't do) -->
-<link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Custom (only what Bootstrap can't do) -->
+  <link rel="stylesheet" href="/assets/css/style.css" />
 
-<!-- Page-specific mobile-first tweaks. Everything else reuses classes
-     already defined in style.css. -->
-<style>
-  .mobile-pills {
-    display: flex;
-    gap: 0.75rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 0.2rem 0 0.7rem;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .mobile-pills::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mobile-pills .filter-tab {
-    flex: 0 0 auto;
-    min-width: 76px;
-    min-height: 44px; /* meets 44px min touch target */
-    padding: 0 16px;
-    border-radius: 999px;
-    scroll-snap-align: start;
-  }
-
-  .mobile-pills .filter-tab.active {
-    background: var(--purple);
-    color: #fff;
-  }
-
-  .pill-invalid {
-    border: 2px solid #dc3545;
-    border-radius: 12px;
-    padding: 8px;
-  }
-
-  /* right-edge fade hint so users know a pill row scrolls further */
-  .pill-scroll {
-    position: relative;
-  }
-
-  .pill-scroll::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0.7rem;
-    width: 28px;
-    background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff);
-    pointer-events: none;
-  }
-
-  @media (max-width: 768px) {
-    .membership-inner {
-      padding-left: 12px;
-      padding-right: 12px;
-    }
-
-    .purple-card {
-      border-radius: 16px;
-    }
-
-    .membership-header,
-    .membership-body {
-      padding: 20px 16px !important;
-    }
-
-    .form-control {
-      font-size: 16px; /* prevents iOS auto-zoom on focus */
-      min-height: 48px;
-    }
-
-    .eye-btn {
-      min-width: 44px;
-      min-height: 44px;
-    }
-
-    .cc-add-btn {
-      width: 100%;
-      justify-content: center;
-      min-height: 46px;
-    }
-
-    .btn-register {
-      width: 100%;
-      min-height: 50px;
-    }
-
-    .cc-students-header {
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .membership-section {
-      padding-bottom: 100px;
-    }
-  }
-</style>
 </head>
-<body>
-<site-header></site-header>
 
-<section class="membership-section py-5">
-  <div class="membership-inner container">
-    <div class="purple-card overflow-hidden">
-      <!-- Header -->
-      <div class="membership-header">
-        <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-          <h2 class="mb-0">Free Membership Signup</h2>
-          <span class="gold-tag">Free</span>
+<body>
+  <script src="/components/page-loader.js"></script>
+  <page-loader></page-loader>
+  <site-header></site-header>
+
+  <section class="membership-section py-5">
+    <div class="membership-inner container">
+      <div class="purple-card overflow-hidden">
+
+        <!-- Header -->
+        <div class="membership-header">
+          <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+            <h2 class="mb-0">Free Membership Signup</h2>
+            <span class="gold-tag">Free</span>
+          </div>
+
+          <p class="mb-3">
+            Become a member today and save
+            <strong>$1,080 each year</strong> and free entries.
+          </p>
+
+          <ul class="perks-list mb-0">
+            <li>$36 value – online lesson – placement evaluation</li>
+            <li>Sign up for exclusive Membership</li>
+            <li>Future members-only deals</li>
+            <li>Lifetime Membership</li>
+          </ul>
         </div>
 
-        <p class="mb-4">
-          Become a member today and save
-          <strong>$1,080 each year</strong> and free entries.
-        </p>
-
-        <ul class="perks-list mb-0">
-          <li>$36 value – online lesson – placement evaluation</li>
-          <li>Sign up for exclusive Membership</li>
-          <li>Future members-only deals</li>
-          <li>Lifetime Membership</li>
-        </ul>
-      </div>
-
-      <!-- Body -->
-      <div class="membership-body">
-        <form id="signup-form" action="" method="post" novalidate>
-          <!-- Account Info -->
-          <div class="section-label">Account Info</div>
-
-          <div class="row g-3 mb-3">
-            <div class="col-md-6">
-              <label class="field-label" for="email">
-                Email Address <span class="req">*</span>
-              </label>
-
-              <div class="input-icon-wrap">
-                <i class="field-icon fa-regular fa-envelope"></i>
-
-                <input
-                  type="email"
-                  class="form-control"
-                  id="email"
-                  name="email"
-                  placeholder="you@example.com"
-                  autocomplete="email"
-                  required
-                />
-              </div>
-            </div>
-
-            <div class="col-md-6">
-              <label class="field-label" for="phone">
-                Phone Number <span class="req">*</span>
-              </label>
-
-              <div class="input-icon-wrap">
-                <i class="field-icon fa-solid fa-phone"></i>
-
-                <input
-                  type="tel"
-                  class="form-control"
-                  id="phone"
-                  name="phone"
-                  placeholder="(555) 555-5555"
-                  autocomplete="tel"
-                  required
-                />
-              </div>
-            </div>
+        <!-- Step Progress -->
+        <div class="sw-progress">
+          <div class="sw-step" data-step="1">
+            <div class="sw-step-dot"><span>1</span><i class="fa-solid fa-check"></i></div>
+            <div class="sw-step-label">Account</div>
           </div>
+          <div class="sw-step-line"></div>
+          <div class="sw-step" data-step="2">
+            <div class="sw-step-dot"><span>2</span><i class="fa-solid fa-check"></i></div>
+            <div class="sw-step-label">Students</div>
+          </div>
+        </div>
+        <div class="sw-progress-spacer"></div>
 
-          <div class="row g-3 mb-4">
-            <div class="col-md-6">
-              <label class="field-label" for="pw">
-                Password <span class="req">*</span>
-              </label>
+        <!-- Body -->
+        <div class="membership-body">
+          <!--
+            action/method removed on purpose: signup.js intercepts submit
+            via handleSignupSubmit(e) with e.preventDefault() and posts
+            JSON to /api/auth/register through api.js. This form never
+            performs a native browser submission.
+          -->
+          <form id="signup-form">
 
-              <div class="input-icon-wrap">
-                <i class="field-icon fa-solid fa-lock"></i>
+            <!-- Populated by showFormErrors()/clearFormErrors() in signup.js -->
+            <div id="register-errors" role="alert" aria-live="polite"></div>
 
-                <input
-                  type="password"
-                  class="form-control has-eye"
-                  id="pw"
-                  name="password"
-                  placeholder="Create a password"
-                  autocomplete="new-password"
-                  minlength="8"
-                  required
-                />
+            <div class="sw-panels">
 
-                <button
-                  class="eye-btn"
-                  type="button"
-                  aria-label="Toggle password visibility"
-                  onclick="togglePassword('pw')"
-                >
-                  <i class="fa-regular fa-eye"></i>
+              <!-- ══════════ STEP 1 — Account Info ══════════ -->
+              <div class="sw-panel sw-active" data-step="1">
+                <div class="sw-step-heading">
+                  <div class="sw-step-heading-icon">
+                    <i class="fa-solid fa-user-lock"></i>
+                  </div>
+                  <h3>Create Your Account</h3>
+                </div>
+                <p class="sw-step-sub">This is how you'll log in and manage your family's chess memberships.</p>
+
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="field-label" for="signup-email">
+                      Email Address <span class="req">*</span>
+                    </label>
+
+                    <div class="input-icon-wrap">
+                      <i class="field-icon fa-regular fa-envelope"></i>
+                      <input type="email" class="form-control" id="signup-email" name="email"
+                        placeholder="you@example.com" required />
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="field-label" for="pw">
+                      Password <span class="req">*</span>
+                    </label>
+
+                    <div class="input-icon-wrap">
+                      <i class="field-icon fa-solid fa-lock"></i>
+                      <input type="password" class="form-control has-eye" id="pw" name="password"
+                        placeholder="Create a password" minlength="8" required />
+                      <button class="eye-btn" type="button" aria-label="Toggle password visibility"
+                        onclick="togglePassword('pw')">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                    <div class="sw-hint-row">
+                      <i class="fa-solid fa-circle-info"></i>
+                      At least 8 characters
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="field-label" for="pw-confirm">
+                      Confirm Password <span class="req">*</span>
+                    </label>
+
+                    <div class="input-icon-wrap">
+                      <i class="field-icon fa-solid fa-lock"></i>
+                      <input type="password" class="form-control has-eye" id="pw-confirm" name="password_confirm"
+                        placeholder="Re-enter your password" minlength="8" required />
+                      <button class="eye-btn" type="button" aria-label="Toggle password visibility"
+                        onclick="togglePassword('pw-confirm')">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                    <div id="pw-match-feedback" class="text-danger d-none" style="font-size: 0.72rem; margin-top: 4px;">
+                      <i class="fa-solid fa-triangle-exclamation"></i> Passwords don't match
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sw-nav-row">
+                  <button type="button" class="sw-btn-continue" id="sw-continue-btn">
+                    Continue to Student Info
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ══════════ STEP 2 — Student Info ══════════ -->
+              <div class="sw-panel" data-step="2">
+                <div class="sw-step-heading">
+                  <div class="sw-step-heading-icon">
+                    <i class="fa-solid fa-chess-knight"></i>
+                  </div>
+                  <h3>Student Details</h3>
+                </div>
+                <p class="sw-step-sub">
+                  Tell us about each student —
+                  <span id="student-count">1 Student</span> added so far.
+                </p>
+
+                <!-- Mobile quick-jump tabs -->
+                <div class="sw-student-tabs" id="sw-student-tabs"></div>
+
+                <div id="students-container">
+                  <!-- Dynamic student fields inserted here by signup.js -->
+                </div>
+
+                <button class="cc-add-btn" type="button" id="add-student-btn">
+                  <i class="fa-solid fa-plus"></i>
+                  Add Another Student
                 </button>
+
+                <div class="sw-nav-row">
+                  <button type="button" class="sw-btn-back" id="sw-back-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back
+                  </button>
+                  <button class="sw-btn-continue" type="submit">
+                    <i class="fa-solid fa-user-check"></i>
+                    Complete Registration
+                  </button>
+                </div>
               </div>
-              <div class="form-text">At least 8 characters.</div>
+
             </div>
-
-            <div class="col-md-6">
-              <label class="field-label" for="pw-confirm">
-                Confirm Password <span class="req">*</span>
-              </label>
-
-              <div class="input-icon-wrap">
-                <i class="field-icon fa-solid fa-lock"></i>
-
-                <input
-                  type="password"
-                  class="form-control has-eye"
-                  id="pw-confirm"
-                  name="password_confirm"
-                  placeholder="Re-enter your password"
-                  autocomplete="new-password"
-                  minlength="8"
-                  required
-                />
-
-                <button
-                  class="eye-btn"
-                  type="button"
-                  aria-label="Toggle password visibility"
-                  onclick="togglePassword('pw-confirm')"
-                >
-                  <i class="fa-regular fa-eye"></i>
-                </button>
-              </div>
-              <div
-                id="pw-match-feedback"
-                class="form-text text-danger d-none"
-              >
-                <i class="fa-solid fa-circle-exclamation me-1"></i>Passwords
-                don't match.
-              </div>
-            </div>
-          </div>
-
-          <div class="signup-divider my-4"></div>
-
-          <!-- Student Info -->
-          <div class="cc-students-header">
-            <p class="cc-students-label">Student Info</p>
-            <span class="cc-student-count" id="student-count"
-              >1 Student</span
-            >
-          </div>
-
-          <div id="students-container">
-            <!-- Dynamic student fields will be inserted here -->
-          </div>
-
-          <button class="cc-add-btn" type="button" onclick="addStudent()">
-            <i class="fa-solid fa-plus"></i>
-            Add Another Student
-          </button>
-
-          <div class="signup-divider my-4"></div>
-
-          <!-- Terms -->
-          <div class="form-check mb-4">
-            <input
-              class="form-check-input"
-              type="checkbox"
-              id="terms"
-              name="terms"
-              required
-            />
-            <label
-              class="form-check-label"
-              for="terms"
-              style="font-size: 13.5px; color: #444"
-            >
-              I agree to the
-              <a href="/terms.html" class="link-purple">Terms of Service</a>
-              and
-              <a href="/privacy.html" class="link-purple">Privacy Policy</a>
-              <span class="req">*</span>
-            </label>
-          </div>
-
-          <!-- Submit -->
-          <div class="text-center pt-2">
-            <button class="btn-register px-5" type="submit">
-              <i class="fa-solid fa-user-check me-2"></i>
-              Register
-            </button>
-            <p class="mt-3 mb-0" style="font-size: 13px; color: #777">
-              Already have an account?
-              <a href="/login.html" class="link-purple">Log in</a>
-            </p>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<site-footer></site-footer>
-<script src="/components/site-header.js"></script>
-<script src="/components/site-footer.js"></script>
-<script
-  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-  crossorigin="anonymous"
-></script>
-<script src="/assets/js/signup.js"></script>
+  <site-footer></site-footer>
+  <script src="/components/site-header.js"></script>
+  <script src="/components/site-footer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+  <!-- Order matters: config.js defines API_BASE_URL/ENDPOINTS,
+       api.js defines window.api using them, signup.js uses both. -->
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/signup.js"></script>
 </body>
+
 </html>

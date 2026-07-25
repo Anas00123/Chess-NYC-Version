@@ -1,468 +1,1174 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Events – Chess NYC Play N' Go™</title>
+ 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events – Chess NYC Play N' Go™</title>
+ 
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+  <!-- Bootstrap 5 CDN (standalone preview) -->
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+ 
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css" />
+ 
+</head>
+ 
+<body>
 
-    <link
-      rel="icon"
-      type="image/png"
-      href="/assets/images/shared/favicon.png"
-    />
-    <!-- Bootstrap 5 CDN (standalone preview) -->
-    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/style.css" />
-    <link rel="stylesheet" href="/assets/css/contact-model.css" />
-  </head>
-  <body>
-    <!-- Header Section -->
-    <site-header></site-header>
-
-    <!-- ══════════════════════════════════════
+    <script src="/components/page-loader.js"></script>
+  <page-loader></page-loader>
+  <!-- Header Section -->
+  <site-header></site-header>
+ 
+  <!-- ══════════════════════════════════════
+ 
        SECTION 1 · HERO
+ 
   ══════════════════════════════════════ -->
-    <section class="events-hero d-flex align-items-stretch">
-      <!-- Left: photo -->
-      <img
-        src="/assets/images/events/events-hero.png"
-        alt="Chess NYC tournament"
-        class="hero-img"
-      />
-      <div class="hero-img-fade"></div>
-
-      <!-- Right: purple info card -->
-      <div class="hero-card">
-        <div class="hero-eyebrow">
-          <i class="fa-solid fa-chess-knight"></i> NYC's #1 scholastic chess
-          venue
-        </div>
-        <h1 class="hero-title">Play N' Go™ <em>Select</em> Chess Events</h1>
-        <div class="hero-hashtag">#WeAreCNYC</div>
-
-        <div class="feature-pills">
-          <span class="feature-pill"
-            ><i class="fa-solid fa-chess-board"></i> 3 Rounds of Play</span
-          >
-          <span class="feature-pill"
-            ><i class="fa-solid fa-star"></i> USCF Dual-Rated</span
-          >
-          <span class="feature-pill"
-            ><i class="fa-solid fa-trophy"></i> Cash Prizes</span
-          >
-          <span class="feature-pill"
-            ><i class="fa-solid fa-users"></i> All Skill Levels</span
-          >
-        </div>
-
-        <p class="hero-desc">
-          NYC's #1 Scholastic Venue for Progressive Play, from Absolute
-          Beginners to Masters. USCF Uniquely Double-Rated Meets. Guaranteed
-          Cash Prizes For All Sections!
-        </p>
-        <p class="hero-tagline">"In by 11 am, home by 2 pm"</p>
-        <div class="hero-quote">"Chess is life" — Bobby Fischer</div>
+  <section class="events-hero d-flex align-items-stretch">
+    <!-- Left: photo -->
+    <img src="/assets/images/events/events-hero.png" alt="Chess NYC tournament" class="hero-img" />
+    <div class="hero-img-fade"></div>
+ 
+    <!-- Right: purple info card -->
+    <div class="hero-card">
+      <div class="hero-eyebrow">
+        <i class="fa-solid fa-chess-knight"></i> NYC's #1 scholastic chess
+ 
+        venue
       </div>
-    </section>
-
-    <hr class="gold-rule" />
-
-    <!-- ══════════════════════════════════════
+      <h1 class="hero-title">Play N' Go™ <em>Select</em> Chess Events</h1>
+      <div class="hero-hashtag">#WeAreCNYC</div>
+ 
+      <div class="feature-pills">
+        <span class="feature-pill"><i class="fa-solid fa-chess-board"></i> 3 Rounds of Play</span>
+        <span class="feature-pill"><i class="fa-solid fa-star"></i> USCF Dual-Rated</span>
+        <span class="feature-pill"><i class="fa-solid fa-trophy"></i> Cash Prizes</span>
+        <span class="feature-pill"><i class="fa-solid fa-users"></i> All Skill Levels</span>
+      </div>
+ 
+      <p class="hero-desc">
+ 
+        NYC's #1 Scholastic Venue for Progressive Play, from Absolute
+ 
+        Beginners to Masters. USCF Uniquely Double-Rated Meets. Guaranteed
+ 
+        Cash Prizes For All Sections!
+      </p>
+      <p class="hero-tagline">"In by 11 am, home by 2 pm"</p>
+      <div class="hero-quote">"Chess is life" — Bobby Fischer</div>
+    </div>
+  </section>
+ 
+  <hr class="gold-rule" />
+ 
+  <!-- ══════════════════════════════════════
+ 
        SECTION 2 · EVENT LIST
+ 
   ══════════════════════════════════════ -->
-    <section class="py-0 bg-white">
-      <div class="sec-header reveal">
-        <h2>Save Your Seat For $45 or Less</h2>
-      </div>
-
-      <div class="container-lg pb-4">
-        <div class="events-list-wrap reveal">
-          <!-- Event macro: each .event-item has trigger + panel -->
-
-          <div class="event-item">
-            <button class="event-trigger" onclick="toggleEvent(this)">
-              <div class="event-date-badge">
-                <div class="month">Jun</div>
-                <div class="day">20</div>
-                <div class="dow">Sat</div>
-              </div>
-              <div class="event-trigger-info">
-                <div class="event-dow-date">Sat, Jun 20</div>
-                <div class="event-name">
-                  Play N' Go™ Select Chess Meets @ PS 267 11:00 AM
-                </div>
-              </div>
-              <i class="fa-solid fa-chevron-down event-chevron"></i>
-              <a
-                href="/chessplayngo/event-details.html"
-                class="btn-ticket"
-                onclick="event.stopPropagation()"
-                ><i class="fa-solid fa-ticket"></i> Tickets</a
-              >
-            </button>
-            <div class="event-panel">
-              <div class="ep-datetime">
-                <i
-                  class="fa-solid fa-clock me-1"
-                  style="color: var(--purple); font-size: 0.7rem"
-                ></i>
-                Jun 20, 2026, 11:00 AM – 2:00 PM
-              </div>
-              <div class="ep-address">
-                <i class="fa-solid fa-location-dot"></i> New York, 213 E 63rd
-                St, New York, NY 10065, USA
-              </div>
-              <ul class="ep-features">
-                <li>
-                  <i class="fa-solid fa-circle-check"></i> In by 11, Home by 2!
-                </li>
-                <li>
-                  <i class="fa-solid fa-circle-check"></i> Absolute Beginners to
-                  Masters.
-                </li>
-                <li>
-                  <i class="fa-solid fa-circle-check"></i> 3 Rounds of Play,
-                  USCF Uniquely Double-Rated Meets.
-                </li>
-                <li>
-                  <i class="fa-solid fa-circle-check"></i> Guaranteed Cash
-                  Prizes for All Sections!
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="event-item">
-            <button class="event-trigger" onclick="toggleEvent(this)">
-              <div class="event-date-badge">
-                <div class="month">Jun</div>
-                <div class="day">21</div>
-                <div class="dow">Sun</div>
-              </div>
-              <div class="event-trigger-info">
-                <div class="event-dow-date">Sun, Jun 21</div>
-                <div class="event-name">
-                  Play N' Go™ Select Chess Meets @ PS 183 11:00 AM
-                </div>
-              </div>
-              <i class="fa-solid fa-chevron-down event-chevron"></i>
-              <a
-                href="/chessplayngo/event-details.html"
-                class="btn-ticket"
-                onclick="event.stopPropagation()"
-                ><i class="fa-solid fa-ticket"></i> Tickets</a
-              >
-            </button>
-            <div class="event-panel">
-              <div class="ep-datetime">
-                <i
-                  class="fa-solid fa-clock me-1"
-                  style="color: var(--purple); font-size: 0.7rem"
-                ></i>
-                Jun 21, 2026, 11:00 AM – 2:00 PM
-              </div>
-              <div class="ep-address">
-                <i class="fa-solid fa-location-dot"></i> New York, 419 E 66th
-                St, New York, NY 10065, USA
-              </div>
-              <ul class="ep-features">
-                <li>
-                  <i class="fa-solid fa-circle-check"></i> In by 11, Home by 2!
-                </li>
-                <li>
-                  <i class="fa-solid fa-circle-check"></i> Absolute Beginners to
-                  Masters.
-                </li>
-                <li>
-                  <i class="fa-solid fa-circle-check"></i> 3 Rounds of Play,
-                  USCF Uniquely Double-Rated Meets.
-                </li>
-                <li>
-                  <i class="fa-solid fa-circle-check"></i> Guaranteed Cash
-                  Prizes for All Sections!
-                </li>
-              </ul>
-            </div>
+  <section class="py-0 bg-white">
+    <div class="sec-header reveal text-center">
+      <h2>Save Your Seat For $45 or Less</h2>
+    </div>
+ 
+    <div class="container-lg pb-4">
+      <div class="events-list-wrap reveal">
+        <!-- Event macro: each .event-item has trigger + panel -->
+ 
+        <div id="eventsContainer">
+          <div class="text-center py-5">
+            <i class="fa-solid fa-circle-notch fa-spin fa-2x text-primary mb-3"></i>
+            <p>Loading events...</p>
           </div>
         </div>
-        <!-- /events-list-wrap -->
       </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
+      <!-- /events-list-wrap -->
+    </div>
+  </section>
+ 
+  <!-- ══════════════════════════════════════
+ 
        SECTION 3 · DEALS PROMO STRIP
+ 
   ══════════════════════════════════════ -->
-    <section class="deals-strip reveal">
-      <div class="container-lg">
-        <div class="row align-items-center g-3">
-          <div class="col-12 col-md-7">
-            <div class="deals-strip-label">
-              <i class="fa-solid fa-bolt fa-xs"></i> Members Pricing
-            </div>
-            <h3>Save More — Play More</h3>
-            <p>
-              Bundle your events with a 10-Pack Voucher or Season Pass and save
-              up to $190 vs. single-event pricing.
-            </p>
-            <a href="exclusivedeals.html" class="btn-deals">
-              <i class="fa-solid fa-tag"></i> View Exclusive Deals
-            </a>
+  <section class="deals-strip reveal">
+    <div class="container-lg">
+      <div class="row align-items-center g-3">
+        <div class="col-12 col-md-7">
+          <div class="deals-strip-label">
+            <i class="fa-solid fa-bolt fa-xs"></i> Members Pricing
           </div>
-          <div class="col-12 col-md-5">
-            <div class="d-flex gap-3 justify-content-md-end">
-              <div class="deal-pill">
-                <div class="dp-price">$450</div>
-                <div class="dp-label">10-Pack Voucher</div>
-                <div class="dp-save">Save $90</div>
-              </div>
-              <div class="deal-pill">
-                <div class="dp-price">$690</div>
-                <div class="dp-label">Season Pass</div>
-                <div class="dp-save">Save $190</div>
-              </div>
-            </div>
+          <h3>Save More — Play More</h3>
+          <p>
+ 
+            Bundle your events with a 10-Pack Voucher or Season Pass and save
+ 
+            up to $190 vs. single-event pricing.
+          </p>
+ 
+        </div>
+        <div class="col-12 col-md-5">
+          <div class="d-flex gap-3 justify-content-md-end flex-wrap mt-3 mt-md-0">
+            <button type="button" class="deal-pill border-0" style="cursor:pointer;text-align:left;"
+              data-bs-toggle="modal" data-bs-target="#checkoutModal" data-deal-type="TEN_PACK"
+              data-deal-name="10-Pack Voucher" data-deal-price="$450" data-deal-icon="fa-chess-pawn">
+              <div class="dp-price" style="pointer-events:none;">$450</div>
+              <div class="dp-label" style="pointer-events:none;">10-Pack Voucher</div>
+              <div class="dp-save" style="pointer-events:none;">Save $90</div>
+            </button>
+            <button type="button" class="deal-pill border-0" style="cursor:pointer;text-align:left;"
+              data-bs-toggle="modal" data-bs-target="#checkoutModal" data-deal-type="SEASON_PASS"
+              data-deal-name="Season Pass" data-deal-price="$690" data-deal-icon="fa-chess-rook">
+              <div class="dp-price" style="pointer-events:none;">$690</div>
+              <div class="dp-label" style="pointer-events:none;">Season Pass</div>
+              <div class="dp-save" style="pointer-events:none;">Save $190</div>
+            </button>
           </div>
         </div>
       </div>
-    </section>
-
-    <hr class="gold-rule" />
-
-    <!-- ══════════════════════════════════════
+    </div>
+    </div>
+  </section>
+ 
+  <hr class="gold-rule" />
+ 
+  <!-- ══════════════════════════════════════
+ 
        SECTION 4 · LOCATIONS
+ 
   ══════════════════════════════════════ -->
-    <section class="locations-section">
-      <div class="container-lg">
-        <div class="sec-header reveal">
-          <h2>Current Locations & Online Play</h2>
-        </div>
-
-        <div class="row g-4 justify-content-center reveal">
-          <!-- PS 267 -->
-          <div class="col-6 col-sm-6 col-lg-3">
-            <a
-              href="https://www.google.com/search?q=ps267+east+63&rlz=1CACCCC_enUS882&oq=ps267+east+63&aqs=chrome..69i57j33i10i160l5.6672j0j7&sourceid=chrome&ie=UTF-8"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="loc-card-link"
-            >
-              <div class="loc-card">
-                <div class="">
-                  <img
-                    src="/assets/images/events/playngo-logo.png"
-                    class="rounded-5 loc-logo-img"
-                    alt="Play N Go logo"
-                  />
-                </div>
-                <div class="loc-name">PS 267</div>
-                <div class="loc-school">Eastside Elementary</div>
-                <div class="loc-city">Manhattan</div>
-                <div class="loc-badge">
-                  <i class="fa-solid fa-users fa-xs"></i> Weekly · In Person
-                </div>
-                <div class="loc-day">Saturdays</div>
-                <div class="loc-address">
-                  <i class="fa-solid fa-location-dot fa-xs"></i>
-                  <span>213 E 63rd St,<br />New York, NY 10065</span>
-                </div>
-                <div class="loc-directions-hint">
-                  <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get
-                  Directions
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <!-- PS 183 -->
-          <div class="col-6 col-sm-6 col-lg-3">
-            <a
-              href="https://www.google.com/search?q=ps+183+robert+l+stevenson&sca_esv=564199467&rlz=1CACCCC_enUS882&sxsrf=AB5stBhuPf-yo3thD93EekggYMzBZMVoyw%3A1694379280759&ei=EC3-ZMvrLYOYptQP87qeoA0"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="loc-card-link"
-            >
-              <div class="loc-card">
-                <div class="">
-                  <img
-                    src="/assets/images/events/playngo-logo.png"
-                    class="rounded-5 loc-logo-img"
-                    alt="Play N Go logo"
-                  />
-                </div>
-                <div class="loc-name">PS 183</div>
-                <div class="loc-school">Robert L. Stevenson School</div>
-                <div class="loc-city">Manhattan</div>
-                <div class="loc-badge">
-                  <i class="fa-solid fa-users fa-xs"></i> Weekly · In Person
-                </div>
-                <div class="loc-day">Sundays</div>
-                <div class="loc-address">
-                  <i class="fa-solid fa-location-dot fa-xs"></i>
-                  <span>419 E 66th St,<br />New York, NY 10065</span>
-                </div>
-                <div class="loc-directions-hint">
-                  <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get
-                  Directions
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Online -->
-          <div class="col-6 col-sm-6 col-lg-3">
-            <div class="loc-card-link">
-              <div class="loc-card coming-soon">
-                <div class="">
-                  <img
-                    src="/assets/images/events/cnyc-logo-blue.png"
-                    class=""
-                    alt="Chess NYC logo"
-                  />
-                </div>
-                <div class="loc-name">Online Play</div>
-                <div class="loc-school">Chess NYC Digital</div>
-                <div class="loc-city">Anywhere</div>
-                <div
-                  class="loc-badge"
-                  style="
-                    background: rgba(87, 5, 139, 0.08);
-                    color: var(--purple);
-                  "
-                >
-                  <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming
-                  Soon
-                </div>
-                <div class="loc-day">#WeAreNewYorkCityChess</div>
-                <div
-                  class="loc-address"
-                  style="justify-content: center; color: #bbb"
-                >
-                  <i class="fa-solid fa-globe fa-xs" style="color: #bbb"></i>
-                  <span>Virtual · All Devices</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- New Locations -->
-          <div class="col-6 col-sm-6 col-lg-3">
-            <div class="loc-card-link">
-              <div class="loc-card coming-soon">
-                <div class="">
-                  <img
-                    src="/assets/images/events/question-mark.png"
-                    class=""
-                    alt="New location TBA"
-                  />
-                </div>
-                <div class="loc-name">New Locations</div>
-                <div class="loc-school">TBA</div>
-                <div class="loc-city">New York City</div>
-                <div
-                  class="loc-badge"
-                  style="
-                    background: rgba(87, 5, 139, 0.08);
-                    color: var(--purple);
-                  "
-                >
-                  <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming
-                  Soon
-                </div>
-                <div class="loc-day">#WeAreCNYC</div>
-                <div
-                  class="loc-address"
-                  style="justify-content: center; color: #bbb"
-                >
-                  <i class="fa-solid fa-map-pin fa-xs" style="color: #bbb"></i>
-                  <span>Announcements TBA</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- /row -->
+  <section class="locations-section">
+    <div class="container-lg">
+      <div class="sec-header reveal text-center">
+        <h2>Current Locations & Online Play</h2>
       </div>
-    </section>
-
-    <!-- contact bar -->
-    <contact-bar></contact-bar>
-
-    <book-now-bar></book-now-bar>
-
-    <!-- Footer Section -->
-    <site-footer></site-footer>
-
-    <script src="/components/book-now-bar.js"></script>
-    <script src="/components/scroll-to-top.js" defer></script>
-    <script src="/components/site-header.js"></script>
-    <script src="/components/site-footer.js"></script>
-    <script src="/components/contact-bar.js"></script>
-
-    <script src="/assets/bootstrap/bootstrap.js"></script>
-
-    <script>
-      /* ── Accordion toggle ── */
-      function toggleEvent(triggerBtn) {
-        const item = triggerBtn.closest(".event-item");
-        const isOpen = item.classList.contains("open");
-        // close all others
-        document
-          .querySelectorAll(".event-item.open")
-          .forEach((el) => el.classList.remove("open"));
-        // toggle clicked
-        if (!isOpen) item.classList.add("open");
+ 
+      <div class="row g-4 justify-content-center reveal">
+        <!-- PS 267 -->
+        <div class="col-6 col-sm-6 col-lg-3">
+          <a href="https://www.google.com/search?q=ps267+east+63&rlz=1CACCCC_enUS882&oq=ps267+east+63&aqs=chrome..69i57j33i10i160l5.6672j0j7&sourceid=chrome&ie=UTF-8%22
+ 
+              target=" _blank" rel="noopener noreferrer" class="loc-card-link">
+            <div class="loc-card">
+              <div class="">
+                <img src="/assets/images/events/playngo-logo.png" class="rounded-5 loc-logo-img" alt="Play N Go logo" />
+              </div>
+              <div class="loc-name">PS 267</div>
+              <div class="loc-school">Eastside Elementary</div>
+              <div class="loc-city">Manhattan</div>
+              <div class="loc-badge">
+                <i class="fa-solid fa-users fa-xs"></i> Weekly · In Person
+              </div>
+              <div class="loc-day">Saturdays</div>
+              <div class="loc-address">
+                <i class="fa-solid fa-location-dot fa-xs"></i>
+                <span>213 E 63rd St,<br />New York, NY 10065</span>
+              </div>
+              <div class="loc-directions-hint">
+                <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get
+ 
+                Directions
+              </div>
+            </div>
+          </a>
+        </div>
+ 
+        <!-- PS 183 -->
+        <div class="col-6 col-sm-6 col-lg-3">
+          <a href="https://www.google.com/search?q=ps+183+robert+l+stevenson&sca_esv=564199467&rlz=1CACCCC_enUS882&sxsrf=AB5stBhuPf-yo3thD93EekggYMzBZMVoyw%3A1694379280759&ei=EC3-ZMvrLYOYptQP87qeoA0%22
+ 
+              target=" _blank" rel="noopener noreferrer" class="loc-card-link">
+            <div class="loc-card">
+              <div class="">
+                <img src="/assets/images/events/playngo-logo.png" class="rounded-5 loc-logo-img" alt="Play N Go logo" />
+              </div>
+              <div class="loc-name">PS 183</div>
+              <div class="loc-school">Robert L. Stevenson School</div>
+              <div class="loc-city">Manhattan</div>
+              <div class="loc-badge">
+                <i class="fa-solid fa-users fa-xs"></i> Weekly · In Person
+              </div>
+              <div class="loc-day">Sundays</div>
+              <div class="loc-address">
+                <i class="fa-solid fa-location-dot fa-xs"></i>
+                <span>419 E 66th St,<br />New York, NY 10065</span>
+              </div>
+              <div class="loc-directions-hint">
+                <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get
+ 
+                Directions
+              </div>
+            </div>
+          </a>
+        </div>
+ 
+        <!-- Online -->
+        <div class="col-6 col-sm-6 col-lg-3">
+          <div class="loc-card-link">
+            <div class="loc-card coming-soon">
+              <div class="">
+                <img src="/assets/images/events/cnyc-logo-blue.png" class="" alt="Chess NYC logo" />
+              </div>
+              <div class="loc-name">Online Play</div>
+              <div class="loc-school">Chess NYC Digital</div>
+              <div class="loc-city">Anywhere</div>
+              <div class="loc-badge" style="
+ 
+                    background: rgba(87, 5, 139, 0.08);
+ 
+                    color: var(--purple);
+ 
+                  ">
+                <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming
+ 
+                Soon
+              </div>
+              <div class="loc-day">#WeAreNewYorkCityChess</div>
+              <div class="loc-address" style="justify-content: center; color: #bbb">
+                <i class="fa-solid fa-globe fa-xs" style="color: #bbb"></i>
+                <span>Virtual · All Devices</span>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- New Locations -->
+        <div class="col-6 col-sm-6 col-lg-3">
+          <div class="loc-card-link">
+            <div class="loc-card coming-soon">
+              <div class="">
+                <img src="/assets/images/events/question-mark.png" class="" alt="New location TBA" />
+              </div>
+              <div class="loc-name">New Locations</div>
+              <div class="loc-school">TBA</div>
+              <div class="loc-city">New York City</div>
+              <div class="loc-badge" style="
+ 
+                    background: rgba(87, 5, 139, 0.08);
+ 
+                    color: var(--purple);
+ 
+                  ">
+                <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming
+ 
+                Soon
+              </div>
+              <div class="loc-day">#WeAreCNYC</div>
+              <div class="loc-address" style="justify-content: center; color: #bbb">
+                <i class="fa-solid fa-map-pin fa-xs" style="color: #bbb"></i>
+                <span>Announcements TBA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /row -->
+    </div>
+  </section>
+ 
+  <!-- Checkout Modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-md">
+      <div class="modal-content cm-modal-content">
+ 
+        <!-- Modal Deal Banner -->
+        <div class="cm-banner" id="cmBanner">
+          <button type="button" class="cm-close" data-bs-dismiss="modal" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div class="cm-banner-icon" id="cmBannerIcon"><i class="fa-solid fa-chess-pawn"></i></div>
+          <div class="cm-banner-name" id="cmBannerName">10-Pack Voucher</div>
+          <div class="cm-banner-price" id="cmBannerPrice">$450</div>
+          <div class="cm-banner-stripe-badge"><i class="fa-brands fa-stripe"></i> Secured by Stripe</div>
+        </div>
+ 
+        <div class="cm-body">
+          <p class="cm-sub">Fill in your details below to complete the purchase. You'll receive your coupon code by
+            email.</p>
+ 
+          <form id="dealCheckoutForm" novalidate>
+            <input type="hidden" id="dealType" name="dealType" />
+ 
+            <div class="cm-row">
+              <div class="cm-field">
+                <label class="cm-label"><i class="fa-solid fa-user cm-label-icon"></i> First Name <span
+                    class="cm-req">*</span></label>
+                <input type="text" class="cm-input" id="checkoutFirstName" placeholder="John" required />
+              </div>
+              <div class="cm-field">
+                <label class="cm-label"><i class="fa-solid fa-user cm-label-icon"></i> Last Name <span
+                    class="cm-req">*</span></label>
+                <input type="text" class="cm-input" id="checkoutLastName" placeholder="Doe" required />
+              </div>
+            </div>
+ 
+            <div class="cm-field">
+              <label class="cm-label"><i class="fa-solid fa-envelope cm-label-icon"></i> Email Address <span
+                  class="cm-req">*</span></label>
+              <input type="email" class="cm-input" id="checkoutEmail" placeholder="john.doe@example.com" required />
+            </div>
+ 
+            <div class="cm-row">
+              <div class="cm-field">
+                <label class="cm-label"><i class="fa-solid fa-phone cm-label-icon"></i> Phone <span
+                    class="cm-opt">(optional)</span></label>
+                <input type="tel" class="cm-input" id="checkoutPhone" placeholder="+1 (000) 000-0000" />
+              </div>
+              <div class="cm-field">
+                <label class="cm-label"><i class="fa-solid fa-globe cm-label-icon"></i> Country</label>
+                <select class="cm-input cm-select" id="checkoutCountry">
+                  <option value="">Loading countries...</option>
+                </select>
+              </div>
+            </div>
+ 
+            <div id="checkoutError" class="cm-error" style="display:none;"><i
+                class="fa-solid fa-triangle-exclamation me-1"></i><span id="checkoutErrorText"></span></div>
+ 
+            <button type="submit" class="cm-submit-btn" id="checkoutSubmitBtn">
+              <i class="fa-solid fa-lock"></i>
+              <span id="checkoutSubmitText">Proceed to Secure Payment</span>
+            </button>
+ 
+            <p class="cm-security-note"><i class="fa-solid fa-shield-halved"></i> 256-bit SSL encryption · No card info
+              stored</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Checkout Modal Styles -->
+  <style>
+    .cm-modal-content {
+ 
+      background: var(--purple, #5c1a8e);
+ 
+      border: 1px solid rgba(196, 140, 14, 0.35);
+ 
+      border-radius: 20px;
+ 
+      overflow: hidden;
+ 
+      font-family: "Montserrat", sans-serif;
+ 
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+ 
+    }
+ 
+    .cm-banner {
+ 
+      position: relative;
+ 
+      background: linear-gradient(135deg, #c8860e 0%, var(--gold, #e0a020) 40%, #e8b84b 100%);
+ 
+      padding: 2rem 1.5rem 1.5rem;
+ 
+      text-align: center;
+ 
+      overflow: hidden;
+ 
+    }
+ 
+    .cm-banner::before {
+ 
+      content: "";
+ 
+      position: absolute;
+ 
+      inset: 0;
+ 
+      background-image: repeating-linear-gradient(45deg,
+ 
+          rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 10px,
+ 
+          transparent 10px, transparent 20px);
+ 
+      pointer-events: none;
+ 
+    }
+ 
+    .cm-close {
+ 
+      position: absolute;
+ 
+      top: 12px;
+      right: 14px;
+ 
+      background: rgba(255, 255, 255, 0.22);
+ 
+      border: 1px solid rgba(255, 255, 255, 0.4);
+ 
+      color: #fff;
+ 
+      width: 32px;
+      height: 32px;
+ 
+      border-radius: 50%;
+ 
+      font-size: 0.82rem;
+ 
+      cursor: pointer;
+ 
+      transition: background 0.2s;
+ 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+ 
+      z-index: 2;
+ 
+      backdrop-filter: blur(4px);
+ 
+    }
+ 
+    .cm-close:hover {
+      background: rgba(255, 255, 255, 0.38);
+    }
+ 
+    .cm-banner-icon {
+ 
+      width: 58px;
+      height: 58px;
+ 
+      background: rgba(255, 255, 255, 0.22);
+ 
+      border-radius: 50%;
+ 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+ 
+      margin: 0 auto 0.65rem;
+ 
+      font-size: 1.55rem;
+ 
+      color: #fff;
+ 
+      border: 2px solid rgba(255, 255, 255, 0.45);
+ 
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+ 
+    }
+ 
+    .cm-banner-name {
+ 
+      font-size: 0.72rem;
+ 
+      font-weight: 800;
+ 
+      color: rgba(255, 255, 255, 0.9);
+ 
+      letter-spacing: 0.12em;
+ 
+      text-transform: uppercase;
+ 
+      margin-bottom: 0.2rem;
+ 
+    }
+ 
+    .cm-banner-price {
+ 
+      font-size: 2.6rem;
+ 
+      font-weight: 900;
+ 
+      color: #fff;
+ 
+      line-height: 1;
+ 
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.2);
+ 
+    }
+ 
+    .cm-banner-stripe-badge {
+ 
+      display: inline-block;
+ 
+      margin-top: 0.75rem;
+ 
+      background: rgba(255, 255, 255, 0.22);
+ 
+      border: 1px solid rgba(255, 255, 255, 0.4);
+ 
+      color: #fff;
+ 
+      font-size: 0.68rem;
+ 
+      font-weight: 700;
+ 
+      padding: 4px 13px;
+ 
+      border-radius: 50px;
+ 
+      letter-spacing: 0.05em;
+ 
+      backdrop-filter: blur(4px);
+ 
+    }
+ 
+    .cm-banner-stripe-badge .fa-stripe {
+      font-size: 1rem;
+      vertical-align: middle;
+    }
+ 
+    .cm-body {
+ 
+      padding: 1.5rem 1.75rem 1.75rem;
+ 
+      background: var(--purple, #5c1a8e);
+ 
+      position: relative;
+ 
+      overflow: hidden;
+ 
+    }
+ 
+    .cm-body::before {
+ 
+      content: "";
+ 
+      position: absolute;
+ 
+      bottom: -1rem;
+      right: -0.5rem;
+ 
+      font-size: 9rem;
+ 
+      color: rgba(255, 255, 255, 0.025);
+ 
+      line-height: 1;
+ 
+      pointer-events: none;
+ 
+      letter-spacing: 0.08em;
+ 
+      white-space: nowrap;
+ 
+    }
+ 
+    .cm-sub {
+ 
+      color: rgba(255, 255, 255, 0.6);
+ 
+      font-size: 0.78rem;
+ 
+      margin-bottom: 1.25rem;
+ 
+      text-align: center;
+ 
+      line-height: 1.6;
+ 
+      position: relative;
+ 
+    }
+ 
+    .cm-row {
+ 
+      display: grid;
+ 
+      grid-template-columns: 1fr 1fr;
+ 
+      gap: 0.75rem;
+ 
+      margin-bottom: 0.75rem;
+ 
+    }
+ 
+    .cm-field {
+ 
+      display: flex;
+ 
+      flex-direction: column;
+ 
+      margin-bottom: 0.75rem;
+ 
+      position: relative;
+ 
+    }
+ 
+    .cm-field:last-child {
+      margin-bottom: 0;
+    }
+ 
+    .cm-label {
+ 
+      font-size: 0.68rem;
+ 
+      font-weight: 800;
+ 
+      color: var(--gold, #e0a020);
+ 
+      margin-bottom: 0.4rem;
+ 
+      letter-spacing: 0.08em;
+ 
+      text-transform: uppercase;
+ 
+    }
+ 
+    .cm-label-icon {
+      color: rgba(255, 255, 255, 0.6);
+      margin-right: 5px;
+      font-size: 0.62rem;
+    }
+ 
+    .cm-req {
+      color: #fca5a5;
+    }
+ 
+    .cm-opt {
+      color: rgba(255, 255, 255, 0.35);
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+ 
+    .cm-input {
+ 
+      background: rgba(255, 255, 255, 0.07);
+ 
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+ 
+      border-radius: 10px;
+ 
+      padding: 0.65rem 1rem;
+ 
+      color: #fff;
+ 
+      font-size: 0.85rem;
+ 
+      font-family: "Montserrat", sans-serif;
+ 
+      font-weight: 500;
+ 
+      outline: none;
+ 
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+ 
+      width: 100%;
+ 
+    }
+ 
+    .cm-input::placeholder {
+      color: rgba(255, 255, 255, 0.28);
+    }
+ 
+    .cm-input:focus {
+ 
+      border-color: var(--gold, #e0a020);
+ 
+      background: rgba(255, 255, 255, 0.11);
+ 
+      box-shadow: 0 0 0 3px rgba(196, 140, 14, 0.2);
+ 
+    }
+ 
+    .cm-input:hover:not(:focus) {
+ 
+      border-color: rgba(255, 255, 255, 0.28);
+ 
+      background: rgba(255, 255, 255, 0.1);
+ 
+    }
+ 
+    .cm-select option {
+      background: #3d0e8a;
+      color: #fff;
+    }
+ 
+    .cm-error {
+ 
+      background: rgba(239, 68, 68, 0.12);
+ 
+      border: 1px solid rgba(239, 68, 68, 0.35);
+ 
+      color: #fca5a5;
+ 
+      font-size: 0.8rem;
+ 
+      font-weight: 600;
+ 
+      padding: 0.6rem 0.9rem;
+ 
+      border-radius: 8px;
+ 
+      margin-bottom: 0.75rem;
+ 
+      position: relative;
+ 
+    }
+ 
+    .cm-submit-btn {
+ 
+      width: 100%;
+ 
+      display: inline-flex;
+ 
+      align-items: center;
+ 
+      justify-content: center;
+ 
+      gap: 8px;
+ 
+      background: var(--gold, #e0a020);
+ 
+      color: #fff;
+ 
+      border-radius: 50px;
+ 
+      padding: 0.85rem 1.75rem;
+ 
+      font-size: 0.88rem;
+ 
+      font-weight: 800;
+ 
+      font-family: "Montserrat", sans-serif;
+ 
+      letter-spacing: 0.06em;
+ 
+      border: none;
+ 
+      cursor: pointer;
+ 
+      margin-top: 1.25rem;
+ 
+      white-space: nowrap;
+ 
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+ 
+      box-shadow: 0 4px 16px rgba(196, 140, 14, 0.4);
+ 
+    }
+ 
+    .cm-submit-btn:hover {
+ 
+      background: #b8720c;
+ 
+      transform: translateY(-2px);
+ 
+      box-shadow: 0 8px 26px rgba(196, 140, 14, 0.55);
+ 
+      color: #fff;
+ 
+    }
+ 
+    .cm-submit-btn:active {
+      transform: translateY(0);
+    }
+ 
+    .cm-submit-btn:disabled {
+ 
+      opacity: 0.5;
+ 
+      cursor: not-allowed;
+ 
+      transform: none;
+ 
+      box-shadow: none;
+ 
+    }
+ 
+    .cm-security-note {
+ 
+      text-align: center;
+ 
+      color: rgba(255, 255, 255, 0.35);
+ 
+      font-size: 0.68rem;
+ 
+      font-weight: 600;
+ 
+      letter-spacing: 0.04em;
+ 
+      margin-top: 0.85rem;
+ 
+      margin-bottom: 0;
+ 
+      display: flex;
+ 
+      align-items: center;
+ 
+      justify-content: center;
+ 
+      gap: 0.4rem;
+ 
+      position: relative;
+ 
+    }
+ 
+    .cm-security-note i {
+      color: var(--gold, #e0a020);
+      opacity: 0.8;
+    }
+ 
+    @media (max-width: 480px) {
+ 
+      .cm-row {
+        grid-template-columns: 1fr;
       }
-
-      /* ── Show more / less (August) ── */
-      const showMoreBtn = document.getElementById("showMoreBtn");
-      const augHeader = document.getElementById("aug-header");
-      let expanded = false;
-
-      if (showMoreBtn) {
-        showMoreBtn.addEventListener("click", () => {
-          expanded = !expanded;
-          document.querySelectorAll(".event-item.hidden").forEach((r) => {
-            r.style.display = expanded ? "" : "none";
-          });
-          if (augHeader) augHeader.style.display = expanded ? "" : "none";
-          showMoreBtn.innerHTML = expanded
-            ? '<i class="fa-solid fa-chevron-up me-1"></i> Show Less'
-            : '<i class="fa-solid fa-chevron-down me-1"></i> Show August Events (5 more)';
+ 
+      .cm-banner {
+        padding: 1.5rem 1rem 1.25rem;
+      }
+ 
+      .cm-body {
+        padding: 1.25rem 1.25rem 1.5rem;
+      }
+ 
+    }
+  </style>
+ 
+ 
+  <!-- Footer Section -->
+  <site-footer></site-footer>
+ 
+ 
+  <script src="/components/scroll-to-top.js" defer></script>
+  <script src="/components/site-header.js"></script>
+  <script src="/components/site-footer.js"></script>
+ 
+ 
+  <script src="/assets/bootstrap/bootstrap.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+ 
+  <script>
+ 
+    /* ── Accordion toggle ── */
+ 
+    function toggleEvent(triggerBtn) {
+ 
+      const item = triggerBtn.closest(".event-item");
+ 
+      const isOpen = item.classList.contains("open");
+ 
+      // close all others
+ 
+      document
+ 
+        .querySelectorAll(".event-item.open")
+ 
+        .forEach((el) => el.classList.remove("open"));
+ 
+      // toggle clicked
+ 
+      if (!isOpen) item.classList.add("open");
+ 
+    }
+ 
+    /* ── Show more / less (August) ── */
+ 
+    const showMoreBtn = document.getElementById("showMoreBtn");
+ 
+    const augHeader = document.getElementById("aug-header");
+ 
+    let expanded = false;
+ 
+    if (showMoreBtn) {
+ 
+      showMoreBtn.addEventListener("click", () => {
+ 
+        expanded = !expanded;
+ 
+        document.querySelectorAll(".event-item.hidden").forEach((r) => {
+ 
+          r.style.display = expanded ? "" : "none";
+ 
         });
+ 
+        if (augHeader) augHeader.style.display = expanded ? "" : "none";
+ 
+        showMoreBtn.innerHTML = expanded
+ 
+          ? '<i class="fa-solid fa-chevron-up me-1"></i> Show Less'
+ 
+          : '<i class="fa-solid fa-chevron-down me-1"></i> Show August Events (5 more)';
+ 
+      });
+ 
+    }
+ 
+    /* ── Scroll reveal ── */
+ 
+    const obs = new IntersectionObserver(
+ 
+      (entries) =>
+ 
+        entries.forEach((e) => {
+ 
+          if (e.isIntersecting) {
+ 
+            e.target.classList.add("visible");
+ 
+            obs.unobserve(e.target);
+ 
+          }
+ 
+        }),
+ 
+      { threshold: 0.1 },
+ 
+    );
+ 
+    document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+ 
+    /* ── Dynamic Events Fetching ── */
+ 
+    document.addEventListener("DOMContentLoaded", async () => {
+ 
+      const container = document.getElementById("eventsContainer");
+ 
+      try {
+ 
+        const res = await window.api.get(window.ENDPOINTS.EVENTS);
+        const events = res?.content || res || [];
+ 
+        if (!events || events.length === 0) {
+ 
+          container.innerHTML = '<div class="text-center py-4 text-muted">No upcoming events scheduled right now.</div>';
+ 
+          return;
+ 
+        }
+ 
+        container.innerHTML = events.map(ev => {
+ 
+          const startDate = new Date(ev.startDate);
+ 
+          const endDate = new Date(ev.endDate);
+ 
+          const month = startDate.toLocaleString('en-US', { month: 'short' });
+ 
+          const day = startDate.getDate();
+ 
+          const dow = startDate.toLocaleString('en-US', { weekday: 'short' });
+ 
+          const timeString = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' - ' + endDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+ 
+          return `
+<div class="event-item">
+<button class="event-trigger" onclick="toggleEvent(this)">
+<div class="event-date-badge">
+<div class="month">${month}</div>
+<div class="day">${day}</div>
+<div class="dow">${dow}</div>
+</div>
+<div class="event-trigger-info">
+<div class="event-dow-date">${dow}, ${month} ${day}</div>
+<div class="event-name">${ev.title}</div>
+</div>
+<i class="fa-solid fa-chevron-down event-chevron"></i>
+<a
+ 
+                    href="/chessplayngo/event-details.html?id=${ev.id}"
+ 
+                    class="btn-ticket"
+ 
+                    onclick="event.stopPropagation()"
+><i class="fa-solid fa-ticket"></i> Tickets</a
+>
+</button>
+<div class="event-panel">
+<div class="ep-datetime">
+<i class="fa-solid fa-clock me-1" style="color: var(--purple); font-size: 0.7rem"></i>
+ 
+                    ${startDate.toLocaleDateString()}, ${timeString}
+</div>
+<div class="ep-address">
+<i class="fa-solid fa-location-dot"></i> ${ev.locationName || ''} - ${ev.locationAddress || 'TBA'}
+</div>
+<div class="mt-2 text-muted" style="font-size: 0.9rem;">
+ 
+                    ${ev.subtitle || ''}
+</div>
+</div>
+</div>
+ 
+            `;
+ 
+        }).join('');
+ 
+      } catch (err) {
+ 
+        console.error("Failed to load events", err);
+ 
+        container.innerHTML = '<div class="text-center py-4 text-danger">Failed to load events. Please try again later.</div>';
+ 
       }
-      /* ── Scroll reveal ── */
-      const obs = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("visible");
-              obs.unobserve(e.target);
-            }
-          }),
-        { threshold: 0.1 },
-      );
-      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
-    </script>
-
-    <!-- contact model -->
-    <script>
-      const cm = document.getElementById("cm");
-
-      document.getElementById("cmToggle").addEventListener("click", (e) => {
+ 
+    });
+  </script>
+ 
+  <script>
+ 
+    /* ── Checkout Logic ── */
+ 
+    document.addEventListener('DOMContentLoaded', () => {
+ 
+      const checkoutModalEl = document.getElementById('checkoutModal');
+ 
+      if (!checkoutModalEl) return;
+ 
+      // Load countries dynamically without blocking
+ 
+      const loadCountries = async () => {
+ 
+        const countrySelect = document.getElementById('checkoutCountry');
+ 
+        if (countrySelect) {
+ 
+          try {
+ 
+            const res = await fetch('https://countriesnow.space/api/v0.1/countries/positions');
+ 
+            const json = await res.json();
+ 
+            const countries = (json.data || [])
+ 
+              .map(c => c.name)
+ 
+              .sort((a, b) => a.localeCompare(b));
+ 
+            countrySelect.innerHTML = '<option value="">Select a country...</option>' +
+ 
+              countries.map(c => `<option value="${c}">${c}</option>`).join('');
+ 
+          } catch (err) {
+ 
+            console.error("Failed to load countries", err);
+ 
+            countrySelect.innerHTML = '<option value="USA">United States</option><option value="OTHER">Other</option>';
+ 
+          }
+ 
+        }
+ 
+      };
+ 
+      loadCountries(); // Non-blocking
+ 
+      // Handle Deal Buttons Click directly to ensure reliable data binding
+ 
+      document.querySelectorAll('[data-bs-target="#checkoutModal"]').forEach(btn => {
+ 
+        btn.addEventListener('click', function (e) {
+ 
+          // 'this' refers directly to the clicked button, bypassing relatedTarget issues
+ 
+          const dealType = this.getAttribute('data-deal-type');
+ 
+          const dealName = this.getAttribute('data-deal-name') || 'Exclusive Deal';
+ 
+          const dealPrice = this.getAttribute('data-deal-price') || '';
+ 
+          const dealIcon = this.getAttribute('data-deal-icon') || 'fa-chess-pawn';
+ 
+          document.getElementById('dealType').value = dealType;
+ 
+          document.getElementById('cmBannerName').textContent = dealName;
+ 
+          document.getElementById('cmBannerPrice').textContent = dealPrice;
+ 
+          document.getElementById('cmBannerIcon').innerHTML = '<i class="fa-solid ' + dealIcon + '"></i>';
+ 
+          // Reset form state
+ 
+          document.getElementById('dealCheckoutForm').reset();
+ 
+          const errDiv = document.getElementById('checkoutError');
+ 
+          errDiv.style.display = 'none';
+ 
+          const submitBtn = document.getElementById('checkoutSubmitBtn');
+ 
+          submitBtn.disabled = false;
+ 
+          submitBtn.querySelector('#checkoutSubmitText').textContent = 'Proceed to Secure Payment';
+ 
+        });
+ 
+      });
+ 
+      // Handle Form Submission
+ 
+      document.getElementById('dealCheckoutForm').addEventListener('submit', async function (e) {
+ 
         e.preventDefault();
-        cm.classList.toggle("open");
+ 
+        const submitBtn = document.getElementById('checkoutSubmitBtn');
+ 
+        const errorDiv = document.getElementById('checkoutError');
+ 
+        const errorText = document.getElementById('checkoutErrorText');
+ 
+        const payload = {
+ 
+          dealType: document.getElementById('dealType').value,
+ 
+          firstName: document.getElementById('checkoutFirstName').value.trim(),
+ 
+          lastName: document.getElementById('checkoutLastName').value.trim(),
+ 
+          email: document.getElementById('checkoutEmail').value.trim(),
+ 
+          phone: document.getElementById('checkoutPhone').value.trim(),
+ 
+          country: document.getElementById('checkoutCountry').value
+ 
+        };
+ 
+        try {
+ 
+          submitBtn.disabled = true;
+ 
+          submitBtn.querySelector('#checkoutSubmitText').textContent = 'Processing...';
+ 
+          submitBtn.querySelector('i').className = 'fa-solid fa-spinner fa-spin';
+ 
+          errorDiv.style.display = 'none';
+ 
+          const response = await window.api.post(window.ENDPOINTS.DEALS_CHECKOUT, payload);
+ 
+          if (response && response.checkoutUrl) {
+ 
+            submitBtn.querySelector('#checkoutSubmitText').textContent = 'Redirecting to Stripe...';
+ 
+            submitBtn.querySelector('i').className = 'fa-solid fa-check';
+ 
+            window.location.href = response.checkoutUrl;
+ 
+          } else {
+ 
+            throw new Error('No checkout URL returned from server.');
+ 
+          }
+ 
+        } catch (err) {
+ 
+          console.error('Checkout error:', err);
+ 
+          errorText.textContent = err.message || 'Please check your inputs and try again.';
+ 
+          errorDiv.style.display = 'block';
+ 
+          submitBtn.disabled = false;
+ 
+          submitBtn.querySelector('#checkoutSubmitText').textContent = 'Proceed to Secure Payment';
+ 
+          submitBtn.querySelector('i').className = 'fa-solid fa-lock';
+ 
+        }
+ 
       });
-
-      document.getElementById("cmClose").addEventListener("click", () => {
-        cm.classList.remove("open");
-      });
-    </script>
-  </body>
+ 
+    });
+  </script>
+</body>
+ 
 </html>

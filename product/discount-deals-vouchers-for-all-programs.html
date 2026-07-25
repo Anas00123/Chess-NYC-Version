@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Discount Deals Vouchers For All Programs – Chess NYC</title>
 
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png">
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
   <link rel="stylesheet" href="/assets/css/style.css">
-  
+
 </head>
 <body>
+<script src="/components/page-loader.js"></script>
+<page-loader></page-loader>
 
   <script src="/components/site-header.js" defer></script>
   <script src="/components/site-footer.js" defer></script>
@@ -66,10 +68,9 @@
                 Play N' Go™ Select Packs
               </label>
               <select class="form-select dd-select" id="playNGo">
-                <option value="">Select an Option</option>
-                <option value="49.99">5 Sessions - $49.99</option>
-                <option value="89.99">10 Sessions - $89.99</option>
-                <option value="159.99">20 Sessions - $159.99</option>
+                <option value="" data-price="0">Select an Option</option>
+                <option value="450" data-price="450">Get 10 Day Deal- $450</option>
+                <option value="690" data-price="690">Get Season Deal- $690</option>
               </select>
             </div>
 
@@ -80,10 +81,11 @@
                 Camps Packs
               </label>
               <select class="form-select dd-select" id="campsPacks">
-                <option value="">Select an Option</option>
-                <option value="75.00">Half Day Camp - $75.00</option>
-                <option value="125.00">Full Day Camp - $125.00</option>
-                <option value="550.00">Week Camp Bundle - $550.00</option>
+                <option value="" data-price="0">Select an Option</option>
+                <option value="490" data-price="490">Half-Day Camps 5 Pack $490</option>
+                <option value="980" data-price="980">Half-Day Camps 10 Pack $980</option>
+                <option value="1380" data-price="1380">Full-Day Camps 10 Pack $1380</option>
+                <option value="2990.90" data-price="2990.90">Unlimited Summer Pass $2990.90</option>
               </select>
             </div>
 
@@ -94,10 +96,18 @@
                 Lessons Packs
               </label>
               <select class="form-select dd-select" id="lessonsPacks">
-                <option value="">Select an Option</option>
-                <option value="99.00">5 Lessons - $99.00</option>
-                <option value="185.00">10 Lessons - $185.00</option>
-                <option value="340.00">20 Lessons - $340.00</option>
+                <option value="" data-price="0">Select an Option</option>
+                <option value="990" data-price="990">In-Home Peak Lessons 10 Pack $990</option>
+                <option value="900" data-price="900">In-Home Off Peak Lessons 10 Pack $900</option>
+                <option value="817.54" data-price="817.54">In Club Peak Lessons 10 Pack $817.54</option>
+                <option value="720" data-price="720">In Club Off Peak Lessons 10 Pack $720</option>
+                <option value="1200" data-price="1200">Chess Buddy Home Lessons Peak 10 Pack $1200</option>
+                <option value="990" data-price="990">Chess Buddy Home Lessons Off Peak 10 Pack $990</option>
+                <option value="990.90" data-price="990.90">Chess Buddy Club Lessons Peak 10 Pack $990.90</option>
+                <option value="920" data-price="920">Chess Buddy Club Lessons Off Peak 10 Pack $920</option>
+                <option value="540.36" data-price="540.36">Online Lessons 10 Pack $540.36</option>
+                <option value="990.18" data-price="990.18">Online Lessons Chess Buddy 10 Pack $990.18</option>
+                <option value="810.72" data-price="810.72">Online GM Lessons 10 Pack $810.72</option>
               </select>
             </div>
 
@@ -108,9 +118,8 @@
                 Lifetime Membership - Never Pay Again
               </label>
               <select class="form-select dd-select" id="lifetime">
-                <option value="">Select an Option</option>
-                <option value="299.00">Individual - $299.00</option>
-                <option value="499.00">Family - $499.00</option>
+                <option value="" data-price="0">Select an Option</option>
+                <option value="7200" data-price="7200">Lifetime Membership $7200.00</option>
               </select>
             </div>
 

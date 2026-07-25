@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Students - Chess NYC Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chess NYC Admin — Manage all enrolled students across programs.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.35.0/dist/tabler-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/admin.css">
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+</head>
+
+<body>
+  <div id="overlay" class="overlay"></div>
+
+  <admin-topbar></admin-topbar>
+  <admin-sidebar active="students"></admin-sidebar>
+
+  <!-- MAIN CONTENT -->
+  <main id="content" class="content py-10">
+    <div class="container-fluid">
+
+      <!-- Page Header -->
+      <div class="row anim-item anim-delay-1">
+        <div class="col-12">
+          <div class="mb-5 d-flex flex-wrap align-items-end justify-content-between gap-3">
+            <div>
+              <span class="page-heading-eyebrow"><i class="ti ti-users"></i> Student Roster</span>
+              <h1 class="fs-3 mb-1">Students</h1>
+              <p class="text-secondary mb-0">All students enrolled across Chess NYC programs.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn-export" id="exportBtn" title="Export to CSV">
+                <i class="ti ti-download"></i> Export CSV
+              </button>
+              <div class="view-toggle" id="viewToggle">
+                <button class="view-toggle-btn active" data-view="table" title="Table View"><i
+                    class="ti ti-list"></i></button>
+                <button class="view-toggle-btn" data-view="card" title="Card View"><i
+                    class="ti ti-layout-grid"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-2">
+          <div class="stat-card stat-card-accent accent-purple">
+            <div class="stat-icon stat-icon--purple"><i class="ti ti-users"></i></div>
+            <div>
+              <div class="stat-label">Total Students</div>
+              <div class="stat-value" id="statTotal">–</div>
+              <div class="stat-sub" id="statTotalSub">Enrolled across all programs</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-3">
+          <div class="stat-card stat-card-accent accent-gold">
+            <div class="stat-icon stat-icon--gold"><i class="ti ti-trophy"></i></div>
+            <div>
+              <div class="stat-label">USCF Rated</div>
+              <div class="stat-value" id="statUscf">–</div>
+              <div class="stat-sub">Have an active USCF ID</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-4">
+          <div class="stat-card stat-card-accent accent-blue">
+            <div class="stat-icon stat-icon--blue"><i class="ti ti-building"></i></div>
+            <div>
+              <div class="stat-label">Schools Represented</div>
+              <div class="stat-value" id="statSchools">–</div>
+              <div class="stat-sub">Distinct schools on file</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-5">
+          <div class="stat-card stat-card-accent accent-green">
+            <div class="stat-icon stat-icon--green"><i class="ti ti-mood-smile"></i></div>
+            <div>
+              <div class="stat-label">Avg. Confidence Level</div>
+              <div class="stat-value" id="statConfidence">–<span style="font-size:0.9rem;">/10</span></div>
+              <div class="stat-sub">Self-reported, where numeric</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="card mb-3 anim-item anim-delay-5">
+        <div class="card-body p-3">
+          <div class="student-toolbar">
+            <div class="student-search-wrap">
+              <i class="ti ti-search"></i>
+              <input type="text" id="searchInput" placeholder="Search students by name, school, or USCF ID...">
+            </div>
+            <select class="student-filter-select" id="ownerFilter">
+              <option value="">All Users</option>
+            </select>
+            <select class="student-filter-select" id="gradeFilter">
+              <option value="">All Grades</option>
+            </select>
+            <select class="student-filter-select" id="personalityFilter">
+              <option value="">All Personalities</option>
+            </select>
+            <select class="student-filter-select" id="sortFilter">
+              <option value="name">Sort: Name (A–Z)</option>
+              <option value="uscf">Sort: USCF Rating (High–Low)</option>
+              <option value="confidence">Sort: Confidence Level</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLE VIEW -->
+      <div id="tableView">
+        <div class="table-responsive-card">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th class="ps-4">Student</th>
+                  <th>School / Class</th>
+                  <th>USCF</th>
+                  <th>Personality</th>
+                  <th>Chess Skill</th>
+                  <th>Confidence</th>
+                  <th>Academics</th>
+                  <th class="text-end pe-4">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <tr>
+                  <td colspan="8" class="students-loading">
+                    <div class="spinner-border text-purple" role="status"></div>
+                    <div class="mt-2 small">Loading students…</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between px-4 py-3 border-top">
+            <span class="small text-secondary" id="resultsCount">Loading…</span>
+            <div class="admin-pagination" id="paginationControls"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD VIEW -->
+      <div id="cardView" style="display: none;">
+        <div class="students-card-grid" id="studentsCardGrid">
+          <!-- Cards injected here -->
+        </div>
+        <div class="d-flex align-items-center justify-content-between px-1 py-3">
+          <span class="small text-secondary" id="resultsCountCard"></span>
+          <div class="admin-pagination" id="paginationControlsCard"></div>
+        </div>
+      </div>
+
+      <admin-footer></admin-footer>
+    </div>
+  </main>
+
+  <!-- Details Modal -->
+  <div class="modal fade" id="notesModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="notesModalTitle"><i class="ti ti-user"></i> Student Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-tabs" id="detailTabs">
+            <button class="modal-tab active" data-tab="general">General Info</button>
+            <button class="modal-tab" data-tab="skills">Skills & Levels</button>
+            <button class="modal-tab" data-tab="notes">Notes</button>
+          </div>
+          <div id="tabGeneral" class="modal-tab-content active"></div>
+          <div id="tabSkills" class="modal-tab-content"></div>
+          <div id="tabNotes" class="modal-tab-content"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deactivate Confirmation Modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content modal-danger">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="ti ti-power text-danger me-1"></i> Deactivate Student</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <p class="mb-1 fw-bold" id="deleteStudentName">—</p>
+          <p class="text-secondary small mb-0">The student profile will be marked as inactive.</p>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn"
+            style="font-weight: 700; border-radius: var(--radius-md);">
+            <i class="ti ti-power me-1"></i> Deactivate
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/admin-sidebar.js"></script>
+  <script src="/assets/js/admin-topbar.js"></script>
+
+  <script>
+    (function () {
+      const ITEMS_PER_PAGE = 15;
+      let currentPage = 0;
+      let currentView = 'table';
+
+      const tbody = document.getElementById('studentsTableBody');
+      const cardGrid = document.getElementById('studentsCardGrid');
+      const resultsCount = document.getElementById('resultsCount');
+      const resultsCountCard = document.getElementById('resultsCountCard');
+      const searchInput = document.getElementById('searchInput');
+      const ownerFilter = document.getElementById('ownerFilter');
+      const gradeFilter = document.getElementById('gradeFilter');
+      const personalityFilter = document.getElementById('personalityFilter');
+      const sortFilter = document.getElementById('sortFilter');
+
+      const statTotal = document.getElementById('statTotal');
+      const statTotalSub = document.getElementById('statTotalSub');
+      const statUscf = document.getElementById('statUscf');
+      const statSchools = document.getElementById('statSchools');
+      const statConfidence = document.getElementById('statConfidence');
+
+      const notesModalEl = document.getElementById('notesModal');
+      const notesModal = new bootstrap.Modal(notesModalEl);
+      const notesModalTitle = document.getElementById('notesModalTitle');
+
+      const deleteModalEl = document.getElementById('deleteModal');
+      const deleteModal = new bootstrap.Modal(deleteModalEl);
+
+      let allUsers = [];
+      let allStudents = [];
+      let pendingDeleteId = null;
+      let totalPages = 1;
+      let totalElements = 0;
+
+      // ── Animated counter ──
+      function animateCounter(el, target, suffix = '') {
+        const start = 0;
+        const startTime = performance.now();
+        const duration = 600;
+        function update(t) {
+          const p = Math.min((t - startTime) / duration, 1);
+          const eased = 1 - (1 - p) * (1 - p);
+          const val = Math.floor(start + (target - start) * eased);
+          el.textContent = val.toLocaleString() + suffix;
+          if (p < 1) requestAnimationFrame(update);
+          else el.textContent = Number(target).toLocaleString() + suffix;
+        }
+        requestAnimationFrame(update);
+      }
+
+      // ── Auth guard ──
+      async function guardSession() {
+        try {
+          await api.get(ENDPOINTS.USERS, null, { silent401: true });
+        } catch (err) {
+          if (err.status === 401) window.location.href = '/index.html';
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function initials(name) {
+        if (!name) return '??';
+        const parts = name.trim().split(/\s+/);
+        return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || '??';
+      }
+
+      const avatarColors = ['var(--purple)', 'var(--gold-dark)', '#0b7fae', '#16a34a', 'var(--purple-deep)', '#4b4458', '#be185d', '#f97316'];
+      function avatarColor(seed) {
+        const n = String(seed || '').split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+        return avatarColors[n % avatarColors.length];
+      }
+
+      function formatDob(dob) {
+        if (!dob) return null;
+        const d = new Date(dob);
+        if (isNaN(d)) return dob;
+        return d.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
+      }
+
+      function parseLevel(val) {
+        if (val === null || val === undefined || val === '') return null;
+        const n = parseFloat(val);
+        if (!isNaN(n) && String(val).trim() === String(n)) {
+          return Math.max(0, Math.min(10, n));
+        }
+        return null;
+      }
+
+      function levelCell(val) {
+        const n = parseLevel(val);
+        if (n !== null) {
+          return `<span class="level-bar" title="${n}/10"><span style="width:${n * 10}%"></span></span>`;
+        }
+        if (val) return `<span class="small">${escapeHtml(val)}</span>`;
+        return `<span class="level-value-none">—</span>`;
+      }
+
+      function personalityPill(type) {
+        if (!type) return '<span class="level-value-none">—</span>';
+        const t = type.toLowerCase();
+        if (t.includes('outgoing')) return `<span class="personality-pill personality-outgoing"><i class="ti ti-sun"></i> ${escapeHtml(type)}</span>`;
+        if (t.includes('introvert')) return `<span class="personality-pill personality-introverted"><i class="ti ti-moon"></i> ${escapeHtml(type)}</span>`;
+        return `<span class="personality-pill" style="background: var(--admin-bg); color: var(--admin-text);"><i class="ti ti-user"></i> ${escapeHtml(type)}</span>`;
+      }
+
+      function uscfChip(s) {
+        if (s.uscfCurrentRating || s.uscfId) {
+          const rating = s.uscfCurrentRating != null ? s.uscfCurrentRating : s.uscfId;
+          return `<span class="uscf-chip"><i class="ti ti-shield-check"></i> ${escapeHtml(String(rating))}</span>`;
+        }
+        return `<span class="uscf-chip text-secondary" style="opacity:.6"><i class="ti ti-shield-off"></i> Unrated</span>`;
+      }
+
+      // ── Load data ──
+      async function loadUsers() {
+        allUsers = await api.get(ENDPOINTS.USERS) || [];
+        const arr = Array.isArray(allUsers) ? allUsers : (allUsers.content || []);
+        ownerFilter.innerHTML = '<option value="">All Users</option>' +
+          arr.map(u => `<option value="${u.id}">${escapeHtml(u.email)}</option>`).join('');
+      }
+
+      async function loadStudents(page = 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="students-loading">
+          <div class="spinner-border text-purple" role="status"></div>
+          <div class="mt-2 small">Loading students…</div>
+        </td></tr>`;
+        try {
+          const userId = ownerFilter.value;
+          const url = userId ? `${ENDPOINTS.STUDENTS}/user/${userId}` : `${ENDPOINTS.STUDENTS}/all`;
+          
+          // Use natural backend sorting
+          const sortVal = sortFilter.value;
+          let sortBy = 'name';
+          let sortDir = 'asc';
+          if (sortVal === 'uscf') { sortBy = 'uscfCurrentRating'; sortDir = 'desc'; }
+          else if (sortVal === 'confidence') { sortBy = 'confidenceLevel'; sortDir = 'desc'; }
+
+          const res = await api.get(url, { page, size: 9, sortBy, sortDir });
+          const dataObj = res.data || res;
+          const content = dataObj.content || [];
+          
+          currentPage = dataObj.number || 0;
+          totalPages = dataObj.totalPages || 1;
+          totalElements = dataObj.totalElements || 0;
+          
+          allStudents = Array.isArray(content) ? content : [];
+          if (userId) {
+            const arr = Array.isArray(allUsers) ? allUsers : (allUsers.content || []);
+            const owner = arr.find(u => String(u.id) === String(userId)) || {};
+            allStudents = allStudents.map(s => ({ ...s, ownerId: owner.id, ownerEmail: owner.email }));
+          }
+
+          renderSecondaryFilters();
+          render();
+        } catch (err) {
+          tbody.innerHTML = `<tr><td colspan="8" class="students-empty">
+            <i class="ti ti-alert-triangle fs-2 d-block mb-2"></i>
+            Could not load students. ${escapeHtml(err.message || '')}
+          </td></tr>`;
+          resultsCount.textContent = '—';
+          if (resultsCountCard) resultsCountCard.textContent = '—';
+        }
+      }
+
+      function renderSecondaryFilters() {
+        const grades = Array.from(new Set(allStudents.map(s => s.grade).filter(Boolean))).sort();
+        const currentGrade = gradeFilter.value;
+        gradeFilter.innerHTML = '<option value="">All Grades</option>' +
+          grades.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+        if (grades.includes(currentGrade)) gradeFilter.value = currentGrade;
+
+        const personalities = Array.from(new Set(allStudents.map(s => s.personalityType).filter(Boolean))).sort();
+        const currentPersonality = personalityFilter.value;
+        personalityFilter.innerHTML = '<option value="">All Personalities</option>' +
+          personalities.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        if (personalities.includes(currentPersonality)) personalityFilter.value = currentPersonality;
+      }
+
+      async function loadStudentStats() {
+        try {
+          const userId = ownerFilter.value;
+          const url = userId ? `${ENDPOINTS.STUDENTS}/stats?userId=${userId}` : `${ENDPOINTS.STUDENTS}/stats`;
+          const res = await api.get(url);
+          const stats = res.data || res;
+          
+          animateCounter(statTotal, stats.totalStudents || 0);
+          animateCounter(statUscf, stats.uscfRatedCount || 0);
+          animateCounter(statSchools, stats.distinctSchoolsCount || 0);
+          const avg = typeof stats.avgConfidenceLevel === 'number' ? stats.avgConfidenceLevel.toFixed(1) : '–';
+          statConfidence.innerHTML = `${avg}<span style="font-size:0.9rem;">/10</span>`;
+        } catch (err) {
+          console.error("Failed to load student stats:", err);
+        }
+      }
+
+      function getFilteredSorted() {
+        const q = searchInput.value.trim().toLowerCase();
+        const grade = gradeFilter.value;
+        const personality = personalityFilter.value;
+        const sort = sortFilter.value;
+
+        let rows = allStudents.filter(s => {
+          const matchesSearch = !q ||
+            (s.name || '').toLowerCase().includes(q) ||
+            (s.school || '').toLowerCase().includes(q) ||
+            (s.uscfId || '').toLowerCase?.().includes(q) ||
+            String(s.uscfId || '').toLowerCase().includes(q);
+          const matchesGrade = !grade || s.grade === grade;
+          const matchesPersonality = !personality || s.personalityType === personality;
+          return matchesSearch && matchesGrade && matchesPersonality;
+        });
+
+        rows = rows.slice().sort((a, b) => {
+          if (sort === 'uscf') return (b.uscfCurrentRating || 0) - (a.uscfCurrentRating || 0);
+          if (sort === 'confidence') return (parseLevel(b.confidenceLevel) || 0) - (parseLevel(a.confidenceLevel) || 0);
+          return (a.name || '').localeCompare(b.name || '');
+        });
+
+        return rows;
+      }
+
+      function render() {
+        if (currentView === 'table') renderTable();
+        else renderCardView();
+      }
+
+      // ── Pagination ──
+      function renderPagination(containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        if (totalPages <= 1) { container.innerHTML = ''; return; }
+
+        let html = '';
+        html += `<button class="btn btn-sm btn-outline-secondary me-2" onclick="loadStudents(${currentPage - 1})" ${currentPage === 0 ? 'disabled' : ''}>Previous</button>`;
+        html += `<span class="d-flex align-items-center px-2 small">Page ${currentPage + 1} of ${totalPages}</span>`;
+        html += `<button class="btn btn-sm btn-outline-secondary ms-2" onclick="loadStudents(${currentPage + 1})" ${currentPage >= totalPages - 1 ? 'disabled' : ''}>Next</button>`;
+        
+        container.innerHTML = html;
+      }
+
+      window.loadStudents = loadStudents;
+
+      // ── Table View ──
+      function renderTable() {
+        const rows = getFilteredSorted();
+
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="students-empty">
+            <i class="ti ti-users fs-2 d-block mb-2"></i>
+            No students match your search or filters.
+          </td></tr>`;
+          resultsCount.textContent = `Showing 0 of ${totalElements} students`;
+          document.getElementById('paginationControls').innerHTML = '';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(s => {
+          const dob = formatDob(s.dob);
+          const subLine = [dob ? `DOB: ${dob}` : null, s.grade ? `Grade ${escapeHtml(s.grade)}` : null].filter(Boolean).join(' · ');
+          const isActive = s.active !== false;
+          const statusBadge = isActive
+            ? '<span class="badge bg-success-subtle text-success rounded-pill px-2 py-1 small me-1"><i class="ti ti-circle-check me-1"></i>Active</span>'
+            : '<span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1 small me-1"><i class="ti ti-power me-1"></i>Inactive</span>';
+          const actionBtn = isActive
+            ? `<button class="student-notes-btn danger student-deactivate-btn" data-id="${s.id}" title="Deactivate student"><i class="ti ti-power text-danger"></i></button>`
+            : `<button class="student-notes-btn success student-activate-btn" data-id="${s.id}" title="Activate student"><i class="ti ti-check text-success"></i></button>`;
+
+          return `
+            <tr data-student-id="${s.id}" style="${!isActive ? 'opacity: 0.7;' : ''}">
+              <td class="ps-4">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="student-avatar" style="background:${avatarColor(s.id + (s.name || ''))};">${initials(s.name)}</div>
+                  <div>
+                    <div class="student-row-name">${escapeHtml(s.name || 'Unnamed Student')} ${statusBadge}</div>
+                    <div class="student-row-sub">${subLine || '—'}</div>
+                    ${!ownerFilter.value ? `<div class="owner-email">${escapeHtml(s.ownerEmail || '')}</div>` : ''}
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="fw-semibold small">${s.school ? escapeHtml(s.school) : '<span class="level-value-none">—</span>'}</div>
+                <div class="student-row-sub">${s.classRoom ? escapeHtml(s.classRoom) : ''}</div>
+              </td>
+              <td>${uscfChip(s)}</td>
+              <td>${personalityPill(s.personalityType)}</td>
+              <td>${levelCell(s.chessSkillLevel)}</td>
+              <td>${levelCell(s.confidenceLevel)}</td>
+              <td>${levelCell(s.academicsLevel)}</td>
+              <td class="text-end pe-4">
+                <button class="student-notes-btn student-view-notes" data-id="${s.id}" title="View details"><i class="ti ti-eye"></i></button>
+                ${actionBtn}
+              </td>
+            </tr>`;
+        }).join('');
+
+        resultsCount.textContent = `Showing page ${currentPage + 1} of ${totalPages} (${totalElements} students total)`;
+        renderPagination('paginationControls');
+      }
+
+      // ── Card View ──
+      function renderCardView() {
+        const rows = getFilteredSorted();
+
+        if (rows.length === 0) {
+          cardGrid.innerHTML = `<div class="students-empty" style="grid-column:1/-1;">
+            <i class="ti ti-users fs-2 d-block mb-2"></i>
+            No students match your search or filters.
+          </div>`;
+          if (resultsCountCard) resultsCountCard.textContent = `Showing 0 of ${totalElements} students`;
+          document.getElementById('paginationControlsCard').innerHTML = '';
+          return;
+        }
+
+        cardGrid.innerHTML = rows.map(s => {
+          const dob = formatDob(s.dob);
+          const skillNum = parseLevel(s.chessSkillLevel);
+          const confNum = parseLevel(s.confidenceLevel);
+          const isActive = s.active !== false;
+          const actionBtn = isActive
+            ? `<button class="student-notes-btn danger student-deactivate-btn" data-id="${s.id}" title="Deactivate"><i class="ti ti-power text-danger"></i></button>`
+            : `<button class="student-notes-btn success student-activate-btn" data-id="${s.id}" title="Activate"><i class="ti ti-check text-success"></i></button>`;
+
+          return `
+          <div class="student-card" data-student-id="${s.id}" style="${!isActive ? 'opacity: 0.7;' : ''}">
+            <div class="student-card-actions">
+              <button class="student-notes-btn student-view-notes" data-id="${s.id}" title="View"><i class="ti ti-eye"></i></button>
+              ${actionBtn}
+            </div>
+            <div class="student-card-header">
+              <div class="student-card-avatar" style="background:${avatarColor(s.id + (s.name || ''))};">${initials(s.name)}</div>
+              <div style="min-width:0;">
+                <div class="student-card-name">${escapeHtml(s.name || 'Unnamed Student')} ${!isActive ? '<span class="badge bg-secondary-subtle text-secondary small ms-1">Inactive</span>' : ''}</div>
+                <div class="student-card-sub">${dob ? `DOB: ${dob}` : ''} ${s.grade ? `· Grade ${escapeHtml(s.grade)}` : ''}</div>
+              </div>
+            </div>
+            <div class="student-card-body">
+              <div class="student-card-meta">
+                <div class="student-card-meta-item">
+                  <div class="student-card-meta-label">School</div>
+                  <div class="student-card-meta-value">${escapeHtml(s.school || '—')}</div>
+                </div>
+                <div class="student-card-meta-item">
+                  <div class="student-card-meta-label">USCF</div>
+                  <div class="student-card-meta-value">${s.uscfCurrentRating || s.uscfId || '—'}</div>
+                </div>
+                <div class="student-card-meta-item">
+                  <div class="student-card-meta-label">Chess Skill</div>
+                  <div class="student-card-meta-value">${skillNum !== null ? skillNum + '/10' : '—'}</div>
+                </div>
+                <div class="student-card-meta-item">
+                  <div class="student-card-meta-label">Confidence</div>
+                  <div class="student-card-meta-value">${confNum !== null ? confNum + '/10' : '—'}</div>
+                </div>
+              </div>
+              <div class="student-card-skills">
+                ${personalityPill(s.personalityType)}
+                ${s.classRoom ? `<span class="student-skill-tag"><i class="ti ti-door"></i> ${escapeHtml(s.classRoom)}</span>` : ''}
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+
+        if (resultsCountCard) resultsCountCard.textContent = `Showing page ${currentPage + 1} of ${totalPages} (${totalElements} students total)`;
+        renderPagination('paginationControlsCard');
+      }
+
+      // ── View Toggle ──
+      document.getElementById('viewToggle').addEventListener('click', (e) => {
+        const btn = e.target.closest('.view-toggle-btn');
+        if (!btn) return;
+        currentView = btn.dataset.view;
+        document.querySelectorAll('.view-toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tableView').style.display = currentView === 'table' ? '' : 'none';
+        document.getElementById('cardView').style.display = currentView === 'card' ? '' : 'none';
+        currentPage = 0;
+        render();
+      });
+
+      // ── Details modal (tabbed) ──
+      function showDetails(student) {
+        notesModalTitle.innerHTML = `<i class="ti ti-user" style="color:var(--gold);"></i> ${escapeHtml(student.name || 'Student Details')}`;
+
+        const dob = formatDob(student.dob) || '—';
+        const rating = student.uscfCurrentRating != null ? student.uscfCurrentRating : (student.uscfId || '—');
+
+        document.getElementById('tabGeneral').innerHTML = `
+          <div class="modal-info-grid">
+            <div class="modal-info-item"><div class="info-label">Name</div><div class="info-value">${escapeHtml(student.name || '—')}</div></div>
+            <div class="modal-info-item"><div class="info-label">Status</div><div class="info-value">${student.active !== false ? '<span class="text-success font-semibold">Active</span>' : '<span class="text-secondary font-semibold">Inactive</span>'}</div></div>
+            <div class="modal-info-item"><div class="info-label">Date of Birth</div><div class="info-value">${escapeHtml(dob)}</div></div>
+            <div class="modal-info-item"><div class="info-label">Grade</div><div class="info-value">${escapeHtml(student.grade || '—')}</div></div>
+            <div class="modal-info-item"><div class="info-label">School</div><div class="info-value">${escapeHtml(student.school || '—')}</div></div>
+            <div class="modal-info-item"><div class="info-label">Classroom</div><div class="info-value">${escapeHtml(student.classRoom || '—')}</div></div>
+            <div class="modal-info-item"><div class="info-label">Parent Account</div><div class="info-value">${escapeHtml(student.ownerEmail || '—')}</div></div>
+            <div class="modal-info-item"><div class="info-label">USCF Rating/ID</div><div class="info-value">${escapeHtml(String(rating))}</div></div>
+            <div class="modal-info-item"><div class="info-label">Intl. Details</div><div class="info-value">${escapeHtml(student.internationalRatingDetails || '—')}</div></div>
+            <div class="modal-info-item"><div class="info-label">Personality</div><div class="info-value">${personalityPill(student.personalityType)}</div></div>
+          </div>`;
+
+        document.getElementById('tabSkills').innerHTML = `
+          <div class="row g-2">
+            ${[
+            ['Chess Skill', student.chessSkillLevel],
+            ['Confidence', student.confidenceLevel],
+            ['Focus', student.focusLevel],
+            ['Academics', student.academicsLevel],
+            ['Math Interest', student.mathInterestLevel],
+            ['Sports Interest', student.sportsInterestLevel],
+            ['Competitive Level', student.competitiveLevel]
+          ].map(([label, val]) => `
+              <div class="col-sm-6 col-md-4">
+                <div class="p-2 border rounded bg-light small">
+                  <div class="text-muted">${label}:</div>
+                  <div class="mt-1">${levelCell(val)}</div>
+                </div>
+              </div>`).join('')}
+          </div>`;
+
+        document.getElementById('tabNotes').innerHTML = `
+          <div class="p-3 border rounded bg-light small" style="white-space: pre-wrap;">${escapeHtml(student.additionalNotes || 'No additional notes on file.')}</div>`;
+
+        // Reset to first tab
+        document.querySelectorAll('#detailTabs .modal-tab').forEach((t, i) => t.classList.toggle('active', i === 0));
+        document.querySelectorAll('.modal-tab-content').forEach((c, i) => c.classList.toggle('active', i === 0));
+        notesModal.show();
+      }
+
+      // Tab switching
+      document.getElementById('detailTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.modal-tab');
+        if (!tab) return;
+        const tabName = tab.dataset.tab;
+        document.querySelectorAll('#detailTabs .modal-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll('.modal-tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById('tab' + tabName.charAt(0).toUpperCase() + tabName.slice(1)).classList.add('active');
+      });
+
+      // ── Deactivate / Activate ──
+      function showDeactivate(student) {
+        pendingDeleteId = student.id;
+        document.getElementById('deleteStudentName').textContent = student.name || 'Unnamed Student';
+        deleteModal.show();
+      }
+
+      document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+        if (!pendingDeleteId) return;
+        try {
+          const btn = document.getElementById('confirmDeleteBtn');
+          btn.disabled = true;
+          btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Deactivating…';
+          await api.patch(`${ENDPOINTS.STUDENTS}/${pendingDeleteId}/deactivate`);
+          deleteModal.hide();
+          pendingDeleteId = null;
+          await loadStudentStats();
+          await loadStudents(currentPage);
+        } catch (err) {
+          alert('Failed to deactivate student: ' + (err.message || 'Unknown error'));
+        } finally {
+          const btn = document.getElementById('confirmDeleteBtn');
+          btn.disabled = false;
+          btn.innerHTML = '<i class="ti ti-power me-1"></i> Deactivate';
+        }
+      });
+
+      async function activateStudent(studentId) {
+        try {
+          await api.patch(`${ENDPOINTS.STUDENTS}/${studentId}/activate`);
+          await loadStudentStats();
+          await loadStudents(currentPage);
+        } catch (err) {
+          alert('Failed to activate student: ' + (err.message || 'Unknown error'));
+        }
+      }
+
+      // ── Event delegation for action buttons ──
+      document.addEventListener('click', function (e) {
+        const viewBtn = e.target.closest('.student-view-notes');
+        if (viewBtn) {
+          const student = allStudents.find(s => String(s.id) === String(viewBtn.dataset.id));
+          if (student) showDetails(student);
+          return;
+        }
+        const deactivateBtn = e.target.closest('.student-deactivate-btn');
+        if (deactivateBtn) {
+          const student = allStudents.find(s => String(s.id) === String(deactivateBtn.dataset.id));
+          if (student) showDeactivate(student);
+          return;
+        }
+        const activateBtn = e.target.closest('.student-activate-btn');
+        if (activateBtn) {
+          activateStudent(Number(activateBtn.dataset.id));
+          return;
+        }
+      });
+
+      // ── Export CSV ──
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const rows = getFilteredSorted();
+        if (!rows.length) return alert('No data to export.');
+
+        const headers = ['Name', 'DOB', 'Grade', 'School', 'Classroom', 'USCF ID', 'USCF Rating', 'Personality', 'Chess Skill', 'Confidence', 'Focus', 'Academics', 'Math Interest', 'Sports Interest', 'Competitive Level', 'Notes', 'Parent Email'];
+        const csvRows = [headers.join(',')];
+        rows.forEach(s => {
+          csvRows.push([
+            `"${(s.name || '').replace(/"/g, '""')}"`,
+            s.dob || '', s.grade || '',
+            `"${(s.school || '').replace(/"/g, '""')}"`,
+            s.classRoom || '', s.uscfId || '', s.uscfCurrentRating || '',
+            s.personalityType || '', s.chessSkillLevel || '', s.confidenceLevel || '',
+            s.focusLevel || '', s.academicsLevel || '', s.mathInterestLevel || '',
+            s.sportsInterestLevel || '', s.competitiveLevel || '',
+            `"${(s.additionalNotes || '').replace(/"/g, '""')}"`,
+            s.ownerEmail || ''
+          ].join(','));
+        });
+
+        const blob = new Blob([csvRows.join('\n')], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'chess-nyc-students.csv';
+        document.body.appendChild(a); a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // ── Toolbar events ──
+      searchInput.addEventListener('input', () => { loadStudents(0); });
+      ownerFilter.addEventListener('change', () => { loadStudentStats(); loadStudents(0); });
+      gradeFilter.addEventListener('change', () => { loadStudents(0); });
+      personalityFilter.addEventListener('change', () => { loadStudents(0); });
+      sortFilter.addEventListener('change', () => { loadStudents(0); });
+
+      // ── Init ──
+      document.addEventListener('DOMContentLoaded', async () => {
+        await guardSession();
+        await loadUsers();
+        await loadStudentStats();
+        await loadStudents(0);
+      });
+    })();
+  </script>
+  <script src="/assets/js/admin-footer.js"></script>
+</body>
+
+</html>

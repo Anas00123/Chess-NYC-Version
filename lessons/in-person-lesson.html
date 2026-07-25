@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>In-Person Lessons | Chess NYC</title>
-  
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png">
+
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -18,6 +19,7 @@
     .lesson-option-card .il-card-img-wrap {
       height: 148px;
     }
+
     .lesson-option-card .il-card-img-wrap img {
       height: 100%;
       object-fit: cover;
@@ -120,6 +122,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .il-reveal,
       .il-reveal-pop,
       .il-img-wrap img,
@@ -203,22 +206,26 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .il-readmore-content,
       .il-readmore-btn i {
         transition: none;
       }
     }
   </style>
-  
+
 </head>
-<body >
+
+<body>
+  <script src="/components/page-loader.js"></script>
+  <page-loader></page-loader>
   <script src="/components/site-header.js" defer></script>
   <script src="/components/site-footer.js" defer></script>
   <site-header></site-header>
 
   <!-- ── Hero ── -->
   <section class="il-hero text-center header-transparent data-hero "
-           style="background-image:url('/assets/images/lessons/in-person-lesson-hero.jpg');">
+    style="background-image:url('/assets/images/lessons/in-person-lesson-hero.jpg');">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-8 il-reveal">
@@ -227,16 +234,15 @@
 
           <h1 class="programs-hero-title">IN-PERSON LESSONS</h1>
           <p class="programs-hero-text text-white">
-            We'll train and play chess and a whole bunch of other fun stuff too - Veteran's Day, Election Day, Winter Break, Summer Break, all of em...and all summer long too!
+            We'll train and play chess and a whole bunch of other fun stuff too - Veteran's Day, Election Day, Winter
+            Break, Summer Break, all of em...and all summer long too!
           </p>
 
           <div class="il-hero-cta-group">
             <a href="#lesson-options" class="il-btn-hero-primary">
-              <i class="fas fa-chess-board"></i> Let's Play
+              Register Now <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <a href="/contact-us.html" class="il-btn-hero-secondary">
-              <i class="fas fa-comment-dots"></i> Ask a Question
-            </a>
+
           </div>
 
         </div>
@@ -245,92 +251,84 @@
   </section>
 
 
-  <!-- ── Private Lessons ── -->
-  <section class="py-5 py-lg-5">
-    <div class="container py-4">
-      <div class="row align-items-center g-3 g-lg-5">
+  <!-- ── Lesson Types (tabbed) ── -->
+  <section class="il-tabs-section">
+    <div class="container">
 
-        <!-- Left: heading + copy -->
-        <div class="col-lg-6 il-reveal">
-          <span class="il-section-eyebrow"><i class="fas fa-chess-king"></i> One-on-One Coaching</span>
-          <h2 class="il-section-title fw-bolder text-uppercase" style="font-size: clamp(28px, 4vw, 40px); letter-spacing: .5px;">
-            Private Lessons
-          </h2>
-
-          <div class="il-tag-row">
-            <span class="il-tag-pill"><i class="fas fa-user-graduate"></i> Ages 4-104</span>
-            <span class="il-tag-pill"><i class="fas fa-layer-group"></i> Beginner to Master</span>
-            <span class="il-tag-pill"><i class="fas fa-hand-holding-heart"></i> Handpicked Coaches</span>
-          </div>
-
-          <div class="il-readmore-content" id="il-read-private">
-            <p class="mb-4" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
-              Please tell us a bit about the student and we will "literally" guarantee an effective pairing of Coach to Student.
-            </p>
-
-            <p class="mb-4" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
-              Chess NYC offers a unique brand of quality of Chess Instruction for all levels, beginners to advanced. Evolving, tried, true and tested teaching methods by handpicked and trained Team members with a commitment to excellence, ensures every student receives appropriate instruction based on their individual needs.
-              <br><br>
-              Chess NYC students range in ages from 4 up to 104 and their Chess needs range accordingly. Chess NYC boasts students from those first being introduced to the game, as well as Experts and Masters looking to gain an edge in tournament competition...and everything else in between! At Chess NYC the emphasis is on sport, fun and growth.
-            </p>
-
-            <p class="mb-0 fw-bold" style="font-size: 16px; line-height: 1.8; color: var(--purple);">
-              <i class="fas fa-check-circle me-2"></i>All level Coaches available for all levels of play...Even Grandmasters
-            </p>
-          </div>
-
-          <button type="button" class="il-readmore-btn" data-target="il-read-private" aria-expanded="false">
-            <span>Read More</span> <i class="fas fa-chevron-down"></i>
-          </button>
-        </div>
-
-        <!-- Right: photo -->
-        <div class="col-lg-6 il-reveal-pop" style="transition-delay: 0.12s;">
-          <div class="il-img-wrap">
-            <img src="/assets/images/lessons/in-person-lesson-coach.jpg"
-                 alt="Coach instructing students during a private chess lesson"
-                 class="img-fluid shadow-sm w-100"
-                 loading="lazy">
-            <span class="il-img-badge"><i class="fas fa-star"></i> Top-Rated Coaches</span>
-          </div>
-        </div>
-
+      <div class="il-options-header il-reveal">
+        <span class="il-section-eyebrow"><i class="fas fa-chess-king"></i> Learn Your Way</span>
+        <h2 class="fw-bolder text-uppercase" style="font-size: clamp(28px, 4vw, 40px); color: #1a1a1a;">
+          Private Lessons or Chess Buddy?
+        </h2>
+        <p>Two ways to learn, both matched to the student's level.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ── Chess Buddy Tutoring ── -->
-  <section class="py-5 py-lg-5">
-    <div class="container py-4">
-      <div class="row align-items-center g-3 g-lg-5">
+      <div class="il-tab-nav" role="tablist" aria-label="Lesson types">
+        <button type="button" class="il-tab-btn" role="tab" id="il-tab-private" aria-selected="true"
+          aria-controls="il-panel-private" data-target="il-panel-private">
+          <i class="fas fa-chess-king"></i> Private Lessons
+        </button>
+        <button type="button" class="il-tab-btn" role="tab" id="il-tab-buddy" aria-selected="false"
+          aria-controls="il-panel-buddy" data-target="il-panel-buddy" tabindex="-1">
+          <i class="fas fa-people-group"></i> Chess Buddy Tutoring
+        </button>
+      </div>
 
-        <!-- Left: photo -->
-        <div class="col-lg-6 order-lg-1 order-2 il-reveal-pop">
-          <div class="il-img-wrap il-img-wrap--left">
-            <img src="/assets/images/lessons/in-person-lesson-location.jpg"
-                 alt="Students gathered around chess boards for a group lesson"
-                 class="img-fluid shadow-sm w-100"
-                 loading="lazy">
-            <span class="il-img-badge"><i class="fas fa-users"></i> Groups of 3-4</span>
+      <!-- Private Lessons panel -->
+      <div class="il-tab-panel il-tab-active" id="il-panel-private" role="tabpanel" aria-labelledby="il-tab-private">
+        <div class="row align-items-center g-3 g-lg-5">
+          <div class="col-lg-6 il-reveal">
+            <div class="il-tag-row">
+              <span class="il-tag-pill"><i class="fas fa-user-graduate"></i> Ages 4-104</span>
+              <span class="il-tag-pill"><i class="fas fa-layer-group"></i> Beginner to Master</span>
+              <span class="il-tag-pill"><i class="fas fa-hand-holding-heart"></i> Handpicked Coaches</span>
+            </div>
+
+            <p class="mb-3" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
+              Tell us a bit about the student and we'll guarantee an effective pairing of coach to student —
+              beginner to advanced, ages 4 to 104, with evolving, tested teaching methods built around each
+              student's needs.
+            </p>
+
+            <p class="mb-0 fw-bold" style="font-size: 15px; color: var(--purple);">
+              <i class="fas fa-check-circle me-2"></i>All levels welcome — even Grandmasters
+            </p>
+          </div>
+
+          <div class="col-lg-6 il-reveal-pop" style="transition-delay: 0.12s;">
+            <div class="il-img-wrap">
+              <img src="/assets/images/lessons/in-person-lesson-coach.jpg"
+                alt="Coach instructing students during a private chess lesson" class="img-fluid shadow-sm w-100"
+                loading="lazy">
+              <span class="il-img-badge"><i class="fas fa-star"></i> Top-Rated Coaches</span>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Right: heading + copy + buttons -->
-        <div class="col-lg-6 order-lg-2 order-1 il-reveal" style="transition-delay: 0.12s;">
-          <span class="il-section-eyebrow"><i class="fas fa-people-group"></i> Social & Affordable</span>
-          <h2 class="il-section-title fw-bolder text-uppercase" style="font-size: clamp(28px, 4vw, 40px); letter-spacing: .5px;">
-            Chess Buddy Tutoring
-          </h2>
-
-          <div class="il-tag-row">
-            <span class="il-tag-pill"><i class="fas fa-people-group"></i> Groups of 3-4</span>
-            <span class="il-tag-pill"><i class="fas fa-sitemap"></i> Level-Matched Curriculum</span>
-            <span class="il-tag-pill"><i class="fas fa-sack-dollar"></i> Budget-Friendly</span>
+      <!-- Chess Buddy panel -->
+      <div class="il-tab-panel" id="il-panel-buddy" role="tabpanel" aria-labelledby="il-tab-buddy">
+        <div class="row align-items-center g-3 g-lg-5">
+          <div class="col-lg-6 order-lg-1 order-2 il-reveal-pop">
+            <div class="il-img-wrap il-img-wrap--left">
+              <img src="/assets/images/lessons/in-person-lesson-location.jpg"
+                alt="Students gathered around chess boards for a group lesson" class="img-fluid shadow-sm w-100"
+                loading="lazy">
+              <span class="il-img-badge"><i class="fas fa-users"></i> Groups of 3-4</span>
+            </div>
           </div>
 
-          <div class="il-readmore-content" id="il-read-buddy">
-            <p class="mb-4" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
-              Chess Buddy Tutoring creates affordability for ALL ages and levels of chess instruction. Originally designed for groups of 3/4 friends and competitive Teams who wish to learn and progress together, Chess Buddies has evolved into one of our most effective, social chess learning tools. Curriculum is developed for the appropriate level of the group. Group play and competition, further allows the group to grasp learned concepts together.
+          <div class="col-lg-6 order-lg-2 order-1 il-reveal" style="transition-delay: 0.12s;">
+            <div class="il-tag-row">
+              <span class="il-tag-pill"><i class="fas fa-people-group"></i> Groups of 3-4</span>
+              <span class="il-tag-pill"><i class="fas fa-sitemap"></i> Level-Matched Curriculum</span>
+              <span class="il-tag-pill"><i class="fas fa-sack-dollar"></i> Budget-Friendly</span>
+            </div>
+
+            <p class="mb-3" style="font-size: 16px; line-height: 1.8; color: #1a1a1a;">
+              Affordable group instruction, originally built for groups of 3-4 friends or teams who want to
+              learn and progress together. Curriculum is matched to the group's level, and group play helps
+              everyone grasp new concepts together.
             </p>
 
             <div class="d-flex flex-wrap gap-3">
@@ -341,7 +339,6 @@
                   <span class="il-guide-title">Face-to-Face Lessons</span>
                 </span>
               </a>
-
               <a href="/assets/images/shared/pricelist-online.pdf" class="il-guide-link" download>
                 <span class="il-guide-icon"><i class="fas fa-file-pdf"></i></span>
                 <span class="il-guide-text">
@@ -351,13 +348,9 @@
               </a>
             </div>
           </div>
-
-          <button type="button" class="il-readmore-btn" data-target="il-read-buddy" aria-expanded="false">
-            <span>Read More</span> <i class="fas fa-chevron-down"></i>
-          </button>
         </div>
-
       </div>
+
     </div>
   </section>
 
@@ -382,9 +375,7 @@
             <div class="il-card-icon"><i class="fas fa-house-chimney"></i></div>
             <div class="il-card-img-wrap">
               <img src="/assets/images/lessons/lesson-card-1.jpg"
-                   alt="Coach giving an in-home chess lesson to a student"
-                   class="img-fluid w-100"
-                   loading="lazy">
+                alt="Coach giving an in-home chess lesson to a student" class="img-fluid w-100" loading="lazy">
             </div>
 
             <h3 class="fw-bold mb-3" style="font-size: 18px; letter-spacing: .3px;">
@@ -397,7 +388,8 @@
             </div>
 
             <p class="mb-4" style="font-size: 15px; line-height: 1.75; color: #333;">
-              Instruction in the comfort of the student's home, or convenience of the office. Curriculum is according to the student's appropriate level and additional "home" work is assigned to reinforce and extend the lesson.
+              Instruction in the comfort of the student's home, or convenience of the office. Curriculum is according to
+              the student's appropriate level and additional "home" work is assigned to reinforce and extend the lesson.
             </p>
 
             <a href="/product/face-to-face-lessons.html" class="btn-register text-decoration-none">
@@ -412,9 +404,7 @@
             <div class="il-card-icon"><i class="fas fa-chess-rook"></i></div>
             <div class="il-card-img-wrap">
               <img src="/assets/images/lessons/lesson-card-2.jpg"
-                   alt="Coach and students playing chess at an in-club lesson"
-                   class="img-fluid w-100"
-                   loading="lazy">
+                alt="Coach and students playing chess at an in-club lesson" class="img-fluid w-100" loading="lazy">
             </div>
 
             <h3 class="fw-bold mb-3" style="font-size: 18px; letter-spacing: .3px;">
@@ -427,7 +417,9 @@
             </div>
 
             <p class="mb-4" style="font-size: 15px; line-height: 1.75; color: #333;">
-              Lessons are scheduled with all level instructors in a private area of the Chess Club. Curriculum is according to the student's appropriate level and additional "home" work is assigned to reinforce and extend the lesson.
+              Lessons are scheduled with all level instructors in a private area of the Chess Club. Curriculum is
+              according to the student's appropriate level and additional "home" work is assigned to reinforce and
+              extend the lesson.
             </p>
 
             <a href="/product/face-to-face-club.html" class="btn-register text-decoration-none">
@@ -442,9 +434,7 @@
             <div class="il-card-icon"><i class="fas fa-user-tie"></i></div>
             <div class="il-card-img-wrap">
               <img src="/assets/images/lessons/lesson-card-gm-carlsen.jpg"
-                   alt="Adult students taking a chess lesson at the club"
-                   class="img-fluid w-100"
-                   loading="lazy">
+                alt="Adult students taking a chess lesson at the club" class="img-fluid w-100" loading="lazy">
             </div>
 
             <h3 class="fw-bold mb-3" style="font-size: 18px; letter-spacing: .3px;">
@@ -457,7 +447,8 @@
             </div>
 
             <p class="mb-4" style="font-size: 15px; line-height: 1.75; color: #333;">
-              Adult lessons and Coaching, too, are scheduled with all level instructors in a private area of the Chess Club. Training is according to the student's appropriate level and goals.
+              Adult lessons and Coaching, too, are scheduled with all level instructors in a private area of the Chess
+              Club. Training is according to the student's appropriate level and goals.
             </p>
 
             <a href="/product/in-person-adult.html" class="btn-register text-decoration-none">
@@ -472,9 +463,7 @@
             <div class="il-card-icon"><i class="fas fa-people-group"></i></div>
             <div class="il-card-img-wrap">
               <img src="/assets/images/lessons/lesson-card-4.jpg"
-                   alt="Children playing chess together in a group lesson"
-                   class="img-fluid w-100"
-                   loading="lazy">
+                alt="Children playing chess together in a group lesson" class="img-fluid w-100" loading="lazy">
             </div>
 
             <h3 class="fw-bold mb-3" style="font-size: 18px; letter-spacing: .3px;">
@@ -487,7 +476,8 @@
             </div>
 
             <p class="mb-4" style="font-size: 15px; line-height: 1.75; color: #333;">
-              Affordable group instruction for friends and teams who wish to learn and progress together. Group play and competition allows the group to grasp learned concepts together.
+              Affordable group instruction for friends and teams who wish to learn and progress together. Group play and
+              competition allows the group to grasp learned concepts together.
             </p>
 
             <a href="/product/chess-buddy-club.html" class="btn-register text-decoration-none">
@@ -501,8 +491,10 @@
   </section>
 
   <site-footer></site-footer>
-
-<script src="/components/scroll-to-top.js" defer></script>
+  <script src="/components/drag-cta.js" defer></script>
+  <lesson-drag-cta target="#lesson-options" label="Register" icon="fa-solid fa-arrow-right">
+  </lesson-drag-cta>
+  <script src="/components/scroll-to-top.js" defer></script>
   <script src="/assets/bootstrap/bootstrap.js"></script>
 
   <!-- Scroll-reveal animations for text blocks, photos, and cards -->
@@ -525,18 +517,40 @@
     })();
   </script>
 
-  <!-- Mobile read-more toggle for Private Lessons / Chess Buddy Tutoring -->
+  <!-- Lesson-type tab switcher -->
   <script>
-    document.querySelectorAll('.il-readmore-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var target = document.getElementById(btn.getAttribute('data-target'));
-        if (!target) return;
-        var expanded = target.classList.toggle('il-expanded');
-        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        btn.querySelector('span').textContent = expanded ? 'Show Less' : 'Read More';
-      });
-    });
-  </script>
+    (function () {
+      var tabs = document.querySelectorAll('.il-tab-btn');
+      var panels = document.querySelectorAll('.il-tab-panel');
+      if (!tabs.length) return;
 
+      function activate(tab) {
+        tabs.forEach(function (t) {
+          var selected = t === tab;
+          t.setAttribute('aria-selected', selected ? 'true' : 'false');
+          t.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach(function (p) {
+          p.classList.toggle('il-tab-active', p.id === tab.getAttribute('data-target'));
+        });
+        tab.focus();
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { activate(tab); });
+
+        // Left/Right arrow key support, standard tab pattern
+        tab.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          var next = e.key === 'ArrowRight'
+            ? tabs[(i + 1) % tabs.length]
+            : tabs[(i - 1 + tabs.length) % tabs.length];
+          activate(next);
+        });
+      });
+    })();
+  </script>
 </body>
+
 </html>

@@ -27,7 +27,7 @@
       pointer-events: none;
       transform: translateY(10px);
       transition: opacity .3s ease, transform .3s ease, visibility .3s, background .2s;
-      z-index: 10000;
+      z-index: 200;
       padding: 0;
     }
     #stt-btn.stt-show {
