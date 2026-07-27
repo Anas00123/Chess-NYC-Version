@@ -63,10 +63,6 @@ class SiteFooter extends HTMLElement {
       <span>108 Wooster St, Suite C2 New York, NY 10012</span>
     </li>
     <li>
-      <i class="fas fa-clock"></i>
-      <span>Mon-Fri: 9am-6pm</span>
-    </li>
-    <li>
       <i class="fas fa-phone"></i>
       <a href="tel:+12124758130">+1 212.475.8130</a>
     </li>
