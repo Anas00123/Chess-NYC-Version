@@ -41,7 +41,7 @@ class SiteHeader extends HTMLElement {
               </li>
 
               <li class="menu-item-has-children position-relative" data-static-cat="camps">
-                <a href="#">Camps <i class="fas fa-caret-down"></i></a>
+                <a href="#">Camps Play N' Go <i class="fas fa-caret-down"></i></a>
                 <ul class="sub-menu" id="header-camps-submenu">
                   <li><a href="/camps/about-camps.html">About Camps</a></li>
                 </ul>

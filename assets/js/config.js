@@ -7,7 +7,7 @@
 // swap this value. Never hardcode prod + dev URLs in the same commit long-term —
 // consider generating this file per-environment during your build/deploy step later.
 const API_BASE_URL = "https://rojgarshine.cloud";
-// const API_BASE_URL = "https://lottery-coordinator-allergy-practices.trycloudflare.com"
+// const API_BASE_URL = "https://jason-weapon-like-transportation.trycloudflare.com";
 
 // Central place for endpoint paths so nothing is hand-typed/typo'd across pages.
 const ENDPOINTS = {

@@ -1,5 +1,5 @@
 /**
- * <page-loader> — A premium chess-themed page loader for ChessNYC
+ * <page-loader> — A premium chess-themed page loader for Chess NYC
  *
  * Features:
  *   • Animated chess knight silhouette with glowing aura
@@ -243,7 +243,7 @@ class PageLoader extends HTMLElement {
         </div>
 
         <!-- Brand name -->
-        <span class="brand-text">ChessNYC</span>
+        <span class="brand-text">Chess NYC</span>
 
         <!-- Bouncing dots -->
         <div class="loading-dots">

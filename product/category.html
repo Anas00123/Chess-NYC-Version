@@ -916,9 +916,6 @@
             ? `<span class="ctg-badge"><i class="fas fa-star"></i> Featured</span>`
             : '';
 
-          const priceHtml = price
-            ? `<span class="ctg-price-badge">${price}</span>`
-            : '';
 
           const detailUrl = `/product/product-detail.html?${prod.slug ? 'slug=' + encodeURIComponent(prod.slug) : 'id=' + prod.id}`;
 
@@ -929,7 +926,7 @@
                 <div class="ctg-card-img-wrap">
                   ${imgHtml}
                   ${badgeHtml}
-                  ${priceHtml}
+                  
                 </div>
                 <div class="ctg-card-body">
                   <div class="ctg-card-cat">${esc(catName)}</div>

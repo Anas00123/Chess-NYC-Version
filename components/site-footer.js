@@ -54,9 +54,9 @@ class SiteFooter extends HTMLElement {
                 </ul>
               </div>
 
-<!-- Col 4: Locations / Visit Us -->
+<!-- Col 4: Locations / Contact Us -->
 <div class="col-12 col-md-6 col-lg-4 footer-col">
-  <h3 class="footer-heading">Visit Us</h3>
+  <h3 class="footer-heading">Contact Us</h3>
   <ul class="footer-links footer-links--locations">
     <li>
       <i class="fas fa-map-marker-alt"></i>

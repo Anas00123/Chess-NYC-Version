@@ -193,7 +193,7 @@ class AdminTopbar extends HTMLElement {
 
         <!-- Center brand title -->
         <div class="topbar-title flex-grow-1 text-center d-none d-sm-flex align-items-center justify-content-center">
-          <i class="ti ti-chess-knight"></i> ChessNYC Admin
+          <i class="ti ti-chess-knight"></i> Chess NYC Admin
         </div>
 
         <!-- Right actions -->
