@@ -924,14 +924,28 @@
 
       const container = document.getElementById("eventsContainer");
 
+      const noEventsHtml = `
+        <div class="no-events-box text-center py-5 my-4 px-4 rounded-4" style="background: rgba(88, 28, 135, 0.03); border: 2px dashed rgba(88, 28, 135, 0.15);">
+          <div class="mb-3">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 70px; height: 70px; background: rgba(88, 28, 135, 0.08); color: var(--purple, #581c87);">
+              <i class="fa-solid fa-calendar-plus fa-2x"></i>
+            </span>
+          </div>
+          <h3 class="fw-bold mb-2" style="color: #2d1848;">Events Will Be Coming Soon!</h3>
+          <p class="text-muted mx-auto mb-0" style="max-width: 500px; font-size: 1.05rem; line-height: 1.6;">
+            We are currently scheduling our upcoming Play N' Go™ tournaments and events. Check back soon for new dates and locations!
+          </p>
+        </div>
+      `;
+
       try {
 
         const res = await window.api.get(window.ENDPOINTS.EVENTS);
         const events = res?.content || res || [];
 
-        if (!events || events.length === 0) {
+        if (!Array.isArray(events) || events.length === 0) {
 
-          container.innerHTML = '<div class="text-center py-4 text-muted">No upcoming events scheduled right now.</div>';
+          container.innerHTML = noEventsHtml;
 
           return;
 
@@ -991,7 +1005,7 @@
           return { nextStart, nextEnd, ended, isRecurring: true, recStr };
         }
 
-        container.innerHTML = events.map(ev => {
+        const activeEventsHtml = events.map(ev => {
           const occInfo = getNextOccurrence(ev);
           if (occInfo.ended) return '';
 
@@ -1035,13 +1049,19 @@ ${ev.subtitle || ''}
 </div>
 </div>
             `;
-        }).join('');
+        }).filter(Boolean).join('');
+
+        if (!activeEventsHtml) {
+          container.innerHTML = noEventsHtml;
+        } else {
+          container.innerHTML = activeEventsHtml;
+        }
 
       } catch (err) {
 
         console.error("Failed to load events", err);
 
-        container.innerHTML = '<div class="text-center py-4 text-danger">Failed to load events. Please try again later.</div>';
+        container.innerHTML = noEventsHtml;
 
       }
 

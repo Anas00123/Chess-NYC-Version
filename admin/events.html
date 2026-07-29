@@ -548,18 +548,37 @@
 
         console.error("Failed to load events", err);
 
-        document.getElementById('eventsContainer').innerHTML = '<div class="text-center py-5 text-danger">Failed to load events: ' + err.message + '</div>';
+      document.getElementById('eventsContainer').innerHTML = '<div class="text-center py-5 text-danger">Failed to load events: ' + err.message + '</div>';
 
       }
 
     }
  
+    function isEventExpired(ev) {
+      const now = new Date();
+ 
+      const isRecur = ev.isRecurring || (Array.isArray(ev.recurrenceDays) && ev.recurrenceDays.length > 0);
+      if (isRecur) {
+        if (ev.recurrenceEndType === 'END_DATE' && ev.recurrenceEndDate) {
+          const recEnd = new Date(ev.recurrenceEndDate);
+          recEnd.setHours(23, 59, 59, 999);
+          if (now > recEnd) return true;
+        }
+        return false;
+      }
+ 
+      const endDateStr = ev.endDate || ev.startDate;
+      if (!endDateStr) return false;
+      const endDate = new Date(endDateStr);
+      return endDate < now;
+    }
+ 
     function renderEvents() {
-
+ 
       const container = document.getElementById('eventsContainer');
-
+ 
       if (currentEvents.length === 0) {
-
+ 
         container.innerHTML = `
 <div class="text-center py-5">
 <i class="ti ti-calendar-off" style="font-size:2.5rem; color: var(--admin-muted, #ccc);"></i>
@@ -568,31 +587,37 @@
 <i class="ti ti-plus me-1"></i> Create your first event
 </button>
 </div>`;
-
+ 
         return;
-
+ 
       }
  
       container.innerHTML = `<div class="events-grid">${currentEvents.map(ev => {
-
+ 
+        const expired = isEventExpired(ev);
+ 
         const start = new Date(ev.startDate);
-
+ 
         const end = new Date(ev.endDate);
-
+ 
         const startDateStr = start.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-
+ 
         const formatTime = (date) => date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(':00', '');
-
+ 
         const startTimeStr = formatTime(start);
-
+ 
         const price = ev.ticketPrice ? ev.ticketPrice.toFixed(2) : '0.00';
  
+        const statusBadge = expired
+          ? `<span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2.5 py-1" style="font-size:11px; font-weight:600;"><i class="ti ti-clock-off me-1"></i>Expired</span>`
+          : `<span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1" style="font-size:11px; font-weight:600;"><i class="ti ti-circle-check me-1"></i>Active</span>`;
+ 
         return `
-<div class="event-card">
+<div class="event-card ${expired ? 'border-danger-subtle' : ''}">
 <div class="event-card-header">
 <div style="min-width: 0;">
 <div class="event-card-title">${ev.title}</div>
-
+ 
                 ${ev.subtitle ? `<div class="event-card-subtitle">${ev.subtitle}</div>` : ''}
 </div>
 <div class="event-card-actions">
@@ -608,7 +633,7 @@
 <div>
 <div class="event-meta-label">Venue</div>
 <div class="event-meta-value">${ev.locationName || 'TBA'}</div>
-
+ 
                   ${ev.locationAddress ? `<div class="event-meta-sub">${ev.locationAddress}</div>` : ''}
 </div>
 </div>
@@ -626,20 +651,21 @@
 <span class="event-price-badge">
 <i class="ti ti-ticket"></i> $${price}
 </span>
+${statusBadge}
 <span style="font-size:11px; color: var(--admin-muted);">#${ev.id}</span>
 </div>
 </div>
-
+ 
         `;
-
+ 
       }).join('')}</div>`;
-
+ 
     }
  
     function openEventModal(id = null) {
-
+ 
       document.getElementById('eventForm').reset();
-
+ 
       document.getElementById('eventId').value = '';
  
       document.getElementById('recurrenceSection').classList.add('d-none');

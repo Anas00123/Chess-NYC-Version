@@ -37,6 +37,7 @@ class SiteHeader extends HTMLElement {
                     </ul>
                   </li>
                   <li><a href="/chessplayngo/chessplayngo.html">Play N' Go Online Chess</a></li>
+                  <li><a href="/coaches-corner.html">Coaches Corner</a></li>
                 </ul>
               </li>
 
