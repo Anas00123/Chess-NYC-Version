@@ -4,1213 +4,1798 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Events – Chess NYC Play N' Go™</title>
-
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
-  <!-- Bootstrap 5 CDN (standalone preview) -->
+  <title>Chess NYC — Everything Chess In NYC</title>
+  <meta name="description"
+    content="ChessNYC™ offers after-school chess programs, camps, private lessons, and online play for ages 4 to 104. Book your free evaluation today." />
   <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <!-- Custom CSS -->
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="/assets/css/style.css" />
-
 </head>
 
 <body>
 
   <script src="/components/page-loader.js"></script>
   <page-loader></page-loader>
-  <!-- Header Section -->
+
+  <script src="/components/site-header.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
   <site-header></site-header>
 
-  <!-- ══════════════════════════════════════
- 
-       SECTION 1 · HERO
- 
-  ══════════════════════════════════════ -->
-  <section class="events-hero d-flex align-items-stretch">
-    <!-- Left: photo -->
-    <img src="/assets/images/events/events-hero.png" alt="Chess NYC tournament" class="hero-img" />
-    <div class="hero-img-fade"></div>
+  <!-- ===== HERO: Full-bleed background video ===== -->
 
-    <!-- Right: purple info card -->
-    <div class="hero-card">
-      <div class="hero-eyebrow">
-        <i class="fa-solid fa-chess-knight"></i> NYC's #1 scholastic chess
+  <section class="ve-hero position-relative overflow-hidden d-flex align-items-center" id="heroSection">
+    <video class="ve-hero-video" src="https://res.cloudinary.com/fguqn3r4/video/upload/v1784261383/Video_gwcid8.mp4"
+      poster="/assets/images/index/chess-table-2.jpg" autoplay muted loop playsinline disablepictureinpicture
+      controlslist="nodownload noplaybackrate nofullscreen"></video>
 
-        venue
+    <div class="ve-hero-overlay"></div>
+
+    <div class="container position-relative py-5 text-white">
+      <div class="ve-hero-content">
+        <span class="hp-eyebrow-badge px-3 py-2 mb-3 d-inline-block" style="font-size: 0.8rem;">WELCOME TO
+          ChessNYC™</span>
+
+        <h1 class="fw-black mb-4 hero-heading">
+          Discover Why, <span style="color: var(--gold);">ChessNYC™</span> Is The Standard For "Everything Chess In
+          NYC!"
+        </h1>
+
+        <p class="ve-hero-sub mb-5">
+          Chess Talent and Expertise Combined With Our Special Blend of Strong Communication Skills, Character, a Sense
+          of Humor, and a Special Social Acumen that Helps Create an Energetic, Enthusiastic, Mainstream, Sporting, and
+          Fun Approach to Beginners and Advanced Players Alike, Ages 4 to 104!
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+          <button type="button" class="ve-btn-primary btn rounded-3 px-lg-4 py-3 fw-bold" data-bs-toggle="modal"
+            data-bs-target="#evalModal">
+            One Time Free Evaluation
+          </button>
+
+          <button class="ve-btn-ghost btn rounded-3 px-lg-4 py-3 fw-semibold text-white"
+            id="exploreProgramsLink">Discount Deals</button>
+        </div>
       </div>
-      <h1 class="hero-title">Play N' Go™ <em>Select</em> Chess Events</h1>
-      <div class="hero-hashtag">#WeAreCNYC</div>
-
-      <div class="feature-pills">
-        <span class="feature-pill"><i class="fa-solid fa-chess-board"></i> 3 Rounds of Play</span>
-        <span class="feature-pill"><i class="fa-solid fa-star"></i> USCF Dual-Rated</span>
-        <span class="feature-pill"><i class="fa-solid fa-trophy"></i> Cash Prizes</span>
-        <span class="feature-pill"><i class="fa-solid fa-users"></i> All Skill Levels</span>
-      </div>
-
-      <p class="hero-desc">
-
-        NYC's #1 Scholastic Venue for Progressive Play, from Absolute
-
-        Beginners to Masters. USCF Uniquely Double-Rated Meets. Guaranteed
-
-        Cash Prizes For All Sections!
-      </p>
-      <p class="hero-tagline">"In by 11 am, home by 2 pm"</p>
-      <div class="hero-quote">"Chess is life" — Bobby Fischer</div>
     </div>
   </section>
 
-  <hr class="gold-rule" />
 
-  <!-- ══════════════════════════════════════
- 
-       SECTION 2 · EVENT LIST
- 
-  ══════════════════════════════════════ -->
-  <section class="py-0 bg-white">
-    <div class="sec-header reveal text-center">
-      <h2>Save Your Seat For $45 or Less</h2>
+  <!-- ══ trust bar ══ -->
+
+  <section class="trust-bar-section reveal">
+    <div class="trust-bar-track">
+      <div class="trust-bar-group">
+        <p><i class="fa-solid fa-check"></i> Since 2007</p>
+        <p><i class="fa-solid fa-check"></i> Certified Coaches</p>
+        <p><i class="fa-solid fa-check"></i> Kids & Adults</p>
+        <p><i class="fa-solid fa-check"></i> In-Person & Online</p>
+      </div>
+
+      <div class="trust-bar-group" aria-hidden="true">
+        <p><i class="fa-solid fa-check"></i> Since 2007</p>
+        <p><i class="fa-solid fa-check"></i> Certified Coaches</p>
+        <p><i class="fa-solid fa-check"></i> Kids & Adults</p>
+        <p><i class="fa-solid fa-check"></i> In-Person & Online</p>
+      </div>
+
+      <div class="trust-bar-group" aria-hidden="true">
+        <p><i class="fa-solid fa-check"></i> Since 2007</p>
+        <p><i class="fa-solid fa-check"></i> Certified Coaches</p>
+        <p><i class="fa-solid fa-check"></i> Kids & Adults</p>
+        <p><i class="fa-solid fa-check"></i> In-Person & Online</p>
+      </div>
     </div>
+  </section>
 
-    <div class="container-lg pb-4">
-      <div class="events-list-wrap reveal">
-        <!-- Event macro: each .event-item has trigger + panel -->
 
-        <div id="eventsContainer">
-          <div class="text-center py-5">
-            <i class="fa-solid fa-circle-notch fa-spin fa-2x text-primary mb-3"></i>
-            <p>Loading events...</p>
+  <section class="promo-carousel-section py-3 bg-light reveal">
+    <div class="container">
+      <div class="sec-header reveal">
+        <h2 class="fw-black mb-0 up-heading">
+          Featured <span style="color: var(--gold)">Programs</span>
+        </h2>
+        <p>From after-school clubs to worldwide online play — find the right fit below.</p>
+      </div>
+
+      <div class="promo-carousel" id="promoCarousel">
+        <button class="promo-nav promo-nav-prev" id="promoPrev" aria-label="Previous">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path fill="currentColor" d="M15.5 4.5 8 12l7.5 7.5 1.4-1.4L10.8 12l6.1-6.1z" />
+          </svg>
+        </button>
+
+        <div class="promo-viewport">
+          <div class="promo-track" id="promoTrack">
+            <a class="promo-card" href="/product/category.html?categoryId=fun-training-camps"
+              aria-label="fun and training camps">
+              <img src="/assets/images/product/2026_SummerCamp.png" alt="fun and training" loading="lazy" />
+            </a>
+            <a class="promo-card" href="/programs/open-enrollment.html" aria-label="Open Enrollment programs">
+              <img src="/assets/images/index/open-enrollment-promo.png" alt="Open Enrollment" loading="lazy" />
+            </a>
+            <a class="promo-card" href="/chessplayngo/chessplayngo.html" aria-label="Play N' Go Online">
+              <img src="/assets/images/index/chessplayngo-promo.png" alt="Play N' Go Online" loading="lazy" />
+            </a>
+            <a class="promo-card" href="/lessons/in-person-lesson.html" aria-label="Private Lessons">
+              <img src="/assets/images/index/in-person-lesson-promo.png" alt="Private Lessons" loading="lazy" />
+            </a>
+            <a class="promo-card" href="/product/category.html?categoryId=fun-training-camps"
+              aria-label="Fun and Training Camps">
+              <img src="/assets/images/index/fun-training-camps-promo.png" alt="Fun and Training Camps"
+                loading="lazy" />
+            </a>
+          </div>
+        </div>
+
+        <button class="promo-nav promo-nav-next" id="promoNext" aria-label="Next">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path fill="currentColor" d="M8.5 4.5 16 12l-7.5 7.5-1.4-1.4L13.2 12l-6.1-6.1z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="promo-pagination" id="promoPagination" role="tablist" aria-label="Program slides"></div>
+    </div>
+  </section>
+
+
+
+  <!-- ══ AFFILIATES ══ -->
+  <section class="affiliates-section bg-light py-5 text-center reveal">
+    <div class="container">
+      <h2 class="section-title-uniform mb-5">
+        Our Affiliates And Partner Schools
+      </h2>
+    </div>
+    <div class="logo-carousel-wrapper position-relative overflow-hidden" style="max-width: 1200px; margin: 0 auto">
+      <div class="logo-track" id="logoTrack">
+        <img src="/assets/images/shared/affiliates/affiliate-1.png" alt="Partner 1" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-2.png" alt="Partner 4" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-3.png" alt="Partner 2" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-4.png" alt="Short Castle" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-5.png" alt="Chesslang" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-6.png" alt="Store" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-spur.jpg" alt="Spur" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps132.jpg" alt="PS132" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps182.jpg" alt="PS182" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-kew.jpg" alt="KEW" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-is392.jpg" alt="IS392" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-nydoc.jpg" alt="NYDOC" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps196.jpg" alt="PS196" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps174.jpg" alt="PS174" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps156.jpg" alt="PS156" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps153.jpg" alt="PS153" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps110.jpg" alt="PS110" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps42.jpg" alt="PS42" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ycs.jpg" alt="YCS" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-wagner.jpg" alt="Wagner" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps267.jpg" alt="PS267" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps183.jpg" alt="PS183" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps8.jpg" alt="PS8" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-nest.jpg" alt="NEST" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-mhs.jpg" alt="MHS" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-hva.jpg" alt="HVA" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-eastny.jpg" alt="EastNY" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-css.jpg" alt="CSS" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-cpcs.jpg" alt="CPCS" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps107.jpg" alt="PS107" loading="lazy" />
+        <!-- duplicate set for infinite scroll -->
+        <img src="/assets/images/shared/affiliates/affiliate-1.png" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-2.png" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-3.png" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-4.png" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-5.png" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-6.png" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-spur.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps132.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps182.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-kew.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-eastny.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-css.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-cpcs.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/assets/images/shared/affiliates/affiliate-ps107.jpg" alt="" aria-hidden="true" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WHAT WE OFFER ══ -->
+  <section class="wwo-section py-3 bg-light reveal">
+    <div class="container">
+      <div class="sec-header text-center mb-4">
+        <h2 class="fw-black">Discover Chess NYC</h2>
+      </div>
+      <div class="row g-4 px-3 stagger-grid" id="wwoContainer">
+        <!-- Dynamic content injected here via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STATISTIC BAR ══ -->
+  <section class="stat-bar-section reveal">
+    <div class="stat-bar-watermark" aria-hidden="true">♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜</div>
+    <div class="container">
+      <div class="row g-4 text-center stagger-grid">
+        <div class="col-6 col-md-3 stagger-item">
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-heart"></i></div>
+            <div class="stat-number">
+              <span class="oc-stat-number" data-count="500" data-suffix="+">0</span>
+            </div>
+            <div class="stat-label">Happy Parents</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 stagger-item">
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-child-reaching"></i></div>
+            <div class="stat-number">
+              <span class="oc-stat-number" data-count="200" data-suffix="+">0</span>
+            </div>
+            <div class="stat-label">Kids Taught</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 stagger-item">
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="stat-number">
+              <span class="oc-stat-number" data-count="20" data-suffix="+">0</span>
+            </div>
+            <div class="stat-label">Locations</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 stagger-item">
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-star"></i></div>
+            <div class="stat-number">
+              <span class="oc-stat-number" data-count="30" data-suffix="+">0</span>
+            </div>
+            <div class="stat-label">High-Rated Coaches</div>
           </div>
         </div>
       </div>
-      <!-- /events-list-wrap -->
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════
- 
-       SECTION 3 · DEALS PROMO STRIP
- 
-  ══════════════════════════════════════ -->
-  <section class="deals-strip reveal">
-    <div class="container-lg">
-      <div class="row align-items-center g-3">
-        <div class="col-12 col-md-7">
-          <div class="deals-strip-label">
-            <i class="fa-solid fa-bolt fa-xs"></i> Members Pricing
+  <!-- ══ Why Choose Chess NYC ══ -->
+  <section class="why-section py-5 py-lg-6 reveal">
+    <div class="container py-4">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5">
+          <div class="position-relative why-image-wrap rounded-4 overflow-hidden">
+            <img src="/assets/images/lessons/in-person-lesson-coach.jpg"
+              alt="Advisor reviewing financial plan on a tablet" class="w-100 rounded-4" />
           </div>
-          <h3>Save More — Play More</h3>
-          <p>
+        </div>
 
-            Bundle your events with a 10-Pack Voucher or Season Pass and save
+        <div class="col-lg-7 ps-lg-5">
+          <!-- <span class="why-eyebrow d-inline-block rounded-pill text-uppercase mb-3">Why Chess NYC</span> -->
 
-            up to $190 vs. single-event pricing.
+          <h2 class="why-heading display-5 mb-4">
+            <span class="text-gold">Why <span class="section-title-uniform">Chess NYC</span></span>
+          </h2>
+
+          <p class="text-secondary mb-4 pe-lg-4">
+            At ChessNYC™, we’re passionate about delivering a unique, fun, and
+            educational experience. From expert coaching to exciting
+            tournaments, discover the reasons families trust us to inspire
+            their young chess enthusiasts.
           </p>
 
-        </div>
-        <div class="col-12 col-md-5">
-          <div class="d-flex gap-3 justify-content-md-end flex-wrap mt-3 mt-md-0">
-            <button type="button" class="deal-pill border-0" style="cursor:pointer;text-align:left;"
-              data-bs-toggle="modal" data-bs-target="#checkoutModal" data-deal-type="TEN_PACK"
-              data-deal-name="10-Pack Voucher" data-deal-price="$450" data-deal-icon="fa-chess-pawn">
-              <div class="dp-price" style="pointer-events:none;">$450</div>
-              <div class="dp-label" style="pointer-events:none;">10-Pack Voucher</div>
-              <div class="dp-save" style="pointer-events:none;">Save $90</div>
-            </button>
-            <button type="button" class="deal-pill border-0" style="cursor:pointer;text-align:left;"
-              data-bs-toggle="modal" data-bs-target="#checkoutModal" data-deal-type="SEASON_PASS"
-              data-deal-name="Season Pass" data-deal-price="$690" data-deal-icon="fa-chess-rook">
-              <div class="dp-price" style="pointer-events:none;">$690</div>
-              <div class="dp-label" style="pointer-events:none;">Season Pass</div>
-              <div class="dp-save" style="pointer-events:none;">Save $190</div>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div>
-  </section>
+          <ul class="list-unstyled mb-4">
+            <li class="d-flex gap-3 mb-0">
+              <span class="why-check rounded-circle d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div>
+                <div class="fw-bold">Experienced Coaches</div>
+                <p class="text-secondary small">
+                  Certified instructors with tournament-level expertise
+                  guiding every lesson.
+                </p>
+              </div>
+            </li>
+            <li class="d-flex gap-3 mb-0">
+              <span class="why-check rounded-circle d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div>
+                <div class="fw-bold">Flexible Scheduling</div>
+                <p class="text-secondary small">
+                  Weekday, weekend, and after-school sessions built around
+                  your family's routine.
+                </p>
+              </div>
+            </li>
 
-  <hr class="gold-rule" />
+            </li>
+            <li class="d-flex gap-3 mb-0">
+              <span class="why-check rounded-circle d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div>
+                <div class="fw-bold">Beginner to Tournament Level</div>
+                <p class="text-secondary small">
+                  A clear path from first moves to competitive play, at every
+                  student's pace.
+                </p>
+              </div>
+            </li>
+            <li class="d-flex gap-3 mb-0">
+              <span class="why-check rounded-circle d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div>
+                <div class="fw-bold">Safe Learning Environment</div>
+                <p class="text-secondary small">
+                  Background-checked staff and a supportive, respectful
+                  classroom culture.
+                </p>
+              </div>
+            </li>
+            <li class="d-flex gap-3 mb-0">
+              <span class="why-check rounded-circle d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div>
+                <div class="fw-bold">NYC Locations</div>
+                <p class="text-secondary small">
+                  Convenient in-person programs across multiple boroughs and
+                  partner schools
+                </p>
+              </div>
+            </li>
+            <li class="d-flex gap-3 mb-0">
+              <span class="why-check rounded-circle d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div>
+                <div class="fw-bold">Online Options</div>
+                <p class="text-secondary small">
+                  Live virtual classes for students who prefer learning from
+                  home.
+                </p>
+              </div>
+            </li>
+          </ul>
 
-  <!-- ══════════════════════════════════════
- 
-       SECTION 4 · LOCATIONS
- 
-  ══════════════════════════════════════ -->
-  <section class="locations-section">
-    <div class="container-lg">
-      <div class="sec-header reveal text-center">
-        <h2>Current Locations & Online Play</h2>
-      </div>
-
-      <div class="row g-4 justify-content-center reveal">
-        <!-- PS 267 -->
-        <div class="col-6 col-sm-6 col-lg-3">
-          <a href="https://www.google.com/search?q=ps267+east+63&rlz=1CACCCC_enUS882&oq=ps267+east+63&aqs=chrome..69i57j33i10i160l5.6672j0j7&sourceid=chrome&ie=UTF-8%22
- 
-              target=" _blank" rel="noopener noreferrer" class="loc-card-link">
-            <div class="loc-card">
-              <div class="">
-                <img src="/assets/images/events/playngo-logo.png" class="rounded-5 loc-logo-img" alt="Play N Go logo" />
-              </div>
-              <div class="loc-name">PS 267</div>
-              <div class="loc-school">Eastside Elementary</div>
-              <div class="loc-city">Manhattan</div>
-              <div class="loc-badge">
-                <i class="fa-solid fa-users fa-xs"></i> Weekly · In Person
-              </div>
-              <div class="loc-day">Saturdays to Saturdays (During the School Year)</div>
-              <div class="loc-address">
-                <i class="fa-solid fa-location-dot fa-xs"></i>
-                <span>213 E 63rd St,<br />New York, NY 10065</span>
-              </div>
-              <div class="loc-directions-hint">
-                <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get
-
-                Directions
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <!-- PS 183 -->
-        <div class="col-6 col-sm-6 col-lg-3">
-          <a href="https://www.google.com/search?q=ps+183+robert+l+stevenson&sca_esv=564199467&rlz=1CACCCC_enUS882&sxsrf=AB5stBhuPf-yo3thD93EekggYMzBZMVoyw%3A1694379280759&ei=EC3-ZMvrLYOYptQP87qeoA0%22
- 
-              target=" _blank" rel="noopener noreferrer" class="loc-card-link">
-            <div class="loc-card">
-              <div class="">
-                <img src="/assets/images/events/playngo-logo.png" class="rounded-5 loc-logo-img" alt="Play N Go logo" />
-              </div>
-              <div class="loc-name">PS 183</div>
-              <div class="loc-school">Robert L. Stevenson School</div>
-              <div class="loc-city">Manhattan</div>
-              <div class="loc-badge">
-                <i class="fa-solid fa-users fa-xs"></i> Weekly · In Person
-              </div>
-              <div class="loc-day">Sundays to Sundays (Saturdays During the Summer)</div>
-              <div class="loc-address">
-                <i class="fa-solid fa-location-dot fa-xs"></i>
-                <span>419 E 66th St,<br />New York, NY 10065</span>
-              </div>
-              <div class="loc-directions-hint">
-                <i class="fa-solid fa-diamond-turn-right fa-xs"></i> Get
-
-                Directions
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <!-- Online -->
-        <div class="col-6 col-sm-6 col-lg-3">
-          <div class="loc-card-link">
-            <div class="loc-card coming-soon">
-              <div class="">
-                <img src="/assets/images/events/cnyc-logo-blue.png" class="" alt="Chess NYC logo" />
-              </div>
-              <div class="loc-name">Online Play</div>
-              <div class="loc-school">Chess NYC Digital</div>
-              <div class="loc-city">Anywhere</div>
-              <div class="loc-badge" style="
- 
-                    background: rgba(87, 5, 139, 0.08);
- 
-                    color: var(--purple);
- 
-                  ">
-                <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming
-
-                Soon
-              </div>
-              <div class="loc-day">#WeAreNewYorkCityChess</div>
-              <div class="loc-address" style="justify-content: center; color: #bbb">
-                <i class="fa-solid fa-globe fa-xs" style="color: #bbb"></i>
-                <span>Virtual · All Devices</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- New Locations -->
-        <div class="col-6 col-sm-6 col-lg-3">
-          <div class="loc-card-link">
-            <div class="loc-card coming-soon">
-              <div class="">
-                <img src="/assets/images/events/question-mark.png" class="" alt="New location TBA" />
-              </div>
-              <div class="loc-name">New Locations</div>
-              <div class="loc-school">TBA</div>
-              <div class="loc-city">New York City</div>
-              <div class="loc-badge" style="
- 
-                    background: rgba(87, 5, 139, 0.08);
- 
-                    color: var(--purple);
- 
-                  ">
-                <i class="fa-solid fa-circle-notch fa-spin fa-xs"></i> Coming
-
-                Soon
-              </div>
-              <div class="loc-day">#WeAreCNYC</div>
-              <div class="loc-address" style="justify-content: center; color: #bbb">
-                <i class="fa-solid fa-map-pin fa-xs" style="color: #bbb"></i>
-                <span>Announcements TBA</span>
-              </div>
-            </div>
-          </div>
+          <a href="/about/about-us.html" class="btn why-btn rounded-3 px-4 py-2">Discover Our Story</a>
         </div>
       </div>
-      <!-- /row -->
     </div>
   </section>
 
-  <!-- Checkout Modal -->
-  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-md">
-      <div class="modal-content cm-modal-content">
 
-        <!-- Modal Deal Banner -->
-        <div class="cm-banner" id="cmBanner">
-          <button type="button" class="cm-close" data-bs-dismiss="modal" aria-label="Close">
-            <i class="fa-solid fa-xmark"></i>
+  <!-- ------Testimonials ------- -->
+  <section class="testi-section py-5 reveal">
+    <div class="container text-center mb-2">
+      <span class="testi-eyebrow d-inline-flex align-items-center gap-2 text-uppercase px-3 py-1 mb-3">
+        <i class="fa-solid fa-quote-left"></i> Testimonials
+      </span>
+      <h2 class="testi-heading">Comments From Those <span class="gold">Who Knows Us Best!</span></h2>
+      <p class="testi-sub mx-auto mt-2">Real stories from the Chess NYC community, on and off the board.</p>
+    </div>
+
+    <div class="container">
+      <div class="testi-carousel" id="testiCarousel">
+        <button class="testi-nav prev" id="testiPrev" aria-label="Previous testimonials">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="testi-viewport">
+          <div class="testi-track" id="testiTrack">
+            <!-- cards injected by JS -->
+          </div>
+        </div>
+
+        <button class="testi-nav next" id="testiNext" aria-label="Next testimonials">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="testi-pagination" id="testiPagination" role="tablist" aria-label="Testimonial slides"></div>
+    </div>
+  </section>
+
+
+  <!-- ══ HOW IT WORKS ══ -->
+  <section class="hiw-section reveal" aria-labelledby="hiw-heading">
+    <div class="container">
+      <div class="text-center">
+        <span class="hp-eyebrow-badge"><i class="fas fa-signs-post"></i> Your Path Forward</span>
+      </div>
+      <h2 id="hiw-heading" class="section-title-uniform">
+        How It Works</h2>
+      <p class="hiw-sub">
+        Four steps between your family and your first move.
+      </p>
+      <!-- AFTER — remove "stagger-grid" from the row and "stagger-item" from every card -->
+      <div class="hiw-cards-row hp-steps-row hp-steps-row-4" id="hiwCardsRow">
+        <div class="hiw-card hiw-active" data-step="1">
+          <span class="hp-step-num">1</span>
+          <div class="hiw-icon"><i class="fas fa-list-check"></i></div>
+          <h4>Choose Your Program</h4>
+          <p>You enjoy options for individual bookings, package deals, small group classes, and much, much more!</p>
+        </div>
+        <div class="hiw-card" data-step="2">
+          <span class="hp-step-num">2</span>
+          <div class="hiw-icon"><i class="fas fa-user-plus"></i></div>
+          <h4>Register with Your Email ID</h4>
+          <p>Once you enter your email, you will receive a registration passcode in your Inbox.</p>
+        </div>
+        <div class="hiw-card" data-step="3">
+          <span class="hp-step-num">3</span>
+          <div class="hiw-icon"><i class="fas fa-clipboard-list"></i></div>
+          <h4>Fill Out Student Questionnaire</h4>
+          <p>Fill out our application, and we'll learn about you and assign you the perfect coach!</p>
+        </div>
+        <div class="hiw-card" data-step="4">
+          <span class="hp-step-num">4</span>
+          <div class="hiw-icon"><i class="fas fa-chess-knight"></i></div>
+          <h4>Start Learning</h4>
+          <p>Perfectly matched instructors for your level!</p>
+        </div>
+      </div>
+
+      <div class="hiw-dots" id="hiwDots"></div>
+      <div class="text-center mt-4">
+        <button class="btn-register text-decoration-none" data-bs-toggle="modal" data-bs-target="#evalModal">Book Your
+          Free Online
+          Evaluation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ JOIN ══ -->
+  <section class="join-section d-flex align-items-center reveal">
+    <div class="join-inner text-center mx-auto px-3 py-5 w-100">
+      <h2>Join ChessNYC™ Today</h2>
+      <h2 class="free mb-4">It's Free!!!</h2>
+      <p class="text-white-50 mx-auto mb-4" style="max-width: 720px">
+        Become a part of NYC’s fastest growing scholastic chess community, receive updates on all our latest happenings,
+        and get access to special events!
+      </p>
+      <button type="button" class="header-cta border-0 px-5" data-bs-toggle="modal" data-bs-target="#joinNowModal">Join
+        Now</button>
+
+    </div>
+  </section>
+
+  <!-- ══ Blogs & News ══ -->
+  <section class="blogs-news py-5 mt-4 reveal">
+    <div class="container">
+
+      <!-- Section Header -->
+      <div class="text-center mb-5">
+        <span class="section-subtitle hp-eyebrow-badge">Latest Updates</span>
+        <h2 class="section-title-uniform mt-2">Blogs & News</h2>
+        <p class="section-description mx-auto">
+          Stay updated with our latest articles, chess tips, tournament news,
+          and educational resources.
+        </p>
+      </div>
+
+      <div class="row g-4 stagger-grid">
+
+        <!-- Blog 1 -->
+        <div class="col-12 col-md-6 col-lg-4 stagger-item">
+          <div class="blog-card h-100">
+
+            <div class="blog-image">
+              <img
+                src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?q=80&w=958&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Chess Strategy" class="img-fluid">
+              <span class="blog-badge">Strategy</span>
+            </div>
+
+            <div class="blog-content">
+              <div class="blog-meta">
+                <span><i class="fa-regular fa-calendar"></i> July 8, 2026</span>
+                <span><i class="fa-regular fa-clock"></i> 5 min read</span>
+              </div>
+
+              <h5>
+                Master the Opening: 5 Chess Principles Every Beginner Should Know
+              </h5>
+
+              <p>
+                Learn the essential opening strategies that help build a strong
+                position and improve your confidence from the very first move.
+              </p>
+
+              <a href="#" class="btn-register text-decoration-none">
+                Read More
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Blog 2 -->
+        <div class="col-12 col-md-6 col-lg-4 stagger-item">
+          <div class="blog-card h-100">
+
+            <div class="blog-image">
+              <img
+                src="https://plus.unsplash.com/premium_photo-1675896296481-7b39aa0e7ca2?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Tournament" class="img-fluid object-fit-center">
+              <span class="blog-badge">Tournament</span>
+            </div>
+
+            <div class="blog-content">
+              <div class="blog-meta">
+                <span><i class="fa-regular fa-calendar"></i> July 5, 2026</span>
+                <span><i class="fa-regular fa-clock"></i> 4 min read</span>
+              </div>
+
+              <h5>
+                Highlights from Our Summer Chess Championship 2026
+              </h5>
+
+              <p>
+                A look back at exciting matches, standout performances, and
+                unforgettable moments from this year's championship.
+              </p>
+
+              <a href="#" class="btn-register text-decoration-none ">
+                Read More
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Blog 3 -->
+        <div class="col-12 col-md-6 col-lg-4 stagger-item">
+          <div class="blog-card h-100">
+
+            <div class="blog-image">
+              <img src="https://images.unsplash.com/photo-1528819622765-d6bcf132f793?w=800" alt="Tournament"
+                class="img-fluid">
+              <span class="blog-badge">Education</span>
+            </div>
+
+            <div class="blog-content">
+              <div class="blog-meta">
+                <span><i class="fa-regular fa-calendar"></i> June 29, 2026</span>
+                <span><i class="fa-regular fa-clock"></i> 6 min read</span>
+              </div>
+
+              <h5>
+                Why Chess is One of the Best Activities for Kids
+              </h5>
+
+              <p>
+                Discover how regular chess practice improves concentration,
+                creativity, patience, and problem-solving skills in children.
+              </p>
+
+              <a href="#" class="btn-register text-decoration-none">
+                Read More
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section class="faq-section reveal" aria-labelledby="faq-heading">
+    <div class="container" style="max-width: 840px">
+      <div class="text-center">
+        <span class="hp-eyebrow-badge"><i class="fas fa-circle-question"></i> Good To Know</span>
+      </div>
+      <h2 id="faq-heading" class="section-title-uniform">
+        Frequently Asked Questions
+      </h2>
+      <p class="faq-sub">New to ChessNYC™? Start here.</p>
+
+      <div class="accordion" id="homeFaqAccordion">
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1"
+              aria-expanded="true" aria-controls="faqCollapse1">
+              What ages does ChessNYC™ teach?
+            </button>
+          </h3>
+          <div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1"
+            data-bs-parent="#homeFaqAccordion">
+            <div class="accordion-body">
+              Our programs welcome players ages 4 to 104 — from complete
+              beginners in After School Programs to advanced players preparing
+              for tournament play.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+              Do you offer both online and in-person lessons?
+            </button>
+          </h3>
+          <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2"
+            data-bs-parent="#homeFaqAccordion">
+            <div class="accordion-body">
+              Yes. Choose in-club or at-home private lessons across NYC, join
+              a Play N' Go™ Online tournament, or work with one of our Online
+              Chess Teachers from anywhere.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+              What happens during the free evaluation?
+            </button>
+          </h3>
+          <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3"
+            data-bs-parent="#homeFaqAccordion">
+            <div class="accordion-body">
+              A coach spends one session getting to know your child's current
+              chess level and interests, then recommends the program that fits
+              best — no pressure, no obligation.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading4">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+              Does my child need chess experience to join?
+            </button>
+          </h3>
+          <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4"
+            data-bs-parent="#homeFaqAccordion">
+            <div class="accordion-body">
+              Not at all. Programs are grouped by age and skill level, so
+              complete beginners and experienced players both land in the
+              right group.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading5">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5">
+              Where are your programs located?
+            </button>
+          </h3>
+          <div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5"
+            data-bs-parent="#homeFaqAccordion">
+            <div class="accordion-body">
+              We run After School Programs and Camps at partner schools across
+              Uptown and Downtown Manhattan, plus private lessons citywide and
+              online programs worldwide.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DISCOUNT DEALS PROMO MODAL ══ -->
+  <div class="modal discount-model fade" id="dealsPromoModal" tabindex="-1" aria-labelledby="dealsPromoModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered promo-modal-dialog">
+      <div class="modal-content promo-modal-content">
+        <button type="button" class="btn-close btn-close-white promo-modal-close" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+        <div class="promo-modal-header">
+          <span class="promo-modal-badge"><i class="fa-solid fa-bolt me-1"></i>Limited Time</span>
+          <h4 class="promo-modal-title" id="dealsPromoModalLabel">
+            Exclusive ChessNYC™ Deals
+          </h4>
+          <p class="promo-modal-sub">
+            Save on lessons, camps, and lifetime membership — today only.
+          </p>
+        </div>
+        <div class="promo-modal-body promo-deal-grid">
+          <div class="promo-deal-row">
+            <div class="promo-deal-icon">
+              <i class="fa-solid fa-gamepad"></i>
+            </div>
+            <div class="promo-deal-info">
+              <span class="promo-deal-name">Play N' Go™ Select Packs</span>
+              <span class="promo-deal-desc">10 Day Deal $450, or Season Pass $690</span>
+            </div>
+          </div>
+          <div class="promo-deal-row">
+            <div class="promo-deal-icon">
+              <i class="fa-solid fa-tent"></i>
+            </div>
+            <div class="promo-deal-info">
+              <span class="promo-deal-name">Camps Packs</span>
+              <span class="promo-deal-desc">Half-Day 5 Pack from $490, Unlimited Summer Pass $2990.90</span>
+            </div>
+          </div>
+          <div class="promo-deal-row">
+            <div class="promo-deal-icon">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <div class="promo-deal-info">
+              <span class="promo-deal-name">Lessons Packs</span>
+              <span class="promo-deal-desc">10 Pack from $540.36 online, or $720 in club</span>
+            </div>
+          </div>
+          <div class="promo-deal-row promo-deal-highlight">
+            <div class="promo-deal-icon">
+              <i class="fa-solid fa-infinity"></i>
+            </div>
+            <div class="promo-deal-info">
+              <span class="promo-deal-name">Lifetime Membership</span>
+              <span class="promo-deal-desc">Never pay again — $7200.00</span>
+            </div>
+            <span class="promo-deal-tag">Best Value</span>
+          </div>
+        </div>
+        <div class="promo-modal-footer">
+          <a href="/product/discount-deals-vouchers-for-all-programs.html" class="promo-modal-cta"
+            id="promoModalCtaLink">
+            View All Deals <i class="fa-solid fa-arrow-right ms-1"></i>
+          </a>
+          <button type="button" class="promo-modal-later" data-bs-dismiss="modal">
+            Maybe later
           </button>
-          <div class="cm-banner-icon" id="cmBannerIcon"><i class="fa-solid fa-chess-pawn"></i></div>
-          <div class="cm-banner-name" id="cmBannerName">10-Pack Voucher</div>
-          <div class="cm-banner-price" id="cmBannerPrice">$450</div>
-          <div class="cm-banner-stripe-badge"><i class="fa-brands fa-stripe"></i> Secured by Stripe</div>
-        </div>
-
-        <div class="cm-body">
-          <p class="cm-sub">Fill in your details below to complete the purchase. You'll receive your coupon code by
-            email.</p>
-
-          <form id="dealCheckoutForm" novalidate>
-            <input type="hidden" id="dealType" name="dealType" />
-
-            <div class="cm-row">
-              <div class="cm-field">
-                <label class="cm-label"><i class="fa-solid fa-user cm-label-icon"></i> First Name <span
-                    class="cm-req">*</span></label>
-                <input type="text" class="cm-input" id="checkoutFirstName" placeholder="John" required />
-              </div>
-              <div class="cm-field">
-                <label class="cm-label"><i class="fa-solid fa-user cm-label-icon"></i> Last Name <span
-                    class="cm-req">*</span></label>
-                <input type="text" class="cm-input" id="checkoutLastName" placeholder="Doe" required />
-              </div>
-            </div>
-
-            <div class="cm-field">
-              <label class="cm-label"><i class="fa-solid fa-envelope cm-label-icon"></i> Email Address <span
-                  class="cm-req">*</span></label>
-              <input type="email" class="cm-input" id="checkoutEmail" placeholder="john.doe@example.com" required />
-            </div>
-
-            <div class="cm-row">
-              <div class="cm-field">
-                <label class="cm-label"><i class="fa-solid fa-phone cm-label-icon"></i> Phone <span
-                    class="cm-opt">(optional)</span></label>
-                <input type="tel" class="cm-input" id="checkoutPhone" placeholder="+1 (000) 000-0000" />
-              </div>
-              <div class="cm-field">
-                <label class="cm-label"><i class="fa-solid fa-globe cm-label-icon"></i> Country</label>
-                <select class="cm-input cm-select" id="checkoutCountry">
-                  <option value="">Loading countries...</option>
-                </select>
-              </div>
-            </div>
-
-            <div id="checkoutError" class="cm-error" style="display:none;"><i
-                class="fa-solid fa-triangle-exclamation me-1"></i><span id="checkoutErrorText"></span></div>
-
-            <button type="submit" class="cm-submit-btn" id="checkoutSubmitBtn">
-              <i class="fa-solid fa-lock"></i>
-              <span id="checkoutSubmitText">Proceed to Secure Payment</span>
-            </button>
-
-            <p class="cm-security-note"><i class="fa-solid fa-shield-halved"></i> 256-bit SSL encryption · No card info
-              stored</p>
-          </form>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Checkout Modal Styles -->
-  <style>
-    .cm-modal-content {
-
-      background: var(--purple, #5c1a8e);
-
-      border: 1px solid rgba(196, 140, 14, 0.35);
-
-      border-radius: 20px;
-
-      overflow: hidden;
-
-      font-family: "Montserrat", sans-serif;
-
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
-
-    }
-
-    .cm-banner {
-
-      position: relative;
-
-      background: linear-gradient(135deg, #c8860e 0%, var(--gold, #e0a020) 40%, #e8b84b 100%);
-
-      padding: 2rem 1.5rem 1.5rem;
-
-      text-align: center;
-
-      overflow: hidden;
-
-    }
-
-    .cm-banner::before {
-
-      content: "";
-
-      position: absolute;
-
-      inset: 0;
-
-      background-image: repeating-linear-gradient(45deg,
-
-          rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 10px,
-
-          transparent 10px, transparent 20px);
-
-      pointer-events: none;
-
-    }
-
-    .cm-close {
-
-      position: absolute;
-
-      top: 12px;
-      right: 14px;
-
-      background: rgba(255, 255, 255, 0.22);
-
-      border: 1px solid rgba(255, 255, 255, 0.4);
-
-      color: #fff;
-
-      width: 32px;
-      height: 32px;
-
-      border-radius: 50%;
-
-      font-size: 0.82rem;
-
-      cursor: pointer;
-
-      transition: background 0.2s;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      z-index: 2;
-
-      backdrop-filter: blur(4px);
-
-    }
-
-    .cm-close:hover {
-      background: rgba(255, 255, 255, 0.38);
-    }
-
-    .cm-banner-icon {
-
-      width: 58px;
-      height: 58px;
-
-      background: rgba(255, 255, 255, 0.22);
-
-      border-radius: 50%;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      margin: 0 auto 0.65rem;
-
-      font-size: 1.55rem;
-
-      color: #fff;
-
-      border: 2px solid rgba(255, 255, 255, 0.45);
-
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-
-    }
-
-    .cm-banner-name {
-
-      font-size: 0.72rem;
-
-      font-weight: 800;
-
-      color: rgba(255, 255, 255, 0.9);
-
-      letter-spacing: 0.12em;
-
-      text-transform: uppercase;
-
-      margin-bottom: 0.2rem;
-
-    }
-
-    .cm-banner-price {
-
-      font-size: 2.6rem;
-
-      font-weight: 900;
-
-      color: #fff;
-
-      line-height: 1;
-
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.2);
-
-    }
-
-    .cm-banner-stripe-badge {
-
-      display: inline-block;
-
-      margin-top: 0.75rem;
-
-      background: rgba(255, 255, 255, 0.22);
-
-      border: 1px solid rgba(255, 255, 255, 0.4);
-
-      color: #fff;
-
-      font-size: 0.68rem;
-
-      font-weight: 700;
-
-      padding: 4px 13px;
-
-      border-radius: 50px;
-
-      letter-spacing: 0.05em;
-
-      backdrop-filter: blur(4px);
-
-    }
-
-    .cm-banner-stripe-badge .fa-stripe {
-      font-size: 1rem;
-      vertical-align: middle;
-    }
-
-    .cm-body {
-
-      padding: 1.5rem 1.75rem 1.75rem;
-
-      background: var(--purple, #5c1a8e);
-
-      position: relative;
-
-      overflow: hidden;
-
-    }
-
-    .cm-body::before {
-
-      content: "";
-
-      position: absolute;
-
-      bottom: -1rem;
-      right: -0.5rem;
-
-      font-size: 9rem;
-
-      color: rgba(255, 255, 255, 0.025);
-
-      line-height: 1;
-
-      pointer-events: none;
-
-      letter-spacing: 0.08em;
-
-      white-space: nowrap;
-
-    }
-
-    .cm-sub {
-
-      color: rgba(255, 255, 255, 0.6);
-
-      font-size: 0.78rem;
-
-      margin-bottom: 1.25rem;
-
-      text-align: center;
-
-      line-height: 1.6;
-
-      position: relative;
-
-    }
-
-    .cm-row {
-
-      display: grid;
-
-      grid-template-columns: 1fr 1fr;
-
-      gap: 0.75rem;
-
-      margin-bottom: 0.75rem;
-
-    }
-
-    .cm-field {
-
-      display: flex;
-
-      flex-direction: column;
-
-      margin-bottom: 0.75rem;
-
-      position: relative;
-
-    }
-
-    .cm-field:last-child {
-      margin-bottom: 0;
-    }
-
-    .cm-label {
-
-      font-size: 0.68rem;
-
-      font-weight: 800;
-
-      color: var(--gold, #e0a020);
-
-      margin-bottom: 0.4rem;
-
-      letter-spacing: 0.08em;
-
-      text-transform: uppercase;
-
-    }
-
-    .cm-label-icon {
-      color: rgba(255, 255, 255, 0.6);
-      margin-right: 5px;
-      font-size: 0.62rem;
-    }
-
-    .cm-req {
-      color: #fca5a5;
-    }
-
-    .cm-opt {
-      color: rgba(255, 255, 255, 0.35);
-      font-weight: 600;
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
-    .cm-input {
-
-      background: rgba(255, 255, 255, 0.07);
-
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-
-      border-radius: 10px;
-
-      padding: 0.65rem 1rem;
-
-      color: #fff;
-
-      font-size: 0.85rem;
-
-      font-family: "Montserrat", sans-serif;
-
-      font-weight: 500;
-
-      outline: none;
-
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-
-      width: 100%;
-
-    }
-
-    .cm-input::placeholder {
-      color: rgba(255, 255, 255, 0.28);
-    }
-
-    .cm-input:focus {
-
-      border-color: var(--gold, #e0a020);
-
-      background: rgba(255, 255, 255, 0.11);
-
-      box-shadow: 0 0 0 3px rgba(196, 140, 14, 0.2);
-
-    }
-
-    .cm-input:hover:not(:focus) {
-
-      border-color: rgba(255, 255, 255, 0.28);
-
-      background: rgba(255, 255, 255, 0.1);
-
-    }
-
-    .cm-select option {
-      background: #3d0e8a;
-      color: #fff;
-    }
-
-    .cm-error {
-
-      background: rgba(239, 68, 68, 0.12);
-
-      border: 1px solid rgba(239, 68, 68, 0.35);
-
-      color: #fca5a5;
-
-      font-size: 0.8rem;
-
-      font-weight: 600;
-
-      padding: 0.6rem 0.9rem;
-
-      border-radius: 8px;
-
-      margin-bottom: 0.75rem;
-
-      position: relative;
-
-    }
-
-    .cm-submit-btn {
-
-      width: 100%;
-
-      display: inline-flex;
-
-      align-items: center;
-
-      justify-content: center;
-
-      gap: 8px;
-
-      background: var(--gold, #e0a020);
-
-      color: #fff;
-
-      border-radius: 50px;
-
-      padding: 0.85rem 1.75rem;
-
-      font-size: 0.88rem;
-
-      font-weight: 800;
-
-      font-family: "Montserrat", sans-serif;
-
-      letter-spacing: 0.06em;
-
-      border: none;
-
-      cursor: pointer;
-
-      margin-top: 1.25rem;
-
-      white-space: nowrap;
-
-      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-
-      box-shadow: 0 4px 16px rgba(196, 140, 14, 0.4);
-
-    }
-
-    .cm-submit-btn:hover {
-
-      background: #b8720c;
-
-      transform: translateY(-2px);
-
-      box-shadow: 0 8px 26px rgba(196, 140, 14, 0.55);
-
-      color: #fff;
-
-    }
-
-    .cm-submit-btn:active {
-      transform: translateY(0);
-    }
-
-    .cm-submit-btn:disabled {
-
-      opacity: 0.5;
-
-      cursor: not-allowed;
-
-      transform: none;
-
-      box-shadow: none;
-
-    }
-
-    .cm-security-note {
-
-      text-align: center;
-
-      color: rgba(255, 255, 255, 0.35);
-
-      font-size: 0.68rem;
-
-      font-weight: 600;
-
-      letter-spacing: 0.04em;
-
-      margin-top: 0.85rem;
-
-      margin-bottom: 0;
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: center;
-
-      gap: 0.4rem;
-
-      position: relative;
-
-    }
-
-    .cm-security-note i {
-      color: var(--gold, #e0a020);
-      opacity: 0.8;
-    }
-
-    @media (max-width: 480px) {
-
-      .cm-row {
-        grid-template-columns: 1fr;
-      }
-
-      .cm-banner {
-        padding: 1.5rem 1rem 1.25rem;
-      }
-
-      .cm-body {
-        padding: 1.25rem 1.25rem 1.5rem;
-      }
-
-    }
-  </style>
-
-
-  <!-- Footer Section -->
-  <site-footer></site-footer>
-
-
+  <!-- ══ FREE EVALUATION MODAL ══ -->
+  <div class="modal fade" id="evalModal" tabindex="-1" aria-labelledby="evalModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content eval-modal-content">
+        <div class="modal-header eval-modal-header">
+          <h5 class="modal-title eval-modal-title" id="evalModalLabel">
+            <i class="fas fa-chess-knight me-2"></i>Book Your Free Online Evaluation
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body eval-modal-body">
+
+          <!-- Step 1: Form -->
+          <div id="evalFormStep">
+            <p class="eval-modal-sub mb-2">
+              One session, no obligation — we'll find the right fit for you.
+            </p>
+            <p class="eval-modal-sub mb-3" style="font-size: 13px;">
+              <a href="/product/product-detail.html?slug=one-time-evaluation-in-person"
+                style="color: var(--purple, #240046); text-decoration: underline; font-weight: 600;">Go here for more
+                information on in-person evaluation sessions</a>
+            </p>
+
+            <!-- Error banner -->
+            <div id="evalError" class="alert alert-danger d-none py-2 px-3 mb-3" role="alert"
+              style="font-size:13.5px; border-radius:10px;"></div>
+
+            <form id="evalForm" novalidate>
+              <div class="mb-3">
+                <label for="evalName" class="form-label eval-label">Full Name</label>
+                <input type="text" class="form-control eval-input" id="evalName" placeholder="e.g. Jane Doe" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="evalEmail" class="form-label eval-label">Email Address</label>
+                <input type="email" class="form-control eval-input" id="evalEmail" placeholder="e.g. jane@example.com"
+                  required />
+              </div>
+
+              <div class="mb-3">
+                <label for="evalPhone" class="form-label eval-label">Phone Number</label>
+                <input type="tel" class="form-control eval-input" id="evalPhone" placeholder="e.g. (123) 456-7890"
+                  required />
+              </div>
+
+              <div class="mb-3">
+                <label for="evalOption" class="form-label eval-label">Choose Option</label>
+                <select class="form-select eval-input" id="evalOption" required>
+                  <option value="" selected disabled>Select an Option</option>
+                  <option value="IN_PERSON">In-Person One-Time Personal Evaluation — $36</option>
+                  <option value="ONLINE_FREE">Online Free One-Time Personal Evaluation — $0</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn eval-submit-btn w-100 mt-2" id="evalSubmitBtn">
+                <span id="evalBtnText">Submit <i class="fas fa-arrow-right ms-1"></i></span>
+                <span id="evalBtnSpinner" class="d-none">
+                  <i class="fas fa-spinner fa-spin me-1"></i> Processing...
+                </span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Step 2: Success (shown after ONLINE_FREE booking) -->
+          <div id="evalSuccessStep" class="d-none text-center py-3">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎉</div>
+            <h5 style="color: #3c0e66; font-weight: 800; margin-bottom: 0.4rem;">You're Booked!</h5>
+            <p style="font-size: 13.5px; color: #555; margin-bottom: 0.25rem;">
+              A confirmation email has been sent to <strong id="evalSuccessEmail"></strong>.
+            </p>
+            <p style="font-size: 12.5px; color: #888;">Booking Ref: <strong id="evalSuccessRef"></strong></p>
+            <button class="btn eval-submit-btn mt-3" data-bs-dismiss="modal">Close</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ Email Newsletter ══ -->
+  <section class="chess-newsletter-section py-5 mb-2 reveal">
+    <div class="container">
+      <div class="row align-items-center g-4 p-3">
+        <div
+          class="col-12 col-lg-6 text-white d-flex align-items-center gap-lg-5 gap-2 justify-content-center justify-content-lg-start">
+          <div class="newsletter-icon-wrap flex-shrink-0">
+            <i class="fa-solid fa-chess-knight"></i>
+          </div>
+          <div class="news-letter-content text-center text-lg-start">
+            <h4 class="fw-bold mb-1 hp-eyebrow-badge fs-lg-6">Sharpen Your Game Every Week</h4>
+            <p class="mb-0" style="font-size: 13px;">
+              Tactics, lesson tips, tournament dates, and member-only discounts — delivered straight to your inbox.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="newsletter-form-wrap">
+            <form class="d-flex newsletter-input-group">
+              <input type="email" class="form-control newsletter-input" placeholder="Enter your email address"
+                required />
+              <button type="submit" class="btn newsletter-btn fw-bold">
+                Subscribe
+              </button>
+            </form>
+            <p class="newsletter-disclaimer mb-0 mt-2">
+              <i class="fa-solid fa-lock-keyhole me-1"></i>
+              No spam, ever. Unsubscribe anytime.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ INSTANT JOIN MODAL ══ -->
+  <div class="modal fade" id="joinNowModal" tabindex="-1" aria-labelledby="joinNowModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content eval-modal-content">
+        <div class="modal-header eval-modal-header">
+          <h5 class="modal-title eval-modal-title" id="joinNowModalLabel">
+            <i class="fas fa-chess-knight me-2"></i>Join ChessNYC™ — It's Free!
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body eval-modal-body">
+          <p class="eval-modal-sub">Create your account instantly — no forms, no waiting.</p>
+
+          <form id="joinNowForm" novalidate>
+            <div id="joinNowErrors"></div>
+
+            <div class="mb-3">
+              <label for="joinEmail" class="form-label eval-label">Email Address</label>
+              <input type="email" class="form-control eval-input" id="joinEmail" name="email"
+                placeholder="Ex-jane@example.com" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="joinPassword" class="form-label eval-label">Password</label>
+              <input type="password" class="form-control eval-input" id="joinPassword" name="password"
+                placeholder="At least 8 characters" minlength="8" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="joinPasswordConfirm" class="form-label eval-label">Confirm Password</label>
+              <input type="password" class="form-control eval-input" id="joinPasswordConfirm" name="passwordConfirm"
+                placeholder="Re-enter your password" minlength="8" required />
+              <div class="invalid-feedback d-none" id="joinPwMismatch"
+                style="display:block; color:#dc3545; font-size:0.8rem;">
+                Passwords do not match.
+              </div>
+            </div>
+
+            <button type="submit" class="btn eval-submit-btn w-100 mt-2" id="joinNowSubmitBtn">
+              Join Now <i class="fas fa-arrow-right ms-1"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
   <script src="/components/scroll-to-top.js" defer></script>
-  <script src="/components/site-header.js"></script>
-  <script src="/components/site-footer.js"></script>
-
-
+  <script src="/components/book-now-bar.js" defer></script>
+  <book-now-bar></book-now-bar>
+  <site-footer></site-footer>
+  <script src="/assets/js/script.js"></script>
   <script src="/assets/bootstrap/bootstrap.js"></script>
-  <script src="/assets/js/config.js"></script>
   <script src="/assets/js/api.js"></script>
-
+  <script src="/assets/js/config.js"></script>
   <script>
-
-    /* ── Accordion toggle ── */
-
-    function toggleEvent(triggerBtn) {
-
-      const item = triggerBtn.closest(".event-item");
-
-      const isOpen = item.classList.contains("open");
-
-      // close all others
-
-      document
-
-        .querySelectorAll(".event-item.open")
-
-        .forEach((el) => el.classList.remove("open"));
-
-      // toggle clicked
-
-      if (!isOpen) item.classList.add("open");
-
-    }
-
-    /* ── Show more / less (August) ── */
-
-    const showMoreBtn = document.getElementById("showMoreBtn");
-
-    const augHeader = document.getElementById("aug-header");
-
-    let expanded = false;
-
-    if (showMoreBtn) {
-
-      showMoreBtn.addEventListener("click", () => {
-
-        expanded = !expanded;
-
-        document.querySelectorAll(".event-item.hidden").forEach((r) => {
-
-          r.style.display = expanded ? "" : "none";
-
-        });
-
-        if (augHeader) augHeader.style.display = expanded ? "" : "none";
-
-        showMoreBtn.innerHTML = expanded
-
-          ? '<i class="fa-solid fa-chevron-up me-1"></i> Show Less'
-
-          : '<i class="fa-solid fa-chevron-down me-1"></i> Show August Events (5 more)';
-
-      });
-
-    }
-
-    /* ── Scroll reveal ── */
-
-    const obs = new IntersectionObserver(
-
-      (entries) =>
-
-        entries.forEach((e) => {
-
-          if (e.isIntersecting) {
-
-            e.target.classList.add("visible");
-
-            obs.unobserve(e.target);
-
-          }
-
-        }),
-
-      { threshold: 0.1 },
-
-    );
-
-    document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
-
-    /* ── Dynamic Events Fetching ── */
-
-    document.addEventListener("DOMContentLoaded", async () => {
-
-      const container = document.getElementById("eventsContainer");
-
-      try {
-
-        const res = await window.api.get(window.ENDPOINTS.EVENTS);
-        const events = res?.content || res || [];
-
-        if (!events || events.length === 0) {
-
-          container.innerHTML = '<div class="text-center py-4 text-muted">No upcoming events scheduled right now.</div>';
-
-          return;
-
-        }
-
-        function getNextOccurrence(ev) {
-          const baseStart = new Date(ev.startDate);
-          const baseEnd = new Date(ev.endDate);
-
-          if (!ev.recurrenceDays || ev.recurrenceDays.length === 0) {
-            return { nextStart: baseStart, nextEnd: baseEnd, ended: false, isRecurring: false, recStr: '' };
-          }
-
-          const dayMap = { 'SUNDAY': 0, 'MONDAY': 1, 'TUESDAY': 2, 'WEDNESDAY': 3, 'THURSDAY': 4, 'FRIDAY': 5, 'SATURDAY': 6 };
-          const shortDayMap = { 'SUNDAY': 'Sun', 'MONDAY': 'Mon', 'TUESDAY': 'Tue', 'WEDNESDAY': 'Wed', 'THURSDAY': 'Thu', 'FRIDAY': 'Fri', 'SATURDAY': 'Sat' };
-          const recDays = ev.recurrenceDays.map(d => dayMap[d.toUpperCase()]);
-          const recStr = ev.recurrenceDays.map(d => shortDayMap[d.toUpperCase()]).join(', ');
-
-          const now = new Date();
-          let checkDate = new Date(Math.max(now.getTime(), baseStart.getTime()));
-
-          if (checkDate.getTime() === now.getTime()) {
-            const todayEventStart = new Date(checkDate);
-            todayEventStart.setHours(baseStart.getHours(), baseStart.getMinutes(), baseStart.getSeconds(), 0);
-            if (now > todayEventStart) {
-              checkDate.setDate(checkDate.getDate() + 1);
-            }
-          }
-
-          let found = false;
-          for (let i = 0; i <= 7; i++) {
-            if (recDays.includes(checkDate.getDay())) {
-              found = true;
-              break;
-            }
-            checkDate.setDate(checkDate.getDate() + 1);
-          }
-
-          if (!found) return { nextStart: baseStart, nextEnd: baseEnd, ended: false, isRecurring: true, recStr };
-
-          const nextStart = new Date(checkDate);
-          nextStart.setHours(baseStart.getHours(), baseStart.getMinutes(), baseStart.getSeconds(), 0);
-
-          const durationMs = baseEnd.getTime() - baseStart.getTime();
-          const nextEnd = new Date(nextStart.getTime() + durationMs);
-
-          let ended = false;
-          if (ev.recurrenceEndType === 'ON_DATE' && ev.recurrenceEndDate) {
-            const recEnd = new Date(ev.recurrenceEndDate);
-            recEnd.setHours(23, 59, 59, 999);
-            if (nextStart > recEnd) {
-              ended = true;
-            }
-          }
-
-          return { nextStart, nextEnd, ended, isRecurring: true, recStr };
-        }
-
-        container.innerHTML = events.map(ev => {
-          const occInfo = getNextOccurrence(ev);
-          if (occInfo.ended) return '';
-
-          const startDate = occInfo.nextStart;
-          const endDate = occInfo.nextEnd;
-          const month = startDate.toLocaleString('en-US', { month: 'short' });
-          const day = startDate.getDate();
-          const dow = startDate.toLocaleString('en-US', { weekday: 'short' });
-          const timeString = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' - ' + endDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-          const recBadge = occInfo.isRecurring ? `<span class="badge bg-light text-dark border ms-2" style="font-size: 0.75rem;"><i class="fa-solid fa-rotate me-1"></i>Every ${occInfo.recStr}</span>` : '';
-
-          return `
-<div class="event-item">
-<button class="event-trigger" onclick="toggleEvent(this)">
-<div class="event-date-badge">
-<div class="month">${month}</div>
-<div class="day">${day}</div>
-<div class="dow">${dow}</div>
-</div>
-<div class="event-trigger-info">
-<div class="event-dow-date">${dow}, ${month} ${day} ${recBadge}</div>
-<div class="event-name">${ev.title}</div>
-</div>
-<i class="fa-solid fa-chevron-down event-chevron"></i>
-<a href="/chessplayngo/event-details.html?id=${ev.id}" class="btn-ticket" onclick="event.stopPropagation()">
-<i class="fa-solid fa-ticket"></i> Tickets
-</a>
-</button>
-<div class="event-panel">
-<div class="ep-datetime">
-<i class="fa-solid fa-clock me-1" style="color: var(--purple); font-size: 0.7rem"></i>
-${startDate.toLocaleDateString()}, ${timeString}
-</div>
-<div class="ep-address">
-<i class="fa-solid fa-location-dot"></i> ${ev.locationName || ''} - ${ev.locationAddress || 'TBA'}
-</div>
-<div class="mt-2 text-muted" style="font-size: 0.9rem;">
-${ev.subtitle || ''}
-</div>
-</div>
-</div>
-            `;
-        }).join('');
-
-      } catch (err) {
-
-        console.error("Failed to load events", err);
-
-        container.innerHTML = '<div class="text-center py-4 text-danger">Failed to load events. Please try again later.</div>';
-
+    /* ══════════════════════════════════════════════
+       INSTANT JOIN — POST /api/users, then auto-login
+       ══════════════════════════════════════════════ */
+    (function () {
+      const form = document.getElementById("joinNowForm");
+      if (!form) return;
+
+      const emailEl = document.getElementById("joinEmail");
+      const pwEl = document.getElementById("joinPassword");
+      const pwConfirmEl = document.getElementById("joinPasswordConfirm");
+      const mismatchEl = document.getElementById("joinPwMismatch");
+      const errorsBox = document.getElementById("joinNowErrors");
+      const submitBtn = document.getElementById("joinNowSubmitBtn");
+
+      function clearErrors() {
+        if (errorsBox) errorsBox.innerHTML = "";
+        mismatchEl.style.display = "none";
       }
 
-    });
-  </script>
+      function showErrors(messages) {
+        errorsBox.innerHTML = messages
+          .map((m) => `<p class="text-danger" style="font-size:0.8rem;margin:2px 0;">${m}</p>`)
+          .join("");
+      }
 
-  <script>
-
-    /* ── Checkout Logic ── */
-
-    document.addEventListener('DOMContentLoaded', () => {
-
-      const checkoutModalEl = document.getElementById('checkoutModal');
-
-      if (!checkoutModalEl) return;
-
-      // Load countries dynamically without blocking
-
-      const loadCountries = async () => {
-
-        const countrySelect = document.getElementById('checkoutCountry');
-
-        if (countrySelect) {
-
-          try {
-
-            const res = await fetch('https://countriesnow.space/api/v0.1/countries/positions');
-
-            const json = await res.json();
-
-            const countries = (json.data || [])
-
-              .map(c => c.name)
-
-              .sort((a, b) => a.localeCompare(b));
-
-            countrySelect.innerHTML = '<option value="">Select a country...</option>' +
-
-              countries.map(c => `<option value="${c}">${c}</option>`).join('');
-
-          } catch (err) {
-
-            console.error("Failed to load countries", err);
-
-            countrySelect.innerHTML = '<option value="USA">United States</option><option value="OTHER">Other</option>';
-
-          }
-
-        }
-
-      };
-
-      loadCountries(); // Non-blocking
-
-      // Handle Deal Buttons Click directly to ensure reliable data binding
-
-      document.querySelectorAll('[data-bs-target="#checkoutModal"]').forEach(btn => {
-
-        btn.addEventListener('click', function (e) {
-
-          // 'this' refers directly to the clicked button, bypassing relatedTarget issues
-
-          const dealType = this.getAttribute('data-deal-type');
-
-          const dealName = this.getAttribute('data-deal-name') || 'Exclusive Deal';
-
-          const dealPrice = this.getAttribute('data-deal-price') || '';
-
-          const dealIcon = this.getAttribute('data-deal-icon') || 'fa-chess-pawn';
-
-          document.getElementById('dealType').value = dealType;
-
-          document.getElementById('cmBannerName').textContent = dealName;
-
-          document.getElementById('cmBannerPrice').textContent = dealPrice;
-
-          document.getElementById('cmBannerIcon').innerHTML = '<i class="fa-solid ' + dealIcon + '"></i>';
-
-          // Reset form state
-
-          document.getElementById('dealCheckoutForm').reset();
-
-          const errDiv = document.getElementById('checkoutError');
-
-          errDiv.style.display = 'none';
-
-          const submitBtn = document.getElementById('checkoutSubmitBtn');
-
-          submitBtn.disabled = false;
-
-          submitBtn.querySelector('#checkoutSubmitText').textContent = 'Proceed to Secure Payment';
-
-        });
-
+      pwConfirmEl.addEventListener("input", () => {
+        mismatchEl.style.display = pwConfirmEl.value && pwConfirmEl.value !== pwEl.value ? "block" : "none";
       });
 
-      // Handle Form Submission
-
-      document.getElementById('dealCheckoutForm').addEventListener('submit', async function (e) {
-
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        clearErrors();
 
-        const submitBtn = document.getElementById('checkoutSubmitBtn');
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
 
-        const errorDiv = document.getElementById('checkoutError');
+        if (pwEl.value !== pwConfirmEl.value) {
+          mismatchEl.style.display = "block";
+          pwConfirmEl.focus();
+          return;
+        }
 
-        const errorText = document.getElementById('checkoutErrorText');
+        const email = emailEl.value.trim();
+        const password = pwEl.value;
 
-        const payload = {
-
-          dealType: document.getElementById('dealType').value,
-
-          firstName: document.getElementById('checkoutFirstName').value.trim(),
-
-          lastName: document.getElementById('checkoutLastName').value.trim(),
-
-          email: document.getElementById('checkoutEmail').value.trim(),
-
-          phone: document.getElementById('checkoutPhone').value.trim(),
-
-          country: document.getElementById('checkoutCountry').value
-
-        };
+        const originalLabel = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Joining...`;
 
         try {
+          // Step 1: create the user — matches UserRequestDto exactly { email, password }
+          await api.post(ENDPOINTS.USERS, { email, password });
 
-          submitBtn.disabled = true;
+          // Step 2: auto-login to get the session cookie
+          const authResponse = await api.post(ENDPOINTS.AUTH.LOGIN, { email, password });
 
-          submitBtn.querySelector('#checkoutSubmitText').textContent = 'Processing...';
 
-          submitBtn.querySelector('i').className = 'fa-solid fa-spinner fa-spin';
-
-          errorDiv.style.display = 'none';
-
-          const response = await window.api.post(window.ENDPOINTS.DEALS_CHECKOUT, payload);
-
-          if (response && response.checkoutUrl) {
-
-            submitBtn.querySelector('#checkoutSubmitText').textContent = 'Redirecting to Stripe...';
-
-            submitBtn.querySelector('i').className = 'fa-solid fa-check';
-
-            window.location.href = response.checkoutUrl;
-
-          } else {
-
-            throw new Error('No checkout URL returned from server.');
-
+          if (authResponse?.token) {
+            document.cookie = `accessToken=${authResponse.token}; path=/; max-age=86400; SameSite=Lax`;
+          }
+          if (authResponse?.role) {
+            document.cookie = `userRole=${authResponse.role}; path=/; max-age=86400; SameSite=Lax`;
           }
 
+          const joinModalEl = document.getElementById("joinNowModal");
+          const joinModal = bootstrap.Modal.getInstance(joinModalEl);
+          if (joinModal) joinModal.hide();
+
+          showJoinSuccessPopup();
         } catch (err) {
-
-          console.error('Checkout error:', err);
-
-          errorText.textContent = err.message || 'Please check your inputs and try again.';
-
-          errorDiv.style.display = 'block';
-
+          const messages = err.body?.errors || [err.message || "Something went wrong. Please try again."];
+          showErrors(messages);
+        } finally {
           submitBtn.disabled = false;
-
-          submitBtn.querySelector('#checkoutSubmitText').textContent = 'Proceed to Secure Payment';
-
-          submitBtn.querySelector('i').className = 'fa-solid fa-lock';
-
+          submitBtn.innerHTML = originalLabel;
         }
+      });
+    })();
 
+    function showJoinSuccessPopup() {
+      if (!document.getElementById("join-success-styles")) {
+        const style = document.createElement("style");
+        style.id = "join-success-styles";
+        style.innerHTML = `
+        .join-success-overlay {
+          position: fixed; inset: 0; background: rgba(15,10,25,0.4);
+          backdrop-filter: blur(4px); display: flex; align-items: center;
+          justify-content: center; z-index: 10000; opacity: 0; transition: opacity .4s ease;
+        }
+        .join-success-overlay.show { opacity: 1; }
+        .join-success-card {
+          background: rgba(255,255,255,.95); border: 1px solid rgba(255,255,255,.8);
+          border-radius: 20px; padding: 2rem 2.5rem; text-align: center; max-width: 400px; width: 90%;
+          box-shadow: 0 25px 50px -12px rgba(76,29,149,.25);
+          transform: translateY(30px) scale(.95); transition: transform .4s cubic-bezier(.175,.885,.32,1.275);
+        }
+        .join-success-overlay.show .join-success-card { transform: translateY(0) scale(1); }
+        .join-success-icon {
+          width: 64px; height: 64px; background: linear-gradient(135deg,#10b981,#059669); color:#fff;
+          font-size: 28px; border-radius: 50%; display:flex; align-items:center; justify-content:center;
+          margin: 0 auto 1.5rem; box-shadow: 0 10px 20px -5px rgba(16,185,129,.4);
+        }
+        .join-success-title { color: var(--purple-deep,#1e1b4b); font-weight:800; font-size:1.5rem; margin-bottom:.5rem; }
+        .join-success-sub { color:#6b7280; font-size:.95rem; margin-bottom:0; }
+      `;
+        document.head.appendChild(style);
+      }
+
+      const overlay = document.createElement("div");
+      overlay.className = "join-success-overlay";
+      overlay.innerHTML = `
+      <div class="join-success-card">
+        <div class="join-success-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="join-success-title">Welcome to ChessNYC™!</div>
+        <p class="join-success-sub">Your account is ready — you're all set to explore programs and book lessons.</p>
+      </div>
+    `;
+      document.body.appendChild(overlay);
+      overlay.addEventListener("click", () => overlay.remove());
+      setTimeout(() => overlay.classList.add("show"), 50);
+      setTimeout(() => overlay.remove(), 3500);
+    }
+  </script>
+  <script>
+    (function () {
+      const track = document.getElementById('promoTrack');
+      const viewport = track.parentElement;
+      const cards = Array.from(track.children);
+      const prevBtn = document.getElementById('promoPrev');
+      const nextBtn = document.getElementById('promoNext');
+      const pagination = document.getElementById('promoPagination');
+
+      let cardsPerView = 3;
+      let index = 0;
+      let autoplayTimer = null;
+
+      function getCardsPerView() {
+        const w = window.innerWidth;
+        if (w < 768) return 1;
+        if (w < 992) return 2;
+        return 3;
+      }
+
+      function maxIndex() {
+        return Math.max(0, cards.length - cardsPerView);
+      }
+
+      function buildDots() {
+        pagination.innerHTML = '';
+        const dotCount = maxIndex() + 1;
+        for (let i = 0; i < dotCount; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'promo-dot' + (i === index ? ' active' : '');
+          dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+          dot.addEventListener('click', () => goTo(i));
+          pagination.appendChild(dot);
+        }
+      }
+
+      function update() {
+        const cardWidth = cards[0].getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+        const offset = index * (cardWidth + gap);
+        track.style.transform = `translateX(-${offset}px)`;
+
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === maxIndex();
+
+        Array.from(pagination.children).forEach((dot, i) =>
+          dot.classList.toggle('active', i === index)
+        );
+      }
+
+      function goTo(i) {
+        index = Math.min(Math.max(i, 0), maxIndex());
+        update();
+        resetAutoplay();
+      }
+
+      function next() {
+        index = index >= maxIndex() ? 0 : index + 1;
+        update();
+      }
+
+      function prev() {
+        index = index <= 0 ? maxIndex() : index - 1;
+        update();
+      }
+
+      function resetAutoplay() {
+        clearInterval(autoplayTimer);
+        autoplayTimer = setInterval(next, 4000);
+      }
+
+      nextBtn.addEventListener('click', () => { next(); resetAutoplay(); });
+      prevBtn.addEventListener('click', () => { prev(); resetAutoplay(); });
+
+      window.addEventListener('resize', () => {
+        const newCPV = getCardsPerView();
+        if (newCPV !== cardsPerView) {
+          cardsPerView = newCPV;
+          index = Math.min(index, maxIndex());
+          buildDots();
+        }
+        update();
       });
 
+      // Swipe support
+      let startX = 0;
+      viewport.addEventListener('touchstart', (e) => (startX = e.touches[0].clientX), { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (diff > 50) prev();
+        else if (diff < -50) next();
+        resetAutoplay();
+      }, { passive: true });
+
+      cardsPerView = getCardsPerView();
+      buildDots();
+      update();
+      resetAutoplay();
+    })();
+  </script>
+  <script>
+    /* ══════════════════════════════════════════════
+       NEWSLETTER — POST /api/newsletter/subscribe
+       Matches SubscriptionRequest { email (required), firstName (optional) }
+       ══════════════════════════════════════════════ */
+    (function () {
+      const form = document.querySelector(".newsletter-input-group");
+      if (!form) return;
+
+      const emailInput = form.querySelector('input[type="email"]');
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = emailInput.value.trim();
+        if (!email) return;
+
+        const originalLabel = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+
+        try {
+          await api.post(ENDPOINTS.NEWSLETTER.SUBSCRIBE, { email });
+
+          submitBtn.classList.add("success");
+          submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> Subscribed`;
+
+          emailInput.value = "";
+
+          setTimeout(() => {
+            submitBtn.classList.remove("success");
+            submitBtn.innerHTML = originalLabel;
+            submitBtn.disabled = false;
+          }, 2500);
+
+        } catch (err) {
+          submitBtn.classList.remove("success");
+          submitBtn.innerHTML = originalLabel;
+          submitBtn.disabled = false;
+
+          const msg =
+            err.body?.errors?.[0] ||
+            err.message ||
+            "Subscription failed. Please try again.";
+
+          alert(msg);
+        }
+      });
+    })();
+  </script>
+
+
+  <!-- advantages -->
+  <script>
+    (function () {
+      const cards = document.querySelectorAll("#sect1 .adv-card");
+      if (!("IntersectionObserver" in window)) {
+        cards.forEach((c) => c.classList.add("is-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              setTimeout(
+                () => entry.target.classList.add("is-visible"),
+                i * 80,
+              );
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+      cards.forEach((card) => observer.observe(card));
+    })();
+
+    /* ══ HOW IT WORKS — mobile auto-cycling steps ══ */
+    (function () {
+      const row = document.getElementById('hiwCardsRow');
+      const dotsWrap = document.getElementById('hiwDots');
+      if (!row || !dotsWrap) return;
+
+      const cards = Array.from(row.querySelectorAll('.hiw-card'));
+      let current = 0;
+      let timer = null;
+
+      dotsWrap.innerHTML = ''; // guard against re-init duplicating dots
+      cards.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.className = 'hiw-dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => goTo(i, true));
+        dotsWrap.appendChild(dot);
+      });
+      const dots = Array.from(dotsWrap.children);
+
+      function goTo(index, manual) {
+        if (index === current) return;
+        cards[current].classList.remove('hiw-active');
+        cards[current].classList.add('hiw-leaving');
+        setTimeout(() => cards[current].classList.remove('hiw-leaving'), 450);
+
+        current = index;
+        cards[current].classList.add('hiw-active');
+
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+
+        if (manual) restartTimer();
+      }
+
+      function next() {
+        goTo((current + 1) % cards.length);
+      }
+
+      function startTimer() {
+        timer = setInterval(next, 2800);
+      }
+      function restartTimer() {
+        clearInterval(timer);
+        startTimer();
+      }
+
+      function isMobile() {
+        return window.matchMedia('(max-width: 767.98px)').matches;
+      }
+
+      function init() {
+        if (isMobile()) {
+          startTimer();
+        } else {
+          clearInterval(timer);
+        }
+      }
+
+      init();
+      window.addEventListener('resize', () => {
+        clearInterval(timer);
+        init();
+      });
+    })();
+  </script>
+
+  <!-- ══ Homepage UX enhancements: scroll-reveal + stagger + parallax + animated stat counters ══ -->
+  <script>
+    (function () {
+      var prefersReducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // ---- Scroll-reveal for sections marked with .reveal ----
+      var revealEls = document.querySelectorAll(".reveal");
+      if (!prefersReducedMotion && "IntersectionObserver" in window && revealEls.length) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 },
+        );
+        revealEls.forEach(function (el) {
+          io.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("visible");
+        });
+      }
+
+      // ---- Staggered reveal for card grids marked with .stagger-grid ----
+      var staggerGrids = document.querySelectorAll(".stagger-grid");
+      if (!prefersReducedMotion && "IntersectionObserver" in window && staggerGrids.length) {
+        var staggerIo = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var items = entry.target.querySelectorAll(".stagger-item");
+              items.forEach(function (item, i) {
+                item.style.transitionDelay = i * 90 + "ms";
+                requestAnimationFrame(function () {
+                  item.classList.add("visible");
+                });
+              });
+              staggerIo.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12 },
+        );
+        staggerGrids.forEach(function (grid) {
+          staggerIo.observe(grid);
+        });
+      } else {
+        document.querySelectorAll(".stagger-item").forEach(function (item) {
+          item.classList.add("visible");
+        });
+      }
+
+      // ---- Subtle parallax: hero video, stat-bar watermark, why-section image ----
+      if (!prefersReducedMotion) {
+        var heroVideo = document.querySelector(".ve-hero-video");
+        var heroSection = document.getElementById("heroSection");
+        var watermark = document.querySelector(".stat-bar-watermark");
+        var whyImg = document.querySelector(".why-image-wrap img");
+
+        var raf = null;
+        function updateParallax() {
+          var scrollY = window.scrollY || window.pageYOffset;
+
+          if (heroVideo && heroSection) {
+            var heroRect = heroSection.getBoundingClientRect();
+            // Only animate while hero is in/near view — cheap guard
+            if (heroRect.bottom > 0 && heroRect.top < window.innerHeight) {
+              heroVideo.style.transform =
+                "translateY(" + scrollY * 0.18 + "px)";
+            }
+          }
+
+          if (watermark) {
+            var wmRect = watermark.getBoundingClientRect();
+            if (wmRect.bottom > 0 && wmRect.top < window.innerHeight) {
+              var progress = (window.innerHeight - wmRect.top) / (window.innerHeight + wmRect.height);
+              watermark.style.transform =
+                "translateX(" + (progress - 0.5) * 40 + "px)";
+            }
+          }
+
+          if (whyImg) {
+            var wiRect = whyImg.getBoundingClientRect();
+            if (wiRect.bottom > 0 && wiRect.top < window.innerHeight) {
+              var wiProgress = (window.innerHeight - wiRect.top) / (window.innerHeight + wiRect.height);
+              whyImg.style.transform =
+                "translateY(" + (wiProgress - 0.5) * -30 + "px) scale(1.04)";
+            }
+          }
+
+          raf = null;
+        }
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            if (raf === null) {
+              raf = requestAnimationFrame(updateParallax);
+            }
+          },
+          { passive: true },
+        );
+        updateParallax();
+      }
+
+      // ---- Animated count-up for the trust/stats band ----
+      var counters = document.querySelectorAll(".oc-stat-number[data-count]");
+      if (counters.length) {
+        var animateCount = function (el) {
+          var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+          var duration = 1200;
+          var start = null;
+          function step(ts) {
+            if (!start) start = ts;
+            var progress = Math.min((ts - start) / duration, 1);
+            el.textContent = Math.floor(progress * target).toLocaleString();
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              el.textContent =
+                target.toLocaleString() + (el.dataset.suffix || "");
+            }
+          }
+          requestAnimationFrame(step);
+        };
+
+        if ("IntersectionObserver" in window) {
+          var statIo = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  animateCount(entry.target);
+                  statIo.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.5 },
+          );
+          counters.forEach(function (el) {
+            statIo.observe(el);
+          });
+        } else {
+          counters.forEach(animateCount);
+        }
+      }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var promoModalEl = document.getElementById("dealsPromoModal");
+      var exploreLink = document.getElementById("exploreProgramsLink");
+
+      if (exploreLink && promoModalEl && window.bootstrap) {
+        var promoModal = new bootstrap.Modal(promoModalEl);
+
+        exploreLink.addEventListener("click", function (e) {
+          e.preventDefault(); // stop immediate navigation to shop.html
+          promoModal.show();
+        });
+      }
+
+      // Force real navigation instead of letting Bootstrap's modal
+      // intercept/trap focus and swallow the click on some mobile browsers
+      var ctaLink = document.getElementById("promoModalCtaLink");
+      if (ctaLink) {
+        ctaLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.location.href = ctaLink.getAttribute("href");
+        });
+      }
+    });
+
+
+
+    /* ══════════════════════════════════════════════════
+       TESTIMONIALS — Chess NYC
+       Card-grid carousel: 1 card on mobile, 2 on tablet,
+       3 on desktop. Same slide pattern as #promoTrack.
+       ══════════════════════════════════════════════════ */
+    (async function () {
+      let testimonials = [
+        {
+          fullName: "A'Elizabeth C.",
+          stars: 5,
+          quote:
+            "Kindly be advised that Chess NYC, in conjunction with Play & Go, has been an intricate part in assisting in my child's growth. This is towards not only chess goals, but also focus and analytical thinking skills, in an equity-based forum that engages and nurtures an overall more skillful child. I am honored to have the opportunity to send my son to such an establishment, under the guidance of such knowledgeable staff, such as Coach Michael, Kartik, Malik, Charles, and many others. We represent a family from uptown, NYC.",
+        },
+        {
+          fullName: "Mariana M.",
+          stars: 5,
+          quote:
+            "My son joined Chess NYC, New York City Chess Inc., last year. He attends Play N Go during weekends, all under the leadership of Michael Propper, who demonstrates his guidance and passion to the kids every weekend. My son loves to attend his tournaments and chess team, and Michael was even kind enough to invite him to join a chess team on Tuesday afternoons, which he loves and never wants to miss. Michael knows how to keep the kids engaged and passionate about chess.",
+        },
+        {
+          fullName: "Nick & Su C.",
+          stars: 5,
+          quote:
+            "My 7 year old son has been coming to Play n Go tournaments for quite some time now, and we are very happy about his progress and results. Michael Propper is a wonderful human being who contributes only positive vibes and ignites a fire into the lives of children who want to accelerate into higher plateaus in their life. I highly recommend NYC Chess, which is led by Michael Propper and Charles Pena.",
+        },
+      ];
+
+      try {
+        const res = await window.api.get(window.ENDPOINTS.TESTIMONIALS, { size: 10 });
+        const list = (res?.content || res || []).filter(t => t.status === 'ACTIVE' || t.status == null);
+        if (list && list.length > 0) {
+          testimonials = list.map(t => ({
+            fullName: t.name,
+            stars: t.rating || 5,
+            quote: t.content
+          }));
+        }
+      } catch (err) {
+        console.warn("Failed to load testimonials, falling back to static list", err);
+      }
+
+      const track = document.getElementById("testiTrack");
+      const viewport = track?.parentElement;
+      const prevBtn = document.getElementById("testiPrev");
+      const nextBtn = document.getElementById("testiNext");
+      const pagination = document.getElementById("testiPagination");
+      if (!track) return;
+
+      function escapeHtml(s) {
+        return (s || '').toString().replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      // Render cards once
+      track.innerHTML = testimonials
+        .map((t) => {
+          const starsHtml = Array.from({ length: 5 })
+            .map((_, i) => `<i class="fa-${i < t.stars ? "solid" : "regular"} fa-star"></i>`)
+            .join("");
+          return `
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+            <div class="testi-stars">${starsHtml}</div>
+            <p class="testi-quote">${escapeHtml(t.quote)}</p>
+            <div class="testi-card-footer">
+              <span class="testi-full-name">${escapeHtml(t.fullName)}</span>
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+
+      const cards = Array.from(track.children);
+      let cardsPerView = 3;
+      let index = 0;
+      let autoplayTimer = null;
+
+      function getCardsPerView() {
+        const w = window.innerWidth;
+        if (w < 768) return 1;
+        if (w < 992) return 2;
+        return 3;
+      }
+
+      function maxIndex() {
+        return Math.max(0, cards.length - cardsPerView);
+      }
+
+      function buildDots() {
+        pagination.innerHTML = "";
+        const dotCount = maxIndex() + 1;
+        for (let i = 0; i < dotCount; i++) {
+          const dot = document.createElement("button");
+          dot.className = "testi-dot" + (i === index ? " active" : "");
+          dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+          dot.addEventListener("click", () => goTo(i));
+          pagination.appendChild(dot);
+        }
+      }
+
+      function update() {
+        if (!cards.length) return;
+        const cardWidth = cards[0].getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+        const offset = index * (cardWidth + gap);
+        track.style.transform = `translateX(-${offset}px)`;
+
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === maxIndex();
+
+        Array.from(pagination.children).forEach((dot, i) =>
+          dot.classList.toggle("active", i === index)
+        );
+      }
+
+      function goTo(i) {
+        index = Math.min(Math.max(i, 0), maxIndex());
+        update();
+        resetAutoplay();
+      }
+
+      function next() {
+        index = index >= maxIndex() ? 0 : index + 1;
+        update();
+      }
+
+      function prev() {
+        index = index <= 0 ? maxIndex() : index - 1;
+        update();
+      }
+
+      function resetAutoplay() {
+        clearInterval(autoplayTimer);
+        autoplayTimer = setInterval(next, 5000);
+      }
+
+      nextBtn.addEventListener("click", () => { next(); resetAutoplay(); });
+      prevBtn.addEventListener("click", () => { prev(); resetAutoplay(); });
+
+      window.addEventListener("resize", () => {
+        const newCPV = getCardsPerView();
+        if (newCPV !== cardsPerView) {
+          cardsPerView = newCPV;
+          index = Math.min(index, maxIndex());
+          buildDots();
+        }
+        update();
+      });
+
+      // Swipe support
+      let startX = 0;
+      viewport.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
+      viewport.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (diff > 50) prev();
+        else if (diff < -50) next();
+        resetAutoplay();
+      }, { passive: true });
+
+      cardsPerView = getCardsPerView();
+      buildDots();
+      update();
+      resetAutoplay();
+    })();
+
+  </script>
+
+  <!-- ── Evaluation Modal Handler ── -->
+  <script>
+    (function () {
+      const evalForm = document.getElementById('evalForm');
+      const evalFormStep = document.getElementById('evalFormStep');
+      const evalSuccessStep = document.getElementById('evalSuccessStep');
+      const evalError = document.getElementById('evalError');
+      const evalBtnText = document.getElementById('evalBtnText');
+      const evalBtnSpinner = document.getElementById('evalBtnSpinner');
+      const evalSubmitBtn = document.getElementById('evalSubmitBtn');
+
+      // Reset modal back to form view every time it opens
+      document.getElementById('evalModal').addEventListener('show.bs.modal', () => {
+        evalForm.reset();
+        evalFormStep.classList.remove('d-none');
+        evalSuccessStep.classList.add('d-none');
+        evalError.classList.add('d-none');
+        evalError.textContent = '';
+        evalSubmitBtn.disabled = false;
+        evalBtnText.classList.remove('d-none');
+        evalBtnSpinner.classList.add('d-none');
+      });
+
+      evalForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const fullName = document.getElementById('evalName').value.trim();
+        const email = document.getElementById('evalEmail').value.trim();
+        const phone = document.getElementById('evalPhone').value.trim();
+        const evaluationType = document.getElementById('evalOption').value;
+
+        // Client-side validation
+        if (!fullName || !email || !phone || !evaluationType) {
+          showError('Please fill in all fields before submitting.');
+          return;
+        }
+
+        // Loading state
+        evalSubmitBtn.disabled = true;
+        evalBtnText.classList.add('d-none');
+        evalBtnSpinner.classList.remove('d-none');
+        evalError.classList.add('d-none');
+
+        try {
+          const response = await window.api.post(window.ENDPOINTS.EVALUATIONS, {
+            fullName,
+            email,
+            phone,
+            evaluationType   // "ONLINE_FREE" or "IN_PERSON" — exact enum values the backend expects
+          });
+
+          if (evaluationType === 'IN_PERSON' && response.checkoutUrl) {
+            // Redirect to Stripe Checkout for paid bookings
+            window.location.href = response.checkoutUrl;
+          } else {
+            // Show success panel for free bookings
+            document.getElementById('evalSuccessEmail').textContent = email;
+            document.getElementById('evalSuccessRef').textContent = response.bookingNumber || '—';
+            evalFormStep.classList.add('d-none');
+            evalSuccessStep.classList.remove('d-none');
+          }
+        } catch (err) {
+          showError(err.message || 'Something went wrong. Please try again.');
+        } finally {
+          evalSubmitBtn.disabled = false;
+          evalBtnText.classList.remove('d-none');
+          evalBtnSpinner.classList.add('d-none');
+        }
+      });
+
+      function showError(msg) {
+        evalError.textContent = msg;
+        evalError.classList.remove('d-none');
+      }
+    })();
+  </script>
+
+  <!-- ── What We Offer Dynamic Loading ── -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const container = document.getElementById('wwoContainer');
+      if (!container) return;
+
+      try {
+        // The tree endpoint returns elements strictly filtered down to those designated for What We Offer
+        const categoriesTree = await window.api.get(window.ENDPOINTS.CATEGORIES_TREE, { isWhatWeOffer: true }).catch(() => []);
+
+        let allItems = [];
+
+        // Flatten the tree into a list of items to display (including subcategories)
+        const extractProducts = (cats) => {
+          cats.forEach(cat => {
+            // Add direct products of this category
+            const products = cat.products || [];
+            products.forEach(prod => {
+              allItems.push({
+                type: 'Program',
+                title: prod.name || prod.productName,
+                link: '/product/product-detail.html?' + (prod.slug ? 'slug=' + prod.slug : 'id=' + (prod.id || prod.productId)),
+                desc: prod.shortDescription || 'Discover this amazing program from Chess NYC.',
+                imgUrl: prod.imageUrl || '/assets/images/shared/placeholder.jpg'
+              });
+            });
+            // Recursively add products from subcategories
+            if (cat.subCategories && cat.subCategories.length > 0) {
+              extractProducts(cat.subCategories);
+            }
+          });
+        };
+
+        extractProducts(categoriesTree);
+
+        if (allItems.length === 0) {
+          container.innerHTML = '<div class="col-12 text-center text-secondary py-4">Check back soon for our latest offerings!</div>';
+          return;
+        }
+
+        const html = allItems.slice(0, 6).map((item, index) => {
+          // cycle through 1-6 for banner styles
+          const bannerClass = 'wwo-banner-' + ((index % 6) + 1);
+
+          return `
+            <div class="col-12 col-md-6 col-lg-4 stagger-item">
+              <a href="${item.link}" class="wwo-card d-block text-decoration-none h-100">
+                <div class="wwo-card-banner ${bannerClass} position-relative overflow-hidden">
+                  <img src="${item.imgUrl}" alt="${item.title}"
+                    class="w-100 h-100 object-fit-cover position-absolute top-0 start-0" style="z-index: 0" />
+                  <div class="position-absolute top-0 start-0 w-100 h-100" style="
+                        background: linear-gradient(
+                          180deg,
+                          rgba(var(--purple-deep-rgb), 0.3) 0%,
+                          rgba(var(--purple-deep-rgb), 0.85) 100%
+                        );
+                        z-index: 1;
+                      "></div>
+                  <span class="wwo-level position-relative" style="z-index: 2">${item.type}</span>
+                  <h5 class="wwo-title position-relative" style="z-index: 2">${item.title}</h5>
+                </div>
+                <div class="wwo-card-body">
+                  <p>${item.desc}</p>
+                  <div class="wwo-tags">
+                    <span class="wwo-tag">Featured</span>
+                    <span class="wwo-tag">Available Now</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = html;
+        requestAnimationFrame(() => {
+          const items = container.querySelectorAll('.stagger-item');
+          items.forEach((item, i) => {
+            item.style.transitionDelay = (i * 90) + 'ms';
+            requestAnimationFrame(() => item.classList.add('visible'));
+          });
+        });
+      } catch (err) {
+        console.error('Failed to load What We Offer products:', err);
+        container.innerHTML = '<div class="col-12 text-center text-danger py-4">Could not load offerings. Please try again later.</div>';
+      }
     });
   </script>
-</body>
 
+</body>
 </html>
