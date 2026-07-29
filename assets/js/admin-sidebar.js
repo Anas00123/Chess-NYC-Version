@@ -43,12 +43,7 @@ class AdminSidebar extends HTMLElement {
             </a>
           </li>
           <li><a class="nav-link" href="evaluations.html" data-nav="evaluations"><i class="ti ti-clipboard-list"></i><span class="nav-text">Evaluations</span></a></li>
-            <li>
-            <a class="nav-link d-flex align-items-center justify-content-between" href="testimonials.html" data-nav="testimonials">
-              <span class="d-flex align-items-center gap-2"><i class="ti ti-message-star"></i><span class="nav-text">Testimonials</span></span>
-              <span class="badge rounded-pill bg-warning d-none text-white" id="sidebarTestimonialsBadge" style="font-size: 10px; padding: 2px 6px;">0</span>
-            </a>
-          </li>      
+     
           <li>
             <a class="nav-link d-flex align-items-center justify-content-between" href="special-events.html" data-nav="special-events">
               <span class="d-flex align-items-center gap-2"><i class="ti ti-calendar-event"></i><span class="nav-text">Special Events</span></span>
@@ -57,6 +52,14 @@ class AdminSidebar extends HTMLElement {
           </li>
           <li><a class="nav-link" href="coaches-corner.html" data-nav="coaches-corner"><i class="ti ti-user-star"></i><span class="nav-text">Coach Corner</span></a></li>
           
+                <li class="px-4 pt-4 pb-2"><small class="nav-text-label">Content</small></li>
+          <li>
+            <a class="nav-link d-flex align-items-center justify-content-between" href="testimonials.html" data-nav="testimonials">
+              <span class="d-flex align-items-center gap-2"><i class="ti ti-message-star"></i><span class="nav-text">Testimonials</span></span>
+              <span class="badge rounded-pill bg-primary d-none text-white" id="sidebarTestimonialsBadge" style="font-size: 10px; padding: 2px 6px;">0</span>
+            </a>
+          </li>
+          <li><a class="nav-link" href="featured-events.html" data-nav="featured-events"><i class="ti ti-star"></i><span class="nav-text">Featured Events</span></a></li>
           <li class="px-4 pt-4 pb-2"><small class="nav-text-label">Account</small></li>
           <li><a class="nav-link text-danger" href="#" id="sidebarLogoutLink"><i class="ti ti-logout"></i><span class="nav-text">Log out</span></a></li>
         </ul>

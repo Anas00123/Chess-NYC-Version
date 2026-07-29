@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8" />
+    <title>Testimonials - Chess NYC Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chess NYC Admin — manage and publish testimonials.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.35.0/dist/tabler-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/admin.css">
+    <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+    <style>
+        /* ── Table wrapper ── */
+        .testi-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+ 
+        .testi-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 13.5px;
+            min-width: 680px;
+        }
+ 
+        .testi-table thead th {
+            background: var(--admin-bg, #f4f6fa);
+            color: var(--admin-muted, #6b7280);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--admin-border, #e5e7eb);
+            white-space: nowrap;
+        }
+ 
+        .testi-table tbody tr {
+            transition: background 0.15s;
+        }
+ 
+        .testi-table tbody tr:hover {
+            background: var(--admin-hover, rgba(108, 43, 217, .04));
+        }
+ 
+        .testi-table tbody td {
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--admin-border, #e5e7eb);
+            vertical-align: middle;
+            color: var(--admin-text, #1e1e2f);
+        }
+ 
+        .testi-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+ 
+        /* ── Avatar / name cell ── */
+        .testi-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple, #6c2bd9), #a78bfa);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+ 
+        .testi-name {
+            font-weight: 600;
+            color: var(--admin-text);
+            line-height: 1.25;
+        }
+ 
+        .testi-email {
+            font-size: 11.5px;
+            color: var(--admin-muted, #6b7280);
+        }
+ 
+        /* ── Stars ── */
+        .testi-stars {
+            color: #f59e0b;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+ 
+        /* ── Status badges ── */
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+ 
+        .badge-PENDING {
+            background: #fef9c3;
+            color: #854d0e;
+            border-color: #fde047;
+        }
+ 
+        .badge-ACTIVE {
+            background: rgba(34, 150, 90, .1);
+            color: #166534;
+            border-color: #86efac;
+        }
+ 
+        .badge-INACTIVE {
+            background: rgba(220, 53, 69, .1);
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+ 
+        /* ── Action buttons ── */
+        .testi-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+ 
+        .btn-icon-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 1px solid;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+            background: transparent;
+        }
+ 
+        .btn-icon-action.view {
+            color: var(--purple, #6c2bd9);
+            border-color: var(--purple, #6c2bd9);
+        }
+ 
+        .btn-icon-action.view:hover {
+            background: var(--purple, #6c2bd9);
+            color: #fff;
+        }
+ 
+        .btn-icon-action.edit {
+            color: #0284c7;
+            border-color: #0284c7;
+        }
+ 
+        .btn-icon-action.edit:hover {
+            background: #0284c7;
+            color: #fff;
+        }
+ 
+        .btn-icon-action.approve {
+            color: #16a34a;
+            border-color: #86efac;
+        }
+ 
+        .btn-icon-action.approve:hover {
+            background: #16a34a;
+            color: #fff;
+        }
+ 
+        .btn-icon-action.disable {
+            color: #dc2626;
+            border-color: #fca5a5;
+        }
+ 
+        .btn-icon-action.disable:hover {
+            background: #dc2626;
+            color: #fff;
+        }
+ 
+        .btn-icon-action.enable {
+            color: #16a34a;
+            border-color: #86efac;
+        }
+ 
+        .btn-icon-action.enable:hover {
+            background: #16a34a;
+            color: #fff;
+        }
+ 
+        /* ── Quote preview ── */
+        .testi-quote-preview {
+            max-width: 220px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--admin-muted, #6b7280);
+            font-style: italic;
+            font-size: 12.5px;
+        }
+ 
+        /* ── Modal tweaks ── */
+        .view-field-label {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            font-weight: 700;
+            color: var(--admin-muted, #6b7280);
+            margin-bottom: 3px;
+        }
+ 
+        .view-field-value {
+            font-size: 14px;
+            color: var(--admin-text, #1e1e2f);
+        }
+ 
+        .view-quote-box {
+            background: var(--admin-bg, #f4f6fa);
+            border-left: 3px solid var(--purple, #6c2bd9);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--admin-text, #1e1e2f);
+        }
+ 
+        /* ── Star rating picker ── */
+        .star-picker {
+            display: flex;
+            gap: 4px;
+        }
+ 
+        .star-picker i {
+            font-size: 22px;
+            color: #d1d5db;
+            cursor: pointer;
+            transition: color .15s;
+        }
+ 
+        .star-picker i.active,
+        .star-picker i:hover,
+        .star-picker i.hover {
+            color: #f59e0b;
+        }
+ 
+        /* ── Destination Link Type Theme Toggle ── */
+        .theme-toggle-group {
+            display: flex;
+            background: var(--admin-bg, #f4f2fb);
+            border: 1px solid var(--admin-border, #e6dff5);
+            border-radius: var(--radius-md, 10px);
+            padding: 4px;
+            gap: 4px;
+        }
+ 
+        .theme-toggle-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--purple, #57058b);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+ 
+        .theme-toggle-btn:hover {
+            background: rgba(87, 5, 139, 0.08);
+            color: var(--purple-deep, #3c0e66);
+        }
+ 
+        .btn-check:checked + .theme-toggle-btn {
+            background: var(--purple, #57058b) !important;
+            color: #ffffff !important;
+            border-color: var(--purple, #57058b) !important;
+            box-shadow: 0 4px 12px rgba(87, 5, 139, 0.25);
+        }
+ 
+        .btn-check:checked + .theme-toggle-btn i {
+            color: var(--gold, #d4a017) !important;
+        }
+    </style>
+</head>
+ 
+<body>
+    <div id="overlay" class="overlay"></div>
+    <admin-topbar></admin-topbar>
+    <admin-sidebar active="featured-events"></admin-sidebar>
+ 
+    <main id="content" class="content py-10">
+        <div class="container-fluid">
+ 
+            <!-- Page Header -->
+            <div class="row anim-item anim-delay-1">
+                <div class="col-12">
+                    <div class="mb-5 d-flex flex-wrap align-items-end justify-content-between gap-3">
+                        <div>
+                            <span class="page-heading-eyebrow"><i class="ti ti-star"></i> Content</span>
+                            <h1 class="fs-3 mb-1">Featured Events</h1>
+                            <p class="text-secondary mb-0">Manage featured events shown on the homepage.</p>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn-add-new" onclick="openCreateModal()">
+                                <i class="ti ti-plus"></i> Add Event
+                            </button>
+                            <button class="btn btn-purple" onclick="fetchFeaturedEvents()">
+                                <i class="ti ti-refresh me-1"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Filters removed -->
+ 
+            <!-- Filters -->
+            <!-- <div class="card mb-3 anim-item anim-delay-2">
+                <div class="card-body p-3">
+                   
+                    <div class="admin-toolbar">
+                        <div style="flex:1;">
+                            <h5 class="m-0 fw-bold" style="color:var(--admin-text)"><i class="ti ti-star me-2" style="color:var(--purple)"></i>Featured Events List</h5>
+                        </div>
+                        <button class="btn btn-purple btn-sm" onclick="openCreateModal()">
+                            <i class="ti ti-plus me-1"></i> Add Featured Event
+                        </button>
+                    </div>
+ 
+                </div>
+            </div> -->
+ 
+            <!-- Table Card -->
+            <div id="tableView" class="anim-item anim-delay-3">
+                <div class="table-responsive-card" id="testimonialsContainer">
+                    <div class="text-center py-5 text-muted">
+                        <div class="spinner-border spinner-border-sm me-2" style="color:var(--purple)" role="status">
+                        </div>
+                        Loading testimonials…
+                    </div>
+                </div>
+ 
+                <!-- Pagination footer -->
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 px-4 py-3 border-top bg-white border-start border-end border-bottom"
+                    style="border-radius: 0 0 var(--radius-md) var(--radius-md);">
+                    <span class="small text-secondary" id="pageCountInfo"></span>
+                    <div id="paginationControls" class="admin-pagination"></div>
+                </div>
+            </div>
+ 
+            <admin-footer></admin-footer>
+        </div>
+    </main>
+ 
+ 
+    <!-- ═══ EDIT MODAL ═══ -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="editTestimonialForm" novalidate>
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editModalLabel"><i class="ti ti-star me-2"
+                                style="color:#0284c7"></i>Featured Event</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="editError" class="alert alert-danger d-none py-2 px-3 mb-3"></div>
+                        <input type="hidden" id="e-id">
+ 
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Photo <span class="text-danger">*</span></label>
+                            <input type="file" class="form-control" id="e-photo" accept="image/*">
+                            <input type="hidden" id="e-photo-url">
+                            <div id="e-photo-preview-wrap" class="mt-2 d-none">
+                                <small class="text-muted d-block mb-1">Current Image:</small>
+                                <img id="e-photo-preview" src="" style="max-height: 80px; border-radius: 4px; border: 1px solid #ddd;">
+                            </div>
+                            <div class="form-text">Upload an image file for the event banner.</div>
+                        </div>
+ 
+                        <!-- Link Type Toggle -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold d-block">Destination Link Type</label>
+                            <div class="theme-toggle-group w-100" role="group" aria-label="Link Type">
+                                <input type="radio" class="btn-check" name="linkType" id="linkTypeProduct" value="product" checked autocomplete="off">
+                                <label class="theme-toggle-btn" for="linkTypeProduct"><i class="ti ti-package"></i>Link to Product</label>
+ 
+                                <input type="radio" class="btn-check" name="linkType" id="linkTypeCustom" value="custom" autocomplete="off">
+                                <label class="theme-toggle-btn" for="linkTypeCustom"><i class="ti ti-link"></i>Custom Page Link</label>
+                            </div>
+                        </div>
+ 
+                        <!-- Linked Product Field (Default visible) -->
+                        <div class="mb-3 position-relative" id="productFieldContainer">
+                            <label class="form-label fw-semibold">Linked Product <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="e-product-search"
+                                placeholder="Click or type to search all products..." autocomplete="off">
+                            <input type="hidden" id="e-product-id">
+                            <div id="productSearchResults" class="list-group position-absolute w-100 d-none"
+                                style="z-index: 1000; max-height: 240px; overflow-y: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                            </div>
+                            <div class="form-text">Redirects user to the product's details page when clicked.</div>
+                        </div>
+ 
+                        <!-- Custom Page Link Field (Hidden by default) -->
+                        <div class="mb-3 d-none" id="pageUrlContainer">
+                            <label class="form-label fw-semibold">Custom Page URL / Link <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="e-page-url" placeholder="e.g. /chessplayngo/events.html or https://...">
+                            <div class="form-text">When users click the image on the homepage, they will be redirected to this URL.</div>
+                        </div>
+ 
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Display Order</label>
+                            <input type="number" class="form-control" id="e-order" value="0" required>
+                            <div class="form-text">Lower numbers appear first in the carousel.</div>
+                        </div>
+ 
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Status</label>
+                            <select class="form-select" id="e-status">
+                                <option value="ACTIVE">ACTIVE</option>
+                                <option value="INACTIVE">INACTIVE</option>
+                            </select>
+                        </div>
+ 
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-sm btn-purple" id="eSaveBtn">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/admin-sidebar.js"></script>
+    <script src="/assets/js/admin-topbar.js"></script>
+    <script src="/assets/js/admin-footer.js"></script>
+ 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!window.api || !window.ENDPOINTS) {
+                alert("Configuration missing. Check config.js / api.js includes.");
+                return;
+            }
+ 
+            let currentPage = 0;
+            let currentSize = 20;
+ 
+            const tbodyId = 'testimonialsContainer';
+            const paginationId = 'paginationControls';
+ 
+            async function fetchFeaturedEvents(page = 0, size = 20) {
+                currentPage = page;
+                currentSize = size;
+                const container = document.getElementById(tbodyId);
+                container.innerHTML = `<div class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm me-2" style="color:var(--purple)" role="status"></div>Loading events...</div>`;
+ 
+                try {
+                    const res = await window.api.get(window.ENDPOINTS.ADMIN_FEATURED_EVENTS, {
+                        page: page,
+                        size: size,
+                        sortBy: 'displayOrder',
+                        sortDir: 'asc'
+                    });
+ 
+                    renderTable(res);
+                } catch (err) {
+                    container.innerHTML = `<div class="text-center py-5 text-danger"><i class="ti ti-alert-circle fs-3 mb-2 d-block"></i>Failed to load events.<br><small>${err.message}</small></div>`;
+                }
+            }
+ 
+            function renderTable(pageData) {
+                const container = document.getElementById(tbodyId);
+                const info = document.getElementById('pageCountInfo');
+                const pControls = document.getElementById(paginationId);
+ 
+                if (!pageData || !pageData.content || pageData.content.length === 0) {
+                    container.innerHTML = `<div class="text-center py-5 text-muted"><i class="ti ti-inbox fs-1 mb-2 d-block" style="color:#d1d5db"></i>No featured events found.</div>`;
+                    info.textContent = '';
+                    pControls.innerHTML = '';
+                    return;
+                }
+ 
+                const events = pageData.content;
+                let html = `
+                    <table class="table table-hover align-middle mb-0" style="font-size:13.5px;">
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Linked Product</th>
+                                <th>Order</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+ 
+                events.forEach(e => {
+                    const badgeClass = e.status === 'ACTIVE' ? 'bg-success text-white' : 'bg-secondary text-white';
+                    const toggleStatusTarget = e.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE';
+                    const toggleTitle = e.status === 'ACTIVE' ? 'Disable Event' : 'Activate Event';
+                    const toggleIcon = e.status === 'ACTIVE' ? 'ti-eye-off text-warning' : 'ti-eye text-success';
+                    html += `
+                        <tr>
+                            <td>
+                                <img src="${e.photoUrl}" style="height:40px; width:auto; border-radius:4px; border:1px solid #ddd;">
+                            </td>
+                            <td class="fw-semibold text-dark">
+                                ${e.productName ? `${e.productName} <br><small class="text-muted">${e.productSlug}</small>` : (e.pageUrl ? `<span class="text-primary"><i class="ti ti-link me-1"></i>${e.pageUrl}</span>` : '<span class="text-muted">No Link</span>')}
+                            </td>
+                            <td>${e.displayOrder}</td>
+                            <td><span class="badge ${badgeClass} rounded-pill px-2 py-1">${e.status}</span></td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-light btn-action me-1" onclick="openEdit(${e.id})" title="Edit"><i class="ti ti-pencil text-primary"></i></button>
+                                <button class="btn btn-sm btn-light btn-action" onclick="toggleStatus(${e.id}, '${toggleStatusTarget}')" title="${toggleTitle}"><i class="ti ${toggleIcon}"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+ 
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+ 
+                const start = pageData.number * pageData.size + 1;
+                const end = Math.min(start + events.length - 1, pageData.totalElements);
+                info.textContent = `Showing ${start} to ${end} of ${pageData.totalElements} events`;
+ 
+                renderPagination(pageData, pControls, fetchFeaturedEvents);
+            }
+ 
+            // --- Product Search Autocomplete (All products from backend) ---
+            let allCatalogProducts = [];
+            let catalogLoaded = false;
+ 
+            async function ensureCatalogLoaded() {
+                if (catalogLoaded && allCatalogProducts.length > 0) return allCatalogProducts;
+                try {
+                    const res = await window.api.get(window.ENDPOINTS.PRODUCTS, { size: 500, sortBy: 'name', sortDir: 'asc' });
+                    allCatalogProducts = res.content || res || [];
+                    catalogLoaded = true;
+                } catch (err) {
+                    console.error("Failed to load catalog products:", err);
+                }
+                return allCatalogProducts;
+            }
+ 
+            function renderProductDropdown(list) {
+                const productResults = document.getElementById('productSearchResults');
+                const productIdInput = document.getElementById('e-product-id');
+                const productSearchInput = document.getElementById('e-product-search');
+ 
+                productResults.innerHTML = '';
+                if (!list || list.length === 0) {
+                    productResults.innerHTML = '<div class="list-group-item text-muted">No products found</div>';
+                    productResults.classList.remove('d-none');
+                    return;
+                }
+ 
+                list.forEach(p => {
+                    const div = document.createElement('div');
+                    div.className = 'list-group-item list-group-item-action cursor-pointer py-2';
+                    const pName = p.name || p.productName || 'Unnamed Product';
+                    const pCat = p.categoryName || 'General';
+                    const pSlug = p.slug || '';
+                    div.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-semibold text-dark">${pName}</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis border ms-2">${pCat}</span>
+                        </div>
+                        <small class="text-muted d-block" style="font-size: 0.75rem;">${pSlug}</small>
+                    `;
+                    div.onclick = () => {
+                        productIdInput.value = p.id;
+                        productSearchInput.value = pName;
+                        productResults.classList.add('d-none');
+                    };
+                    productResults.appendChild(div);
+                });
+                productResults.classList.remove('d-none');
+            }
+ 
+            const productSearchInput = document.getElementById('e-product-search');
+            const productResults = document.getElementById('productSearchResults');
+ 
+            async function showFilteredProducts() {
+                const query = productSearchInput.value.trim().toLowerCase();
+                const all = await ensureCatalogLoaded();
+                const filtered = all.filter(p => {
+                    const name = (p.name || p.productName || '').toLowerCase();
+                    const cat = (p.categoryName || '').toLowerCase();
+                    const slug = (p.slug || '').toLowerCase();
+                    return !query || name.includes(query) || cat.includes(query) || slug.includes(query);
+                });
+                renderProductDropdown(filtered);
+            }
+ 
+            productSearchInput.addEventListener('focus', showFilteredProducts);
+            productSearchInput.addEventListener('click', showFilteredProducts);
+            productSearchInput.addEventListener('input', showFilteredProducts);
+ 
+            document.addEventListener('click', (e) => {
+                if (!productSearchInput.contains(e.target) && !productResults.contains(e.target)) {
+                    productResults.classList.add('d-none');
+                }
+            });
+ 
+            // --- Destination Link Type Switcher ---
+            window.switchLinkType = function(type) {
+                const prodCont = document.getElementById('productFieldContainer');
+                const urlCont = document.getElementById('pageUrlContainer');
+                const rProd = document.getElementById('linkTypeProduct');
+                const rCust = document.getElementById('linkTypeCustom');
+ 
+                if (type === 'custom') {
+                    rCust.checked = true;
+                    prodCont.classList.add('d-none');
+                    urlCont.classList.remove('d-none');
+                } else {
+                    rProd.checked = true;
+                    prodCont.classList.remove('d-none');
+                    urlCont.classList.add('d-none');
+                }
+            };
+ 
+            document.getElementById('linkTypeProduct').addEventListener('change', () => window.switchLinkType('product'));
+            document.getElementById('linkTypeCustom').addEventListener('change', () => window.switchLinkType('custom'));
+ 
+            // --- Modals ---
+            window.openCreateModal = function () {
+                document.getElementById('editTestimonialForm').reset();
+                document.getElementById('e-id').value = '';
+                document.getElementById('e-product-id').value = '';
+                document.getElementById('e-product-search').value = '';
+                document.getElementById('e-page-url').value = '';
+                document.getElementById('e-photo-url').value = '';
+                document.getElementById('e-photo').value = '';
+                document.getElementById('e-photo-preview-wrap').classList.add('d-none');
+                document.getElementById('editModalLabel').textContent = 'Add Featured Event';
+                window.switchLinkType('product');
+                new bootstrap.Modal(document.getElementById('editModal')).show();
+            };
+ 
+            window.openEdit = async function (id) {
+                try {
+                    const res = await window.api.get(`${window.ENDPOINTS.ADMIN_FEATURED_EVENTS}/${id}`);
+                    const t = res.data || res;
+                    document.getElementById('e-id').value = t.id;
+                    document.getElementById('e-photo').value = '';
+                    document.getElementById('e-photo-url').value = t.photoUrl || '';
+                    if (t.photoUrl) {
+                        document.getElementById('e-photo-preview').src = t.photoUrl;
+                        document.getElementById('e-photo-preview-wrap').classList.remove('d-none');
+                    } else {
+                        document.getElementById('e-photo-preview-wrap').classList.add('d-none');
+                    }
+                    document.getElementById('e-product-search').value = t.productName || '';
+                    document.getElementById('e-product-id').value = t.productId || '';
+                    document.getElementById('e-page-url').value = t.pageUrl || '';
+                    document.getElementById('e-order').value = t.displayOrder || 0;
+                    document.getElementById('e-status').value = t.status || 'ACTIVE';
+ 
+                    if (t.pageUrl && !t.productId) {
+                        window.switchLinkType('custom');
+                    } else {
+                        window.switchLinkType('product');
+                    }
+ 
+                    document.getElementById('editModalLabel').textContent = 'Edit Featured Event';
+                    document.getElementById('editError').classList.add('d-none');
+                    new bootstrap.Modal(document.getElementById('editModal')).show();
+                } catch (err) {
+                    alert('Could not load event: ' + (err.message || 'Error'));
+                }
+            };
+ 
+            document.getElementById('editTestimonialForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const form = e.currentTarget;
+                const btn = document.getElementById('eSaveBtn');
+                const err = document.getElementById('editError');
+                const id = document.getElementById('e-id').value;
+                const linkType = document.querySelector('input[name="linkType"]:checked').value;
+                const productIdVal = document.getElementById('e-product-id').value;
+                const pageUrlVal = document.getElementById('e-page-url').value.trim();
+ 
+                form.classList.add('was-validated');
+                if (!form.checkValidity()) {
+                    return;
+                }
+                if (linkType === 'product' && !productIdVal) {
+                    err.textContent = "Please select a valid product from the dropdown.";
+                    err.classList.remove('d-none');
+                    return;
+                }
+                if (linkType === 'custom' && !pageUrlVal) {
+                    err.textContent = "Please enter a valid custom page URL / link.";
+                    err.classList.remove('d-none');
+                    return;
+                }
+ 
+                btn.disabled = true;
+                btn.textContent = 'Saving…';
+                err.classList.add('d-none');
+ 
+                try {
+                    let photoUrl = document.getElementById('e-photo-url').value;
+                    const photoInput = document.getElementById('e-photo');
+                    if (photoInput.files && photoInput.files.length > 0) {
+                        btn.textContent = 'Uploading image…';
+                        const file = photoInput.files[0];
+                        const formData = new FormData();
+                        formData.append('file', file);
+                        formData.append('folder', 'featured-events');
+                        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+                        const headers = {};
+                        if (token) headers['Authorization'] = 'Bearer ' + token;
+ 
+                        const uploadRes = await fetch(API_BASE_URL + '/api/upload', {
+                            method: 'POST',
+                            headers: headers,
+                            body: formData
+                        });
+                        if (!uploadRes.ok) {
+                            const errData = await uploadRes.json().catch(() => ({}));
+                            throw new Error(errData.error || 'Image upload failed.');
+                        }
+                        const uploadData = await uploadRes.json();
+                        photoUrl = uploadData.url;
+                        document.getElementById('e-photo-url').value = photoUrl;
+                    }
+ 
+                    if (!photoUrl) {
+                        throw new Error("Please select an image file to upload.");
+                    }
+ 
+                    btn.textContent = 'Saving…';
+                    const payload = {
+                        photoUrl: photoUrl,
+                        productId: linkType === 'product' && productIdVal ? parseInt(productIdVal) : null,
+                        pageUrl: linkType === 'custom' ? pageUrlVal : null,
+                        displayOrder: parseInt(document.getElementById('e-order').value),
+                        status: document.getElementById('e-status').value
+                    };
+ 
+                    if (id) {
+                        await window.api.put(`${window.ENDPOINTS.ADMIN_FEATURED_EVENTS}/${id}`, payload);
+                    } else {
+                        await window.api.post(window.ENDPOINTS.ADMIN_FEATURED_EVENTS, payload);
+                    }
+                    bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+                    fetchFeaturedEvents(currentPage, currentSize);
+                } catch (error) {
+                    err.textContent = error.message || 'Failed to save event.';
+                    err.classList.remove('d-none');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Save Changes';
+                }
+            });
+ 
+            window.toggleStatus = async function (id, newStatus) {
+                const actionText = newStatus === 'ACTIVE' ? 'activate' : 'disable';
+                if (confirm(`Are you sure you want to ${actionText} this featured event?`)) {
+                    try {
+                        await window.api.put(`${window.ENDPOINTS.ADMIN_FEATURED_EVENTS}/${id}/status?status=${newStatus}`);
+                        fetchFeaturedEvents(currentPage, currentSize);
+                    } catch (err) {
+                        alert("Error updating status: " + err.message);
+                    }
+                }
+            };
+ 
+            function renderPagination(pageData, container, fetchCallback) {
+                container.innerHTML = '';
+                if (pageData.totalPages <= 1) return;
+ 
+                const ul = document.createElement('ul');
+                ul.className = 'pagination pagination-sm m-0';
+ 
+                const createLi = (text, pageNum, disabled = false, active = false) => {
+                    const li = document.createElement('li');
+                    li.className = `page-item ${disabled ? 'disabled' : ''} ${active ? 'active' : ''}`;
+                    const a = document.createElement('a');
+                    a.className = 'page-link';
+                    a.href = '#';
+                    a.innerHTML = text;
+                    if (!disabled && !active) {
+                        a.onclick = (e) => {
+                            e.preventDefault();
+                            fetchCallback(pageNum, currentSize);
+                        };
+                    }
+                    li.appendChild(a);
+                    return li;
+                };
+ 
+                ul.appendChild(createLi('&laquo;', pageData.number - 1, pageData.first));
+                for (let i = 0; i < pageData.totalPages; i++) {
+                    if (i === 0 || i === pageData.totalPages - 1 || Math.abs(i - pageData.number) <= 1) {
+                        ul.appendChild(createLi(i + 1, i, false, i === pageData.number));
+                    } else if (Math.abs(i - pageData.number) === 2) {
+                        ul.appendChild(createLi('...', i, true));
+                    }
+                }
+                ul.appendChild(createLi('&raquo;', pageData.number + 1, pageData.last));
+                container.appendChild(ul);
+            }
+ 
+            // Init
+            fetchFeaturedEvents();
+        });
+    </script>
+ 
+</body>
+ 
+</html>
+ 
