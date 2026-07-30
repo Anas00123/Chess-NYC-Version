@@ -128,6 +128,7 @@ const ENDPOINTS = {
   CART: "/api/cart", // GET, DELETE
   CART_ITEMS: "/api/cart/items", // POST
 
+  EVENTS: "/api/events",
 
   SPECIAL_EVENTS: "/api/special-events", // POST
   ADMIN_SPECIAL_EVENTS: "/api/admin/special-events", // GET, PUT, DELETE
