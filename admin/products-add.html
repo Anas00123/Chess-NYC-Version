@@ -409,9 +409,9 @@
                   <div class="field-hint mt-1">Displays this product in the main navigation menu.</div>
                 </div>
                 <div class="form-check form-switch">
-                  <input class="form-check-input" type="checkbox" id="form-p-wwo">
-                  <label class="form-check-label fw-bold" for="form-p-wwo">Show in What We Offer</label>
-                  <div class="field-hint mt-1">Displays this product in the What We Offer section on the homepage.</div>
+                  <input class="form-check-input" type="checkbox" id="form-p-school">
+                  <label class="form-check-label fw-bold" for="form-p-school">Is School Program</label>
+                  <div class="field-hint mt-1">Designates this product as a School Program.</div>
                 </div>
                 <div class="mt-2">
                   <label class="form-label fw-bold" for="form-p-displayorder">Display Order <span class="fw-normal text-secondary">(Optional)</span></label>
@@ -701,7 +701,7 @@
         document.getElementById('form-p-featured').checked = !!product.featuredProduct;
         document.getElementById('form-p-membership').checked = !!product.isMembership;
         document.getElementById('form-p-navbar').checked = !!product.isNavbar;
-        document.getElementById('form-p-wwo').checked = !!product.isWhatWeOffer;
+        document.getElementById('form-p-school').checked = !!product.isSchool;
         document.getElementById('form-p-displayorder').value = product.displayOrder || '';
         descQuill.root.innerHTML = product.description || '';
 
@@ -1603,7 +1603,7 @@ function buildExistingOptionsSelect(existingOptions) {
       const featuredProduct = document.getElementById('form-p-featured').checked;
       const isMembership = document.getElementById('form-p-membership').checked;
       const isNavbar = document.getElementById('form-p-navbar').checked;
-      const isWhatWeOffer = document.getElementById('form-p-wwo').checked;
+      const isSchool = document.getElementById('form-p-school').checked;
       const displayOrderVal = document.getElementById('form-p-displayorder').value;
       const displayOrder = displayOrderVal ? parseInt(displayOrderVal, 10) : 0;
       const description = descQuill.getText().trim() ? descQuill.root.innerHTML : '';
@@ -1746,7 +1746,7 @@ function buildExistingOptionsSelect(existingOptions) {
 
         const payload = {
           name, slug, price, shortDescription, description, imageUrl, galleryImages,
-          status, featuredProduct, isMembership, isNavbar, isWhatWeOffer, displayOrder, categoryId: finalCategoryId,
+          status, featuredProduct, isMembership, isNavbar, isSchool, displayOrder, categoryId: finalCategoryId,
           attributes: attributesPayload,
           addons: addonsPayload
         };

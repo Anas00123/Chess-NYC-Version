@@ -7,7 +7,7 @@
 // swap this value. Never hardcode prod + dev URLs in the same commit long-term —
 // consider generating this file per-environment during your build/deploy step later.
 const API_BASE_URL = "https://rojgarshine.cloud";
-// const API_BASE_URL = "https://curves-collectible-way-mechanical.trycloudflare.com";
+// const API_BASE_URL = "https://wagner-fighter-russia-she.trycloudflare.com";
 
 
 // Central place for endpoint paths so nothing is hand-typed/typo'd across pages.
@@ -145,10 +145,17 @@ const ENDPOINTS = {
   VOUCHER_ACTIVATE: (id) => `/api/admin/vouchers/${id}/activate`, // PATCH
   VOUCHERS: "/api/vouchers", // GET
   VOUCHERS_BUY: "/api/vouchers/buy", // POST
-  EVENTS: "/api/events", // GET, POST, PUT, DELETE
   FEATURED_EVENTS: "/api/featured-events", // GET (public, active)
   ADMIN_FEATURED_EVENTS: "/api/featured-events/admin", // GET, POST, PUT, DELETE
- 
+  POLICY: (slug) => `/api/policy/${slug}`, // GET (public)
+  ADMIN_POLICY_SECTIONS: (slug) => `/api/admin/policy/${slug}/sections`, // GET, POST
+  ADMIN_POLICY_SECTION_BY_ID: (id) => `/api/admin/policy/sections/${id}`, // PUT, DELETE
+  ADMIN_POLICY_REORDER: (slug) => `/api/admin/policy/${slug}/reorder`, // PATCH
+  DISCOVER_ITEMS: "/api/discover-items", // GET (public active)
+  ADMIN_DISCOVER_ITEMS: "/api/admin/discover-items", // GET, POST
+  ADMIN_DISCOVER_ITEM_BY_ID: (id) => `/api/admin/discover-items/${id}`, // PUT, DELETE
+  ADMIN_DISCOVER_REORDER: "/api/admin/discover-items/reorder", // PATCH
+  ADMIN_DISCOVER_TOGGLE: (id) => `/api/admin/discover-items/${id}/toggle-active`, // PATCH
 };
 
 window.API_BASE_URL = API_BASE_URL;

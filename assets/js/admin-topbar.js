@@ -199,6 +199,11 @@ class AdminTopbar extends HTMLElement {
         <!-- Right actions -->
         <div class="ms-auto d-flex align-items-center gap-2">
 
+          <!-- Privacy Policy Quick Icon -->
+          <a href="policy.html" class="topbar-icon-btn" title="Privacy Policy Management">
+            <i class="ti ti-shield-lock"></i>
+          </a>
+
           <!-- Notification Bell -->
           <div class="dropdown">
             <a href="#" class="topbar-icon-btn" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="notifBell">
@@ -234,6 +239,7 @@ class AdminTopbar extends HTMLElement {
               </div>
               <div class="py-1">
                 <a href="index.html" class="dropdown-item"><i class="ti ti-dashboard"></i><span>Dashboard</span></a>
+                <a href="policy.html" class="dropdown-item"><i class="ti ti-shield-lock"></i><span>Privacy Policy</span></a>
                 <a href="#" id="topbarLogoutLink" class="dropdown-item text-danger"><i class="ti ti-logout"></i><span>Log out</span></a>
               </div>
             </div>

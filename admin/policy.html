@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Privacy Policy - Chess NYC Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.35.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/admin.css">
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+  <style>
+    .form-switch .form-check-input {
+      width: 2.4rem;
+      height: 1.3rem;
+      cursor: pointer;
+    }
+
+    .form-switch .form-check-input:checked {
+      background-color: var(--purple);
+      border-color: var(--purple);
+    }
+
+    .policy-callout-preview {
+      border-left: 3px solid #ccc;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .policy-callout-purple {
+      border-color: var(--purple, #3c0e66) !important;
+      background-color: #f9f7fd;
+    }
+
+    .policy-callout-gold {
+      border-color: var(--gold, #d4af37) !important;
+      background-color: #fdf8ed;
+    }
+
+    .body-html-preview {
+      max-height: 80px;
+      overflow-y: auto;
+      font-size: 0.825rem;
+      color: #666;
+    }
+
+    /* Quill Editor custom styling */
+    .ql-toolbar.ql-snow {
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      background: #f8f9fa;
+    }
+
+    .ql-container.ql-snow {
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+      font-family: inherit;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="overlay" class="overlay"></div>
+
+  <admin-topbar></admin-topbar>
+  <admin-sidebar active="policy"></admin-sidebar>
+
+  <!-- MAIN CONTENT -->
+  <main id="content" class="content py-10">
+    <div class="container-fluid">
+
+      <!-- Page Header -->
+      <div class="row anim-item anim-delay-1">
+        <div class="col-12">
+          <div class="mb-4 d-flex flex-wrap align-items-end justify-content-between gap-3">
+            <div>
+              <span class="page-heading-eyebrow"><i class="ti ti-shield-lock"></i> Content Management</span>
+              <h1 class="fs-3 mb-1">Privacy Policy Sections</h1>
+              <p class="text-secondary mb-0">Add, edit, reorder, and toggle legal policy sections dynamically.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <a href="/about/privacy-policy.html" target="_blank" class="btn btn-outline-secondary">
+                <i class="ti ti-external-link me-1"></i> Preview Live Page
+              </a>
+              <button class="btn-add-new" onclick="openSectionModal()">
+                <i class="ti ti-plus me-1"></i> Add Section
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-2">
+          <div class="stat-card stat-card-accent accent-purple">
+            <div class="stat-icon stat-icon--purple"><i class="ti ti-list"></i></div>
+            <div>
+              <div class="stat-label">Total Sections</div>
+              <div class="stat-value" id="statTotalSections">–</div>
+              <div class="stat-sub">Configured for privacy-policy</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-3">
+          <div class="stat-card stat-card-accent accent-green">
+            <div class="stat-icon stat-icon--green"><i class="ti ti-circle-check"></i></div>
+            <div>
+              <div class="stat-label">Active Sections</div>
+              <div class="stat-value" id="statActiveSections">–</div>
+              <div class="stat-sub">Visible to website visitors</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-4">
+          <div class="stat-card stat-card-accent accent-red">
+            <div class="stat-icon stat-icon--red"><i class="ti ti-eye-off"></i></div>
+            <div>
+              <div class="stat-label">Hidden / Drafts</div>
+              <div class="stat-value" id="statInactiveSections">–</div>
+              <div class="stat-sub">Inactive sections</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-5">
+          <div class="stat-card stat-card-accent accent-gold">
+            <div class="stat-icon stat-icon--gold"><i class="ti ti-calendar"></i></div>
+            <div>
+              <div class="stat-label">Last Updated</div>
+              <div class="stat-value fs-6 mt-1" id="statLastUpdated">–</div>
+              <div class="stat-sub">Auto-calculated from backend</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sections Table Card -->
+      <div class="card border-0 shadow-sm rounded-3">
+        <div class="card-header bg-white py-3 px-4 d-flex align-items-center justify-content-between">
+          <h5 class="card-title fs-6 mb-0 text-dark fw-bold">
+            <i class="ti ti-layout-list me-2 text-primary"></i>Configured Sections
+          </h5>
+          <button class="btn btn-sm btn-outline-primary" onclick="loadAdminSections()">
+            <i class="ti ti-refresh me-1"></i> Refresh
+          </button>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="sectionsTable">
+              <thead class="table-light text-uppercase small text-secondary">
+                <tr>
+                  <th style="width: 80px;" class="ps-4">Order</th>
+                  <th style="width: 140px;">Anchor Key</th>
+                  <th>Section Details</th>
+                  <th>Callout Box</th>
+                  <th style="width: 100px;">Status</th>
+                  <th style="width: 160px;" class="text-end pe-4">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="sectionsTableBody">
+                <tr>
+                  <td colspan="6" class="text-center py-5 text-muted">
+                    <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                    Loading privacy policy sections...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ADD / EDIT SECTION MODAL -->
+  <div class="modal fade" id="sectionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-purple text-white">
+          <h5 class="modal-title fw-bold" id="sectionModalTitle">Add New Section</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="sectionForm" onsubmit="handleSectionSubmit(event)">
+          <div class="modal-body p-4">
+            <input type="hidden" id="sectionId">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="sectionKey" class="form-label fw-semibold">Section Anchor Key <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="sectionKey" placeholder="e.g. pp-intro, pp-collection" required>
+                <div class="form-text">Unique anchor ID used for sidebar scroll links (`#pp-intro`).</div>
+              </div>
+              <div class="col-md-6">
+                <label for="sectionTitle" class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="sectionTitle" placeholder="e.g. Introduction" required>
+              </div>
+              <div class="col-md-6">
+                <label for="sectionIcon" class="form-label fw-semibold">Section Icon</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white" id="iconPreviewSpan"><i class="fa-solid fa-info-circle text-purple" id="iconPreview"></i></span>
+                  <input type="text" class="form-control" id="sectionIcon" placeholder="e.g. fa-database, fa-lock, ti-shield">
+                </div>
+                <div class="form-text">FontAwesome (e.g. `fa-database`, `fa-lock`) or Tabler icons (e.g. `ti-shield`).</div>
+              </div>
+              <div class="col-md-3">
+                <label for="orderIndex" class="form-label fw-semibold">Order Index</label>
+                <input type="number" class="form-control" id="orderIndex" min="0" value="0">
+              </div>
+              <div class="col-md-3 d-flex align-items-end">
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="isActive" checked>
+                  <label class="form-check-label fw-semibold" for="isActive">Active</label>
+                </div>
+              </div>
+
+              <!-- Quill Rich Text Editor -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Section Body Content (Quill Editor) <span class="text-danger">*</span></label>
+                <div id="quillBodyEditor" style="height: 240px; background: #fff;"></div>
+                <div class="form-text">Use the rich text editor to format legal text, bullet lists, and paragraphs. Content is sanitized on save.</div>
+              </div>
+
+              <div class="col-md-8">
+                <label for="calloutText" class="form-label fw-semibold">Callout Box Text (Optional)</label>
+                <textarea class="form-control" id="calloutText" rows="2" placeholder="Highlighted callout box text if applicable..."></textarea>
+              </div>
+              <div class="col-md-4">
+                <label for="calloutColor" class="form-label fw-semibold">Callout Border Theme</label>
+                <select class="form-select" id="calloutColor">
+                  <option value="purple">Purple Theme (Default)</option>
+                  <option value="gold">Gold Theme</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light px-4 py-3">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="btnSaveSection">Save Section</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-body text-center p-4">
+          <i class="ti ti-alert-triangle text-danger display-4 mb-3"></i>
+          <h5 class="fw-bold mb-2">Delete Section?</h5>
+          <p class="text-secondary small mb-4">Are you sure you want to delete this section? This action cannot be undone.</p>
+          <input type="hidden" id="deleteSectionId">
+          <div class="d-flex justify-content-center gap-2">
+            <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger btn-sm px-3" onclick="confirmDeleteSection()">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/admin-topbar.js"></script>
+  <script src="/assets/js/admin-sidebar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+
+  <script>
+    const SLUG = 'privacy-policy';
+    let cachedSections = [];
+    let sectionModalInstance = null;
+    let deleteModalInstance = null;
+    let quillInstance = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      sectionModalInstance = new bootstrap.Modal(document.getElementById('sectionModal'));
+      deleteModalInstance = new bootstrap.Modal(document.getElementById('deleteModal'));
+
+      // Initialize Quill WYSIWYG Editor
+      quillInstance = new Quill('#quillBodyEditor', {
+        theme: 'snow',
+        modules: {
+          toolbar: [
+            [{ header: [1, 2, 3, 4, 5, 6, false] }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ list: 'ordered' }, { list: 'bullet' }],
+            ['link', 'blockquote', 'code-block'],
+            [{ color: [] }, { background: [] }],
+            ['clean']
+          ]
+        }
+      });
+
+      document.getElementById('sectionIcon').addEventListener('input', (e) => {
+        const iconClass = sanitizeIcon(e.target.value);
+        document.getElementById('iconPreview').className = iconClass + ' text-purple';
+      });
+
+      loadAdminSections();
+    });
+
+    function sanitizeIcon(iconClass) {
+      if (!iconClass || !iconClass.trim()) return 'fa-solid fa-file-contract';
+      const clean = iconClass.trim();
+      if (clean.startsWith('ti ') || clean.startsWith('ti-')) {
+        return clean.startsWith('ti ') ? clean : 'ti ' + clean;
+      }
+      if (clean.startsWith('fa-solid ') || clean.startsWith('fa-regular ') || clean.startsWith('fa-brands ') || clean.startsWith('fas ') || clean.startsWith('far ') || clean.startsWith('fab ') || clean.startsWith('fa ')) {
+        return clean;
+      }
+      if (clean.startsWith('fa-')) {
+        return 'fa-solid ' + clean;
+      }
+      return 'fa-solid fa-' + clean;
+    }
+
+    async function loadAdminSections() {
+      const tbody = document.getElementById('sectionsTableBody');
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="6" class="text-center py-5 text-muted">
+            <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+            Loading privacy policy sections...
+          </td>
+        </tr>`;
+
+      try {
+        const sections = await api.get(ENDPOINTS.ADMIN_POLICY_SECTIONS(SLUG));
+        cachedSections = (sections || []).sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
+
+        try {
+          const pageData = await api.get(ENDPOINTS.POLICY(SLUG));
+          if (pageData && pageData.lastUpdatedDate) {
+            const dt = new Date(pageData.lastUpdatedDate);
+            document.getElementById('statLastUpdated').textContent = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          }
+        } catch (e) {
+          document.getElementById('statLastUpdated').textContent = 'Live';
+        }
+
+        updateStats(cachedSections);
+        renderTable(cachedSections);
+
+      } catch (err) {
+        console.error('Error loading policy sections:', err);
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-4 text-danger">
+              <i class="ti ti-alert-circle me-1"></i> Failed to load policy sections. Please ensure you are logged in as an Admin.
+            </td>
+          </tr>`;
+      }
+    }
+
+    function updateStats(sections) {
+      const total = sections.length;
+      const active = sections.filter(s => s.isActive).length;
+      const inactive = total - active;
+
+      document.getElementById('statTotalSections').textContent = total;
+      document.getElementById('statActiveSections').textContent = active;
+      document.getElementById('statInactiveSections').textContent = inactive;
+    }
+
+    function renderTable(sections) {
+      const tbody = document.getElementById('sectionsTableBody');
+      if (!sections || sections.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-5 text-muted">
+              No policy sections found. Click <strong>Add Section</strong> above to create one.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = sections.map((sec, idx) => {
+        const iconClass = sanitizeIcon(sec.icon);
+        const isFirst = idx === 0;
+        const isLast = idx === sections.length - 1;
+
+        let calloutMarkup = `<span class="text-muted small">None</span>`;
+        if (sec.calloutText && sec.calloutText.trim().length > 0) {
+          const isGold = (sec.calloutColor || '').toLowerCase() === 'gold';
+          const themeClass = isGold ? 'policy-callout-gold' : 'policy-callout-purple';
+          calloutMarkup = `
+            <div class="policy-callout-preview ${themeClass}">
+              <span class="badge ${isGold ? 'bg-warning text-dark' : 'bg-purple text-white'} px-2 py-1 mb-1" style="font-size:0.65rem;">${isGold ? 'GOLD' : 'PURPLE'}</span>
+              <div class="text-truncate" style="max-width: 220px;" title="${escapeAttr(sec.calloutText)}">${sec.calloutText}</div>
+            </div>`;
+        }
+
+        return `
+          <tr>
+            <td class="ps-4 fw-bold text-secondary">
+              <div class="d-flex align-items-center gap-1">
+                <span>#${sec.orderIndex !== undefined ? sec.orderIndex : idx}</span>
+                <div class="btn-group-vertical ms-1">
+                  <button class="btn btn-xs btn-outline-secondary py-0 px-1" title="Move Up" onclick="moveSection(${idx}, -1)" ${isFirst ? 'disabled' : ''}>
+                    <i class="ti ti-chevron-up" style="font-size: 10px;"></i>
+                  </button>
+                  <button class="btn btn-xs btn-outline-secondary py-0 px-1" title="Move Down" onclick="moveSection(${idx}, 1)" ${isLast ? 'disabled' : ''}>
+                    <i class="ti ti-chevron-down" style="font-size: 10px;"></i>
+                  </button>
+                </div>
+              </div>
+            </td>
+            <td>
+              <code class="text-purple bg-light px-2 py-1 rounded fs-7">#${escapeHtml(sec.sectionKey)}</code>
+            </td>
+            <td>
+              <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                <i class="${iconClass} text-purple fs-6"></i>
+                ${escapeHtml(sec.title)}
+              </div>
+              <div class="body-html-preview mt-1 text-muted">
+                ${escapeHtml((sec.bodyHtml || '').replace(/<[^>]*>?/gm, ''))}
+              </div>
+            </td>
+            <td>${calloutMarkup}</td>
+            <td>
+              <div class="form-check form-switch m-0">
+                <input class="form-check-input" type="checkbox" ${sec.isActive ? 'checked' : ''} onchange="toggleSectionActive(${sec.id}, this.checked)">
+              </div>
+            </td>
+            <td class="text-end pe-4">
+              <button class="btn btn-sm btn-outline-primary me-1" onclick="openSectionModal(${sec.id})">
+                <i class="ti ti-edit"></i> Edit
+              </button>
+              <button class="btn btn-sm btn-outline-danger" onclick="openDeleteModal(${sec.id})">
+                <i class="ti ti-trash"></i>
+              </button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function openSectionModal(id = null) {
+      const form = document.getElementById('sectionForm');
+      form.reset();
+
+      if (id) {
+        const sec = cachedSections.find(s => s.id === id);
+        if (sec) {
+          document.getElementById('sectionModalTitle').textContent = 'Edit Section';
+          document.getElementById('sectionId').value = sec.id;
+          document.getElementById('sectionKey').value = sec.sectionKey || '';
+          document.getElementById('sectionTitle').value = sec.title || '';
+          document.getElementById('sectionIcon').value = sec.icon || '';
+          document.getElementById('orderIndex').value = sec.orderIndex !== undefined ? sec.orderIndex : 0;
+          document.getElementById('isActive').checked = !!sec.isActive;
+          quillInstance.root.innerHTML = sec.bodyHtml || '';
+          document.getElementById('calloutText').value = sec.calloutText || '';
+          document.getElementById('calloutColor').value = sec.calloutColor || 'purple';
+        }
+      } else {
+        document.getElementById('sectionModalTitle').textContent = 'Add New Section';
+        document.getElementById('sectionId').value = '';
+        document.getElementById('orderIndex').value = cachedSections.length;
+        document.getElementById('isActive').checked = true;
+        quillInstance.root.innerHTML = '';
+      }
+
+      sectionModalInstance.show();
+    }
+
+    async function handleSectionSubmit(event) {
+      event.preventDefault();
+      const btn = document.getElementById('btnSaveSection');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Saving...`;
+
+      const id = document.getElementById('sectionId').value;
+      const htmlContent = quillInstance.root.innerHTML;
+
+      if (!htmlContent || htmlContent.trim() === '<p><br></p>') {
+        alert('Please enter body content for the section');
+        btn.disabled = false;
+        btn.innerHTML = 'Save Section';
+        return;
+      }
+
+      const payload = {
+        sectionKey: document.getElementById('sectionKey').value.trim(),
+        title: document.getElementById('sectionTitle').value.trim(),
+        icon: document.getElementById('sectionIcon').value.trim(),
+        orderIndex: parseInt(document.getElementById('orderIndex').value, 10) || 0,
+        bodyHtml: htmlContent,
+        calloutText: document.getElementById('calloutText').value.trim() || null,
+        calloutColor: document.getElementById('calloutColor').value,
+        isActive: document.getElementById('isActive').checked
+      };
+
+      try {
+        if (id) {
+          await api.put(ENDPOINTS.ADMIN_POLICY_SECTION_BY_ID(id), payload);
+          showToast('Section updated successfully');
+        } else {
+          await api.post(ENDPOINTS.ADMIN_POLICY_SECTIONS(SLUG), payload);
+          showToast('New section added successfully');
+        }
+
+        sectionModalInstance.hide();
+        loadAdminSections();
+      } catch (err) {
+        console.error('Failed to save section:', err);
+        alert(err.message || 'Error saving section');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Save Section';
+      }
+    }
+
+    async function toggleSectionActive(id, newStatus) {
+      const sec = cachedSections.find(s => s.id === id);
+      if (!sec) return;
+
+      const payload = {
+        sectionKey: sec.sectionKey,
+        title: sec.title,
+        icon: sec.icon,
+        orderIndex: sec.orderIndex,
+        bodyHtml: sec.bodyHtml,
+        calloutText: sec.calloutText,
+        calloutColor: sec.calloutColor,
+        isActive: newStatus
+      };
+
+      try {
+        await api.put(ENDPOINTS.ADMIN_POLICY_SECTION_BY_ID(id), payload);
+        sec.isActive = newStatus;
+        updateStats(cachedSections);
+        showToast(`Section ${newStatus ? 'activated' : 'deactivated'}`);
+      } catch (err) {
+        console.error('Failed to toggle status:', err);
+        alert('Failed to update section status');
+        loadAdminSections();
+      }
+    }
+
+    async function moveSection(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= cachedSections.length) return;
+
+      // Swap elements in cached array
+      const temp = cachedSections[index];
+      cachedSections[index] = cachedSections[targetIndex];
+      cachedSections[targetIndex] = temp;
+
+      // Update orderIndex property sequentially
+      cachedSections.forEach((sec, idx) => {
+        sec.orderIndex = idx;
+      });
+
+      // Render table immediately for responsive UX
+      renderTable(cachedSections);
+
+      // Send list of section IDs in new order to backend via PATCH
+      const orderedIds = cachedSections.map(s => s.id);
+
+      try {
+        await api.patch(ENDPOINTS.ADMIN_POLICY_REORDER(SLUG), { sectionIds: orderedIds });
+        showToast('Section order saved');
+        loadAdminSections();
+      } catch (err) {
+        console.error('Failed to reorder sections:', err);
+        alert(err.message || 'Failed to reorder sections');
+        loadAdminSections();
+      }
+    }
+
+    function openDeleteModal(id) {
+      document.getElementById('deleteSectionId').value = id;
+      deleteModalInstance.show();
+    }
+
+    async function confirmDeleteSection() {
+      const id = document.getElementById('deleteSectionId').value;
+      if (!id) return;
+
+      try {
+        await api.delete(ENDPOINTS.ADMIN_POLICY_SECTION_BY_ID(id));
+        showToast('Section deleted successfully');
+        deleteModalInstance.hide();
+        loadAdminSections();
+      } catch (err) {
+        console.error('Failed to delete section:', err);
+        alert(err.message || 'Failed to delete section');
+      }
+    }
+
+    function showToast(message) {
+      const toastContainer = document.getElementById('adminToastContainer') || createToastContainer();
+      const toastEl = document.createElement('div');
+      toastEl.className = 'toast align-items-center text-white bg-success border-0 show mb-2';
+      toastEl.setAttribute('role', 'alert');
+      toastEl.innerHTML = `
+        <div class="d-flex">
+          <div class="toast-body"><i class="ti ti-check me-2"></i>${message}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>`;
+      toastContainer.appendChild(toastEl);
+      setTimeout(() => toastEl.remove(), 3500);
+    }
+
+    function createToastContainer() {
+      const div = document.createElement('div');
+      div.id = 'adminToastContainer';
+      div.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+      div.style.zIndex = '1090';
+      document.body.appendChild(div);
+      return div;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      if (!str) return '';
+      return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+
+</html>

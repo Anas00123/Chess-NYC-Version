@@ -249,8 +249,12 @@ const api = {
     apiFetch(endpoint, { method: "POST", body: JSON.stringify(body), ...options }),
   put: (endpoint, body) =>
     apiFetch(endpoint, { method: "PUT", body: JSON.stringify(body) }),
-  patch: (endpoint, params) =>
-    apiFetch(endpoint, { method: "PATCH", params }),
+  patch: (endpoint, body, options = {}) =>
+    apiFetch(endpoint, {
+      method: "PATCH",
+      ...(body ? { body: JSON.stringify(body) } : {}),
+      ...options
+    }),
   delete: (endpoint, body) =>
     apiFetch(endpoint, {
       method: "DELETE",

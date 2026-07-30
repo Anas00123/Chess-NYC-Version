@@ -1581,7 +1581,7 @@
         if (state.statusFilter) params.status = state.statusFilter;
         if (state.visibilityFilter) {
           if (state.visibilityFilter === 'navbar') params.isNavbar = true;
-          else if (state.visibilityFilter === 'wwo') params.isWhatWeOffer = true;
+          else if (state.visibilityFilter === 'school') params.isSchool = true;
         }
         if (categoryId) params.categoryId = categoryId;
 
@@ -2223,7 +2223,7 @@
                 <div class="product-row-name">
                   ${escapeHtml(product.name)}
                   ${product.isNavbar ? '<span class="badge bg-info text-dark ms-1" style="font-size:9px; padding:3px 5px;">Navbar</span>' : ''}
-                  ${product.isWhatWeOffer ? '<span class="badge bg-primary ms-1" style="font-size:9px; padding:3px 5px;">WWO</span>' : ''}
+                  ${product.isSchool ? '<span class="badge bg-primary ms-1" style="font-size:9px; padding:3px 5px;">School</span>' : ''}
                 </div>
                 <div class="product-row-sub">/${escapeHtml(product.slug)}</div>
               </div>
@@ -2407,8 +2407,8 @@
           <div class="vpd-fact-value"><i class="ti ${product.isNavbar ? 'ti-circle-check' : 'ti-circle-x'}"></i>${product.isNavbar ? 'Yes' : 'No'}</div>
         </div>
         <div class="vpd-fact">
-          <div class="vpd-fact-label">On homepage?</div>
-          <div class="vpd-fact-value"><i class="ti ${product.isWhatWeOffer ? 'ti-circle-check' : 'ti-circle-x'}"></i>${product.isWhatWeOffer ? 'Yes' : 'No'}</div>
+          <div class="vpd-fact-label">School Program?</div>
+          <div class="vpd-fact-value"><i class="ti ${product.isSchool ? 'ti-circle-check' : 'ti-circle-x'}"></i>${product.isSchool ? 'Yes' : 'No'}</div>
         </div>
         <div class="vpd-fact">
           <div class="vpd-fact-label">Membership plan?</div>

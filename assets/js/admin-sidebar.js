@@ -60,6 +60,8 @@ class AdminSidebar extends HTMLElement {
             </a>
           </li>
           <li><a class="nav-link" href="featured-events.html" data-nav="featured-events"><i class="ti ti-star"></i><span class="nav-text">Featured Events</span></a></li>
+          <li><a class="nav-link" href="discover.html" data-nav="discover"><i class="ti ti-compass"></i><span class="nav-text">Discover Chess NYC</span></a></li>
+          <li><a class="nav-link" href="policy.html" data-nav="policy"><i class="ti ti-shield-lock"></i><span class="nav-text">Privacy Policy</span></a></li>
           <li class="px-4 pt-4 pb-2"><small class="nav-text-label">Account</small></li>
           <li><a class="nav-link text-danger" href="#" id="sidebarLogoutLink"><i class="ti ti-logout"></i><span class="nav-text">Log out</span></a></li>
         </ul>

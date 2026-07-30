@@ -304,10 +304,6 @@
                 <input class="form-check-input" type="checkbox" role="switch" id="categoryIsNavbar">
                 <label class="form-check-label small" for="categoryIsNavbar">Show in Navbar</label>
               </div>
-              <div class="form-check form-switch">
-                <input class="form-check-input" type="checkbox" role="switch" id="categoryIsWhatWeOffer">
-                <label class="form-check-label small" for="categoryIsWhatWeOffer">Show in What We Offer</label>
-              </div>
             </div>
             <div class="mb-1">
               <label class="form-label small fw-semibold">Slug</label>
@@ -355,7 +351,6 @@
       const categorySlugInput = document.getElementById('categorySlug');
       const categoryParentInput = document.getElementById('categoryParent');
       const categoryIsNavbarInput = document.getElementById('categoryIsNavbar');
-      const categoryIsWhatWeOfferInput = document.getElementById('categoryIsWhatWeOffer');
       const categorySubmitBtn = document.getElementById('categorySubmitBtn');
       const categorySubmitLabel = document.getElementById('categorySubmitLabel');
       const categoryFormError = document.getElementById('categoryFormError');
@@ -532,7 +527,6 @@
                   <span class="fw-semibold ms-2">${escapeHtml(c.name)}</span>
                   ${c.active === false ? '<span class="badge bg-secondary-subtle text-secondary border ms-2" style="font-size:10px;">Inactive</span>' : ''}
                   ${c.isNavbar ? '<span class="badge bg-primary text-white border ms-2" style="font-size:10px;">Navbar</span>' : ''}
-                  ${c.isWhatWeOffer ? '<span class="badge bg-success text-white border ms-2" style="font-size:10px;">WWO</span>' : ''}
                 </div>
               </td>
               <td><span class="cat-slug-chip"><i class="ti ti-link"></i> ${escapeHtml(c.slug)}</span></td>
@@ -619,7 +613,6 @@
         categoryForm.reset();
         categoryIdInput.value = '';
         categoryIsNavbarInput.checked = false;
-        categoryIsWhatWeOfferInput.checked = false;
         slugManuallyEdited = false;
         hideFormError();
         categoryModalTitle.innerHTML = '<i class="ti ti-category me-1" style="color:var(--gold-dark);"></i> Add Category';
@@ -647,7 +640,6 @@
         categorySlugInput.value = category.slug;
         categoryParentInput.value = category.parentId || '';
         categoryIsNavbarInput.checked = !!category.isNavbar;
-        categoryIsWhatWeOfferInput.checked = !!category.isWhatWeOffer;
         categoryModalTitle.innerHTML = '<i class="ti ti-pencil me-1" style="color:var(--gold-dark);"></i> Edit Category';
         setSubmitLoading(false);
         addCategoryModal.show();
@@ -683,8 +675,7 @@
           name,
           slug,
           parentId,
-          isNavbar: categoryIsNavbarInput.checked,
-          isWhatWeOffer: categoryIsWhatWeOfferInput.checked
+          isNavbar: categoryIsNavbarInput.checked
         };
 
         const existingId = categoryIdInput.value;

@@ -49,8 +49,8 @@ class SiteFooter extends HTMLElement {
                 <ul class="footer-links">
                   <li><a href="/contact-us.html"><i class="fas fa-chevron-right"></i>Contact Us</a></li>
                   <li><a href="/coaches-corner.html"><i class="fas fa-chevron-right"></i>Coaches Corner</a></li>
-                  <li><a href="/product/discount-deals-vouchers-for-all-programs.html"><i class="fas fa-chevron-right"></i>Season Deals</a></li>
-                  <li><a href="/product/one-time-personal-evaluation.html"><i class="fas fa-chevron-right"></i>Free Evaluation</a></li>
+                  <li><a href="/product/product-detail.html?slug=discount-deals-vouchers-for-all-programs"><i class="fas fa-chevron-right"></i>Season Deals</a></li>
+                  <li><a href="/product/product-detail.html?slug=one-time-evaluation-in-person"><i class="fas fa-chevron-right"></i>One Time Evaluation</a></li>
                 </ul>
               </div>
 

@@ -738,7 +738,7 @@
           </div>
         </div>
         <div class="promo-modal-footer">
-          <a href="/product/discount-deals-vouchers-for-all-programs.html" class="promo-modal-cta"
+          <a href="/product/product-detail.html?slug=discount-deals-vouchers-for-all-programs" class="promo-modal-cta"
             id="promoModalCtaLink">
             View All Deals <i class="fa-solid fa-arrow-right ms-1"></i>
           </a>
@@ -1755,55 +1755,36 @@
     })();
   </script>
 
-  <!-- ── What We Offer Dynamic Loading ── -->
+  <!-- ── Discover Chess NYC Dynamic Loading ── -->
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       const container = document.getElementById('wwoContainer');
       if (!container) return;
 
       try {
-        // The tree endpoint returns elements strictly filtered down to those designated for What We Offer
-        const categoriesTree = await window.api.get(window.ENDPOINTS.CATEGORIES_TREE, { isWhatWeOffer: true }).catch(() => []);
+        const items = await window.api.get(window.ENDPOINTS.DISCOVER_ITEMS).catch(() => []);
 
-        let allItems = [];
-
-        // Flatten the tree into a list of items to display (including subcategories)
-        const extractProducts = (cats) => {
-          cats.forEach(cat => {
-            // Add direct products of this category
-            const products = cat.products || [];
-            products.forEach(prod => {
-              allItems.push({
-                type: 'Program',
-                title: prod.name || prod.productName,
-                link: '/product/product-detail.html?' + (prod.slug ? 'slug=' + prod.slug : 'id=' + (prod.id || prod.productId)),
-                desc: prod.shortDescription || 'Discover this amazing program from Chess NYC.',
-                imgUrl: prod.imageUrl || '/assets/images/shared/placeholder.jpg'
-              });
-            });
-            // Recursively add products from subcategories
-            if (cat.subCategories && cat.subCategories.length > 0) {
-              extractProducts(cat.subCategories);
-            }
-          });
-        };
-
-        extractProducts(categoriesTree);
-
-        if (allItems.length === 0) {
+        if (!items || items.length === 0) {
           container.innerHTML = '<div class="col-12 text-center text-secondary py-4">Check back soon for our latest offerings!</div>';
           return;
         }
 
-        const html = allItems.slice(0, 6).map((item, index) => {
-          // cycle through 1-6 for banner styles
+        const html = items.map((item, index) => {
           const bannerClass = 'wwo-banner-' + ((index % 6) + 1);
+          const title = item.title || 'Chess NYC Program';
+          const link = item.pageLink || '/camps.html';
+          const desc = item.description || 'Discover this amazing program from Chess NYC.';
+          const imgUrl = item.imageUrl || '/assets/images/shared/placeholder.jpg';
+          const categoryName = item.categoryName || 'Program';
+
+          const tagsList = item.tags ? item.tags.split(',') : ['Featured', 'Available Now'];
+          const tagsHtml = tagsList.map(t => `<span class="wwo-tag">${t.trim()}</span>`).join('');
 
           return `
             <div class="col-12 col-md-6 col-lg-4 stagger-item">
-              <a href="${item.link}" class="wwo-card d-block text-decoration-none h-100">
+              <a href="${link}" class="wwo-card d-block text-decoration-none h-100">
                 <div class="wwo-card-banner ${bannerClass} position-relative overflow-hidden">
-                  <img src="${item.imgUrl}" alt="${item.title}"
+                  <img src="${imgUrl}" alt="${title}"
                     class="w-100 h-100 object-fit-cover position-absolute top-0 start-0" style="z-index: 0" />
                   <div class="position-absolute top-0 start-0 w-100 h-100" style="
                         background: linear-gradient(
@@ -1813,14 +1794,13 @@
                         );
                         z-index: 1;
                       "></div>
-                  <span class="wwo-level position-relative" style="z-index: 2">${item.type}</span>
-                  <h5 class="wwo-title position-relative" style="z-index: 2">${item.title}</h5>
+                  <span class="wwo-level position-relative" style="z-index: 2">${categoryName}</span>
+                  <h5 class="wwo-title position-relative" style="z-index: 2">${title}</h5>
                 </div>
                 <div class="wwo-card-body">
-                  <p>${item.desc}</p>
+                  <p>${desc}</p>
                   <div class="wwo-tags">
-                    <span class="wwo-tag">Featured</span>
-                    <span class="wwo-tag">Available Now</span>
+                    ${tagsHtml}
                   </div>
                 </div>
               </a>
@@ -1830,14 +1810,14 @@
 
         container.innerHTML = html;
         requestAnimationFrame(() => {
-          const items = container.querySelectorAll('.stagger-item');
-          items.forEach((item, i) => {
-            item.style.transitionDelay = (i * 90) + 'ms';
-            requestAnimationFrame(() => item.classList.add('visible'));
+          const staggerItems = container.querySelectorAll('.stagger-item');
+          staggerItems.forEach((staggerItem, i) => {
+            staggerItem.style.transitionDelay = (i * 90) + 'ms';
+            requestAnimationFrame(() => staggerItem.classList.add('visible'));
           });
         });
       } catch (err) {
-        console.error('Failed to load What We Offer products:', err);
+        console.error('Failed to load Discover Chess NYC cards:', err);
         container.innerHTML = '<div class="col-12 text-center text-danger py-4">Could not load offerings. Please try again later.</div>';
       }
     });

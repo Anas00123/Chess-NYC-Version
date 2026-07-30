@@ -451,7 +451,7 @@ class SiteHeader extends HTMLElement {
           subMenu.querySelectorAll('.dynamic-static-item').forEach(item => item.remove());
 
           const subs = matchedCat.subCategories || [];
-          
+
           // Products are now pre-filtered by the backend inside the tree
           const directProds = matchedCat.products || [];
 
@@ -466,6 +466,11 @@ class SiteHeader extends HTMLElement {
           html += directProds.map(prod =>
             `<li class="dynamic-static-item"><a href="/product/product-detail.html?${prod.slug ? 'slug=' + prod.slug : 'id=' + (prod.id || prod.productId)}">${escapeHtml(prod.name || prod.productName)}</a></li>`
           ).join('');
+
+          const nStaticKey = norm(staticKey);
+          if (nStaticKey.includes('program') || nStaticKey.includes('school')) {
+            html += `<li class="dynamic-static-item"><a href="/programs/school-specific.html">School-Specific Programs</a></li>`;
+          }
 
           if (html) subMenu.insertAdjacentHTML('beforeend', html);
         });
@@ -490,10 +495,18 @@ class SiteHeader extends HTMLElement {
             const subsHtml = subs.map(sub =>
               `<li><a href="${getCategoryUrl(cat.slug, sub)}">${escapeHtml(sub.name || sub.categoryName)}</a></li>`
             ).join('');
-            
+
             const prodsHtml = directProds.map(prod =>
               `<li><a href="/product/product-detail.html?${prod.slug ? 'slug=' + prod.slug : 'id=' + (prod.id || prod.productId)}">${escapeHtml(prod.name || prod.productName)}</a></li>`
             ).join('');
+
+            // Append School-Specific Programs link after dynamic products for Programs/School categories
+            let schoolSpecificHtml = '';
+            const nCat = norm(catName);
+            const nCatSlug = norm(cat.slug || '');
+            if (nCat.includes('program') || nCat.includes('school') || nCatSlug.includes('program') || nCatSlug.includes('school')) {
+              schoolSpecificHtml = `<li><a href="/programs/school-specific.html">School-Specific Programs</a></li>`;
+            }
 
             menuHtml += `
               <li class="menu-item-has-children position-relative dynamic-cat-item">
@@ -501,6 +514,7 @@ class SiteHeader extends HTMLElement {
                 <ul class="sub-menu">
                   ${subsHtml}
                   ${prodsHtml}
+                  ${schoolSpecificHtml}
                 </ul>
               </li>
             `;

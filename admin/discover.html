@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Discover Chess NYC - Chess NYC Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.35.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/admin.css">
+  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+  <style>
+    .form-switch .form-check-input {
+      width: 2.4rem;
+      height: 1.3rem;
+      cursor: pointer;
+    }
+
+    .form-switch .form-check-input:checked {
+      background-color: var(--purple);
+      border-color: var(--purple);
+    }
+
+    .discover-thumb {
+      width: 56px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--admin-border, #e5e7eb);
+    }
+
+    .tag-pill {
+      background: var(--gold-faint, #fdf8ed);
+      color: var(--gold-dark, #b78103);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .btn-action-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid var(--admin-border, #e5e7eb);
+      background: #fff;
+      color: var(--admin-text, #1e1e2f);
+      transition: all 0.15s ease;
+    }
+
+    .btn-action-icon:hover {
+      background: var(--purple-faint, #f4ecf8);
+      color: var(--purple, #6c2bd9);
+    }
+
+    .product-search-item:hover {
+      background-color: var(--purple-faint, #f4ecf8);
+    }
+
+    /* Upload Dropzone styling matching product add page */
+    .upload-dropzone {
+      position: relative;
+      border: 1.5px dashed rgba(61, 18, 85, 0.35);
+      border-radius: 12px;
+      background: #f4ecf8;
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color .15s, background .15s;
+    }
+
+    .upload-dropzone:hover {
+      border-color: var(--purple, #3d1255);
+      background: rgba(61, 18, 85, 0.08);
+    }
+
+    .upload-dropzone i {
+      font-size: 28px;
+      color: var(--purple, #3d1255);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .upload-dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="overlay" class="overlay"></div>
+
+  <!-- Shared Admin Web Components -->
+  <admin-topbar></admin-topbar>
+  <admin-sidebar active="discover"></admin-sidebar>
+
+  <!-- MAIN CONTENT -->
+  <main id="content" class="content py-10">
+    <div class="container-fluid">
+
+      <!-- Page Header -->
+      <div class="row anim-item anim-delay-1">
+        <div class="col-12">
+          <div class="mb-5 d-flex flex-wrap align-items-end justify-content-between gap-3">
+            <div>
+              <span class="page-heading-eyebrow"><i class="ti ti-compass"></i> Content</span>
+              <h1 class="fs-3 mb-1">Discover Chess NYC</h1>
+              <p class="text-secondary mb-0">Manage dynamic program and offering cards displayed on the homepage.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn-add-new" id="btnCreateItem">
+                <i class="ti ti-plus"></i> Add Discover Card
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Overview -->
+      <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-2">
+          <div class="stat-card stat-card-accent accent-purple">
+            <div class="stat-icon stat-icon--purple"><i class="ti ti-compass"></i></div>
+            <div>
+              <div class="stat-label">Total Cards</div>
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-sub">Configured for Discover section</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-3">
+          <div class="stat-card stat-card-accent accent-green">
+            <div class="stat-icon stat-icon--green"><i class="ti ti-eye"></i></div>
+            <div>
+              <div class="stat-label">Active Cards</div>
+              <div class="stat-value" id="statActive">0</div>
+              <div class="stat-sub">Visible to website visitors</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-4">
+          <div class="stat-card stat-card-accent accent-purple">
+            <div class="stat-icon stat-icon--purple"><i class="ti ti-package"></i></div>
+            <div>
+              <div class="stat-label">Product Links</div>
+              <div class="stat-value" id="statProductLinks">0</div>
+              <div class="stat-sub">Linked to shop products</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 col-12 anim-item anim-delay-5">
+          <div class="stat-card stat-card-accent accent-gold">
+            <div class="stat-icon stat-icon--gold"><i class="ti ti-link"></i></div>
+            <div>
+              <div class="stat-label">Custom Links</div>
+              <div class="stat-value" id="statCustomLinks">0</div>
+              <div class="stat-sub">Direct custom page URLs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discover Cards Table Card -->
+      <div class="table-responsive-card anim-item anim-delay-6">
+        <div class="p-3 border-bottom d-flex align-items-center justify-content-between bg-white">
+          <h6 class="fw-bold mb-0 text-dark"><i class="ti ti-list me-2 style-purple" style="color:var(--purple);"></i> Homepage Card Sequence</h6>
+          <small class="text-secondary"><i class="ti ti-arrows-sort me-1"></i> Use <i class="ti ti-arrow-up"></i> <i class="ti ti-arrow-down"></i> to reorder display sequence</small>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="ps-4" style="width: 80px;">Order</th>
+                <th style="width: 75px;">Image</th>
+                <th>Card Details</th>
+                <th>Category</th>
+                <th>Tags</th>
+                <th class="text-center" style="width: 100px;">Status</th>
+                <th class="text-end pe-4" style="width: 130px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="discoverTableBody">
+              <tr>
+                <td colspan="7" class="text-center py-5 text-secondary">
+                  <div class="spinner-border spinner-border-sm text-purple me-2" role="status"></div>
+                  Loading Discover cards…
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Shared Admin Footer -->
+      <admin-footer></admin-footer>
+
+    </div>
+  </main>
+
+  <!-- Add / Edit Discover Card Modal -->
+  <div class="modal fade" id="discoverModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fw-bold" id="modalTitle">
+            <i class="ti ti-compass me-2 text-purple"></i> Add Discover Card
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="discoverForm">
+          <div class="modal-body p-4">
+            <div id="modalAlert" class="alert d-none mb-3 py-2 px-3 small"></div>
+
+            <div class="row g-3">
+              <!-- Category Select -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Category <span class="text-muted fw-normal">(Optional)</span></label>
+                <select class="form-select" id="formCategory">
+                  <option value="">-- No Category --</option>
+                </select>
+              </div>
+
+              <!-- Link Type Selection -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Link Type Target</label>
+                <select class="form-select" id="formLinkType">
+                  <option value="PRODUCT">Link to Existing Product (Auto-resolves Slug URL)</option>
+                  <option value="CUSTOM">Custom Page Link (e.g. /camps.html)</option>
+                </select>
+              </div>
+
+              <!-- Live Debounced Product Search Picker -->
+              <div class="col-12" id="productPickerGroup">
+                <label class="form-label fw-semibold">Search & Select Product</label>
+                <div class="position-relative">
+                  <!-- Selected Product Chip -->
+                  <div id="selectedProductChip" class="d-none alert alert-light border py-2 px-3 mb-2 d-flex align-items-center justify-content-between">
+                    <div>
+                      <i class="ti ti-package text-purple me-2"></i>
+                      <strong id="selectedProductName" class="text-dark"></strong>
+                      <div class="small text-muted" id="selectedProductSlug"></div>
+                    </div>
+                    <button type="button" class="btn-close btn-sm" id="btnClearProduct" aria-label="Clear selected product"></button>
+                  </div>
+
+                  <input type="hidden" id="formProductId">
+                  <div class="input-group" id="productSearchInputGroup">
+                    <span class="input-group-text bg-white"><i class="ti ti-search text-muted"></i></span>
+                    <input type="text" class="form-control" id="productSearchInput" placeholder="Type product name to search dynamically..." autocomplete="off">
+                  </div>
+
+                  <!-- Live Search Dropdown Suggestions -->
+                  <div id="productSearchResults" class="dropdown-menu w-100 shadow-sm mt-1 p-0" style="max-height:240px; overflow-y:auto; display:none;"></div>
+                </div>
+                <div class="form-text small text-muted mt-1">Searching and selecting a product automatically populates its target URL slug (`/product/product-detail.html?slug=...`).</div>
+              </div>
+
+              <!-- Target Link URL -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Target Link URL</label>
+                <input type="text" class="form-control" id="formPageLink" placeholder="e.g. /product/product-detail.html?slug=after-school-chess or /camps.html" required>
+              </div>
+
+              <!-- Card Title -->
+              <div class="col-md-8">
+                <label class="form-label fw-semibold">Card Title / Program Name</label>
+                <input type="text" class="form-control" id="formTitle" placeholder="e.g. After School Chess" required>
+              </div>
+
+              <!-- Tags -->
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Tags <span class="text-muted fw-normal">(Comma-separated)</span></label>
+                <input type="text" class="form-control" id="formTags" placeholder="e.g. Featured, After School">
+              </div>
+
+              <!-- Description -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Description Summary</label>
+                <textarea class="form-control" id="formDescription" rows="3" placeholder="Short description of this program or offering..."></textarea>
+              </div>
+
+              <!-- Upload Card Photo UI (Matching Product Create Upload Box) -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Upload Card Photo <span class="fw-normal text-muted">(Recommended: PNG, JPG, WEBP)</span></label>
+                
+                <div class="upload-dropzone" id="uploadDropzone">
+                  <i class="ti ti-cloud-upload"></i>
+                  <div class="upload-label fw-bold">Click or drop image here</div>
+                  <div class="upload-sub text-muted">PNG, JPG, WEBP · Uploads directly to media server</div>
+                  <input type="file" id="formImageFile" accept="image/*">
+                </div>
+
+                <input type="hidden" id="formImageUrl">
+
+                <div id="imagePreviewContainer" class="d-none mt-3">
+                  <div class="d-flex align-items-center gap-3 p-2 border rounded bg-white" style="width: fit-content;">
+                    <img id="imagePreview" src="" alt="Preview" style="width: 68px; height: 68px; object-fit: cover; border-radius: 8px;" class="border">
+                    <div>
+                      <div class="fw-semibold text-dark small mb-1" id="imagePreviewText">Photo Uploaded</div>
+                      <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size: 11px;" id="btnRemoveImage">
+                        <i class="ti ti-trash me-1"></i>Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Switch -->
+              <div class="col-12 pt-2">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="formActive" checked>
+                  <label class="form-check-label fw-semibold" for="formActive">Visible on Homepage (Active)</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer bg-light px-4 py-3">
+            <button type="button" class="btn btn-light border px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-purple px-4" id="btnSaveDiscover">
+              <i class="ti ti-device-floppy me-1"></i> Save Card
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content text-center p-4">
+        <div class="text-danger fs-1 mb-2"><i class="ti ti-trash"></i></div>
+        <h5 class="fw-bold mb-2">Delete Card?</h5>
+        <p class="text-secondary small mb-4">Are you sure you want to remove this card from the Discover section?</p>
+        <div class="d-flex justify-content-center gap-2">
+          <button type="button" class="btn btn-light border btn-sm px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger btn-sm px-3" id="btnConfirmDelete">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Libraries & Web Components -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/admin-topbar.js"></script>
+  <script src="/assets/js/admin-sidebar.js"></script>
+  <script src="/assets/js/admin-footer.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const discoverTableBody = document.getElementById('discoverTableBody');
+      const discoverModalEl = document.getElementById('discoverModal');
+      const discoverModal = new bootstrap.Modal(discoverModalEl);
+      const deleteModalEl = document.getElementById('deleteModal');
+      const deleteModal = new bootstrap.Modal(deleteModalEl);
+
+      const formCategory = document.getElementById('formCategory');
+      const formLinkType = document.getElementById('formLinkType');
+      const productPickerGroup = document.getElementById('productPickerGroup');
+      const formProductId = document.getElementById('formProductId');
+      const productSearchInput = document.getElementById('productSearchInput');
+      const productSearchInputGroup = document.getElementById('productSearchInputGroup');
+      const productSearchResults = document.getElementById('productSearchResults');
+      const selectedProductChip = document.getElementById('selectedProductChip');
+      const selectedProductName = document.getElementById('selectedProductName');
+      const selectedProductSlug = document.getElementById('selectedProductSlug');
+      const btnClearProduct = document.getElementById('btnClearProduct');
+
+      const formPageLink = document.getElementById('formPageLink');
+      const formTitle = document.getElementById('formTitle');
+      const formTags = document.getElementById('formTags');
+      const formDescription = document.getElementById('formDescription');
+      const formImageUrl = document.getElementById('formImageUrl');
+      const formImageFile = document.getElementById('formImageFile');
+      const uploadDropzone = document.getElementById('uploadDropzone');
+      const btnRemoveImage = document.getElementById('btnRemoveImage');
+      const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+      const imagePreview = document.getElementById('imagePreview');
+      const formActive = document.getElementById('formActive');
+      const modalAlert = document.getElementById('modalAlert');
+
+      let discoverItems = [];
+      let activeEditId = null;
+      let activeDeleteId = null;
+
+      // Debounce utility
+      function debounce(func, wait = 300) {
+        let timeout;
+        return function (...args) {
+          clearTimeout(timeout);
+          timeout = setTimeout(() => func.apply(this, args), wait);
+        };
+      }
+
+      // Fetch Categories for Dropdown
+      async function loadCategories() {
+        try {
+          const res = await api.get(ENDPOINTS.CATEGORIES, { page: 0, size: 500, sortBy: 'name', sortDir: 'asc' }).catch(() => []);
+          const catList = res?.content || res?.data?.content || (Array.isArray(res) ? res : []);
+          formCategory.innerHTML = '<option value="">-- No Category --</option>' + 
+            catList.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+        } catch (err) {
+          console.error("Failed to load category dropdown:", err);
+        }
+      }
+
+      // Link Type Toggle Logic
+      formLinkType.addEventListener('change', () => {
+        if (formLinkType.value === 'PRODUCT') {
+          productPickerGroup.classList.remove('d-none');
+        } else {
+          productPickerGroup.classList.add('d-none');
+          clearProductSelection();
+        }
+      });
+
+      // Live Debounced Product Search
+      const performProductSearch = debounce(async (query) => {
+        if (!query || query.trim().length === 0) {
+          productSearchResults.style.display = 'none';
+          return;
+        }
+        productSearchResults.innerHTML = '<div class="p-3 text-center text-muted small"><span class="spinner-border spinner-border-sm me-2 text-purple"></span>Searching products...</div>';
+        productSearchResults.style.display = 'block';
+
+        try {
+          const res = await api.get(ENDPOINTS.PRODUCTS, { search: query, size: 20 });
+          const list = res?.content || res?.data?.content || (Array.isArray(res) ? res : []);
+
+          if (list.length === 0) {
+            productSearchResults.innerHTML = '<div class="p-3 text-center text-muted small">No products found matching "' + escapeHtml(query) + '"</div>';
+            return;
+          }
+
+          productSearchResults.innerHTML = list.map(p => `
+            <button type="button" class="dropdown-item d-flex align-items-center gap-2 py-2 px-3 border-bottom product-search-item" data-id="${p.id}" data-name="${escapeHtml(p.name)}" data-slug="${escapeHtml(p.slug)}" data-img="${escapeHtml(p.imageUrl || '')}" data-desc="${escapeHtml(p.shortDescription || p.description || '')}">
+              <img src="${p.imageUrl || '/assets/images/shared/placeholder.jpg'}" style="width:34px; height:34px; object-fit:cover; border-radius:4px;" alt="">
+              <div class="flex-grow-1 text-truncate">
+                <div class="fw-semibold text-dark text-truncate" style="font-size:13px;">${escapeHtml(p.name)}</div>
+                <div class="text-muted" style="font-size:11px;">slug: ${escapeHtml(p.slug)}</div>
+              </div>
+              <span class="badge bg-light text-dark border" style="font-size:11px;">$${(p.price || 0).toFixed(2)}</span>
+            </button>
+          `).join('');
+        } catch (err) {
+          productSearchResults.innerHTML = '<div class="p-3 text-center text-danger small">Error searching: ' + escapeHtml(err.message) + '</div>';
+        }
+      }, 300);
+
+      productSearchInput.addEventListener('input', (e) => performProductSearch(e.target.value));
+
+      productSearchResults.addEventListener('click', (e) => {
+        const item = e.target.closest('.product-search-item');
+        if (item) {
+          selectProduct({
+            id: Number(item.dataset.id),
+            name: item.dataset.name,
+            slug: item.dataset.slug,
+            imageUrl: item.dataset.img,
+            description: item.dataset.desc
+          });
+          productSearchResults.style.display = 'none';
+          productSearchInput.value = '';
+        }
+      });
+
+      function selectProduct(prod) {
+        formProductId.value = prod.id;
+        selectedProductName.textContent = prod.name;
+        selectedProductSlug.textContent = `/product/product-detail.html?slug=${prod.slug}`;
+        selectedProductChip.classList.remove('d-none');
+        productSearchInputGroup.classList.add('d-none');
+
+        formPageLink.value = `/product/product-detail.html?slug=${prod.slug}`;
+        if (!formTitle.value) formTitle.value = prod.name;
+        if (!formDescription.value && prod.description) formDescription.value = prod.description;
+        if (!formImageUrl.value && prod.imageUrl) {
+          formImageUrl.value = prod.imageUrl;
+          updateImagePreview();
+        }
+      }
+
+      function clearProductSelection() {
+        formProductId.value = '';
+        selectedProductChip.classList.add('d-none');
+        productSearchInputGroup.classList.remove('d-none');
+        productSearchInput.value = '';
+      }
+
+      btnClearProduct.addEventListener('click', clearProductSelection);
+
+      // Close search dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!productPickerGroup.contains(e.target)) {
+          productSearchResults.style.display = 'none';
+        }
+      });
+
+      // Image Dropzone & File Upload
+      formImageFile.addEventListener('change', async () => {
+        if (!formImageFile.files.length) return;
+        const formData = new FormData();
+        formData.append('files', formImageFile.files[0]);
+        try {
+          uploadDropzone.style.opacity = '0.5';
+          const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+          const headers = {};
+          if (token) headers['Authorization'] = 'Bearer ' + token;
+
+          const res = await fetch(API_BASE_URL + '/api/upload/multiple', {
+            method: 'POST',
+            headers: headers,
+            body: formData
+          });
+          const data = await res.json();
+          if (data.urls && data.urls.length) {
+            formImageUrl.value = data.urls[0];
+            updateImagePreview();
+          }
+        } catch (err) {
+          alert('Failed to upload image: ' + err.message);
+        } finally {
+          uploadDropzone.style.opacity = '1';
+        }
+      });
+
+      formImageUrl.addEventListener('input', updateImagePreview);
+      function updateImagePreview() {
+        const val = formImageUrl.value.trim();
+        if (val) {
+          imagePreview.src = val;
+          imagePreviewContainer.classList.remove('d-none');
+        } else {
+          imagePreviewContainer.classList.add('d-none');
+        }
+      }
+
+      btnRemoveImage.addEventListener('click', () => {
+        formImageUrl.value = '';
+        formImageFile.value = '';
+        imagePreviewContainer.classList.add('d-none');
+      });
+
+      // Load Discover Items
+      async function loadDiscoverItems() {
+        try {
+          discoverItems = await api.get(ENDPOINTS.ADMIN_DISCOVER_ITEMS);
+          renderTable();
+          updateStats();
+        } catch (err) {
+          discoverTableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">Error loading discover cards: ${escapeHtml(err.message)}</td></tr>`;
+        }
+      }
+
+      function updateStats() {
+        document.getElementById('statTotal').textContent = discoverItems.length;
+        document.getElementById('statActive').textContent = discoverItems.filter(i => i.active).length;
+        document.getElementById('statProductLinks').textContent = discoverItems.filter(i => i.productId).length;
+        document.getElementById('statCustomLinks').textContent = discoverItems.filter(i => !i.productId).length;
+      }
+
+      function renderTable() {
+        if (!discoverItems || discoverItems.length === 0) {
+          discoverTableBody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-secondary">No discover cards found. Click "Add Discover Card" to create one.</td></tr>`;
+          return;
+        }
+
+        discoverTableBody.innerHTML = discoverItems.map((item, index) => {
+          const isFirst = index === 0;
+          const isLast = index === discoverItems.length - 1;
+          const isProduct = !!item.productId;
+          const categoryName = item.categoryName ? `<span class="badge bg-light text-dark border">${escapeHtml(item.categoryName)}</span>` : '<span class="text-secondary small">-</span>';
+          const linkBadge = isProduct 
+            ? `<span class="badge bg-primary-subtle text-primary border ms-2" style="font-size:11px;"><i class="ti ti-package me-1"></i>Product (${escapeHtml(item.productSlug || 'slug')})</span>` 
+            : `<span class="badge bg-warning-subtle text-dark border ms-2" style="font-size:11px;"><i class="ti ti-link me-1"></i>Custom Link</span>`;
+
+          const tagsHtml = item.tags 
+            ? item.tags.split(',').map(t => `<span class="tag-pill me-1">${escapeHtml(t.trim())}</span>`).join('') 
+            : '<span class="text-secondary small">-</span>';
+
+          return `
+            <tr>
+              <td class="ps-4">
+                <div class="d-flex align-items-center gap-1">
+                  <button class="btn-action-icon btn-move-up" data-id="${item.id}" ${isFirst ? 'disabled style="opacity:0.4;"' : ''} title="Move Up"><i class="ti ti-arrow-up"></i></button>
+                  <button class="btn-action-icon btn-move-down" data-id="${item.id}" ${isLast ? 'disabled style="opacity:0.4;"' : ''} title="Move Down"><i class="ti ti-arrow-down"></i></button>
+                </div>
+              </td>
+              <td>
+                <img src="${escapeHtml(item.imageUrl || '/assets/images/shared/placeholder.jpg')}" class="discover-thumb" alt="${escapeHtml(item.title)}">
+              </td>
+              <td>
+                <div class="fw-bold text-dark d-flex align-items-center flex-wrap gap-1">${escapeHtml(item.title)} ${linkBadge}</div>
+                <div class="text-secondary small text-truncate" style="max-width: 340px;">${escapeHtml(item.description || '')}</div>
+              </td>
+              <td>${categoryName}</td>
+              <td>${tagsHtml}</td>
+              <td class="text-center">
+                <div class="form-check form-switch d-inline-block">
+                  <input class="form-check-input btn-toggle-active" type="checkbox" role="switch" data-id="${item.id}" ${item.active ? 'checked' : ''}>
+                </div>
+              </td>
+              <td class="text-end pe-4">
+                <button class="btn-action-icon me-1 btn-edit" data-id="${item.id}" title="Edit"><i class="ti ti-pencil text-primary"></i></button>
+                <button class="btn-action-icon btn-delete" data-id="${item.id}" title="Delete"><i class="ti ti-trash text-danger"></i></button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Event delegation for Table Actions
+      discoverTableBody.addEventListener('click', async (e) => {
+        const btnEdit = e.target.closest('.btn-edit');
+        const btnDelete = e.target.closest('.btn-delete');
+        const btnMoveUp = e.target.closest('.btn-move-up');
+        const btnMoveDown = e.target.closest('.btn-move-down');
+
+        if (btnEdit) {
+          const id = Number(btnEdit.dataset.id);
+          openEditModal(id);
+        } else if (btnDelete) {
+          activeDeleteId = Number(btnDelete.dataset.id);
+          deleteModal.show();
+        } else if (btnMoveUp) {
+          const id = Number(btnMoveUp.dataset.id);
+          moveItem(id, -1);
+        } else if (btnMoveDown) {
+          const id = Number(btnMoveDown.dataset.id);
+          moveItem(id, 1);
+        }
+      });
+
+      discoverTableBody.addEventListener('change', async (e) => {
+        const btnToggle = e.target.closest('.btn-toggle-active');
+        if (btnToggle) {
+          const id = Number(btnToggle.dataset.id);
+          try {
+            await api.patch(ENDPOINTS.ADMIN_DISCOVER_TOGGLE(id));
+            await loadDiscoverItems();
+          } catch (err) {
+            alert('Failed to toggle status: ' + err.message);
+            btnToggle.checked = !btnToggle.checked;
+          }
+        }
+      });
+
+      async function moveItem(id, direction) {
+        const index = discoverItems.findIndex(i => i.id === id);
+        if (index < 0) return;
+        const newIndex = index + direction;
+        if (newIndex < 0 || newIndex >= discoverItems.length) return;
+
+        const reordered = [...discoverItems];
+        const [moved] = reordered.splice(index, 1);
+        reordered.splice(newIndex, 0, moved);
+
+        const itemIds = reordered.map(i => i.id);
+        try {
+          await api.patch(ENDPOINTS.ADMIN_DISCOVER_REORDER, { itemIds });
+          await loadDiscoverItems();
+        } catch (err) {
+          alert('Failed to reorder: ' + err.message);
+        }
+      }
+
+      // Create Button
+      document.getElementById('btnCreateItem').addEventListener('click', () => {
+        activeEditId = null;
+        document.getElementById('modalTitle').innerHTML = '<i class="ti ti-compass me-2 text-purple"></i> Add Discover Card';
+        document.getElementById('discoverForm').reset();
+        modalAlert.classList.add('d-none');
+        imagePreviewContainer.classList.add('d-none');
+        formLinkType.value = 'PRODUCT';
+        productPickerGroup.classList.remove('d-none');
+        clearProductSelection();
+        discoverModal.show();
+      });
+
+      async function openEditModal(id) {
+        const item = discoverItems.find(i => i.id === id);
+        if (!item) return;
+
+        activeEditId = id;
+        document.getElementById('modalTitle').innerHTML = '<i class="ti ti-pencil me-2 text-purple"></i> Edit Discover Card';
+        modalAlert.classList.add('d-none');
+
+        formTitle.value = item.title || '';
+        formDescription.value = item.description || '';
+        formImageUrl.value = item.imageUrl || '';
+        formTags.value = item.tags || '';
+        formPageLink.value = item.pageLink || '';
+        formCategory.value = item.categoryId || '';
+        formActive.checked = !!item.active;
+
+        if (item.productId) {
+          formLinkType.value = 'PRODUCT';
+          productPickerGroup.classList.remove('d-none');
+          selectProduct({
+            id: item.productId,
+            name: item.productName || 'Product #' + item.productId,
+            slug: item.productSlug || '',
+            imageUrl: item.imageUrl,
+            description: item.description
+          });
+        } else {
+          formLinkType.value = 'CUSTOM';
+          productPickerGroup.classList.add('d-none');
+          clearProductSelection();
+        }
+
+        updateImagePreview();
+        discoverModal.show();
+      }
+
+      // Save Form Submission
+      document.getElementById('discoverForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        modalAlert.classList.add('d-none');
+
+        const title = formTitle.value.trim();
+        const description = formDescription.value.trim();
+        const imageUrl = formImageUrl.value.trim();
+        const tags = formTags.value.trim();
+        const pageLink = formPageLink.value.trim();
+        const categoryId = formCategory.value ? Number(formCategory.value) : null;
+        const linkType = formLinkType.value;
+        const productId = (linkType === 'PRODUCT' && formProductId.value) ? Number(formProductId.value) : null;
+        const active = formActive.checked;
+
+        if (!title || !imageUrl || !pageLink) {
+          modalAlert.textContent = 'Please fill out Title, upload a Card Photo, and select a Target Link URL.';
+          modalAlert.className = 'alert alert-danger mb-3 py-2 px-3 small';
+          modalAlert.classList.remove('d-none');
+          return;
+        }
+
+        const payload = {
+          title,
+          description,
+          imageUrl,
+          tags,
+          pageLink,
+          categoryId,
+          productId,
+          active
+        };
+
+        const btnSave = document.getElementById('btnSaveDiscover');
+        btnSave.disabled = true;
+        btnSave.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Saving...';
+
+        try {
+          if (activeEditId) {
+            await api.put(ENDPOINTS.ADMIN_DISCOVER_ITEM_BY_ID(activeEditId), payload);
+          } else {
+            await api.post(ENDPOINTS.ADMIN_DISCOVER_ITEMS, payload);
+          }
+          discoverModal.hide();
+          await loadDiscoverItems();
+        } catch (err) {
+          modalAlert.textContent = 'Error saving card: ' + err.message;
+          modalAlert.className = 'alert alert-danger mb-3 py-2 px-3 small';
+          modalAlert.classList.remove('d-none');
+        } finally {
+          btnSave.disabled = false;
+          btnSave.innerHTML = '<i class="ti ti-device-floppy me-1"></i> Save Card';
+        }
+      });
+
+      // Confirm Delete
+      document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
+        if (!activeDeleteId) return;
+        try {
+          await api.delete(ENDPOINTS.ADMIN_DISCOVER_ITEM_BY_ID(activeDeleteId));
+          deleteModal.hide();
+          await loadDiscoverItems();
+        } catch (err) {
+          alert('Failed to delete card: ' + err.message);
+        }
+      });
+
+      function escapeHtml(str) {
+        return (str || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      }
+
+      await loadCategories();
+      await loadDiscoverItems();
+    });
+  </script>
+</body>
+
+</html>
