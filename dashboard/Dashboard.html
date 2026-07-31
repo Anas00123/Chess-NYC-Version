@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +12,7 @@
   <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
   <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
 </head>
+
 <body class="ds-body">
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/api.js"></script>
@@ -32,17 +34,18 @@
 
       <!-- ── Stat cards ── -->
       <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3 ds-animate ds-delay-1">
+        <div class="col-md-4 ds-animate ds-delay-1">
           <a href="/dashboard/orders.html" class="ds-stat-card ds-stat-card--orders h-100 text-decoration-none d-block">
             <div class="ds-stat-icon ds-stat-icon--purple">
               <i class="fas fa-box"></i>
             </div>
             <div class="ds-stat-value" id="dashOrderCount">—</div>
-            <div class="ds-stat-label">Orders</div>
+            <div class="ds-stat-label">Total Orders</div>
           </a>
         </div>
-        <div class="col-6 col-lg-3 ds-animate ds-delay-2">
-          <a href="/dashboard/profile.html" class="ds-stat-card ds-stat-card--students h-100 text-decoration-none d-block">
+        <div class="col-md-4 ds-animate ds-delay-2">
+          <a href="/dashboard/profile.html"
+            class="ds-stat-card ds-stat-card--students h-100 text-decoration-none d-block">
             <div class="ds-stat-icon ds-stat-icon--green">
               <i class="fas fa-user-graduate"></i>
             </div>
@@ -50,16 +53,7 @@
             <div class="ds-stat-label">Students</div>
           </a>
         </div>
-        <div class="col-6 col-lg-3 ds-animate ds-delay-3">
-          <a href="/dashboard/coupons.html" class="ds-stat-card ds-stat-card--coupons h-100 text-decoration-none d-block">
-            <div class="ds-stat-icon ds-stat-icon--gold">
-              <i class="fas fa-tag"></i>
-            </div>
-            <div class="ds-stat-value" id="dashCouponCount">—</div>
-            <div class="ds-stat-label">Coupons</div>
-          </a>
-        </div>
-        <div class="col-6 col-lg-3 ds-animate ds-delay-4">
+        <div class="col-md-4 ds-animate ds-delay-3">
           <a href="/dashboard/orders.html" class="ds-stat-card ds-stat-card--spent h-100 text-decoration-none d-block">
             <div class="ds-stat-icon ds-stat-icon--pink">
               <i class="fas fa-dollar-sign"></i>
@@ -71,7 +65,9 @@
       </div>
 
       <!-- ── Quick links ── -->
-      <h3 class="fw-800 mb-3" style="color:var(--ds-purple-deep,#1e0a3c);font-size:1.1rem;font-weight:800;letter-spacing:-0.01em;">Quick Links</h3>
+      <h3 class="fw-800 mb-3"
+        style="color:var(--ds-purple-deep,#1e0a3c);font-size:1.1rem;font-weight:800;letter-spacing:-0.01em;">Quick Links
+      </h3>
       <div class="row g-3 mb-5">
         <div class="col-sm-6 col-lg-4 ds-animate ds-delay-1">
           <a href="/dashboard/orders.html" class="ds-quick-card text-decoration-none h-100">
@@ -101,26 +97,19 @@
           </a>
         </div>
         <div class="col-sm-6 col-lg-4 ds-animate ds-delay-1">
-          <a href="/dashboard/coupons.html" class="ds-quick-card text-decoration-none h-100">
-            <div class="ds-quick-icon" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)"><i class="fas fa-tag"></i></div>
-            <div>
-              <div class="ds-quick-card-title">Coupons</div>
-              <div class="ds-quick-card-sub">View available discounts</div>
-            </div>
-          </a>
-        </div>
-        <div class="col-sm-6 col-lg-4 ds-animate ds-delay-2">
           <a href="/product/shop.html" class="ds-quick-card text-decoration-none h-100">
-            <div class="ds-quick-icon" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fas fa-chess-knight"></i></div>
+            <div class="ds-quick-icon" style="background:linear-gradient(135deg,#10b981,#34d399)"><i
+                class="fas fa-chess-knight"></i></div>
             <div>
               <div class="ds-quick-card-title">Browse Programs</div>
               <div class="ds-quick-card-sub">Find your next chess class</div>
             </div>
           </a>
         </div>
-        <div class="col-sm-6 col-lg-4 ds-animate ds-delay-3">
+        <div class="col-sm-6 col-lg-4 ds-animate ds-delay-2">
           <a href="/dashboard/account-details.html" class="ds-quick-card text-decoration-none h-100">
-            <div class="ds-quick-icon" style="background:linear-gradient(135deg,#ec4899,#f472b6)"><i class="fas fa-gear"></i></div>
+            <div class="ds-quick-icon" style="background:linear-gradient(135deg,#ec4899,#f472b6)"><i
+                class="fas fa-gear"></i></div>
             <div>
               <div class="ds-quick-card-title">Account Settings</div>
               <div class="ds-quick-card-sub">Password & profile info</div>
@@ -131,8 +120,11 @@
 
       <!-- ── Newly added programs ── -->
       <div class="d-flex justify-content-between align-items-center mb-3 ds-animate">
-        <h3 style="color:var(--ds-purple-deep,#1e0a3c);font-size:1.1rem;font-weight:800;letter-spacing:-0.01em;margin:0;">Newly Added Programs</h3>
-        <a href="/product/shop.html" class="text-decoration-none" style="color:#7c3aed;font-size:0.875rem;font-weight:700;">
+        <h3
+          style="color:var(--ds-purple-deep,#1e0a3c);font-size:1.1rem;font-weight:800;letter-spacing:-0.01em;margin:0;">
+          Newly Added Programs</h3>
+        <a href="/product/shop.html" class="text-decoration-none"
+          style="color:#7c3aed;font-size:0.875rem;font-weight:700;">
           View All <i class="fas fa-arrow-right ms-1"></i>
         </a>
       </div>
@@ -147,65 +139,62 @@
 
   <script src="/assets/bootstrap/bootstrap.js"></script>
   <script>
-  (function () {
-    function fmt(n) { return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    (function () {
+      function fmt(n) { return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
-    function countUp(el, target, isPrice) {
-      const start = performance.now();
-      const duration = 900;
-      const step = ts => {
-        const progress = Math.min((ts - start) / duration, 1);
-        const val = Math.round(progress * target);
-        if (isPrice) {
-          el.textContent = fmt(progress * target);
-        } else {
-          el.textContent = val;
-        }
-        if (progress < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
+      function countUp(el, target, isPrice) {
+        const start = performance.now();
+        const duration = 900;
+        const step = ts => {
+          const progress = Math.min((ts - start) / duration, 1);
+          const val = Math.round(progress * target);
+          if (isPrice) {
+            el.textContent = fmt(progress * target);
+          } else {
+            el.textContent = val;
+          }
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
 
-    function escHtml(s) {
-      return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    }
+      function escHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
 
-    document.addEventListener('DOMContentLoaded', async () => {
-      try {
-        const [orders, students, coupons, productsData] = await Promise.all([
-          api.get(ENDPOINTS.ORDERS, { page: 0, size: 5000 }).catch(() => []),
-          api.get(ENDPOINTS.STUDENTS).catch(() => []),
-          api.get(ENDPOINTS.COUPONS, null, { silent401: true }).catch(() => []),
-          api.get(ENDPOINTS.PRODUCTS, { status: 'ACTIVE', page: 0, size: 3, sortBy: 'createdAt', sortDir: 'desc' }, { silent401: true }).catch(() => null)
-        ]);
+      document.addEventListener('DOMContentLoaded', async () => {
+        try {
+          const [orders, students, productsData] = await Promise.all([
+            api.get(ENDPOINTS.ORDERS, { page: 0, size: 5000 }).catch(() => []),
+            api.get(ENDPOINTS.STUDENTS).catch(() => []),
+            api.get(ENDPOINTS.PRODUCTS, { status: 'ACTIVE', page: 0, size: 3, sortBy: 'createdAt', sortDir: 'desc' }, { silent401: true }).catch(() => null)
+          ]);
 
-        const orderData     = orders.data || orders;
-        const orderList     = Array.isArray(orderData.content) ? orderData.content : (Array.isArray(orders) ? orders : []);
-        const studentList   = Array.isArray(students) ? students : [];
-        const activeCoupons = (Array.isArray(coupons) ? coupons : []).filter(c => c.active);
-        const paidOrders    = orderList.filter(o => o.status === 'PAID' || o.status === 'COMPLETED');
-        const totalSpent    = paidOrders.reduce((s, o) => s + (o.totalAmount || 0), 0);
+          const orderData = orders.data || orders;
+          const orderList = Array.isArray(orderData.content) ? orderData.content : (Array.isArray(orders) ? orders : []);
+          const studentList = Array.isArray(students) ? students : [];
+          const paidOrders = orderList.filter(o => o.status === 'PAID' || o.status === 'COMPLETED');
+          const totalSpent = paidOrders.reduce((s, o) => s + (o.totalAmount || 0), 0);
 
-        countUp(document.getElementById('dashOrderCount'),   orderList.length,     false);
-        countUp(document.getElementById('dashStudentCount'), studentList.length,   false);
-        countUp(document.getElementById('dashCouponCount'),  activeCoupons.length, false);
-        countUp(document.getElementById('dashTotalSpent'),   totalSpent,           true);
+          countUp(document.getElementById('dashOrderCount'), orderList.length, false);
+          countUp(document.getElementById('dashStudentCount'), studentList.length, false);
+          countUp(document.getElementById('dashTotalSpent'), totalSpent, true);
 
-        const welcomeText = studentList.length
-          ? `You have ${studentList.length} student${studentList.length !== 1 ? 's' : ''} enrolled and ${orderList.length} order${orderList.length !== 1 ? 's' : ''}.`
-          : `You have ${orderList.length} order${orderList.length !== 1 ? 's' : ''}. Browse our programs to get started!`;
-        document.getElementById('dashWelcomeText').textContent = welcomeText;
+          const welcomeText = studentList.length
+            ? `You have ${studentList.length} student${studentList.length !== 1 ? 's' : ''} enrolled and ${orderList.length} order${orderList.length !== 1 ? 's' : ''}.`
+            : `You have ${orderList.length} order${orderList.length !== 1 ? 's' : ''}. Browse our programs to get started!`;
+          document.getElementById('dashWelcomeText').textContent = welcomeText;
 
-        // Programs
-        const rc = document.getElementById('recentProgramsContainer');
-        if (productsData?.content?.length) {
-          rc.innerHTML = productsData.content.map((p, i) => `
+          // Programs
+          const rc = document.getElementById('recentProgramsContainer');
+          if (productsData?.content?.length) {
+            rc.innerHTML = productsData.content.map((p, i) => `
             <div class="col-sm-6 col-lg-4 ds-animate" style="animation-delay:${i * 0.1}s">
               <div class="ds-program-card h-100">
                 <div class="ds-program-thumb">
-                  ${p.imageUrl 
-                    ? `<img src="${escHtml(p.imageUrl)}" alt="${escHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;">` 
-                    : `<i class="fas fa-chess-knight"></i>`}
+                  ${p.imageUrl
+                ? `<img src="${escHtml(p.imageUrl)}" alt="${escHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;">`
+                : `<i class="fas fa-chess-knight"></i>`}
                 </div>
                 <div class="ds-program-body">
                   <span class="ds-program-badge">${escHtml(p.categoryName || 'Program')}</span>
@@ -219,15 +208,16 @@
               </div>
             </div>
           `).join('');
-        } else {
-          rc.innerHTML = '<div class="col-12"><div class="ds-empty-state"><i class="fas fa-chess-board"></i><p>No programs found.</p></div></div>';
-        }
+          } else {
+            rc.innerHTML = '<div class="col-12"><div class="ds-empty-state"><i class="fas fa-chess-board"></i><p>No programs found.</p></div></div>';
+          }
 
-      } catch (err) {
-        document.getElementById('dashWelcomeText').textContent = 'Could not load dashboard data.';
-      }
-    });
-  })();
+        } catch (err) {
+          document.getElementById('dashWelcomeText').textContent = 'Could not load dashboard data.';
+        }
+      });
+    })();
   </script>
 </body>
+
 </html>

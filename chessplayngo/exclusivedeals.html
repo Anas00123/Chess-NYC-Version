@@ -837,38 +837,31 @@
  
     const subInput = document.getElementById("subscribeEmail");
  
-    subBtn.addEventListener("click", () => {
- 
+    subBtn.addEventListener("click", async () => {
       const v = subInput.value.trim();
- 
       if (v && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
- 
-        subBtn.innerHTML = '<i class="fa-solid fa-check"></i> Subscribed!';
- 
-        subBtn.classList.add("success");
- 
-        subInput.value = "";
- 
-        setTimeout(() => {
- 
-          subBtn.innerHTML =
- 
-            '<i class="fa-solid fa-paper-plane"></i> Subscribe';
- 
-          subBtn.classList.remove("success");
- 
-        }, 3000);
- 
+        subBtn.disabled = true;
+        subBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+        try {
+          const res = await window.api.post(window.ENDPOINTS.NEWSLETTER.SUBSCRIBE, { email: v });
+          const isAlready = res?.message?.toLowerCase().includes("already");
+          subBtn.innerHTML = isAlready ? '<i class="fa-solid fa-circle-info"></i> Already Subscribed' : '<i class="fa-solid fa-check"></i> Subscribed!';
+          subBtn.classList.add("success");
+          subInput.value = "";
+          setTimeout(() => {
+            subBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Subscribe';
+            subBtn.classList.remove("success");
+            subBtn.disabled = false;
+          }, 3000);
+        } catch (err) {
+          subBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Subscribe';
+          subBtn.disabled = false;
+        }
       } else {
- 
         subInput.style.borderColor = "#ef4444";
- 
         subInput.focus();
- 
         setTimeout(() => (subInput.style.borderColor = ""), 1800);
- 
       }
- 
     });
  
     /* ── Dynamic Vouchers ── */
@@ -971,28 +964,33 @@
     loadDeals();
  
     /* ── Scroll reveal ── */
- 
-    const obs = new IntersectionObserver(
- 
-      (entries) =>
- 
-        entries.forEach((e) => {
- 
-          if (e.isIntersecting) {
- 
-            e.target.classList.add("visible");
- 
-            obs.unobserve(e.target);
- 
-          }
- 
-        }),
- 
-      { threshold: 0.12 },
- 
-    );
- 
-    document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    function initScrollReveal() {
+      const els = document.querySelectorAll(".reveal:not(.visible)");
+      if (!els.length) return;
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const obs = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.01, rootMargin: "100px 0px" }
+      );
+      els.forEach((el) => obs.observe(el));
+    }
+
+    document.addEventListener("DOMContentLoaded", initScrollReveal);
+    initScrollReveal();
+
+    // Fail-safe timer to ensure content is never left blank
+    setTimeout(() => {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+    }, 800);
  
     /* ── Checkout Logic ── */
  

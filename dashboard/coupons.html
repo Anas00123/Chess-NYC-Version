@@ -1,127 +1,13 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coupons | Chess NYC</title>
-  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
-  <link rel="stylesheet" href="/assets/css/dashboard-shell.css" />
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+  <title>Redirecting… | Chess NYC</title>
+  <meta http-equiv="refresh" content="0;url=/dashboard/dashboard.html" />
+  <script>window.location.href = "/dashboard/dashboard.html";</script>
 </head>
-<body class="ds-body">
-  <script src="/assets/js/config.js"></script>
-  <script src="/assets/js/api.js"></script>
-  <script src="/components/dashboard-shell.js" defer></script>
-  <dashboard-shell active="coupons" page-title="Coupons"></dashboard-shell>
 
-  <main class="py-4 px-3 px-md-4">
-    <div class="container-fluid">
+<body></body>
 
-      <div class="ds-card p-4 ds-animate">
-        <div class="mb-4">
-          <h2 class="ds-section-title mb-1">Available Coupons</h2>
-          <p class="text-muted mb-0" style="font-size:0.875rem;">Discounts and promo codes active on your account.</p>
-        </div>
-
-        <div class="row g-3" id="couponsList">
-          <div class="col-12 text-center py-5">
-            <div class="spinner-border spinner-border-sm me-2" style="color:#7c3aed;" role="status"></div>
-            <span class="text-muted" style="font-size:0.875rem;">Loading coupons…</span>
-          </div>
-        </div>
-
-        <div class="ds-empty-state d-none" id="couponsEmpty">
-          <i class="fas fa-tag"></i>
-          <p class="fw-bold mb-1" style="color:#374151;">No coupons available</p>
-          <p class="text-muted small mb-0">Check back later for exclusive discounts and promos.</p>
-        </div>
-      </div>
-
-    </div>
-  </main>
-
-  <script src="/assets/bootstrap/bootstrap.js"></script>
-  <script>
-  (function() {
-    function esc(s) { return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-    function fmtDate(iso) {
-      if (!iso) return 'No expiry';
-      return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-    }
-
-    function copyCoupon(code, btn) {
-      navigator.clipboard.writeText(code).then(() => {
-        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-        btn.style.background = '#10b981';
-        btn.style.color = '#fff';
-        setTimeout(() => {
-          btn.innerHTML = '<i class="fas fa-copy"></i> Copy Code';
-          btn.style.background = '';
-          btn.style.color = '';
-        }, 2000);
-      }).catch(() => {
-        btn.textContent = code;
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      const list = document.getElementById('couponsList');
-      try {
-        const coupons = await api.get(ENDPOINTS.COUPONS, null, { silent401: true });
-        const active  = (Array.isArray(coupons) ? coupons : []).filter(c => c.active);
-
-        if (!active.length) {
-          list.innerHTML = '';
-          document.getElementById('couponsEmpty').classList.remove('d-none');
-          return;
-        }
-
-        const GRADIENTS = [
-          'linear-gradient(135deg, #7c3aed 0%, #a855f7 100%)',
-          'linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)',
-          'linear-gradient(135deg, #10b981 0%, #34d399 100%)',
-          'linear-gradient(135deg, #ec4899 0%, #f472b6 100%)',
-        ];
-
-        list.innerHTML = active.map((c, i) => {
-          const isPct    = c.discountType === 'PERCENTAGE';
-          const valueTxt = isPct ? `${c.discountValue}%` : `$${Number(c.discountValue).toFixed(0)}`;
-          const gradient = GRADIENTS[i % GRADIENTS.length];
-
-          return `
-            <div class="col-sm-6 col-xl-4 ds-animate" style="animation-delay:${i * 0.07}s;">
-              <div class="ds-coupon-card">
-                <div class="ds-coupon-value-block" style="background:${gradient};">
-                  <div class="value">${esc(valueTxt)}</div>
-                  <div class="off">OFF</div>
-                </div>
-                <div class="ds-coupon-info">
-                  <div class="ds-coupon-code">${esc(c.code)}</div>
-                  <div class="ds-coupon-meta">
-                    ${isPct ? 'Percentage discount' : 'Fixed amount discount'}
-                    ${c.expiryDate ? ' · Expires ' + fmtDate(c.expiryDate) : ' · No expiry'}
-                  </div>
-                  <button class="ds-coupon-copy-btn" data-code="${esc(c.code)}">
-                    <i class="fas fa-copy"></i> Copy Code
-                  </button>
-                </div>
-              </div>
-            </div>`;
-        }).join('');
-
-        document.querySelectorAll('.ds-coupon-copy-btn').forEach(btn => {
-          btn.addEventListener('click', () => copyCoupon(btn.dataset.code, btn));
-        });
-
-      } catch (err) {
-        list.innerHTML = `<div class="col-12 text-center text-danger py-4" style="font-size:0.875rem;">
-          Failed to load coupons: ${esc(err.message)}
-        </div>`;
-      }
-    });
-  })();
-  </script>
-</body>
 </html>

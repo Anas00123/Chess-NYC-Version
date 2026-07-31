@@ -8550,7 +8550,7 @@ input.btn-check {
        SECTION HEADER (reusable)
     ══════════════════════════════ */
 .sec-header {
-  
+
   padding: 2.5rem 1rem 1.5rem;
 }
 
@@ -10834,7 +10834,7 @@ a.loc-card-link:hover .loc-directions-hint {
   pointer-events: none;
 }
 
-.oc-hero > .container,
+.oc-hero>.container,
 .oc-hero .container {
   position: relative;
   z-index: 1;
@@ -10907,6 +10907,7 @@ a.loc-card-link:hover .loc-directions-hint {
 .oc-hero-cta:hover i {
   transform: translateX(4px);
 }
+
 /* ------ Section header ------ */
 
 .oc-section-title {
@@ -16956,21 +16957,23 @@ body>.join-section {
 /* ════════════════ Chess Game for Discount widget ════════════════ */
 
 .cgd-section {
-  background: var(--purple-deep);
-  color: #fff;
-  padding-block: 4rem;
-  margin-bottom: 10px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  color: #1e293b;
+  padding-block: 4.5rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .cgd-title {
   font-size: clamp(24px, 4vw, 34px);
   font-weight: 900;
   margin-bottom: 8px;
+  color: #1e0a3c;
 }
 
 .cgd-subtitle {
-  font-size: 14px;
-  color: #b8b8b8;
+  font-size: 15px;
+  color: #64748b;
   margin-bottom: 2rem;
 }
 
@@ -16985,31 +16988,40 @@ body>.join-section {
 
 .cgd-turn {
   font-size: 13.5px;
-  color: var(--gold);
+  color: #475569;
   font-weight: 700;
   letter-spacing: 0.03em;
+  background: #ffffff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .cgd-turn strong {
-  color: #fff;
+  color: #57058b;
+  font-weight: 800;
 }
 
 .cgd-newgame-btn {
-  background: var(--gold);
-  color: #1a1a1a;
+  background: linear-gradient(135deg, #57058b, #7c3aed);
+  color: #ffffff;
   border: none;
-  border-radius: 6px;
-  padding: 0.5rem 1.1rem;
+  border-radius: 20px;
+  padding: 0.5rem 1.3rem;
   font-size: 13px;
   font-weight: 800;
   font-family: "Montserrat", Arial, sans-serif;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 4px 12px rgba(87, 5, 139, 0.25);
+  transition: all 0.2s ease;
 }
 
 .cgd-newgame-btn:hover {
-  background: var(--gold-dark);
+  background: linear-gradient(135deg, #470473, #6d28d9);
+  color: #ffffff;
   transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(87, 5, 139, 0.35);
 }
 
 .cgd-board {
@@ -17018,10 +17030,10 @@ body>.join-section {
   grid-template-rows: repeat(8, minmax(32px, 60px));
   width: fit-content;
   margin: 0 auto;
-  border: 3px solid var(--gold-dark);
-  border-radius: 6px;
+  border: 4px solid #57058b;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 40px rgba(30, 10, 60, 0.15);
 }
 
 .cgd-square {
@@ -17082,8 +17094,9 @@ body>.join-section {
 
 .cgd-hint {
   margin-top: 1.25rem;
-  font-size: 13px;
-  color: #999;
+  font-size: 13.5px;
+  color: #64748b;
+  font-weight: 600;
 }
 
 /* Modal */
@@ -17097,11 +17110,11 @@ body>.join-section {
   justify-content: center;
   padding: 1rem;
 }
- 
+
 .cgd-modal-overlay.cgd-show {
   display: flex;
 }
- 
+
 .cgd-modal {
   background: #fff;
   border-radius: 14px;
@@ -17112,44 +17125,44 @@ body>.join-section {
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
   font-family: "Montserrat", Arial, sans-serif;
 }
- 
+
 .cgd-modal-header {
   padding: 1.5rem 1.75rem 1.35rem;
   color: #fff;
   background: var(--purple);
   border-bottom: 3px solid var(--gold);
 }
- 
+
 .cgd-modal-header--win {
   background: var(--purple);
   border-bottom: 3px solid var(--gold);
 }
- 
+
 .cgd-modal-header--end {
   background: var(--purple);
   border-bottom: 3px solid var(--gold);
 }
- 
+
 .cgd-modal-title {
   font-size: 20px;
   font-weight: 800;
   margin-bottom: 6px;
   color: #fff;
 }
- 
+
 .cgd-modal-text {
   font-size: 13.5px;
   margin: 0;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.45;
 }
- 
+
 .cgd-modal-body {
   padding: 1.75rem 1.5rem;
   background: #fff;
   color: #333;
 }
- 
+
 .cgd-discount-circle {
   width: 130px;
   height: 130px;
@@ -17163,18 +17176,18 @@ body>.join-section {
   justify-content: center;
   box-shadow: 0 8px 24px rgba(232, 85, 46, 0.4);
 }
- 
+
 .cgd-discount-pct {
   font-size: 28px;
   font-weight: 900;
 }
- 
+
 .cgd-discount-label {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.05em;
 }
- 
+
 .cgd-modal-footer {
   display: flex;
   gap: 12px;
@@ -17182,7 +17195,7 @@ body>.join-section {
   background: #fff;
   padding-top: 0.2rem;
 }
- 
+
 .cgd-claim-btn,
 .cgd-close-btn {
   flex: 1;
@@ -17199,36 +17212,36 @@ body>.join-section {
   align-items: center;
   justify-content: center;
 }
- 
+
 .cgd-claim-btn {
   background: var(--gold);
   color: var(--purple-deep);
 }
- 
+
 .cgd-claim-btn:hover {
   background: var(--gold-dark);
   color: var(--purple-deep);
   transform: translateY(-1px);
 }
- 
+
 .cgd-close-btn {
   background: var(--purple-deep);
   color: #fff;
 }
- 
+
 .cgd-close-btn:hover {
   background: var(--purple);
   color: #fff;
   transform: translateY(-1px);
 }
- 
+
 @media (max-width: 480px) {
   .cgd-board {
     grid-template-columns: repeat(8, minmax(28px, 40px));
     grid-template-rows: repeat(8, minmax(28px, 40px));
   }
 }
- 
+
 /* ========================================================================= */
 /* MINI CART STYLES */
 /* ========================================================================= */

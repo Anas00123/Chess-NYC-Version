@@ -2,455 +2,467 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Document</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
 
-  <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
-  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <!-- Custom (only what Bootstrap can't do) -->
-  <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="icon" type="image/png" href="/assets/images/shared/favicon.png" />
+    <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Custom (only what Bootstrap can't do) -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
 
-  <style>
-    /* ═══════ Great Move Toast ═══════ */
-    .cgd-toast-container {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      pointer-events: none;
-    }
+    <style>
+        /* ═══════ Great Move Toast ═══════ */
+        .cgd-toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
 
-    .cgd-toast {
-      background: linear-gradient(135deg, var(--purple, #57058b), var(--purple-deep, #5b2d84));
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 10px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-      font-weight: 600;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      opacity: 0;
-      transform: translateX(40px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      border-left: 4px solid var(--gold, #edb12d);
-      max-width: 320px;
-    }
+        .cgd-toast {
+            background: linear-gradient(135deg, var(--purple, #57058b), var(--purple-deep, #5b2d84));
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            border-left: 4px solid var(--gold, #edb12d);
+            max-width: 320px;
+        }
 
-    .cgd-toast.cgd-toast--show {
-      opacity: 1;
-      transform: translateX(0);
-    }
+        .cgd-toast.cgd-toast--show {
+            opacity: 1;
+            transform: translateX(0);
+        }
 
-    .cgd-toast .cgd-toast-icon {
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
+        .cgd-toast .cgd-toast-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
 
-    @media (max-width: 480px) {
-      .cgd-toast-container {
-        left: 12px;
-        right: 12px;
-        top: 12px;
-      }
+        @media (max-width: 480px) {
+            .cgd-toast-container {
+                left: 12px;
+                right: 12px;
+                top: 12px;
+            }
 
-      .cgd-toast {
-        max-width: none;
-      }
-    }
+            .cgd-toast {
+                max-width: none;
+            }
+        }
 
-    /* ═══════ Rules Panel ═══════ */
-    .cgd-rules-card {
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-      padding: 22px;
-      text-align: left;
-      height: 100%;
-    }
+        /* ═══════ Rules Panel ═══════ */
+        .cgd-rules-card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            padding: 22px;
+            text-align: left;
+            height: 100%;
+        }
 
-    .cgd-rules-title {
-      font-weight: 700;
-      color: var(--purple, #57058b);
-      margin-bottom: 4px;
-    }
+        .cgd-rules-title {
+            font-weight: 700;
+            color: var(--purple, #57058b);
+            margin-bottom: 4px;
+        }
 
-    .cgd-rules-sub {
-      font-size: 0.85rem;
-      color: #6c757d;
-      margin-bottom: 16px;
-    }
+        .cgd-rules-sub {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 16px;
+        }
 
-    .cgd-rules-accordion .accordion-button {
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--purple-deep, #5b2d84);
-      background: #faf6ff;
-    }
+        .cgd-rules-accordion .accordion-button {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--purple-deep, #5b2d84);
+            background: #faf6ff;
+        }
 
-    .cgd-rules-accordion .accordion-button:not(.collapsed) {
-      background: var(--purple, #57058b);
-      color: #fff;
-    }
+        .cgd-rules-accordion .accordion-button:not(.collapsed) {
+            background: var(--purple, #57058b);
+            color: #fff;
+        }
 
-    .cgd-rules-accordion .accordion-button:focus {
-      box-shadow: none;
-    }
+        .cgd-rules-accordion .accordion-button:focus {
+            box-shadow: none;
+        }
 
-    .cgd-rules-accordion .accordion-body {
-      font-size: 0.87rem;
-      color: #444;
-      line-height: 1.55;
-    }
+        .cgd-rules-accordion .accordion-body {
+            font-size: 0.87rem;
+            color: #444;
+            line-height: 1.55;
+        }
 
-    .cgd-engine-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: #6c757d;
-      margin-top: 14px;
-    }
+        .cgd-engine-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: #6c757d;
+            margin-top: 14px;
+        }
 
-    .cgd-engine-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #adb5bd;
-    }
+        .cgd-engine-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #adb5bd;
+        }
 
-    .cgd-engine-dot--ready {
-      background: #2ecc71;
-    }
+        .cgd-engine-dot--ready {
+            background: #2ecc71;
+        }
 
-    .cgd-engine-dot--fallback {
-      background: #f0ad4e;
-    }
-  </style>
+        .cgd-engine-dot--fallback {
+            background: #f0ad4e;
+        }
+    </style>
 </head>
 
 <body>
-  <script src="/components/page-loader.js"></script>
-  <page-loader></page-loader>
+    <script src="/components/page-loader.js"></script>
+    <page-loader></page-loader>
 
-  <site-header></site-header>
+    <site-header></site-header>
 
-  <header class="contact-header header-transparent">
-    <div class="container d-flex flex-column align-items-center text-center">
-      <h1 class="hero-content">Contact</h1>
-    </div>
-  </header>
+    <header class="contact-header header-transparent">
+        <div class="container d-flex flex-column align-items-center text-center">
+            <h1 class="hero-content">Contact</h1>
+        </div>
+    </header>
 
-  <section class="get-in-touch py-5 ">
-    <div class="container py-lg-4">
-      <div class="row g-4 g-lg-5 align-items-center">
-        <!-- LEFT -->
-        <div class="col-12 col-lg-5">
-          <p class="git-label">GET IN TOUCH</p>
-          <h2 class="git-heading">Get In Touch</h2>
-          <p class="git-desc">
-            Chess NYC has been there to support families by providing a
-            variety of Chess opportunities through our unique online platform.
-          </p>
+    <!-- ═══════ Interactive Chessboard Challenge ═══════ -->
+    <section class="cgd-section py-5">
+        <div class="container text-center">
+            <span class="hp-eyebrow-badge mb-2 d-inline-block">AI ENGINE PRACTICE</span>
+            <h2 class="cgd-title">Interactive Chessboard</h2>
+            <p class="cgd-subtitle">Challenge the Chess NYC AI Engine and test your skills live!</p>
 
-          <div class="git-info-list">
-            <div class="git-info-item">
-              <div class="git-icon">
-                <i class="fa-solid fa-location-dot"></i>
-              </div>
-              <div>
-                <p class="git-info-title">Head Office</p>
-                <p class="git-info-text">
-                  Village Chess @ SoHo 108 Wooster Street #C2<br />New York,
-                  NY 10012
-                </p>
-              </div>
+            <div class="row g-4 g-lg-5 justify-content-center align-items-start mt-2">
+                <!-- BOARD (left) -->
+                <div class="col-12 col-lg-7">
+                    <div class="cgd-meta">
+                        <span class="cgd-turn">Turn: <strong id="cgdTurnText">White</strong></span>
+                        <button class="cgd-newgame-btn" id="cgdNewGame" type="button">New Game</button>
+                    </div>
+
+                    <div class="cgd-board" id="cgdBoard" aria-label="Chess board"></div>
+
+                    <p class="cgd-hint" id="cgdHint">Move the pieces to start!</p>
+
+                    <div class="cgd-engine-status" id="cgdEngineStatus">
+                        <span class="cgd-engine-dot" id="cgdEngineDot"></span>
+                        <span id="cgdEngineStatusText">Loading chess engine…</span>
+                    </div>
+                </div>
+
+                <!-- RULES (right) -->
+                <div class="col-12 col-lg-5 text-start">
+                    <div class="cgd-rules-card">
+                        <p class="cgd-rules-title mb-1">How To Play</p>
+                        <p class="cgd-rules-sub">You're White. Play your best strategy to checkmate the AI!</p>
+
+                        <div class="accordion cgd-rules-accordion" id="cgdRulesAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#cgdRulePieces">
+                                        How Each Piece Moves
+                                    </button>
+                                </h2>
+                                <div id="cgdRulePieces" class="accordion-collapse collapse"
+                                    data-bs-parent="#cgdRulesAccordion">
+                                    <div class="accordion-body">
+                                        <strong>Pawn</strong> — moves forward one square (two on its first move),
+                                        captures diagonally.<br />
+                                        <strong>Knight</strong> — moves in an L-shape (2+1 squares), can jump over
+                                        pieces.<br />
+                                        <strong>Bishop</strong> — moves any number of squares diagonally.<br />
+                                        <strong>Rook</strong> — moves any number of squares horizontally or
+                                        vertically.<br />
+                                        <strong>Queen</strong> — combines the rook and bishop; any direction, any
+                                        distance.<br />
+                                        <strong>King</strong> — moves one square in any direction.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#cgdRuleCheck">
+                                        Check &amp; Checkmate
+                                    </button>
+                                </h2>
+                                <div id="cgdRuleCheck" class="accordion-collapse collapse"
+                                    data-bs-parent="#cgdRulesAccordion">
+                                    <div class="accordion-body">
+                                        Your king is in <strong>check</strong> when it's under attack — you must move
+                                        out of
+                                        check immediately. If there's no legal way to escape, it's
+                                        <strong>checkmate</strong>
+                                        and the game ends.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#cgdRuleSpecial">
+                                        Special Moves
+                                    </button>
+                                </h2>
+                                <div id="cgdRuleSpecial" class="accordion-collapse collapse"
+                                    data-bs-parent="#cgdRulesAccordion">
+                                    <div class="accordion-body">
+                                        <strong>Castling</strong> — king and rook move together for safety, if neither
+                                        has
+                                        moved and the squares between them are empty and not under attack.<br />
+                                        <strong>En Passant</strong> — a special pawn capture that can happen right after
+                                        an
+                                        opponent's pawn moves two squares past yours.<br />
+                                        <strong>Promotion</strong> — a pawn reaching the far end of the board becomes a
+                                        queen
+                                        (or another piece of your choice).
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#cgdRuleWin">
+                                        AI Engine Challenge
+                                    </button>
+                                </h2>
+                                <div id="cgdRuleWin" class="accordion-collapse collapse"
+                                    data-bs-parent="#cgdRulesAccordion">
+                                    <div class="accordion-body">
+                                        Outsmart the AI engine with tactful plays. If the AI gets you, hit New Game and try again!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="git-info-item">
-              <div class="git-icon"><i class="fa-solid fa-envelope"></i></div>
-              <div>
-                <p class="git-info-title">Email Us</p>
-                <a href="mailto:info@chessnyc.com" class="git-info-text git-link">info@chessnyc.com</a>
-              </div>
+        </div>
+
+        <!-- WIN modal -->
+        <div class="cgd-modal-overlay" id="cgdWinModal">
+            <div class="cgd-modal">
+                <div class="cgd-modal-header cgd-modal-header--win">
+                    <p class="cgd-modal-title">🏆 VICTORY! YOU WON! 🏆</p>
+                    <p class="cgd-modal-text">Outstanding checkmate! You defeated the Chess NYC AI engine.</p>
+                </div>
+                <div class="cgd-modal-footer">
+                    <button class="cgd-claim-btn" id="cgdClaimBtn" type="button">Play Again</button>
+                    <button class="cgd-close-btn" id="cgdCloseWin" type="button">Close</button>
+                </div>
             </div>
-            <div class="git-info-item">
-              <div class="git-icon"><i class="fa-solid fa-phone"></i></div>
-              <div>
-                <p class="git-info-title">Let's Talk</p>
-                <a href="tel:+12124758130" class="git-info-text git-link">+1(212) 475-8130</a>
-              </div>
+        </div>
+
+        <!-- LOSE / DRAW modal -->
+        <div class="cgd-modal-overlay" id="cgdEndModal">
+            <div class="cgd-modal">
+                <div class="cgd-modal-header cgd-modal-header--end">
+                    <p class="cgd-modal-title" id="cgdEndTitle">Good Game!</p>
+                    <p class="cgd-modal-text" id="cgdEndText">The AI got you this time. Give it another shot!</p>
+                </div>
+                <div class="cgd-modal-footer">
+                    <button class="cgd-claim-btn" id="cgdTryAgainBtn" type="button">Try Again</button>
+                    <button class="cgd-close-btn" id="cgdCloseEnd" type="button">Close</button>
+                </div>
             </div>
-            <div class="git-info-item">
-              <div class="git-icon">
-                <i class="fa-solid fa-paper-plane"></i>
-              </div>
-              <div>
-                <p class="git-info-title">Mailing Address</p>
-                <p class="git-info-text">
-                  Chess NYC 99 Wall Street Suite 363<br />New York, New York,
-                  10005
-                </p>
-              </div>
+        </div>
+    </section>
+
+    <!-- ═══════ Contact Form & Information Section ═══════ -->
+    <section class="get-in-touch py-5 ">
+        <div class="container py-lg-4">
+            <div class="row g-4 g-lg-5 align-items-center">
+                <!-- LEFT -->
+                <div class="col-12 col-lg-5">
+                    <p class="git-label">GET IN TOUCH</p>
+                    <h2 class="git-heading">Get In Touch</h2>
+                    <p class="git-desc">
+                        Chess NYC has been there to support families by providing a
+                        variety of Chess opportunities through our unique online platform.
+                    </p>
+
+                    <div class="git-info-list">
+                        <div class="git-info-item">
+                            <div class="git-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="git-info-title">Head Office</p>
+                                <p class="git-info-text">
+                                    Village Chess @ SoHo 108 Wooster Street #C2<br />New York,
+                                    NY 10012
+                                </p>
+                            </div>
+                        </div>
+                        <div class="git-info-item">
+                            <div class="git-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <p class="git-info-title">Email Us</p>
+                                <a href="mailto:info@chessnyc.com" class="git-info-text git-link">info@chessnyc.com</a>
+                            </div>
+                        </div>
+                        <div class="git-info-item">
+                            <div class="git-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <p class="git-info-title">Let's Talk</p>
+                                <a href="tel:+12124758130" class="git-info-text git-link">+1(212) 475-8130</a>
+                            </div>
+                        </div>
+                        <div class="git-info-item">
+                            <div class="git-icon">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </div>
+                            <div>
+                                <p class="git-info-title">Mailing Address</p>
+                                <p class="git-info-text">
+                                    Chess NYC 99 Wall Street Suite 363<br />New York, New York,
+                                    10005
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="col-12 col-lg-7">
+                    <div class="git-card">
+                        <h3 class="git-card-title">Send Us a Message</h3>
+                        <p class="git-card-subtitle">
+                            We'll get back to you within 24 hours.
+                        </p>
+
+                        <form id="contactForm" method="post">
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <label class="git-form-label">Name <span class="text-danger">*</span></label>
+                                    <div class="git-input-wrap">
+                                        <input type="text" class="git-input" id="contactName"
+                                            placeholder="Your full name" required />
+                                        <i class="fa-solid fa-user git-input-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <label class="git-form-label">Email <span class="text-danger">*</span></label>
+                                    <div class="git-input-wrap">
+                                        <input type="email" class="git-input" id="contactEmail"
+                                            placeholder="your@email.com" required />
+                                        <i class="fa-solid fa-envelope git-input-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="git-form-label">Subject <span class="text-danger">*</span></label>
+                                    <div class="git-input-wrap">
+                                        <input type="text" class="git-input" id="contactSubject"
+                                            placeholder="How can we help?" required />
+                                        <i class="fa-solid fa-tag git-input-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="git-form-label">Message</label>
+                                    <div class="git-input-wrap textarea-wrap">
+                                        <textarea class="git-input git-textarea" id="contactMessage"
+                                            placeholder="Write your message here..." required></textarea>
+                                        <i class="fa-solid fa-message git-input-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 mt-1">
+                                    <div id="contactFormStatus" class="mb-3"></div>
+                                    <button type="submit" class="git-btn" id="contactSubmitBtn">
+                                        <i class="fa-solid fa-paper-plane"></i> SEND MESSAGE
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
+    </section>
 
-        <!-- RIGHT -->
-        <div class="col-12 col-lg-7">
-          <div class="git-card">
-            <h3 class="git-card-title">Send Us a Message</h3>
-            <p class="git-card-subtitle">
-              We'll get back to you within 24 hours.
-            </p>
-
-            <form id="contactForm" method="post">
-              <div class="row g-3">
-                <div class="col-12 col-sm-6">
-                  <label class="git-form-label">Name <span class="text-danger">*</span></label>
-                  <div class="git-input-wrap">
-                    <input type="text" class="git-input" id="contactName" placeholder="Your full name" required />
-                    <i class="fa-solid fa-user git-input-icon"></i>
-                  </div>
-                </div>
-
-                <div class="col-12 col-sm-6">
-                  <label class="git-form-label">Email <span class="text-danger">*</span></label>
-                  <div class="git-input-wrap">
-                    <input type="email" class="git-input" id="contactEmail" placeholder="your@email.com" required />
-                    <i class="fa-solid fa-envelope git-input-icon"></i>
-                  </div>
-                </div>
-
-                <div class="col-12">
-                  <label class="git-form-label">Subject <span class="text-danger">*</span></label>
-                  <div class="git-input-wrap">
-                    <input type="text" class="git-input" id="contactSubject" placeholder="How can we help?" required />
-                    <i class="fa-solid fa-tag git-input-icon"></i>
-                  </div>
-                </div>
-
-                <div class="col-12">
-                  <label class="git-form-label">Message</label>
-                  <div class="git-input-wrap textarea-wrap">
-                    <textarea class="git-input git-textarea" id="contactMessage"
-                      placeholder="Write your message here..." required></textarea>
-                    <i class="fa-solid fa-message git-input-icon"></i>
-                  </div>
-                </div>
-
-                <div class="col-12 mt-1">
-                  <div id="contactFormStatus" class="mb-3"></div>
-                  <button type="submit" class="git-btn" id="contactSubmitBtn">
-                    <i class="fa-solid fa-paper-plane"></i> SEND MESSAGE
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ Chess Game for Discount ═══════ -->
-  <section class="cgd-section py-5">
-    <div class="container text-center">
-      <h2 class="hp-eyebrow-badge fs-lg-3 fs-6">Chess Game for discount</h2>
-      <p class="cgd-subtitle">Play and unlock exclusive discounts on our chess courses.</p>
-
-      <div class="row g-4 g-lg-5 justify-content-center align-items-start mt-2">
-        <!-- BOARD (left) -->
-        <div class="col-12 col-lg-7">
-          <div class="cgd-meta">
-            <span class="cgd-turn">Turn: <strong id="cgdTurnText">White</strong></span>
-            <button class="cgd-newgame-btn" id="cgdNewGame" type="button">New Game</button>
-          </div>
-
-          <div class="cgd-board" id="cgdBoard" aria-label="Chess board"></div>
-
-          <p class="cgd-hint" id="cgdHint">Move the pieces to start!</p>
-
-          <div class="cgd-engine-status" id="cgdEngineStatus">
-            <span class="cgd-engine-dot" id="cgdEngineDot"></span>
-            <span id="cgdEngineStatusText">Loading chess engine…</span>
-          </div>
-        </div>
-
-        <!-- RULES (right) -->
-        <div class="col-12 col-lg-5 text-start">
-          <div class="cgd-rules-card">
-            <p class="cgd-rules-title mb-1">How To Play</p>
-            <p class="cgd-rules-sub">You're White. Beat the AI to unlock 25% off.</p>
-
-            <div class="accordion cgd-rules-accordion" id="cgdRulesAccordion">
-              <div class="accordion-item">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#cgdRulePieces">
-                    How Each Piece Moves
-                  </button>
-                </h2>
-                <div id="cgdRulePieces" class="accordion-collapse collapse" data-bs-parent="#cgdRulesAccordion">
-                  <div class="accordion-body">
-                    <strong>Pawn</strong> — moves forward one square (two on its first move), captures diagonally.<br />
-                    <strong>Knight</strong> — moves in an L-shape (2+1 squares), can jump over pieces.<br />
-                    <strong>Bishop</strong> — moves any number of squares diagonally.<br />
-                    <strong>Rook</strong> — moves any number of squares horizontally or vertically.<br />
-                    <strong>Queen</strong> — combines the rook and bishop; any direction, any distance.<br />
-                    <strong>King</strong> — moves one square in any direction.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#cgdRuleCheck">
-                    Check &amp; Checkmate
-                  </button>
-                </h2>
-                <div id="cgdRuleCheck" class="accordion-collapse collapse" data-bs-parent="#cgdRulesAccordion">
-                  <div class="accordion-body">
-                    Your king is in <strong>check</strong> when it's under attack — you must move out of
-                    check immediately. If there's no legal way to escape, it's <strong>checkmate</strong>
-                    and the game ends.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#cgdRuleSpecial">
-                    Special Moves
-                  </button>
-                </h2>
-                <div id="cgdRuleSpecial" class="accordion-collapse collapse" data-bs-parent="#cgdRulesAccordion">
-                  <div class="accordion-body">
-                    <strong>Castling</strong> — king and rook move together for safety, if neither has
-                    moved and the squares between them are empty and not under attack.<br />
-                    <strong>En Passant</strong> — a special pawn capture that can happen right after an
-                    opponent's pawn moves two squares past yours.<br />
-                    <strong>Promotion</strong> — a pawn reaching the far end of the board becomes a queen
-                    (or another piece of your choice).
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#cgdRuleWin">
-                    Winning The Discount
-                  </button>
-                </h2>
-                <div id="cgdRuleWin" class="accordion-collapse collapse" data-bs-parent="#cgdRulesAccordion">
-                  <div class="accordion-body">
-                    Checkmate the AI to unlock a 25% discount code. A draw or loss just means — try again!
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- WIN modal -->
-    <div class="cgd-modal-overlay" id="cgdWinModal">
-      <div class="cgd-modal">
-        <div class="cgd-modal-header cgd-modal-header--win">
-          <p class="cgd-modal-title">🎉 YOU WON! 🎉</p>
-          <p class="cgd-modal-text">Amazing! You've defeated the AI. Congratulations on your victory!</p>
-        </div>
-        <div class="cgd-modal-body">
-          <div class="cgd-discount-circle">
-            <span class="cgd-discount-pct">25%</span>
-            <span class="cgd-discount-label">OFF DISCOUNT</span>
-          </div>
-        </div>
-        <div class="cgd-modal-footer">
-          <button class="cgd-claim-btn" id="cgdClaimBtn" type="button">Claim Discount</button>
-          <button class="cgd-close-btn" id="cgdCloseWin" type="button">Close</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- LOSE / DRAW modal -->
-    <div class="cgd-modal-overlay" id="cgdEndModal">
-      <div class="cgd-modal">
-        <div class="cgd-modal-header cgd-modal-header--end">
-          <p class="cgd-modal-title" id="cgdEndTitle">Good Game!</p>
-          <p class="cgd-modal-text" id="cgdEndText">The AI got you this time. Give it another shot!</p>
-        </div>
-        <div class="cgd-modal-footer">
-          <button class="cgd-claim-btn" id="cgdTryAgainBtn" type="button">Try Again</button>
-          <button class="cgd-close-btn" id="cgdCloseEnd" type="button">Close</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <site-footer></site-footer>
+    <site-footer></site-footer>
 
 
-  <script src="/components/scroll-to-top.js" defer></script>
-  <script src="/components/site-header.js"></script>
-  <script src="/components/site-footer.js"></script>
-  <script src="/assets/js/config.js"></script>
-  <script src="/assets/js/api.js"></script>
-  <script src="/assets/js/chess-widget.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"></script>
+    <script src="/components/scroll-to-top.js" defer></script>
+    <script src="/components/site-header.js"></script>
+    <script src="/components/site-footer.js"></script>
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/chess-widget.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const form = document.getElementById("contactForm");
-      const statusDiv = document.getElementById("contactFormStatus");
-      const submitBtn = document.getElementById("contactSubmitBtn");
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("contactForm");
+            const statusDiv = document.getElementById("contactFormStatus");
+            const submitBtn = document.getElementById("contactSubmitBtn");
 
-      if (form) {
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          statusDiv.innerHTML = "";
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SENDING...';
+            if (form) {
+                form.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    statusDiv.innerHTML = "";
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SENDING...';
 
-          const payload = {
-            name: document.getElementById("contactName").value.trim(),
-            email: document.getElementById("contactEmail").value.trim(),
-            subject: document.getElementById("contactSubject").value.trim(),
-            message: document.getElementById("contactMessage").value.trim()
-          };
+                    const payload = {
+                        name: document.getElementById("contactName").value.trim(),
+                        email: document.getElementById("contactEmail").value.trim(),
+                        subject: document.getElementById("contactSubject").value.trim(),
+                        message: document.getElementById("contactMessage").value.trim()
+                    };
 
-          try {
-            // POST to /api/contact using api.js wrapper
-            await api.post(ENDPOINTS.CONTACT, payload);
+                    try {
+                        // POST to /api/contact using api.js wrapper
+                        await api.post(ENDPOINTS.CONTACT, payload);
 
-            statusDiv.innerHTML = '<div class="alert alert-success py-2 mb-0">Your message has been sent successfully. We will get back to you soon!</div>';
-            form.reset();
-          } catch (err) {
-            console.error("Contact form error:", err);
-            const errMsg = err.message || "Something went wrong. Please try again later.";
-            statusDiv.innerHTML = `<div class="alert alert-danger py-2 mb-0">${errMsg}</div>`;
-          } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> SEND MESSAGE';
-          }
+                        statusDiv.innerHTML = '<div class="alert alert-success py-2 mb-0">Your message has been sent successfully. We will get back to you soon!</div>';
+                        form.reset();
+                    } catch (err) {
+                        console.error("Contact form error:", err);
+                        const errMsg = err.message || "Something went wrong. Please try again later.";
+                        statusDiv.innerHTML = `<div class="alert alert-danger py-2 mb-0">${errMsg}</div>`;
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> SEND MESSAGE';
+                    }
+                });
+            }
         });
-      }
-    });
-  </script>
+    </script>
 
-  <script>/* ════════════════ Chess Game for Discount widget — v4 ════════════════
+    <script>/* ════════════════ Chess Game for Discount widget — v4 ════════════════
 User plays White. Bot plays Black using a REAL chess engine (Stockfish,
 via WebAssembly Worker loaded from CDN) instead of the old homemade
 minimax. This means the bot's moves are always sound engine logic —
@@ -465,493 +477,491 @@ breaks — just plays weaker in that fallback case.
 v4 also adds: a rules panel (rendered as static HTML in the page,
 no JS needed for that part) and keeps the v3 toast-on-great-move
 feature intact. */
-    (function () {
-      const CHESS_JS_SRC =
-        "https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js";
-      const STOCKFISH_SRC =
-        "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js";
+        (function () {
+            const CHESS_JS_SRC =
+                "https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js";
+            const STOCKFISH_SRC =
+                "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js";
 
-      const UNICODE = { p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" };
-      const PIECE_VALUE = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
+            const UNICODE = { p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" };
+            const PIECE_VALUE = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
 
-      const CENTER = { d4: 1, d5: 1, e4: 1, e5: 1, c4: 0.4, c5: 0.4, f4: 0.4, f5: 0.4 };
+            const CENTER = { d4: 1, d5: 1, e4: 1, e5: 1, c4: 0.4, c5: 0.4, f4: 0.4, f5: 0.4 };
 
-      // ---- Engine strength knobs ----
-      // Skill Level: 0 (weakest) to 20 (full strength). Kept low/medium so
-      // the bot is beatable, matching the "win to unlock discount" premise.
-      const ENGINE_SKILL_LEVEL = 3;
-      const ENGINE_MOVE_TIME_MS = 600;
+            // ---- Engine strength knobs ----
+            // Skill Level: 0 (weakest) to 20 (full strength). Kept low/medium so
+            // the bot is beatable, matching the "win to unlock discount" premise.
+            const ENGINE_SKILL_LEVEL = 3;
+            const ENGINE_MOVE_TIME_MS = 600;
 
-      // Fallback bot (used only if Stockfish fails to load) keeps the old
-      // depth-2 minimax so the widget degrades gracefully instead of breaking.
-      const FALLBACK_SEARCH_DEPTH = 2;
+            // Fallback bot (used only if Stockfish fails to load) keeps the old
+            // depth-2 minimax so the widget degrades gracefully instead of breaking.
+            const FALLBACK_SEARCH_DEPTH = 2;
 
-      // ---- Toast tuning knobs (unchanged from v3) ----
-      const TOAST_SWING_EXCELLENT = 150;
-      const TOAST_SWING_TACTIC = 50;
-      const TOAST_DURATION_MS = 2800;
+            // ---- Toast tuning knobs (unchanged from v3) ----
+            const TOAST_SWING_EXCELLENT = 150;
+            const TOAST_SWING_TACTIC = 50;
+            const TOAST_DURATION_MS = 2800;
 
-      function loadChessJs() {
-        return new Promise((resolve, reject) => {
-          if (window.Chess) return resolve();
-          const script = document.createElement("script");
-          script.src = CHESS_JS_SRC;
-          script.onload = () => resolve();
-          script.onerror = () => reject(new Error("Failed to load chess.js"));
-          document.head.appendChild(script);
-        });
-      }
-
-      // Wraps the Stockfish Worker in a small promise/callback friendly API.
-      function createEngine() {
-        return new Promise((resolve, reject) => {
-          let worker;
-          try {
-            worker = new Worker(STOCKFISH_SRC);
-          } catch (err) {
-            reject(err);
-            return;
-          }
-
-          let ready = false;
-          const bestMoveCallbacks = [];
-
-          worker.onerror = (err) => {
-            if (!ready) reject(err);
-          };
-
-          worker.onmessage = (e) => {
-            const line = typeof e.data === "string" ? e.data : "";
-
-            if (line === "uciok") {
-              worker.postMessage(`setoption name Skill Level value ${ENGINE_SKILL_LEVEL}`);
-              worker.postMessage("isready");
+            function loadChessJs() {
+                return new Promise((resolve, reject) => {
+                    if (window.Chess) return resolve();
+                    const script = document.createElement("script");
+                    script.src = CHESS_JS_SRC;
+                    script.onload = () => resolve();
+                    script.onerror = () => reject(new Error("Failed to load chess.js"));
+                    document.head.appendChild(script);
+                });
             }
 
-            if (line === "readyok" && !ready) {
-              ready = true;
-              resolve({
-                getBestMove(fen, movetime) {
-                  return new Promise((res) => {
-                    bestMoveCallbacks.push(res);
-                    worker.postMessage(`position fen ${fen}`);
-                    worker.postMessage(`go movetime ${movetime}`);
-                  });
-                },
-              });
+            // Wraps the Stockfish Worker in a small promise/callback friendly API.
+            function createEngine() {
+                return new Promise((resolve, reject) => {
+                    let worker;
+                    try {
+                        worker = new Worker(STOCKFISH_SRC);
+                    } catch (err) {
+                        reject(err);
+                        return;
+                    }
+
+                    let ready = false;
+                    const bestMoveCallbacks = [];
+
+                    worker.onerror = (err) => {
+                        if (!ready) reject(err);
+                    };
+
+                    worker.onmessage = (e) => {
+                        const line = typeof e.data === "string" ? e.data : "";
+
+                        if (line === "uciok") {
+                            worker.postMessage(`setoption name Skill Level value ${ENGINE_SKILL_LEVEL}`);
+                            worker.postMessage("isready");
+                        }
+
+                        if (line === "readyok" && !ready) {
+                            ready = true;
+                            resolve({
+                                getBestMove(fen, movetime) {
+                                    return new Promise((res) => {
+                                        bestMoveCallbacks.push(res);
+                                        worker.postMessage(`position fen ${fen}`);
+                                        worker.postMessage(`go movetime ${movetime}`);
+                                    });
+                                },
+                            });
+                        }
+
+                        if (line.startsWith("bestmove")) {
+                            const parts = line.split(" ");
+                            const uciMove = parts[1];
+                            const cb = bestMoveCallbacks.shift();
+                            if (cb) cb(uciMove === "(none)" ? null : uciMove);
+                        }
+                    };
+
+                    worker.postMessage("uci");
+
+                    setTimeout(() => {
+                        if (!ready) reject(new Error("Stockfish init timed out"));
+                    }, 4000);
+                });
             }
 
-            if (line.startsWith("bestmove")) {
-              const parts = line.split(" ");
-              const uciMove = parts[1];
-              const cb = bestMoveCallbacks.shift();
-              if (cb) cb(uciMove === "(none)" ? null : uciMove);
-            }
-          };
+            function initChessWidget() {
+                const boardEl = document.getElementById("cgdBoard");
+                if (!boardEl) return;
 
-          worker.postMessage("uci");
+                const turnTextEl = document.getElementById("cgdTurnText");
+                const hintEl = document.getElementById("cgdHint");
+                const newGameBtn = document.getElementById("cgdNewGame");
 
-          setTimeout(() => {
-            if (!ready) reject(new Error("Stockfish init timed out"));
-          }, 4000);
-        });
-      }
+                const engineDot = document.getElementById("cgdEngineDot");
+                const engineStatusText = document.getElementById("cgdEngineStatusText");
 
-      function initChessWidget() {
-        const boardEl = document.getElementById("cgdBoard");
-        if (!boardEl) return;
+                const winModal = document.getElementById("cgdWinModal");
+                const claimBtn = document.getElementById("cgdClaimBtn");
+                const closeWinBtn = document.getElementById("cgdCloseWin");
 
-        const turnTextEl = document.getElementById("cgdTurnText");
-        const hintEl = document.getElementById("cgdHint");
-        const newGameBtn = document.getElementById("cgdNewGame");
+                const endModal = document.getElementById("cgdEndModal");
+                const endTitle = document.getElementById("cgdEndTitle");
+                const endText = document.getElementById("cgdEndText");
+                const tryAgainBtn = document.getElementById("cgdTryAgainBtn");
+                const closeEndBtn = document.getElementById("cgdCloseEnd");
 
-        const engineDot = document.getElementById("cgdEngineDot");
-        const engineStatusText = document.getElementById("cgdEngineStatusText");
-
-        const winModal = document.getElementById("cgdWinModal");
-        const claimBtn = document.getElementById("cgdClaimBtn");
-        const closeWinBtn = document.getElementById("cgdCloseWin");
-
-        const endModal = document.getElementById("cgdEndModal");
-        const endTitle = document.getElementById("cgdEndTitle");
-        const endText = document.getElementById("cgdEndText");
-        const tryAgainBtn = document.getElementById("cgdTryAgainBtn");
-        const closeEndBtn = document.getElementById("cgdCloseEnd");
-
-        let toastContainer = document.getElementById("cgdToastContainer");
-        if (!toastContainer) {
-          toastContainer = document.createElement("div");
-          toastContainer.id = "cgdToastContainer";
-          toastContainer.className = "cgd-toast-container";
-          document.body.appendChild(toastContainer);
-        }
-
-        function showToast(message, icon) {
-          const toast = document.createElement("div");
-          toast.className = "cgd-toast";
-          toast.innerHTML = `<span class="cgd-toast-icon">${icon}</span><span>${message}</span>`;
-          toastContainer.appendChild(toast);
-          requestAnimationFrame(() => toast.classList.add("cgd-toast--show"));
-          setTimeout(() => {
-            toast.classList.remove("cgd-toast--show");
-            setTimeout(() => toast.remove(), 300);
-          }, TOAST_DURATION_MS);
-        }
-
-        const game = new window.Chess();
-        let selected = null;
-        let legalTargets = [];
-        let locked = false;
-        let engine = null;
-        let engineFailed = false;
-
-        const files = ["a", "b", "c", "d", "e", "f", "g", "h"];
-
-        function squareColor(fileIdx, rankIdx) {
-          return (fileIdx + rankIdx) % 2 === 0 ? "light" : "dark";
-        }
-
-        function render() {
-          boardEl.innerHTML = "";
-          const board = game.board();
-
-          for (let r = 0; r < 8; r++) {
-            for (let f = 0; f < 8; f++) {
-              const file = files[f];
-              const rank = 8 - r;
-              const square = `${file}${rank}`;
-              const cell = board[r][f];
-
-              const sq = document.createElement("div");
-              sq.className = `cgd-square cgd-square--${squareColor(f, r)}`;
-              sq.dataset.square = square;
-
-              if (selected === square) sq.classList.add("cgd-square--selected");
-
-              const target = legalTargets.find((m) => m.to === square);
-              if (target) {
-                sq.classList.add(
-                  target.flags.includes("c") || target.flags.includes("e")
-                    ? "cgd-square--capture"
-                    : "cgd-square--move"
-                );
-              }
-
-              if (cell) {
-                const span = document.createElement("span");
-                span.className = `cgd-piece--${cell.color === "w" ? "white" : "black"}`;
-                span.textContent = UNICODE[cell.type];
-                sq.appendChild(span);
-              }
-
-              if (game.in_check()) {
-                const kingColor = game.turn();
-                if (cell && cell.type === "k" && cell.color === kingColor) {
-                  sq.classList.add("cgd-square--check");
+                let toastContainer = document.getElementById("cgdToastContainer");
+                if (!toastContainer) {
+                    toastContainer = document.createElement("div");
+                    toastContainer.id = "cgdToastContainer";
+                    toastContainer.className = "cgd-toast-container";
+                    document.body.appendChild(toastContainer);
                 }
-              }
 
-              sq.addEventListener("click", () => onSquareClick(square));
-              boardEl.appendChild(sq);
-            }
-          }
+                function showToast(message, icon) {
+                    const toast = document.createElement("div");
+                    toast.className = "cgd-toast";
+                    toast.innerHTML = `<span class="cgd-toast-icon">${icon}</span><span>${message}</span>`;
+                    toastContainer.appendChild(toast);
+                    requestAnimationFrame(() => toast.classList.add("cgd-toast--show"));
+                    setTimeout(() => {
+                        toast.classList.remove("cgd-toast--show");
+                        setTimeout(() => toast.remove(), 300);
+                    }, TOAST_DURATION_MS);
+                }
 
-          turnTextEl.textContent = game.turn() === "w" ? "White" : "Black (AI)";
-        }
+                const game = new window.Chess();
+                let selected = null;
+                let legalTargets = [];
+                let locked = false;
+                let engine = null;
+                let engineFailed = false;
 
-        function clearSelection() {
-          selected = null;
-          legalTargets = [];
-        }
+                const files = ["a", "b", "c", "d", "e", "f", "g", "h"];
 
-        function onSquareClick(square) {
-          if (locked || game.turn() !== "w") return;
+                function squareColor(fileIdx, rankIdx) {
+                    return (fileIdx + rankIdx) % 2 === 0 ? "light" : "dark";
+                }
 
-          const piece = game.get(square);
+                function render() {
+                    boardEl.innerHTML = "";
+                    const board = game.board();
 
-          if (selected) {
-            if (square === selected) {
-              clearSelection();
-              render();
-              return;
-            }
+                    for (let r = 0; r < 8; r++) {
+                        for (let f = 0; f < 8; f++) {
+                            const file = files[f];
+                            const rank = 8 - r;
+                            const square = `${file}${rank}`;
+                            const cell = board[r][f];
 
-            const move = legalTargets.find((m) => m.to === square);
-            if (move) {
-              const evalBefore = evaluatePosition();
-              const capturedPiece =
-                move.flags.includes("c") || move.flags.includes("e")
-                  ? game.get(move.to)
-                  : null;
+                            const sq = document.createElement("div");
+                            sq.className = `cgd-square cgd-square--${squareColor(f, r)}`;
+                            sq.dataset.square = square;
 
-              game.move({ from: selected, to: square, promotion: "q" });
+                            if (selected === square) sq.classList.add("cgd-square--selected");
 
-              const evalAfter = evaluatePosition();
-              const swing = evalBefore - evalAfter;
-              const gaveCheck = game.in_check();
-              const isMate = game.in_checkmate();
+                            const target = legalTargets.find((m) => m.to === square);
+                            if (target) {
+                                sq.classList.add(
+                                    target.flags.includes("c") || target.flags.includes("e")
+                                        ? "cgd-square--capture"
+                                        : "cgd-square--move"
+                                );
+                            }
 
-              clearSelection();
-              render();
+                            if (cell) {
+                                const span = document.createElement("span");
+                                span.className = `cgd-piece--${cell.color === "w" ? "white" : "black"}`;
+                                span.textContent = UNICODE[cell.type];
+                                sq.appendChild(span);
+                            }
 
-              maybeShowMoveToast({ isMate, capturedPiece, swing, gaveCheck });
+                            if (game.in_check()) {
+                                const kingColor = game.turn();
+                                if (cell && cell.type === "k" && cell.color === kingColor) {
+                                    sq.classList.add("cgd-square--check");
+                                }
+                            }
 
-              afterMove();
-              return;
-            }
+                            sq.addEventListener("click", () => onSquareClick(square));
+                            boardEl.appendChild(sq);
+                        }
+                    }
 
-            if (piece && piece.color === "w") {
-              selected = square;
-              legalTargets = game.moves({ square, verbose: true });
-            } else {
-              clearSelection();
-            }
-            render();
-            return;
-          }
+                    turnTextEl.textContent = game.turn() === "w" ? "White" : "Black (AI)";
+                }
 
-          if (piece && piece.color === "w") {
-            selected = square;
-            legalTargets = game.moves({ square, verbose: true });
-            render();
-          }
-        }
+                function clearSelection() {
+                    selected = null;
+                    legalTargets = [];
+                }
 
-        function maybeShowMoveToast({ isMate, capturedPiece, swing, gaveCheck }) {
-          if (isMate) {
-            showToast("Checkmate! Brilliant finish!", "🏆");
-            return;
-          }
-          if (capturedPiece && PIECE_VALUE[capturedPiece.type] >= 500) {
-            const label = capturedPiece.type === "q" ? "Queen" : "Rook";
-            showToast(`Great move! You won a ${label}!`, "🔥");
-            return;
-          }
-          if (swing >= TOAST_SWING_EXCELLENT) {
-            showToast("Excellent move!", "⭐");
-            return;
-          }
-          if (gaveCheck && swing >= TOAST_SWING_TACTIC) {
-            showToast("Nice tactic!", "⚡");
-            return;
-          }
-        }
+                function onSquareClick(square) {
+                    if (locked || game.turn() !== "w") return;
 
-        function afterMove() {
-          if (checkGameOver()) return;
-          hintEl.textContent = "AI is thinking…";
-          locked = true;
-          setTimeout(botMove, 250);
-        }
+                    const piece = game.get(square);
 
-        function evaluatePosition() {
-          const board = game.board();
-          let score = 0;
+                    if (selected) {
+                        if (square === selected) {
+                            clearSelection();
+                            render();
+                            return;
+                        }
 
-          for (let r = 0; r < 8; r++) {
-            for (let f = 0; f < 8; f++) {
-              const cell = board[r][f];
-              if (!cell) continue;
-              const file = files[f];
-              const rank = 8 - r;
-              const square = `${file}${rank}`;
-              const sign = cell.color === "b" ? 1 : -1;
+                        const move = legalTargets.find((m) => m.to === square);
+                        if (move) {
+                            const evalBefore = evaluatePosition();
+                            const capturedPiece =
+                                move.flags.includes("c") || move.flags.includes("e")
+                                    ? game.get(move.to)
+                                    : null;
 
-              score += sign * PIECE_VALUE[cell.type];
-              if (CENTER[square]) score += sign * CENTER[square] * 8;
+                            game.move({ from: selected, to: square, promotion: "q" });
 
-              if (cell.type === "n" || cell.type === "b") {
-                const backRank = cell.color === "b" ? 8 : 1;
-                if (rank !== backRank) score += sign * 6;
-              }
+                            const evalAfter = evaluatePosition();
+                            const swing = evalBefore - evalAfter;
+                            const gaveCheck = game.in_check();
+                            const isMate = game.in_checkmate();
 
-              if (cell.type === "p") {
-                const homeRank = cell.color === "b" ? 7 : 2;
-                if (rank === homeRank) score += sign * 1;
-              }
-            }
-          }
+                            clearSelection();
+                            render();
 
-          const mobility = game.moves().length;
-          score += (game.turn() === "b" ? 1 : -1) * mobility * 1.5;
+                            maybeShowMoveToast({ isMate, capturedPiece, swing, gaveCheck });
 
-          if (game.in_checkmate()) {
-            score += game.turn() === "w" ? 100000 : -100000;
-          } else if (game.in_check()) {
-            score += game.turn() === "w" ? 15 : -15;
-          }
+                            afterMove();
+                            return;
+                        }
 
-          return score;
-        }
+                        if (piece && piece.color === "w") {
+                            selected = square;
+                            legalTargets = game.moves({ square, verbose: true });
+                        } else {
+                            clearSelection();
+                        }
+                        render();
+                        return;
+                    }
 
-        function minimax(depth, alpha, beta, maximizing) {
-          if (depth === 0 || game.game_over()) return evaluatePosition();
-          const moves = game.moves({ verbose: true });
+                    if (piece && piece.color === "w") {
+                        selected = square;
+                        legalTargets = game.moves({ square, verbose: true });
+                        render();
+                    }
+                }
 
-          if (maximizing) {
-            let best = -Infinity;
-            for (const m of moves) {
-              game.move(m);
-              const val = minimax(depth - 1, alpha, beta, false);
-              game.undo();
-              best = Math.max(best, val);
-              alpha = Math.max(alpha, val);
-              if (beta <= alpha) break;
-            }
-            return best;
-          } else {
-            let best = Infinity;
-            for (const m of moves) {
-              game.move(m);
-              const val = minimax(depth - 1, alpha, beta, true);
-              game.undo();
-              best = Math.min(best, val);
-              beta = Math.min(beta, val);
-              if (beta <= alpha) break;
-            }
-            return best;
-          }
-        }
+                function maybeShowMoveToast({ isMate, capturedPiece, swing, gaveCheck }) {
+                    if (isMate) {
+                        showToast("Checkmate! Brilliant finish!", "🏆");
+                        return;
+                    }
+                    if (capturedPiece && PIECE_VALUE[capturedPiece.type] >= 500) {
+                        const label = capturedPiece.type === "q" ? "Queen" : "Rook";
+                        showToast(`Great move! You won a ${label}!`, "🔥");
+                        return;
+                    }
+                    if (swing >= TOAST_SWING_EXCELLENT) {
+                        showToast("Excellent move!", "⭐");
+                        return;
+                    }
+                    if (gaveCheck && swing >= TOAST_SWING_TACTIC) {
+                        showToast("Nice tactic!", "⚡");
+                        return;
+                    }
+                }
 
-        function pickFallbackMove() {
-          const moves = game.moves({ verbose: true });
-          if (moves.length === 0) return null;
+                function afterMove() {
+                    if (checkGameOver()) return;
+                    hintEl.textContent = "AI is thinking…";
+                    locked = true;
+                    setTimeout(botMove, 250);
+                }
 
-          const scored = moves.map((m) => {
-            game.move(m);
-            const val = minimax(FALLBACK_SEARCH_DEPTH - 1, -Infinity, Infinity, false);
-            game.undo();
-            return { move: m, score: val };
-          });
+                function evaluatePosition() {
+                    const board = game.board();
+                    let score = 0;
 
-          scored.sort((a, b) => b.score - a.score);
-          return scored[0].move;
-        }
+                    for (let r = 0; r < 8; r++) {
+                        for (let f = 0; f < 8; f++) {
+                            const cell = board[r][f];
+                            if (!cell) continue;
+                            const file = files[f];
+                            const rank = 8 - r;
+                            const square = `${file}${rank}`;
+                            const sign = cell.color === "b" ? 1 : -1;
 
-        function applyUciMove(uciMove) {
-          if (!uciMove) return false;
-          const from = uciMove.slice(0, 2);
-          const to = uciMove.slice(2, 4);
-          const promotion = uciMove.length > 4 ? uciMove[4] : "q";
-          const result = game.move({ from, to, promotion });
-          return !!result;
-        }
+                            score += sign * PIECE_VALUE[cell.type];
+                            if (CENTER[square]) score += sign * CENTER[square] * 8;
 
-        async function botMove() {
-          if (game.game_over()) {
-            locked = false;
-            return;
-          }
+                            if (cell.type === "n" || cell.type === "b") {
+                                const backRank = cell.color === "b" ? 8 : 1;
+                                if (rank !== backRank) score += sign * 6;
+                            }
 
-          if (engine && !engineFailed) {
-            try {
-              const uciMove = await engine.getBestMove(game.fen(), ENGINE_MOVE_TIME_MS);
-              if (uciMove && applyUciMove(uciMove)) {
-                locked = false;
+                            if (cell.type === "p") {
+                                const homeRank = cell.color === "b" ? 7 : 2;
+                                if (rank === homeRank) score += sign * 1;
+                            }
+                        }
+                    }
+
+                    const mobility = game.moves().length;
+                    score += (game.turn() === "b" ? 1 : -1) * mobility * 1.5;
+
+                    if (game.in_checkmate()) {
+                        score += game.turn() === "w" ? 100000 : -100000;
+                    } else if (game.in_check()) {
+                        score += game.turn() === "w" ? 15 : -15;
+                    }
+
+                    return score;
+                }
+
+                function minimax(depth, alpha, beta, maximizing) {
+                    if (depth === 0 || game.game_over()) return evaluatePosition();
+                    const moves = game.moves({ verbose: true });
+
+                    if (maximizing) {
+                        let best = -Infinity;
+                        for (const m of moves) {
+                            game.move(m);
+                            const val = minimax(depth - 1, alpha, beta, false);
+                            game.undo();
+                            best = Math.max(best, val);
+                            alpha = Math.max(alpha, val);
+                            if (beta <= alpha) break;
+                        }
+                        return best;
+                    } else {
+                        let best = Infinity;
+                        for (const m of moves) {
+                            game.move(m);
+                            const val = minimax(depth - 1, alpha, beta, true);
+                            game.undo();
+                            best = Math.min(best, val);
+                            beta = Math.min(beta, val);
+                            if (beta <= alpha) break;
+                        }
+                        return best;
+                    }
+                }
+
+                function pickFallbackMove() {
+                    const moves = game.moves({ verbose: true });
+                    if (moves.length === 0) return null;
+
+                    const scored = moves.map((m) => {
+                        game.move(m);
+                        const val = minimax(FALLBACK_SEARCH_DEPTH - 1, -Infinity, Infinity, false);
+                        game.undo();
+                        return { move: m, score: val };
+                    });
+
+                    scored.sort((a, b) => b.score - a.score);
+                    return scored[0].move;
+                }
+
+                function applyUciMove(uciMove) {
+                    if (!uciMove) return false;
+                    const from = uciMove.slice(0, 2);
+                    const to = uciMove.slice(2, 4);
+                    const promotion = uciMove.length > 4 ? uciMove[4] : "q";
+                    const result = game.move({ from, to, promotion });
+                    return !!result;
+                }
+
+                async function botMove() {
+                    if (game.game_over()) {
+                        locked = false;
+                        return;
+                    }
+
+                    if (engine && !engineFailed) {
+                        try {
+                            const uciMove = await engine.getBestMove(game.fen(), ENGINE_MOVE_TIME_MS);
+                            if (uciMove && applyUciMove(uciMove)) {
+                                locked = false;
+                                render();
+                                checkGameOver();
+                                return;
+                            }
+                        } catch (err) {
+                            console.error("Engine move failed, falling back:", err);
+                        }
+                    }
+
+                    const fallbackMove = pickFallbackMove();
+                    if (fallbackMove) game.move(fallbackMove);
+                    locked = false;
+                    render();
+                    checkGameOver();
+                }
+
+                function checkGameOver() {
+                    if (!game.game_over()) {
+                        hintEl.textContent =
+                            game.turn() === "w"
+                                ? "Your move — click a piece, then a square."
+                                : "AI is thinking…";
+                        return false;
+                    }
+
+                    locked = true;
+
+                    if (game.in_checkmate()) {
+                        if (game.turn() === "b") {
+                            showWinModal();
+                        } else {
+                            showEndModal("Good Game!", "The AI got you this time. Give it another shot!");
+                        }
+                    } else {
+                        showEndModal("It's a Draw!", "Well played — nobody could break through. Try again?");
+                    }
+                    return true;
+                }
+
+                function showWinModal() { winModal.classList.add("cgd-show"); }
+                function hideWinModal() { winModal.classList.remove("cgd-show"); }
+                function showEndModal(title, text) {
+                    endTitle.textContent = title;
+                    endText.textContent = text;
+                    endModal.classList.add("cgd-show");
+                }
+                function hideEndModal() { endModal.classList.remove("cgd-show"); }
+
+                function newGame() {
+                    game.reset();
+                    clearSelection();
+                    locked = false;
+                    hideWinModal();
+                    hideEndModal();
+                    hintEl.textContent = "Move the pieces to start!";
+                    render();
+                }
+
+                newGameBtn.addEventListener("click", newGame);
+                closeWinBtn.addEventListener("click", hideWinModal);
+                closeEndBtn.addEventListener("click", hideEndModal);
+                tryAgainBtn.addEventListener("click", newGame);
+
+                claimBtn.addEventListener("click", () => {
+                    newGame();
+                    hideWinModal();
+                });
+
                 render();
-                checkGameOver();
-                return;
-              }
-            } catch (err) {
-              console.error("Engine move failed, falling back:", err);
+
+                createEngine()
+                    .then((eng) => {
+                        engine = eng;
+                        engineDot.classList.add("cgd-engine-dot--ready");
+                        engineStatusText.textContent = "Engine ready — real chess logic active";
+                    })
+                    .catch((err) => {
+                        console.error("Stockfish failed to load, using fallback bot:", err);
+                        engineFailed = true;
+                        engineDot.classList.add("cgd-engine-dot--fallback");
+                        engineStatusText.textContent = "Using built-in bot (engine unavailable)";
+                    });
+
+                window.cgdDebug = {
+                    forceWin: showWinModal,
+                    forceLose: () => showEndModal("Good Game!", "The AI got you this time. Give it another shot!"),
+                    forceDraw: () => showEndModal("It's a Draw!", "Well played — nobody could break through. Try again?"),
+                    forceToast: (msg = "Excellent move!", icon = "⭐") => showToast(msg, icon),
+                };
             }
-          }
 
-          const fallbackMove = pickFallbackMove();
-          if (fallbackMove) game.move(fallbackMove);
-          locked = false;
-          render();
-          checkGameOver();
-        }
-
-        function checkGameOver() {
-          if (!game.game_over()) {
-            hintEl.textContent =
-              game.turn() === "w"
-                ? "Your move — click a piece, then a square."
-                : "AI is thinking…";
-            return false;
-          }
-
-          locked = true;
-
-          if (game.in_checkmate()) {
-            if (game.turn() === "b") {
-              showWinModal();
-            } else {
-              showEndModal("Good Game!", "The AI got you this time. Give it another shot!");
-            }
-          } else {
-            showEndModal("It's a Draw!", "Well played — nobody could break through. Try again?");
-          }
-          return true;
-        }
-
-        function showWinModal() { winModal.classList.add("cgd-show"); }
-        function hideWinModal() { winModal.classList.remove("cgd-show"); }
-        function showEndModal(title, text) {
-          endTitle.textContent = title;
-          endText.textContent = text;
-          endModal.classList.add("cgd-show");
-        }
-        function hideEndModal() { endModal.classList.remove("cgd-show"); }
-
-        function newGame() {
-          game.reset();
-          clearSelection();
-          locked = false;
-          hideWinModal();
-          hideEndModal();
-          hintEl.textContent = "Move the pieces to start!";
-          render();
-        }
-
-        newGameBtn.addEventListener("click", newGame);
-        closeWinBtn.addEventListener("click", hideWinModal);
-        closeEndBtn.addEventListener("click", hideEndModal);
-        tryAgainBtn.addEventListener("click", newGame);
-
-        claimBtn.addEventListener("click", () => {
-          window.dispatchEvent(
-            new CustomEvent("cgd:discount-claimed", { detail: { percent: 25 } })
-          );
-          hideWinModal();
-        });
-
-        render();
-
-        createEngine()
-          .then((eng) => {
-            engine = eng;
-            engineDot.classList.add("cgd-engine-dot--ready");
-            engineStatusText.textContent = "Engine ready — real chess logic active";
-          })
-          .catch((err) => {
-            console.error("Stockfish failed to load, using fallback bot:", err);
-            engineFailed = true;
-            engineDot.classList.add("cgd-engine-dot--fallback");
-            engineStatusText.textContent = "Using built-in bot (engine unavailable)";
-          });
-
-        window.cgdDebug = {
-          forceWin: showWinModal,
-          forceLose: () => showEndModal("Good Game!", "The AI got you this time. Give it another shot!"),
-          forceDraw: () => showEndModal("It's a Draw!", "Well played — nobody could break through. Try again?"),
-          forceToast: (msg = "Excellent move!", icon = "⭐") => showToast(msg, icon),
-        };
-      }
-
-      loadChessJs()
-        .then(() => {
-          if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", initChessWidget);
-          } else {
-            initChessWidget();
-          }
-        })
-        .catch((err) => console.error("Chess widget failed to load:", err));
-    })();
-  </script>
+            loadChessJs()
+                .then(() => {
+                    if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", initChessWidget);
+                    } else {
+                        initChessWidget();
+                    }
+                })
+                .catch((err) => console.error("Chess widget failed to load:", err));
+        })();
+    </script>
 </body>
 
 </html>

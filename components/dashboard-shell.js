@@ -29,7 +29,6 @@ class DashboardShell extends HTMLElement {
       { key: "orders",          label: "My Orders",       icon: "fa-box",            href: "/dashboard/orders.html" },
       { key: "membership",      label: "My Membership",   icon: "fa-chess-king",     href: "/dashboard/membership.html" },
       { key: "profile",         label: "Students",        icon: "fa-user-graduate",  href: "/dashboard/profile.html" },
-      { key: "coupons",         label: "Coupons",         icon: "fa-tag",            href: "/dashboard/coupons.html" },
       { key: "addresses",       label: "Addresses",       icon: "fa-location-dot",   href: "/dashboard/addresses.html" },
       { key: "payment-methods", label: "Payment Methods", icon: "fa-credit-card",    href: "/dashboard/payment-methods.html" },
       { key: "account-details", label: "My Profile",      icon: "fa-gear",           href: "/dashboard/account-details.html" },

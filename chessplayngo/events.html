@@ -14,7 +14,14 @@
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="/assets/css/style.css" />
-
+  <style>
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      visibility: visible !important;
+      transition: none !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -895,28 +902,33 @@
     }
 
     /* ── Scroll reveal ── */
+    function initScrollReveal() {
+      const els = document.querySelectorAll(".reveal:not(.visible)");
+      if (!els.length) return;
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const obs = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.01, rootMargin: "100px 0px" }
+      );
+      els.forEach((el) => obs.observe(el));
+    }
 
-    const obs = new IntersectionObserver(
+    document.addEventListener("DOMContentLoaded", initScrollReveal);
+    initScrollReveal();
 
-      (entries) =>
-
-        entries.forEach((e) => {
-
-          if (e.isIntersecting) {
-
-            e.target.classList.add("visible");
-
-            obs.unobserve(e.target);
-
-          }
-
-        }),
-
-      { threshold: 0.1 },
-
-    );
-
-    document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    // Fail-safe timer to ensure content is never left blank
+    setTimeout(() => {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+    }, 800);
 
     /* ── Dynamic Events Fetching ── */
 
@@ -944,79 +956,118 @@
         const events = res?.content || res || [];
 
         if (!Array.isArray(events) || events.length === 0) {
-
           container.innerHTML = noEventsHtml;
-
           return;
-
         }
 
-        function getNextOccurrence(ev) {
+        function getUpcomingOccurrences(ev) {
+          const now = new Date();
+          const shortDayMap = { 'SUNDAY': 'Sun', 'MONDAY': 'Mon', 'TUESDAY': 'Tue', 'WEDNESDAY': 'Wed', 'THURSDAY': 'Thu', 'FRIDAY': 'Fri', 'SATURDAY': 'Sat' };
+          const dayMap = { 'SUNDAY': 0, 'MONDAY': 1, 'TUESDAY': 2, 'WEDNESDAY': 3, 'THURSDAY': 4, 'FRIDAY': 5, 'SATURDAY': 6 };
+          const recStr = Array.isArray(ev.recurrenceDays) && ev.recurrenceDays.length > 0
+            ? ev.recurrenceDays.map(d => shortDayMap[d.toUpperCase()] || d).join(', ')
+            : '';
+          const isRecurring = Boolean(recStr);
+          const allowedDayNums = Array.isArray(ev.recurrenceDays)
+            ? ev.recurrenceDays.map(d => dayMap[d.toUpperCase()]).filter(n => n !== undefined)
+            : [];
+
+          // 1. If backend returns occurrences list
+          if (Array.isArray(ev.occurrences) && ev.occurrences.length > 0) {
+            const validOccs = [];
+            for (const occ of ev.occurrences) {
+              const startRaw = occ.startDateTime || occ.startDate || ev.startDate;
+              const endRaw = occ.endDateTime || occ.endDate || ev.endDate;
+              const start = new Date(startRaw);
+              const end = new Date(endRaw);
+              if (isNaN(start.getTime())) continue;
+
+              // Filter out expired dates
+              if (end < now) continue;
+
+              // Filter out occurrences that do NOT match current recurrence days (e.g. leftover previous edits)
+              if (allowedDayNums.length > 0 && !allowedDayNums.includes(start.getDay())) continue;
+
+              validOccs.push({
+                start,
+                end,
+                price: occ.ticketPrice ?? ev.ticketPrice,
+                isRecurring,
+                recStr
+              });
+            }
+            if (validOccs.length > 0) return validOccs;
+          }
+
+          // 2. If single event without occurrences array or non-recurring
           const baseStart = new Date(ev.startDate);
           const baseEnd = new Date(ev.endDate);
+          if (isNaN(baseStart.getTime())) return [];
 
-          if (!ev.recurrenceDays || ev.recurrenceDays.length === 0) {
-            const ended = baseEnd < new Date();
-            return { nextStart: baseStart, nextEnd: baseEnd, ended: ended, isRecurring: false, recStr: '' };
+          if (!isRecurring) {
+            if (baseEnd < now) return []; // Expired
+            return [{ start: baseStart, end: baseEnd, price: ev.ticketPrice, isRecurring: false, recStr: '' }];
           }
 
-          const dayMap = { 'SUNDAY': 0, 'MONDAY': 1, 'TUESDAY': 2, 'WEDNESDAY': 3, 'THURSDAY': 4, 'FRIDAY': 5, 'SATURDAY': 6 };
-          const shortDayMap = { 'SUNDAY': 'Sun', 'MONDAY': 'Mon', 'TUESDAY': 'Tue', 'WEDNESDAY': 'Wed', 'THURSDAY': 'Thu', 'FRIDAY': 'Fri', 'SATURDAY': 'Sat' };
-          const recDays = ev.recurrenceDays.map(d => dayMap[d.toUpperCase()]);
-          const recStr = ev.recurrenceDays.map(d => shortDayMap[d.toUpperCase()]).join(', ');
-
-          const now = new Date();
-          let checkDate = new Date(Math.max(now.getTime(), baseStart.getTime()));
-
-          if (checkDate.getTime() === now.getTime()) {
-            const todayEventStart = new Date(checkDate);
-            todayEventStart.setHours(baseStart.getHours(), baseStart.getMinutes(), baseStart.getSeconds(), 0);
-            if (now > todayEventStart) {
-              checkDate.setDate(checkDate.getDate() + 1);
-            }
-          }
-
-          let found = false;
-          for (let i = 0; i <= 7; i++) {
-            if (recDays.includes(checkDate.getDay())) {
-              found = true;
-              break;
-            }
-            checkDate.setDate(checkDate.getDate() + 1);
-          }
-
-          if (!found) return { nextStart: baseStart, nextEnd: baseEnd, ended: false, isRecurring: true, recStr };
-
-          const nextStart = new Date(checkDate);
-          nextStart.setHours(baseStart.getHours(), baseStart.getMinutes(), baseStart.getSeconds(), 0);
-
+          // 3. Dynamic recurrence generator for recurring events if occurrences list is not pre-populated
+          const recDays = ev.recurrenceDays.map(d => dayMap[d.toUpperCase()]).filter(d => d !== undefined);
+          const results = [];
           const durationMs = baseEnd.getTime() - baseStart.getTime();
-          const nextEnd = new Date(nextStart.getTime() + durationMs);
 
-          let ended = false;
+          let maxEnd = new Date(baseStart);
+          maxEnd.setDate(maxEnd.getDate() + 90); // 90 days window
           if (ev.recurrenceEndType === 'END_DATE' && ev.recurrenceEndDate) {
-            const recEnd = new Date(ev.recurrenceEndDate);
-            recEnd.setHours(23, 59, 59, 999);
-            if (nextStart > recEnd) {
-              ended = true;
-            }
+            const endD = new Date(ev.recurrenceEndDate);
+            endD.setHours(23, 59, 59, 999);
+            if (endD < maxEnd) maxEnd = endD;
           }
 
-          return { nextStart, nextEnd, ended, isRecurring: true, recStr };
+          let countLimit = (ev.recurrenceEndType === 'OCCURRENCE_COUNT' && ev.recurrenceOccurrenceCount)
+            ? ev.recurrenceOccurrenceCount
+            : 20;
+
+          let generatedCount = 0;
+          for (let d = new Date(baseStart); d <= maxEnd && generatedCount < countLimit; d.setDate(d.getDate() + 1)) {
+            if (recDays.includes(d.getDay())) {
+              const occStart = new Date(d);
+              occStart.setHours(baseStart.getHours(), baseStart.getMinutes(), baseStart.getSeconds(), 0);
+              const occEnd = new Date(occStart.getTime() + durationMs);
+
+              if (occEnd >= now) {
+                results.push({
+                  start: occStart,
+                  end: occEnd,
+                  price: ev.ticketPrice,
+                  isRecurring: true,
+                  recStr
+                });
+                generatedCount++;
+              }
+            }
+          }
+          return results;
         }
 
-        const activeEventsHtml = events.map(ev => {
-          const occInfo = getNextOccurrence(ev);
-          if (occInfo.ended) return '';
+        let allUpcomingItems = [];
+        events.forEach(ev => {
+          const occs = getUpcomingOccurrences(ev);
+          occs.forEach(occ => {
+            allUpcomingItems.push({ ev, occ });
+          });
+        });
 
-          const startDate = occInfo.nextStart;
-          const endDate = occInfo.nextEnd;
+        // Sort chronologically by start date
+        allUpcomingItems.sort((a, b) => a.occ.start - b.occ.start);
+
+        const activeEventsHtml = allUpcomingItems.map(({ ev, occ }) => {
+          const startDate = occ.start;
+          const endDate = occ.end;
           const month = startDate.toLocaleString('en-US', { month: 'short' });
           const day = startDate.getDate();
           const dow = startDate.toLocaleString('en-US', { weekday: 'short' });
           const timeString = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' - ' + endDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-          const recBadge = occInfo.isRecurring ? `<span class="badge bg-light text-dark border ms-2" style="font-size: 0.75rem;"><i class="fa-solid fa-rotate me-1"></i>Every ${occInfo.recStr}</span>` : '';
+          const recBadge = occ.isRecurring ? `<span class="badge bg-light text-dark border ms-2" style="font-size: 0.75rem;"><i class="fa-solid fa-rotate me-1"></i>Every ${occ.recStr}</span>` : '';
 
           return `
 <div class="event-item">
@@ -1048,20 +1099,22 @@ ${ev.subtitle || ''}
 </div>
 </div>
 </div>
-            `;
-        }).filter(Boolean).join('');
+          `;
+        }).join('');
 
         if (!activeEventsHtml) {
           container.innerHTML = noEventsHtml;
         } else {
           container.innerHTML = activeEventsHtml;
         }
+        initScrollReveal();
 
       } catch (err) {
 
         console.error("Failed to load events", err);
 
         container.innerHTML = noEventsHtml;
+        initScrollReveal();
 
       }
 

@@ -355,7 +355,7 @@
         try {
           const userId = ownerFilter.value;
           const url = userId ? `${ENDPOINTS.STUDENTS}/user/${userId}` : `${ENDPOINTS.STUDENTS}/all`;
-          
+
           // Use natural backend sorting
           const sortVal = sortFilter.value;
           let sortBy = 'name';
@@ -366,17 +366,23 @@
           const res = await api.get(url, { page, size: 9, sortBy, sortDir });
           const dataObj = res.data || res;
           const content = dataObj.content || [];
-          
+
           currentPage = dataObj.number || 0;
           totalPages = dataObj.totalPages || 1;
           totalElements = dataObj.totalElements || 0;
-          
-          allStudents = Array.isArray(content) ? content : [];
-          if (userId) {
-            const arr = Array.isArray(allUsers) ? allUsers : (allUsers.content || []);
-            const owner = arr.find(u => String(u.id) === String(userId)) || {};
-            allStudents = allStudents.map(s => ({ ...s, ownerId: owner.id, ownerEmail: owner.email }));
-          }
+
+          const userList = Array.isArray(allUsers) ? allUsers : (allUsers.content || []);
+          allStudents = (Array.isArray(content) ? content : []).map(s => {
+            const owner = userList.find(u => String(u.id) === String(s.userId)) || {};
+            const pName = s.parentName || ((owner.firstName || owner.lastName) ? `${owner.firstName || ''} ${owner.lastName || ''}`.trim() : null);
+            const pEmail = s.parentEmail || owner.email || s.ownerEmail || null;
+            return {
+              ...s,
+              parentName: pName,
+              parentEmail: pEmail,
+              ownerEmail: pEmail
+            };
+          });
 
           renderSecondaryFilters();
           render();
@@ -410,7 +416,7 @@
           const url = userId ? `${ENDPOINTS.STUDENTS}/stats?userId=${userId}` : `${ENDPOINTS.STUDENTS}/stats`;
           const res = await api.get(url);
           const stats = res.data || res;
-          
+
           animateCounter(statTotal, stats.totalStudents || 0);
           animateCounter(statUscf, stats.uscfRatedCount || 0);
           animateCounter(statSchools, stats.distinctSchoolsCount || 0);
@@ -462,7 +468,7 @@
         html += `<button class="btn btn-sm btn-outline-secondary me-2" onclick="loadStudents(${currentPage - 1})" ${currentPage === 0 ? 'disabled' : ''}>Previous</button>`;
         html += `<span class="d-flex align-items-center px-2 small">Page ${currentPage + 1} of ${totalPages}</span>`;
         html += `<button class="btn btn-sm btn-outline-secondary ms-2" onclick="loadStudents(${currentPage + 1})" ${currentPage >= totalPages - 1 ? 'disabled' : ''}>Next</button>`;
-        
+
         container.innerHTML = html;
       }
 
@@ -501,7 +507,7 @@
                   <div>
                     <div class="student-row-name">${escapeHtml(s.name || 'Unnamed Student')} ${statusBadge}</div>
                     <div class="student-row-sub">${subLine || '—'}</div>
-                    ${!ownerFilter.value ? `<div class="owner-email">${escapeHtml(s.ownerEmail || '')}</div>` : ''}
+                    ${(s.parentName || s.parentEmail) ? `<div class="owner-email"><i class="ti ti-user me-1"></i>Parent: ${escapeHtml([s.parentName, s.parentEmail].filter(Boolean).join(' · '))}</div>` : ''}
                   </div>
                 </div>
               </td>
@@ -620,9 +626,9 @@
             <div class="modal-info-item"><div class="info-label">Grade</div><div class="info-value">${escapeHtml(student.grade || '—')}</div></div>
             <div class="modal-info-item"><div class="info-label">School</div><div class="info-value">${escapeHtml(student.school || '—')}</div></div>
             <div class="modal-info-item"><div class="info-label">Classroom</div><div class="info-value">${escapeHtml(student.classRoom || '—')}</div></div>
-            <div class="modal-info-item"><div class="info-label">Parent Account</div><div class="info-value">${escapeHtml(student.ownerEmail || '—')}</div></div>
+            <div class="modal-info-item"><div class="info-label">Parent Account</div><div class="info-value">${escapeHtml(student.parentEmail || student.ownerEmail || '—')}</div></div>
             <div class="modal-info-item"><div class="info-label">USCF Rating/ID</div><div class="info-value">${escapeHtml(String(rating))}</div></div>
-            <div class="modal-info-item"><div class="info-label">Intl. Details</div><div class="info-value">${escapeHtml(student.internationalRatingDetails || '—')}</div></div>
+            <div class="modal-info-item"><div class="info-label">Parent Name</div><div class="info-value">${escapeHtml(student.parentName || '—')}</div></div>
             <div class="modal-info-item"><div class="info-label">Personality</div><div class="info-value">${personalityPill(student.personalityType)}</div></div>
           </div>`;
 
