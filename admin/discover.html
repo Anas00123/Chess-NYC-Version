@@ -520,13 +520,9 @@
         formData.append('files', formImageFile.files[0]);
         try {
           uploadDropzone.style.opacity = '0.5';
-          const token = (typeof getCookie === 'function' ? getCookie('accessToken') : null);
-           const headers = {};
-           if (token) headers['Authorization'] = 'Bearer ' + token;
-
           const res = await fetch(API_BASE_URL + '/api/upload/multiple', {
             method: 'POST',
-            headers: headers,
+            credentials: 'include',
             body: formData
           });
           const data = await res.json();

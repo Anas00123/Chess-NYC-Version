@@ -1630,13 +1630,9 @@ function buildExistingOptionsSelect(existingOptions) {
         }
 
         try {
-          const headers = {};
-          const token = (typeof getCookie === 'function' ? getCookie('accessToken') : null);
-          if (token) headers['Authorization'] = 'Bearer ' + token;
-
           const uploadResponse = await fetch(API_BASE_URL + '/api/upload/multiple', {
             method: 'POST',
-            headers: headers,
+            credentials: 'include',
             body: formData
           });
 

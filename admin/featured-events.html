@@ -729,13 +729,9 @@
                         const formData = new FormData();
                         formData.append('file', file);
                         formData.append('folder', 'featured-events');
-                        const token = (typeof getCookie === 'function' ? getCookie('accessToken') : null);
-                        const headers = {};
-                        if (token) headers['Authorization'] = 'Bearer ' + token;
- 
                         const uploadRes = await fetch(API_BASE_URL + '/api/upload', {
                             method: 'POST',
-                            headers: headers,
+                            credentials: 'include',
                             body: formData
                         });
                         if (!uploadRes.ok) {

@@ -138,11 +138,7 @@ async function apiFetch(endpoint, options = {}) {
       }
     };
 
-    // Attempt to extract token from cookie (if not HttpOnly)
-    const token = getCookie("accessToken") || getCookie("jwt");
-    if (token) {
-      finalOptions.headers["Authorization"] = `Bearer ${token}`;
-    }
+    // Rely solely on cookies sent via credentials: "include"
 
     try {
       let response = await fetch(url, finalOptions);
