@@ -30,11 +30,19 @@ function getCookie(name) {
   return null;
 }
 
+function setCookie(name, value, maxAgeSeconds = 86400) {
+  document.cookie = `${name}=${value}; path=/; max-age=${maxAgeSeconds}; SameSite=Lax`;
+}
+
+function eraseCookie(name) {
+  document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+}
+
 function getUserRole() {
-  let role = getCookie("userRole") || localStorage.getItem("userRole");
+  let role = getCookie("userRole");
   if (role) return role.toUpperCase();
 
-  const token = getCookie("accessToken") || getCookie("jwt") || localStorage.getItem("accessToken");
+  const token = getCookie("accessToken") || getCookie("jwt");
   if (token) {
     try {
       const parts = token.split('.');
@@ -62,7 +70,7 @@ function getUserRole() {
 
 function checkRouteProtection() {
   const path = window.location.pathname.toLowerCase();
-  const token = getCookie("accessToken") || getCookie("jwt") || localStorage.getItem("accessToken");
+  const token = getCookie("accessToken") || getCookie("jwt");
   const role = getUserRole();
 
   const isAdminPath = path.includes('/admin/') || path === '/admin';
@@ -130,8 +138,8 @@ async function apiFetch(endpoint, options = {}) {
       }
     };
 
-    // Attempt to extract token from cookie (if not HttpOnly) or localStorage fallback
-    const token = getCookie("accessToken") || getCookie("jwt") || localStorage.getItem("accessToken");
+    // Attempt to extract token from cookie (if not HttpOnly)
+    const token = getCookie("accessToken") || getCookie("jwt");
     if (token) {
       finalOptions.headers["Authorization"] = `Bearer ${token}`;
     }
@@ -263,6 +271,9 @@ const api = {
 };
 
 window.api = api;
+window.getCookie = getCookie;
+window.setCookie = setCookie;
+window.eraseCookie = eraseCookie;
 
 // Active health check on load so static pages catch offline backends immediately
 async function checkBackendHealth(retries = 6, delayMs = 15000) {

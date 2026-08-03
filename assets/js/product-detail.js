@@ -429,13 +429,10 @@
       document.cookie = `accessToken=${res.token}; path=/; max-age=86400; SameSite=Lax`;
       if (res.refreshToken) {
         document.cookie = `refreshToken=${res.refreshToken}; path=/; max-age=604800; SameSite=Lax`;
-        localStorage.setItem('refreshToken', res.refreshToken);
       }
       if (res.role) {
         document.cookie = `userRole=${res.role}; path=/; max-age=86400; SameSite=Lax`;
-        localStorage.setItem('userRole', res.role);
       }
-      localStorage.setItem('accessToken', res.token);
     }
   }
 

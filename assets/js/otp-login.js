@@ -302,7 +302,6 @@
       }
       if (authResponse?.role) {
         document.cookie = `userRole=${authResponse.role}; path=/; max-age=86400; SameSite=Lax`;
-        localStorage.setItem('userRole', authResponse.role);
       }
 
       goToSuccess(authResponse?.role);
@@ -445,7 +444,6 @@
       }
       if (authResponse?.role) {
         document.cookie = `userRole=${authResponse.role}; path=/; max-age=86400; SameSite=Lax`;
-        localStorage.setItem('userRole', authResponse.role);
       }
 
       goToSuccess(authResponse?.role);

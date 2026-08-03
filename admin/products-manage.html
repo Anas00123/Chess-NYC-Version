@@ -2702,7 +2702,7 @@
 
         try {
           const headers = {};
-          const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+          const token = (typeof getCookie === 'function' ? getCookie('accessToken') : null);
           if (token) headers['Authorization'] = 'Bearer ' + token;
 
           const uploadResponse = await fetch(API_BASE_URL + '/api/upload/multiple', {

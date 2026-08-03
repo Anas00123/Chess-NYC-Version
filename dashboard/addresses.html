@@ -476,7 +476,7 @@
           fPhone.value = "";
 
           let defaultEmail = "";
-          const token = (typeof getCookie === 'function' ? getCookie("accessToken") || getCookie("jwt") : null) || localStorage.getItem("accessToken");
+          const token = (typeof getCookie === 'function' ? getCookie("accessToken") || getCookie("jwt") : null);
           if (token) {
             try {
               const parts = token.split('.');

@@ -729,7 +729,7 @@
                         const formData = new FormData();
                         formData.append('file', file);
                         formData.append('folder', 'featured-events');
-                        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+                        const token = (typeof getCookie === 'function' ? getCookie('accessToken') : null);
                         const headers = {};
                         if (token) headers['Authorization'] = 'Bearer ' + token;
  

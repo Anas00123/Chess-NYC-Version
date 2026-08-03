@@ -128,9 +128,7 @@ window.adminLogout = async function adminLogout() {
   }, 50);
 
   try {
-    const refreshToken = (typeof window.getCookie === 'function' && window.getCookie('refreshToken')) || 
-                         localStorage.getItem('refreshToken') || 
-                         '';
+    const refreshToken = (typeof window.getCookie === 'function' && window.getCookie('refreshToken')) || '';
     await api.post(ENDPOINTS.AUTH.LOGOUT, { refreshToken }, { silent401: true });
   } catch (err) {
     console.warn('Logout request failed (continuing with local logout):', err.message);
@@ -138,9 +136,6 @@ window.adminLogout = async function adminLogout() {
     document.cookie = "accessToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
     document.cookie = "refreshToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
     document.cookie = "userRole=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
-    localStorage.removeItem("userRole");
 
     setTimeout(() => {
       if (window.location.pathname === "/index.html" || window.location.pathname === "/") {

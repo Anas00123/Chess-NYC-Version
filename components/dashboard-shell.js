@@ -228,9 +228,6 @@ class DashboardShell extends HTMLElement {
         ['accessToken','refreshToken','userRole'].forEach(c => {
           document.cookie = `${c}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
         });
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("refreshToken");
-        localStorage.removeItem("userRole");
         window.location.href = '/index.html';
       }
     };

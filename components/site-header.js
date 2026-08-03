@@ -266,10 +266,10 @@ class SiteHeader extends HTMLElement {
         return null;
       };
 
-      const token = getCookieVal("accessToken") || localStorage.getItem("accessToken");
+      const token = getCookieVal("accessToken");
 
       if (token) {
-        let role = getCookieVal("userRole") || localStorage.getItem("userRole");
+        let role = getCookieVal("userRole");
         if (!role) {
           try {
             const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
@@ -307,9 +307,6 @@ class SiteHeader extends HTMLElement {
               document.cookie = "accessToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
               document.cookie = "refreshToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
               document.cookie = "userRole=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-              localStorage.removeItem("accessToken");
-              localStorage.removeItem("refreshToken");
-              localStorage.removeItem("userRole");
               if (window.location.pathname === "/index.html" || window.location.pathname === "/") {
                 window.location.reload();
               } else {
@@ -356,7 +353,7 @@ class SiteHeader extends HTMLElement {
         return;
       }
 
-      const token = localStorage.getItem("accessToken") || (document.cookie.includes("accessToken="));
+      const token = getCookieVal("accessToken") || (document.cookie.includes("accessToken="));
       if (!token) {
         miniCartItems.innerHTML = '<div class="text-center py-4 text-muted">Please <a href="/my-account.html">log in</a> to view your cart.</div>';
         return;
