@@ -253,18 +253,18 @@ class SiteHeader extends HTMLElement {
     closeMiniCartBtn.addEventListener('click', toggleCart);
     cartOverlay.addEventListener('click', toggleCart);
 
+    const getCookieVal = (name) => {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
+      return null;
+    };
+
     // ── Auth UI Initialization ──
     const initAuthUI = () => {
       const myAccountLink = this.querySelector('#myAccountLink');
       const logoutLi = this.querySelector('#logoutLi');
       const logoutBtn = this.querySelector('#logoutBtn');
-
-      const getCookieVal = (name) => {
-        const value = `; ${document.cookie}`;
-        const parts = value.split(`; ${name}=`);
-        if (parts.length === 2) return parts.pop().split(';').shift();
-        return null;
-      };
 
       const token = getCookieVal("accessToken");
 

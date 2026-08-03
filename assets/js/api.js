@@ -306,4 +306,8 @@ async function checkBackendHealth(retries = 6, delayMs = 15000) {
     await new Promise(resolve => setTimeout(resolve, delayMs));
   }
 }
-checkBackendHealth();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => checkBackendHealth());
+} else {
+  checkBackendHealth();
+}
