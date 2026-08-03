@@ -229,26 +229,41 @@ async function checkRouteProtection() {
   const path = window.location.pathname.toLowerCase();
   const isAdminPath = path.includes('/admin/') || path === '/admin';
   const isDashboardPath = path.includes('/dashboard/') || path === '/dashboard';
+  const loggedInState = getCookie('isLoggedIn') === 'true';
 
-  // Only guard protected routes; skip the check everywhere else
-  if (!isAdminPath && !isDashboardPath) return;
+  if (isAdminPath || isDashboardPath) {
+    try {
+      const user = await api.get('/api/users/me', null, { silent401: true });
+      const role = (user.role || '').toUpperCase();
 
-  try {
-    const user = await api.get('/api/users/me', null, { silent401: true });
-    const role = (user.role || '').toUpperCase();
+      setCookie('isLoggedIn', 'true', 86400);
+      setCookie('userRole', role, 86400);
 
-    if (isAdminPath && role !== 'ADMIN') {
-      window.location.href = '/index.html';
-    } else if (isDashboardPath && role === 'ADMIN') {
-      window.location.href = '/admin/index.html';
+      if (isAdminPath && role !== 'ADMIN') {
+        window.location.href = '/index.html';
+      } else if (isDashboardPath && role === 'ADMIN') {
+        window.location.href = '/admin/index.html';
+      }
+    } catch (err) {
+      eraseCookie('isLoggedIn');
+      eraseCookie('userRole');
+      if (isAdminPath) {
+        window.location.href = '/index.html';
+      } else {
+        window.location.href = '/my-account.html';
+      }
     }
-    // else: user is authorized for this route — do nothing, let the page load
-  } catch (err) {
-    // 401/network failure -> genuinely not logged in (or session expired)
-    if (isAdminPath) {
-      window.location.href = '/index.html';
-    } else {
-      window.location.href = '/my-account.html';
+  } else {
+    if (loggedInState) {
+      api.get('/api/users/me', null, { silent401: true }).then(user => {
+        const role = (user.role || '').toUpperCase();
+        setCookie('isLoggedIn', 'true', 86400);
+        setCookie('userRole', role, 86400);
+      }).catch(() => {
+        eraseCookie('isLoggedIn');
+        eraseCookie('userRole');
+        window.location.reload();
+      });
     }
   }
 }

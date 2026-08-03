@@ -266,20 +266,10 @@ class SiteHeader extends HTMLElement {
       const logoutLi = this.querySelector('#logoutLi');
       const logoutBtn = this.querySelector('#logoutBtn');
 
-      const token = getCookieVal("accessToken");
+      const isLoggedIn = getCookieVal("isLoggedIn") === "true";
 
-      if (token) {
-        let role = getCookieVal("userRole");
-        if (!role) {
-          try {
-            const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-            role = payload.role || payload.roles || (payload.authorities && payload.authorities[0]) || payload.scope || "USER";
-            if (Array.isArray(role)) role = role[0];
-          } catch (e) {
-            role = "USER";
-          }
-        }
-
+      if (isLoggedIn) {
+        let role = getCookieVal("userRole") || "USER";
         const isAdmin = role && String(role).toUpperCase() === 'ADMIN';
 
         if (myAccountLink) {
@@ -307,6 +297,7 @@ class SiteHeader extends HTMLElement {
               document.cookie = "accessToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
               document.cookie = "refreshToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
               document.cookie = "userRole=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+              document.cookie = "isLoggedIn=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
               if (window.location.pathname === "/index.html" || window.location.pathname === "/") {
                 window.location.reload();
               } else {

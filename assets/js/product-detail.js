@@ -425,14 +425,9 @@
   }
 
   function handleAuthTokens(res) {
-    if (res?.token) {
-      document.cookie = `accessToken=${res.token}; path=/; max-age=86400; SameSite=Lax`;
-      if (res.refreshToken) {
-        document.cookie = `refreshToken=${res.refreshToken}; path=/; max-age=604800; SameSite=Lax`;
-      }
-      if (res.role) {
-        document.cookie = `userRole=${res.role}; path=/; max-age=86400; SameSite=Lax`;
-      }
+    document.cookie = `isLoggedIn=true; path=/; max-age=86400; SameSite=Lax`;
+    if (res?.role) {
+      document.cookie = `userRole=${res?.role}; path=/; max-age=86400; SameSite=Lax`;
     }
   }
 

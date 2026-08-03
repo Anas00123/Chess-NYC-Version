@@ -6,8 +6,7 @@
 // Set this per environment. For local dev against your cloudflare tunnel / localhost backend,
 // swap this value. Never hardcode prod + dev URLs in the same commit long-term —
 // consider generating this file per-environment during your build/deploy step later.
-// const API_BASE_URL = "https://rojgarshine.cloud";
-const API_BASE_URL = "https://convinced-forbes-alex-naturally.trycloudflare.com";
+const API_BASE_URL = "";
 
 
 // Central place for endpoint paths so nothing is hand-typed/typo'd across pages.

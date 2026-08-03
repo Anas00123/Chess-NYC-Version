@@ -296,10 +296,7 @@
       // Matches LoginRequest exactly: { email, password }
       const authResponse = await api.post(ENDPOINTS.AUTH.LOGIN, { email, password });
 
-      if (authResponse?.token) {
-        // Save token to cookie for api.js to read and send in Authorization header
-        document.cookie = `accessToken=${authResponse.token}; path=/; max-age=86400; SameSite=Lax`;
-      }
+      document.cookie = `isLoggedIn=true; path=/; max-age=86400; SameSite=Lax`;
       if (authResponse?.role) {
         document.cookie = `userRole=${authResponse.role}; path=/; max-age=86400; SameSite=Lax`;
       }
@@ -438,10 +435,7 @@
         otpCode
       });
 
-      if (authResponse?.token) {
-        // Save token to cookie for api.js to read and send in Authorization header
-        document.cookie = `accessToken=${authResponse.token}; path=/; max-age=86400; SameSite=Lax`;
-      }
+      document.cookie = `isLoggedIn=true; path=/; max-age=86400; SameSite=Lax`;
       if (authResponse?.role) {
         document.cookie = `userRole=${authResponse.role}; path=/; max-age=86400; SameSite=Lax`;
       }

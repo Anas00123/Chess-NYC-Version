@@ -12,10 +12,10 @@ class DashboardShell extends HTMLElement {
 
   checkAuth() {
     if (typeof getCookie === 'function') {
-      const token = getCookie('accessToken');
-      if (!token) window.location.href = '/my-account.html';
+      const isLoggedIn = getCookie('isLoggedIn') === 'true';
+      if (!isLoggedIn) window.location.href = '/my-account.html';
     } else {
-      if (!document.cookie.includes('accessToken=')) window.location.href = '/my-account.html';
+      if (!document.cookie.includes('isLoggedIn=true')) window.location.href = '/my-account.html';
     }
   }
 
@@ -225,7 +225,7 @@ class DashboardShell extends HTMLElement {
         await window.api.post(ENDPOINTS.AUTH.LOGOUT, { refreshToken: rToken }, { silent401: true });
       } catch (err) { console.warn('Logout error:', err.message); }
       finally {
-        ['accessToken','refreshToken','userRole'].forEach(c => {
+        ['accessToken','refreshToken','userRole','isLoggedIn'].forEach(c => {
           document.cookie = `${c}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
         });
         window.location.href = '/index.html';

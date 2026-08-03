@@ -700,10 +700,7 @@ async function handleSignupSubmit(e) {
       students
     });
 
-    if (authResponse?.token) {
-      // Save token to cookie for api.js to read
-      document.cookie = `accessToken=${authResponse.token}; path=/; max-age=86400; SameSite=Lax`;
-    }
+    document.cookie = `isLoggedIn=true; path=/; max-age=86400; SameSite=Lax`;
     if (authResponse?.role) {
       document.cookie = `userRole=${authResponse.role}; path=/; max-age=86400; SameSite=Lax`;
     }
