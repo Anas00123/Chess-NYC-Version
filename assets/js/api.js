@@ -23,6 +23,10 @@ function buildQuery(params) {
   return `?${qs.toString()}`;
 }
 
+// NOTE: getCookie/setCookie/eraseCookie are kept only for NON-auth, JS-readable
+// cookies (e.g. UI preferences). They CANNOT read httpOnly cookies like
+// "accessToken" or "refreshToken" set by the backend — the browser hides those
+// from JavaScript on purpose (XSS protection). Never use these to check login state.
 function getCookie(name) {
   const value = `; ${document.cookie}`;
   const parts = value.split(`; ${name}=`);
@@ -37,62 +41,6 @@ function setCookie(name, value, maxAgeSeconds = 86400) {
 function eraseCookie(name) {
   document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
 }
-
-function getUserRole() {
-  let role = getCookie("userRole");
-  if (role) return role.toUpperCase();
-
-  const token = getCookie("accessToken") || getCookie("jwt");
-  if (token) {
-    try {
-      const parts = token.split('.');
-      if (parts.length === 3) {
-        const base64Url = parts[1];
-        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function (c) {
-          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-        }).join(''));
-        const payload = JSON.parse(jsonPayload);
-        const tokenRole = payload.role || payload.roles || (payload.authorities && payload.authorities[0]) || payload.scope || payload.scp;
-        if (tokenRole) {
-          const parsedRole = Array.isArray(tokenRole) ? tokenRole[0] : tokenRole;
-          if (parsedRole) {
-            return String(parsedRole).toUpperCase();
-          }
-        }
-      }
-    } catch (e) {
-      console.warn("Failed to decode JWT for role checking:", e);
-    }
-  }
-  return null;
-}
-
-function checkRouteProtection() {
-  const path = window.location.pathname.toLowerCase();
-  const token = getCookie("accessToken") || getCookie("jwt");
-  const role = getUserRole();
-
-  const isAdminPath = path.includes('/admin/') || path === '/admin';
-  const isDashboardPath = path.includes('/dashboard/') || path === '/dashboard';
-
-  if (isAdminPath) {
-    if (!token) {
-      window.location.href = '/index.html';
-    } else if (role !== 'ADMIN') {
-      window.location.href = '/index.html';
-    }
-  } else if (isDashboardPath) {
-    if (!token) {
-      window.location.href = '/my-account.html';
-    } else if (role === 'ADMIN') {
-      window.location.href = '/admin/index.html';
-    }
-  }
-}
-
-// Execute immediately to protect pages early
-checkRouteProtection();
 
 let isRefreshing = false;
 let refreshPromise = null;
@@ -270,6 +218,43 @@ window.api = api;
 window.getCookie = getCookie;
 window.setCookie = setCookie;
 window.eraseCookie = eraseCookie;
+
+/**
+ * Route protection - verifies session via backend, NOT via reading cookies in JS.
+ * The accessToken/refreshToken cookies are httpOnly, so document.cookie can never
+ * see them. We instead ask the backend "who am I?" — the browser attaches the
+ * httpOnly cookie to this request automatically (credentials: "include").
+ */
+async function checkRouteProtection() {
+  const path = window.location.pathname.toLowerCase();
+  const isAdminPath = path.includes('/admin/') || path === '/admin';
+  const isDashboardPath = path.includes('/dashboard/') || path === '/dashboard';
+
+  // Only guard protected routes; skip the check everywhere else
+  if (!isAdminPath && !isDashboardPath) return;
+
+  try {
+    const user = await api.get('/api/users/me', null, { silent401: true });
+    const role = (user.role || '').toUpperCase();
+
+    if (isAdminPath && role !== 'ADMIN') {
+      window.location.href = '/index.html';
+    } else if (isDashboardPath && role === 'ADMIN') {
+      window.location.href = '/admin/index.html';
+    }
+    // else: user is authorized for this route — do nothing, let the page load
+  } catch (err) {
+    // 401/network failure -> genuinely not logged in (or session expired)
+    if (isAdminPath) {
+      window.location.href = '/index.html';
+    } else {
+      window.location.href = '/my-account.html';
+    }
+  }
+}
+
+// Run after `api` is defined (must NOT run at top of file anymore)
+checkRouteProtection();
 
 // Active health check on load so static pages catch offline backends immediately
 async function checkBackendHealth(retries = 6, delayMs = 15000) {
